@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Adquisicion nuevo Bien{% endblock %}
+
+{% block body %}
+   <div align="center"> <h1>Adquisicion nuevo Bien</h1> </div>
+
+   {{ form_start(form) }}
+        <div class="container">    
+            <div class="card-body">
+                <div class="form-group col-md-8">
+                    <div class="card-block" style="background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                        <div class="form-row" >
+                            <div class="form-group col-md-4">
+                                <label>Código Identificación</label>
+                                <input class="form-control" type="text" id="" name="" size="15" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3"></div>
+                            <div class="form-group col-md-4">
+                                <label>Nro Comprobante</label>
+                                <input class="form-control" type="text" id="" name="" size="15" disabled="true">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-2">
+                    {{ form_label(form.fechaAdquisicion) }}
+                    {{ form_errors(form.fechaAdquisicion) }}
+                    {{ form_widget(form.fechaAdquisicion,{'attr': {'class': 'form-control'}})  }}
+                    
+                        
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Tipo adquisición</label>
+    
+                    {{ form_errors(form.tipoAdquisicionIdtipoAdquisicion) }}
+                    {{ form_widget(form.tipoAdquisicionIdtipoAdquisicion,{'attr': {'class': 'form-control'}})  }}
+
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-2">
+                        <label>Nro Licitación</label>
+                        
+                    {{ form_errors(form.nroLicitacion) }}
+                    {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Fecha Licitación</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Nro Expediente</label>
+                         {{ form_errors(form.expteLicitacion) }}
+                    {{ form_widget(form.expteLicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Iniciador</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Nro Resolución</label>
+                       {{ form_errors(form.nroResolucionComlicitacion) }}
+                    {{ form_widget(form.nroResolucionComlicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-2">
+                    <label>Nro Gestión Directa</label>
+                    {{ form_errors(form.nroGestionDirecta) }}
+                    {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Fecha Gestión</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Nro Expediente</label>
+                    {{ form_errors(form.expteGestionDirecta) }}
+                    {{ form_widget(form.expteGestionDirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Iniciador</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Nro Resolución</label>
+                        {{ form_errors(form.nroResolucionCompdirecta) }}
+                    {{ form_widget(form.nroResolucionCompdirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label>Proveedor / Abastecedor</label>
+                    {{ form_errors(form.proveedorIdProveedor) }}
+                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Nro Factura</label>
+                        {{ form_errors(form.cabeceraFacturaIdCabeceraFactura) }}
+                    {{ form_widget(form.cabeceraFacturaIdCabeceraFactura,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                    <label>Tipo de Bien</label>
+                    {{ form_errors(form.tipo) }}
+                    {{ form_widget(form.tipo,{'attr': {'class': 'form-control'}})  }}
+                        {#
+                        <select class="form-control">
+                        {% for tip in tipo%}
+                            <option value=""> {{ tip.nombreTipo }} </option>
+                        {% endfor %}
+                        </select>#}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Rama Bien</label>
+                         {{ form_errors(form.ramaIdRama) }}
+                           {{ form_widget(form.ramaIdRama,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-3">
+                        <label>Marca</label>
+                           {{ form_errors(form.marca) }}
+                           {{ form_widget(form.marca,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label>Modelo</label>
+                       {{ form_errors(form.modelo) }}
+                           {{ form_widget(form.modelo,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Color</label>
+                       {{ form_errors(form.color) }}
+                           {{ form_widget(form.color,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-3">
+                        <label>Nro Serie/Licencia</label>
+                     {{ form_errors(form.nroSerie) }}
+                           {{ form_widget(form.nroSerie,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label>Nro Imei</label>
+                      {{ form_errors(form.nroImei) }}
+                           {{ form_widget(form.nroImei,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-3">
+                        <label>Nro Sari</label>
+                         {{ form_errors(form.nroSari) }}
+                           {{ form_widget(form.nroSari,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-5">
+                        <label>Descripción Complementaria / Condición</label>
+                                {{ form_errors(form.descripcionObservacion) }}
+                           {{ form_widget(form.descripcionObservacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-2">
+                        <label>Cantidad</label>
+                        <input class="form-control" type="text" id="" name="" >
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label>Unidad de Medida</label>
+                        <input class="form-control" type="text" id="" name="" placeholder="Kg" disabled="true">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-8">
+                        <label>Observaciones</label>
+                            {{ form_errors(form.observacion) }}
+                           {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                {# <div class="form-row">
+                    <div class="col-md-8"  align="right">
+                       
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                            <a href="#" class="btn btn-outline-primary"> Imprimir Comprobante </a>
+                        </div>
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                            <a href="#" class="btn btn-outline-primary"> Imprimir Etiqueta </a>
+                        </div>
+                    </div>
+                </div> #}
+                <br>
+
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                   <input type="submit" class="btn btn-outline-primary" value="Nueva Adquisición">  </input>   {# al guardar llevar a imprimir #}
+                    <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
+            </div>
+        </div>{{ form_widget(form) }}
+    {# <button class="btn">{{ button_label|default('Save') }}</button> #}
+    
+{{ form_end(form) }}
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  $(document).ready(function(){
+    $("#marca").on('change', function () {
+        $("#marca option:selected").each(function () {
+            elegido=$(this).val();
+            $.post("modelos.php", { elegido: elegido }, function(data){
+                $("#modelo").html(data);
+            });			
+        });
+   });
+});
+
+   
+
+
+
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Oficina
+ *
+ * @ORM\Table(name="oficina", indexes={@ORM\Index(name="fk_oficina_ubicacion1_idx", columns={"ubicacion_id_ubicacion"})})
+ * @ORM\Entity
+ */
+class Oficina
+{
+    /**
+     * @var int
+     *
+     * @ORM\Column(name="id_oficina", type="integer", nullable=false)
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $idOficina;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="nombre_oficina", type="string", length=45, nullable=false)
+     */
+    private $nombreOficina;
+
+    /**
+     * @var \Ubicacion
+     *
+     * @ORM\ManyToOne(targetEntity="Ubicacion")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="ubicacion_id_ubicacion", referencedColumnName="id_ubicacion")
+     * })
+     */
+    private $ubicacionIdUbicacion;
+
+    public function getIdOficina(): ?int
+    {
+        return $this->idOficina;
+    }
+
+    public function getNombreOficina(): ?string
+    {
+        return $this->nombreOficina;
+    }
+
+    public function setNombreOficina(string $nombreOficina): self
+    {
+        $this->nombreOficina = $nombreOficina;
+
+        return $this;
+    }
+
+    public function getUbicacionIdUbicacion(): ?Ubicacion
+    {
+        return $this->ubicacionIdUbicacion;
+    }
+
+    public function setUbicacionIdUbicacion(?Ubicacion $ubicacionIdUbicacion): self
+    {
+        $this->ubicacionIdUbicacion = $ubicacionIdUbicacion;
+
+        return $this;
+    }
+
+
+}

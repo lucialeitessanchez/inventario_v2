@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bien{% endblock %}
+
+{% block body %}
+    <h1>Bien</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>IdBien</th>
+                <td>{{ bien.idBien }}</td>
+            </tr>
+            <tr>
+                <th>FechaAdquisicion</th>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Codigo</th>
+                <td>{{ bien.codigo }}</td>
+            </tr>
+            <tr>
+                <th>NroSerie</th>
+                <td>{{ bien.nroSerie }}</td>
+            </tr>
+            <tr>
+                <th>NroSari</th>
+                <td>{{ bien.nroSari }}</td>
+            </tr>
+            <tr>
+                <th>NroImei</th>
+                <td>{{ bien.nroImei }}</td>
+            </tr>
+            <tr>
+                <th>Marca</th>
+                <td>{{ bien.marca }}</td>
+            </tr>
+            <tr>
+                <th>Modelo</th>
+                <td>{{ bien.modelo }}</td>
+            </tr>
+            <tr>
+                <th>Estado</th>
+                <td>{{ bien.estado }}</td>
+            </tr>
+            <tr>
+                <th>Color</th>
+                <td>{{ bien.color }}</td>
+            </tr>
+            <tr>
+                <th>DescripcionObservacion</th>
+                <td>{{ bien.descripcionObservacion }}</td>
+            </tr>
+            <tr>
+                <th>NroLicitacion</th>
+                <td>{{ bien.nroLicitacion }}</td>
+            </tr>
+            <tr>
+                <th>ExpteLicitacion</th>
+                <td>{{ bien.expteLicitacion }}</td>
+            </tr>
+            <tr>
+                <th>NroResolucionComlicitacion</th>
+                <td>{{ bien.nroResolucionComlicitacion }}</td>
+            </tr>
+            <tr>
+                <th>NroGestionDirecta</th>
+                <td>{{ bien.nroGestionDirecta }}</td>
+            </tr>
+            <tr>
+                <th>ExpteGestionDirecta</th>
+                <td>{{ bien.expteGestionDirecta }}</td>
+            </tr>
+            <tr>
+                <th>NroResolucionCompdirecta</th>
+                <td>{{ bien.nroResolucionCompdirecta }}</td>
+            </tr>
+            <tr>
+                <th>Observacion</th>
+                <td>{{ bien.observacion }}</td>
+            </tr>
+            <tr>
+                <th>UsuarioAlta</th>
+                <td>{{ bien.usuarioAlta }}</td>
+            </tr>
+            <tr>
+                <th>FechaAlta</th>
+                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>FechaBaja</th>
+                <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UltimoIdMovimiento</th>
+                <td>{{ bien.ultimoIdMovimiento }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_bien_index') }}">back to list</a>
+
+    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">edit</a>
+
+    {{ include('bien/_delete_form.html.twig') }}
+{% endblock %}
