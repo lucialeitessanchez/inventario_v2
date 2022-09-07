@@ -211,20 +211,11 @@
 {{ form_end(form) }}
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-  
-  $(document).ready(function(){
-    $("#marca").on('change', function () {
-        $("#marca option:selected").each(function () {
-            elegido=$(this).val();
-            $.post("modelos.php", { elegido: elegido }, function(data){
-                $("#modelo").html(data);
-            });			
-        });
-   });
-});
-
    
+   <script>
 
+
+ 
 
 
 </script>

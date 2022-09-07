@@ -1,4 +1,4 @@
-#-----------------------CREAR proyecto ---------------------------------------
+# -----------------------CREAR proyecto ---------------------------------------
 
 composer create-project symfony/skeleton:"^5.4" my_project_directory
 cd my_project_directory
@@ -20,7 +20,7 @@ composer require webapp
 php+version+ bin/console doctrine:mapping:import "App\Entity" annotation --path=src/Entity
 
 
-#-------------------- generar getter/setter --------------------------------------
+# -------------------- generar getter/setter --------------------------------------
  php+version+ bin/console make:entity --regenerate App
 
 
@@ -58,5 +58,5 @@ traigo el tipo
 
 
 
-#-------------CREAR CRUD--------
+# -------------CREAR CRUD--------
 php bin/console make:crud
