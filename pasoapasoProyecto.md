@@ -60,3 +60,16 @@ traigo el tipo
 
 # -------------CREAR CRUD--------
 php bin/console make:crud
+
+
+# -----------Instalacion para uso de javascript ----
+composer require symfony/webpack-encore-bundle
+
+npm install
+
+
+npm run dev **_( cuando cambio y quiero que actualice manualmente)_** 
+
+**_( o : )_** 
+
+npm run watch **_(va actualizando constantemente)_**
