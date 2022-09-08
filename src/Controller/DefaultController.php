@@ -26,3 +26,7 @@ class DefaultController extends AbstractController {
   
 
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> feature/menu_principal

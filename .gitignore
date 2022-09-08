@@ -18,6 +18,7 @@
 .phpunit.result.cache
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
+<<<<<<< HEAD
 
 ###> symfony/webpack-encore-bundle ###
 /node_modules/
@@ -27,3 +28,6 @@ yarn-error.log
 ###< symfony/webpack-encore-bundle ###
 /nbproject/
 
+=======
+/nbproject/private/
+>>>>>>> feature/menu_principal
