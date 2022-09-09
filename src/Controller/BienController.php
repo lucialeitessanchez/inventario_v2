@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Bien;
+use App\Entity\Rama;
 use App\Entity\Tipo;
 use App\Form\BienType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -11,6 +12,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
+
+use Doctrine\Persistence\ManagerRegistry;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
@@ -23,6 +26,23 @@ class BienController extends AbstractController {
         return $this->render('bien/index.html.twig', [
                     'biens' => $biens,
         ]);
+    }
+
+     /**
+     * Registra una instacia de respuesta
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
+    public function ramasTipo(Request $request,$idTipo,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
+    {
+     $ramas= $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo ]);    
+        
+       return $this->json(['lo que recibo de tipo'=> $ramas]);
     }
 
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
@@ -45,7 +65,7 @@ class BienController extends AbstractController {
         ]);
     }
 
-    #[Route('/{idBien}', name: 'app_bien_show', methods: ['GET'])]
+    #[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
     public function show(Bien $bien): Response {
         return $this->render('bien/show.html.twig', [
                     'bien' => $bien,
@@ -69,7 +89,7 @@ class BienController extends AbstractController {
         ]);
     }
 
-    #[Route('/{idBien}', name: 'app_bien_delete', methods: ['POST'])]
+    #[Route('/{idBien}/delete', name: 'app_bien_delete', methods: ['POST'])]
     public function delete(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
         if ($this->isCsrfTokenValid('delete' . $bien->getIdBien(), $request->request->get('_token'))) {
             $entityManager->remove($bien);

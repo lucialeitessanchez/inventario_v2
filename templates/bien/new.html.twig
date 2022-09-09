@@ -210,12 +210,35 @@
     
 {{ form_end(form) }}
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
    
    <script>
 
 
- 
+
+
+ $('#bien_tipo').change(function(){
+  
+   // console.log($('#bien_tipo').val())   $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+let tipo = $('#bien_tipo').val();
+var url =  'ramas/tipo/'+tipo;
+
+fetch(url, {
+        method: 'GET',
+        params: JSON.stringify(tipo), // data can be `string` or {object}!
+  headers:{
+    'Content-Type': 'application/json'
+  }
+    })
+  .then(response => response.json())
+.catch(error => console.error('Error:', error))
+.then(response => console.log('Success:', response )); // esto me devuelve el cambio de tipo
+
+
+
+});
+
+
 
 
 </script>
