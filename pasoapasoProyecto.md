@@ -61,6 +61,9 @@ traigo el tipo
 # -------------CREAR CRUD--------
 php bin/console make:crud
 
+te pide el nombre de la clase al que le queremos 
+te hace elegir el nombre para el controller
+
 
 # -----------Instalacion para uso de javascript ----
 composer require symfony/webpack-encore-bundle

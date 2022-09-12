@@ -257,5 +257,49 @@ function actualizarRama(ramas) {
    
                              }
 
+
+// SELECT DEPENDIENTE DE PROVEEDOR FACTURA
+
+   $('#bien_proveedorIdProveedor').change(function () {
+            var proveedorSelector = $(this);
+
+            // Solicite las facturas del proveedor seleccionado.
+            $.ajax({
+                url: "{{ path('bien_list_facturas') }}",
+                type: "GET",
+                dataType: "JSON",
+                data: {
+                   proveedorid: proveedorSelector.val()
+                },
+                success: function (facturas) {
+                    var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
+                  
+                    // Eliminar opciones actuales
+                    facturaSelect.html('');
+                    
+                    // Valor vacío...
+                    facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
+                    
+                
+                    $.each(facturas, function (key, factura) {
+                        factura.ver;
+                        if(factura.esOrganismoPublico){ //si es organismo publico
+                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",true); //desabilito la funcion de seleccionar factura
+                        }
+                        else{
+                       $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",false);
+                        facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>'); 
+                        }
+                    });
+                },
+                error: function (err) {
+                    alert("Hay un error");
+                }
+            });
+            
+            
+        });
+
+
 </script>
 {% endblock %}

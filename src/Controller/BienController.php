@@ -11,11 +11,62 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use App\Entity\CabeceraFactura;
+use App\Entity\Proveedor;
 
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 use Doctrine\Persistence\ManagerRegistry;
 #[Route('/bien')]
 class BienController extends AbstractController {
+
+
+    #[Route('/bien_list_facturas', name: 'bien_list_facturas', methods: ['GET','POST'])]
+    /**
+     * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function listFacturasOfProveedorAction(Request $request)
+    {
+        // Obtener administrador de entidades y repositorio
+        $em = $this->getDoctrine()->getManager();
+        $facturasRepository = $em->getRepository(CabeceraFactura::class);
+        $facturasProveedor = $em->getRepository(Proveedor::class); //tengo todos los objetos proveedor
+        
+     
+       
+
+        
+        // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
+        $facturas = $facturasRepository->createQueryBuilder("q")
+            ->where("q.proveedorIdProveedor = :idproveedor")
+            ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
+            ->getQuery()
+            ->getResult();
+      
+        // Serializar en una matriz los datos que necesitamos, en este caso solo el nombre y la identificación
+        // Nota: también puede usar un serializador, para fines explicativos, lo haremos manualmente
+        $responseArray = array();
+        foreach($facturas as $factura){
+           $proveedor=$facturasProveedor->find($factura->getProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
+
+            $responseArray[] = array(
+                "esOrganismoPublico" => $proveedor->getOrganismoPublico(), 
+                "id" => $factura->getId(),
+                "name" => $factura->getNumeroFactura(),
+                
+                
+            );
+        }
+    
+        // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
+        return new JsonResponse($responseArray);
+
+       
+    }
+
 
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
