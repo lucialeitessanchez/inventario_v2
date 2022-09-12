@@ -3,12 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}SIB-MIGYD{% endblock %}</title>{# SISTEMA DE INVENTARIOS DE BIENES #}
+          
         <link rel="icon" href="https://www.santafe.gob.ar/assets/standard/images/favicon.ico" >
         {# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
         <link rel="stylesheet" href="https://www.santafe.gob.ar/assets/app/stg-theme/css/custom-v012020.css" type="text/css" />
         <link rel="stylesheet" href="https://www.santafe.gob.ar/assets/standard/css/fonts.css" type="text/css" />
         <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-        <link href="{{ asset('css/estilos_vista.css') }}" rel="stylesheet"/>
+         <link href="{{ asset('css/estilos_vista.css') }}" rel="stylesheet"/>
         
         {% block stylesheets %}
 
@@ -16,12 +17,15 @@
         <script src="https://www.santafe.gob.ar/assets/jquery/jquery-v3.2.1/jquery.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/popper/popper-v1.12.9/popper.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/bootstrap/bootstrap-v4.0.0/js/bootstrap.min.js"></script>
+      
+
+        
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
 
 
         {% endblock %}
-
+        
     <nav class="navbar navbar-expand-md navbar-light fixed-top">
         <a class="navbar-brand" href="https://www.santafe.gob.ar"><img
                 src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></a>
@@ -43,7 +47,7 @@
                 </li>
                 <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Movimientos</a>
                     <ul>
-                        <li><a href="#">Asignación</a></li>
+                        <li><a href="{{ path('app_asignacion_new') }}">Asignación</a></li>
                         <li><a href="#">Préstamo</a></li>
                         <li><a href="#">Devolución</a></li>
                         <li><a href="#">BI Dañado</a></li>
@@ -146,11 +150,8 @@
         </div>
 
     </footer>
-
 </head>
 <body>
-
-
 
     {% block body %}{% endblock %}
 </body>

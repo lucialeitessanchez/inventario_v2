@@ -57,6 +57,9 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
 
+        $data = $request->request->get('form');
+        var_dump($data);
+        die();
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
