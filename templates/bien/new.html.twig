@@ -238,15 +238,12 @@ fetch(url, {
 .catch(error => console.error('Error:', error))
 .then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
 
-
-
-
-
 });
 
 
 function actualizarRama(ramas) {
       $('#bien_ramaIdRama').empty(); //la vacia
+      $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
     //console.log(temas);
    if (typeof ramas !== "undefined") { //verifica que no este indefinido
     ramas.forEach((rama)=>{ //por cada rama
