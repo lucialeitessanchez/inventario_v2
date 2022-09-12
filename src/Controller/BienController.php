@@ -42,7 +42,7 @@ class BienController extends AbstractController {
     {
      $ramas= $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo ]);    
         
-       return $this->json(['lo que recibo de tipo'=> $ramas]);
+       return $this->json($ramas);
     }
 
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]

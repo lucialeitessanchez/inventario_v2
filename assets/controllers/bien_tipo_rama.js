@@ -13,7 +13,7 @@ Routing.setRoutingData(routes);
 //const nodeDocumentLoader = jsonld.documentLoaders.node();
 
 export default class extends Controller {
-    static targets = [ "limpiarValue", "tipo", "rama" ]
+    static targets = [ "limpiarValue", "curso", "tema" ]
 
     connect() {
         console.log('Stimulus connect!');
@@ -31,11 +31,10 @@ export default class extends Controller {
     changeCurso() {
         this.limpiarTemas();
 
-        if (this.tipo.value != '' ) {
-            let url_tema = Routing.generate('api_rama_coleccion'); //LA URL A LA QUE LLAMO
-            url_tema += '?curso='+this.tipo.value;
+        if (this.cursoTarget.value != '' ) {
+            let url_tema = Routing.generate('api_temas_get_collection');
+            url_tema += '?curso='+this.cursoTarget.value;
             console.log(url_tema);
-           
             fetch(url_tema,{
                             headers: {
                                 'Content-Type': 'application/json',
@@ -55,25 +54,25 @@ export default class extends Controller {
                                 //console.log(data["hydra:totalItems"]);
 
                                 if (data["hydra:totalItems"] > 0)
-                                    this.actualizarRama(data["hydra:member"]);
+                                    this.actualizarTema(data["hydra:member"]);
                     
                             });
         }
     }
 
-    actualizarRama(ramas) {
+    actualizarTema(temas) {
         //console.log(temas);
-        ramas.forEach((rama) => {
+        temas.forEach((tema) => {
             //console.log(tema);
             const option = document.createElement("option");
-            option.value = rama.idRama;
-            option.innerHTML = rama.rama;
-            this.temaTarget.appendChild(option); //aca va a agregar
+            option.value = tema.temaId;
+            option.innerHTML = tema.temaNombre;
+            this.temaTarget.appendChild(option);
         });
     }
 
     limpiarTemas() {
-        this.temaTarget.length = 0; //como no quiero que salga nada, le pongo 0, si quiero ver la primer opcion pongo 1 
+        this.temaTarget.length = 1;
     }
 
 }

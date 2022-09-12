@@ -226,23 +226,39 @@ var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardad
 
 
 
+
 fetch(url, {
         method: 'GET',
         params: JSON.stringify(tipo), // data can be `string` or {object}!
         headers:{
     'Content-Type': 'application/json'
-  }
+                }
     })
   .then(response => response.json())
 .catch(error => console.error('Error:', error))
-.then(response => console.log(response)); // esto me devuelve el cambio de tipo
+.then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
+
+
 
 
 
 });
 
 
+function actualizarRama(ramas) {
+      $('#bien_ramaIdRama').empty(); //la vacia
+    //console.log(temas);
+   if (typeof ramas !== "undefined") { //verifica que no este indefinido
+    ramas.forEach((rama)=>{ //por cada rama
+        //console.log(rama.rama); los nombres de cada rama
+         $('#bien_ramaIdRama').append($('<option value="' + rama.idRama + '" >' + rama.rama + '</option>')); //agrega cada opcion al select
+      
+                        });
+       
+    }
 
+   
+                             }
 
 </script>
 {% endblock %}
