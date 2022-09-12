@@ -20,10 +20,13 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use App\Repository\TipoRepository;
 
 
 class BienType extends AbstractType
 {
+
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -74,6 +77,11 @@ class BienType extends AbstractType
             ->add('tipoAdquisicionIdtipoAdquisicion')
         ;
 
+    //    $builder->setMethod('GET');
+
+      //  $builder->addEventListener(FormEvents::PRE_SET_DATA,[$this, 'onPreSetData']);
+        //$builder->addEventListener(FormEvents::PRE_SUBMIT,[$this, 'onPreSubmit']);
+
       
     }
 
@@ -85,4 +93,8 @@ class BienType extends AbstractType
             'data_class' => Bien::class,
         ]);
     }
+    
+    
+    
+
 }
