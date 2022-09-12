@@ -1,0 +1,33 @@
+/*!**************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./assets/styles/app.css ***!
+  \**************************************************************************************************************/
+body{
+    color: #f0f0f0;
+    font-family: 'Montserrat', sans-serif;
+    text-emphasis-color: #f0f0f0;
+    text-decoration-color: #f0f0f0;
+    background-color: #7d5fa5;
+    margin: 20px;
+}
+
+a { /* este es el color del link*/
+    color: whitesmoke;
+}
+
+#banner{ /* la imagen del ministerio se amolda a todas las pantallas */
+
+    width: 60%;
+    max-width: 960px;
+    margin: auto;
+
+    width: 50%;
+    height: auto;
+
+}
+
+#navNombremunicipio{
+    color:#f0f0f0;
+}
+
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiYXBwLmNzcyIsIm1hcHBpbmdzIjoiOzs7QUFBQTtJQUNJLGNBQWM7SUFDZCxxQ0FBcUM7SUFDckMsNEJBQTRCO0lBQzVCLDhCQUE4QjtJQUM5Qix5QkFBeUI7SUFDekIsWUFBWTtBQUNoQjs7QUFFQSxJQUFJLDZCQUE2QjtJQUM3QixpQkFBaUI7QUFDckI7O0FBRUEsU0FBUyw2REFBNkQ7O0lBRWxFLFVBQVU7SUFDVixnQkFBZ0I7SUFDaEIsWUFBWTs7SUFFWixVQUFVO0lBQ1YsWUFBWTs7QUFFaEI7O0FBRUE7SUFDSSxhQUFhO0FBQ2pCIiwic291cmNlcyI6WyJ3ZWJwYWNrOi8vLy4vYXNzZXRzL3N0eWxlcy9hcHAuY3NzIl0sInNvdXJjZXNDb250ZW50IjpbImJvZHl7XG4gICAgY29sb3I6ICNmMGYwZjA7XG4gICAgZm9udC1mYW1pbHk6ICdNb250c2VycmF0Jywgc2Fucy1zZXJpZjtcbiAgICB0ZXh0LWVtcGhhc2lzLWNvbG9yOiAjZjBmMGYwO1xuICAgIHRleHQtZGVjb3JhdGlvbi1jb2xvcjogI2YwZjBmMDtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjN2Q1ZmE1O1xuICAgIG1hcmdpbjogMjBweDtcbn1cblxuYSB7IC8qIGVzdGUgZXMgZWwgY29sb3IgZGVsIGxpbmsqL1xuICAgIGNvbG9yOiB3aGl0ZXNtb2tlO1xufVxuXG4jYmFubmVyeyAvKiBsYSBpbWFnZW4gZGVsIG1pbmlzdGVyaW8gc2UgYW1vbGRhIGEgdG9kYXMgbGFzIHBhbnRhbGxhcyAqL1xuXG4gICAgd2lkdGg6IDYwJTtcbiAgICBtYXgtd2lkdGg6IDk2MHB4O1xuICAgIG1hcmdpbjogYXV0bztcblxuICAgIHdpZHRoOiA1MCU7XG4gICAgaGVpZ2h0OiBhdXRvO1xuXG59XG5cbiNuYXZOb21icmVtdW5pY2lwaW97XG4gICAgY29sb3I6I2YwZjBmMDtcbn1cbiJdLCJuYW1lcyI6W10sInNvdXJjZVJvb3QiOiIifQ==*/
