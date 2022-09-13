@@ -216,12 +216,10 @@
 
 
 
-
-
- $('#bien_tipo').change(function(){
+ $('#bien_tipo').change(function(){ //cuando cambia la seleccion del boton de tipo
   
    //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
-let tipo = $('#bien_tipo').val();
+let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
 var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardado de la seleccion
 
 
@@ -229,7 +227,7 @@ var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardad
 
 fetch(url, {
         method: 'GET',
-        params: JSON.stringify(tipo), // data can be `string` or {object}!
+        params: JSON.stringify(tipo), // data can be `string` or {object}! el dato que le paso al php
         headers:{
     'Content-Type': 'application/json'
                 }
@@ -282,6 +280,7 @@ function actualizarRama(ramas) {
                     
                 
                     $.each(facturas, function (key, factura) {
+                        console.log(factura);
                         factura.ver;
                         if(factura.esOrganismoPublico){ //si es organismo publico
                             $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",true); //desabilito la funcion de seleccionar factura
@@ -299,6 +298,12 @@ function actualizarRama(ramas) {
             
             
         });
+
+//tipo de adquisicion
+$('#bien_tipoAdquisicionIdtipoAdquisicion').change(function(){
+console.log($('#bien_tipoAdquisicionIdtipoAdquisicion').val());
+//console.log(($('#bien_tipoAdquisicionIdtipoAdquisicion').val()));
+});
 
 
 </script>

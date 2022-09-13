@@ -80,7 +80,7 @@ class BienController extends AbstractController {
     }
 
      /**
-     * Registra una instacia de respuesta
+     * devuelve las ramas asociadas al tipo
      * 
      * @param Request $request Solicitud
      * @param EntityManagerInterface $entityManager Entity Manager

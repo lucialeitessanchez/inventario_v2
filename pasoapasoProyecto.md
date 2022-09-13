@@ -76,3 +76,64 @@ npm run dev **_( cuando cambio y quiero que actualice manualmente)_**
 **_( o : )_** 
 
 npm run watch **_(va actualizando constantemente)_**
+
+# ------------- Ejemplo funcion de comunicacion entre js y php
+
+**_ esto en el twig o front o donde vaya el script _**
+$('#bien_tipo').change(function(){ //  cuando cambia la seleccion del boton de tipo 
+  
+   //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
+var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+
+fetch(url, {
+        method: 'GET',
+        params: JSON.stringify(tipo), // data can be `string` or {object}! el dato que le paso al php
+        headers:{
+    'Content-Type': 'application/json'
+                }
+    })
+  .then(response => response.json())
+.catch(error => console.error('Error:', error))
+.then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo y llamo a la funcion actualizar rama para que cargue las ramas
+
+});
+
+
+function actualizarRama(ramas) {    //ramas es lo que tengo en response
+      $('#bien_ramaIdRama').empty(); //la vacia
+      $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));  //
+    //console.log(temas);
+   if (typeof ramas !== "undefined") { //verifica que no este indefinido
+    ramas.forEach((rama)=>{ //por cada rama
+        //console.log(rama.rama); los nombres de cada rama
+         $('#bien_ramaIdRama').append($('<option value="' + rama.idRama + '" >' + rama.rama + '</option>')); //agrega cada opcion al select
+      
+                        });
+       
+    }
+
+   
+                             }
+
+**_ esto en php en el controllador de la entidad _**
+
+ /**
+     * devuelve las ramas asociadas al tipo
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])] 
+    public function ramasTipo(Request $request,$idTipo,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
+    {
+     $ramas= $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo ]);    //idTipo es lo que recibo como parametro
+        
+       return $this->json($ramas);
+    }
