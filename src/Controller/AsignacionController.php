@@ -62,18 +62,16 @@ class AsignacionController extends AbstractController {
     //#[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
 
     #[Route('/ubicacion/{idOficina}', name: 'app_ubicacion_oficina', methods: ['GET'], requirements: ['idOficina' => '\d+'])]
-    public function ubicacionOficina(Request $request, EntityManagerInterface $entityManager): Response {
-
-        $oficina = new Oficina();
-        $oficina = $entityManager->getRepository(Oficina::class)->find('idOficina');
-
-        $ubicacion = new Ubicacion();
+    public function ubicacionOficina(Request $request, $idOficina,EntityManagerInterface $entityManager): Response {
+       
+        $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
+        
         $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
 
         $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
 
         return new JsonResponse($ubicacion_text);
-        ;
+        
     }
 
 }
