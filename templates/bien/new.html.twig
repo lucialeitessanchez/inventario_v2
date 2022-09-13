@@ -63,14 +63,14 @@
                         <input class="form-control" type="text" id="" name="" size="15">
                     </div>
                     <div class="form-group col-md-2">
-                        <label>Nro Resolución</label>
+                        <label id="resnro">Nro Resolución</label>
                        {{ form_errors(form.nroResolucionComlicitacion) }}
                     {{ form_widget(form.nroResolucionComlicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group col-md-2">
-                    <label>Nro Gestión Directa</label>
+                    <label id="gesDir">Nro Gestión Directa</label>
                     {{ form_errors(form.nroGestionDirecta) }}
                     {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
@@ -214,7 +214,9 @@
    
    <script>
 
+//select dependiente de tipo y rama
 
+  $('#bien_ramaIdRama').empty(); //vacia las opciones de rama para que no pueda seleccionar antes de elegir el tipo
 
  $('#bien_tipo').change(function(){ //cuando cambia la seleccion del boton de tipo
   
@@ -281,7 +283,7 @@ function actualizarRama(ramas) {
                 
                     $.each(facturas, function (key, factura) {
                         console.log(factura);
-                        factura.ver;
+                       
                         if(factura.esOrganismoPublico){ //si es organismo publico
                             $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",true); //desabilito la funcion de seleccionar factura
                         }
@@ -301,9 +303,66 @@ function actualizarRama(ramas) {
 
 //tipo de adquisicion
 $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function(){
-console.log($('#bien_tipoAdquisicionIdtipoAdquisicion').val());
+
 //console.log(($('#bien_tipoAdquisicionIdtipoAdquisicion').val()));
+
+ //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
+var url =  'tipoAdq/'+adquisicion;  //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+fetch(url, {
+        method: 'GET',
+        params: JSON.stringify(adquisicion), // data can be `string` or {object}! el dato que le paso al php
+        headers:{
+    'Content-Type': 'application/json'
+                }
+    })
+  .then(response => response.json())
+.catch(error => console.error('Error:', error))
+.then(response => actualizarVistaTipoAdq(response.tipoAdquisicion)); // esto me devuelve el cambio de tipo
+
+
 });
+
+
+function actualizarVistaTipoAdq(tipo){
+
+    switch(tipo){
+        case 'Compra por Licitación':
+         
+        //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
+        document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
+        document.getElementById('resnro').style.display='none';
+
+        document.getElementById('bien_nroGestionDirecta').style.display='none'; //desaparecen los que no van
+        document.getElementById('gesDir').style.display='none';
+
+          document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
+        break;
+
+        case 'Compra por Gestión Directa':
+
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+    }
+   
+}
 
 
 </script>
