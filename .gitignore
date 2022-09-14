@@ -23,3 +23,5 @@
 =======
 /nbproject/private/
 >>>>>>> feature/menu_principal
+/templates/base_BP.html.twig
+/templates/base_old1.html.twig
