@@ -63,14 +63,14 @@
                         <input class="form-control" type="text" id="" name="" size="15">
                     </div>
                     <div class="form-group col-md-2">
-                        <label>Nro Resolución</label>
+                        <label id="resnro">Nro Resolución</label>
                        {{ form_errors(form.nroResolucionComlicitacion) }}
                     {{ form_widget(form.nroResolucionComlicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group col-md-2">
-                    <label>Nro Gestión Directa</label>
+                    <label id="gesDir">Nro Gestión Directa</label>
                     {{ form_errors(form.nroGestionDirecta) }}
                     {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
@@ -215,90 +215,6 @@
    <script>
 
 
-
-
-
- $('#bien_tipo').change(function(){
-  
-   //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
-let tipo = $('#bien_tipo').val();
-var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardado de la seleccion
-
-
-
-
-fetch(url, {
-        method: 'GET',
-        params: JSON.stringify(tipo), // data can be `string` or {object}!
-        headers:{
-    'Content-Type': 'application/json'
-                }
-    })
-  .then(response => response.json())
-.catch(error => console.error('Error:', error))
-.then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
-
-});
-
-
-function actualizarRama(ramas) {
-      $('#bien_ramaIdRama').empty(); //la vacia
-      $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
-    //console.log(temas);
-   if (typeof ramas !== "undefined") { //verifica que no este indefinido
-    ramas.forEach((rama)=>{ //por cada rama
-        //console.log(rama.rama); los nombres de cada rama
-         $('#bien_ramaIdRama').append($('<option value="' + rama.idRama + '" >' + rama.rama + '</option>')); //agrega cada opcion al select
-      
-                        });
-       
-    }
-
-   
-                             }
-
-
-// SELECT DEPENDIENTE DE PROVEEDOR FACTURA
-
-   $('#bien_proveedorIdProveedor').change(function () {
-            var proveedorSelector = $(this);
-
-            // Solicite las facturas del proveedor seleccionado.
-            $.ajax({
-                url: "{{ path('bien_list_facturas') }}",
-                type: "GET",
-                dataType: "JSON",
-                data: {
-                   proveedorid: proveedorSelector.val()
-                },
-                success: function (facturas) {
-                    var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
-                  
-                    // Eliminar opciones actuales
-                    facturaSelect.html('');
-                    
-                    // Valor vacío...
-                    facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
-                    
-                
-                    $.each(facturas, function (key, factura) {
-                        factura.ver;
-                        if(factura.esOrganismoPublico){ //si es organismo publico
-                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",true); //desabilito la funcion de seleccionar factura
-                        }
-                        else{
-                       $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",false);
-                        facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>'); 
-                        }
-                    });
-                },
-                error: function (err) {
-                    alert("Hay un error");
-                }
-            });
-            
-            
-        });
 
 
 </script>

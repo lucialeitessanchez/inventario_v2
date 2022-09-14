@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\CabeceraFactura;
 use App\Entity\Proveedor;
-
+use App\Entity\TipoAdquisicion;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 use Doctrine\Persistence\ManagerRegistry;
@@ -80,7 +80,7 @@ class BienController extends AbstractController {
     }
 
      /**
-     * Registra una instacia de respuesta
+     * devuelve las ramas asociadas al tipo
      * 
      * @param Request $request Solicitud
      * @param EntityManagerInterface $entityManager Entity Manager
@@ -94,6 +94,13 @@ class BienController extends AbstractController {
      $ramas= $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo ]);    
         
        return $this->json($ramas);
+    }
+
+    #[Route('/tipoAdq/{idTipoAdquisicion}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
+    public function tipoAquisicion(Request $request,$idTipoAdquisicion,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
+    {
+     $tipo= $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);    
+       return $this->json($tipo);
     }
 
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
