@@ -41,34 +41,34 @@
                     </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" id="nLic">
                         <label>Nro Licitación</label>
                         
                     {{ form_errors(form.nroLicitacion) }}
                     {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" id="fechaLic">
                         <label>Fecha Licitación</label>
                         <input class="form-control" type="text" id="" name="" size="15">
                     </div>
-                    <div class="form-group col-md-4">
+                    <div class="form-group col-md-4" id="nExp">
                         <label>Nro Expediente</label>
                          {{ form_errors(form.expteLicitacion) }}
                     {{ form_widget(form.expteLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group col-md-6">
+                    <div class="form-group col-md-6" id="iniLic">
                         <label>Iniciador</label>
                         <input class="form-control" type="text" id="" name="" size="15">
                     </div>
-                    <div class="form-group col-md-2">
-                        <label id="resnro">Nro Resolución</label>
+                    <div class="form-group col-md-2" id="resnro">
+                        <label>Nro Resolución</label>
                        {{ form_errors(form.nroResolucionComlicitacion) }}
                     {{ form_widget(form.nroResolucionComlicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                 </div>
-                <div class="form-row">
+                <div class="form-row" id="gesDir">
                     <div class="form-group col-md-2">
                     <label id="gesDir">Nro Gestión Directa</label>
                     {{ form_errors(form.nroGestionDirecta) }}
@@ -85,11 +85,11 @@
                     </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group col-md-6">
+                    <div class="form-group col-md-6" id="iniGstion">
                         <label>Iniciador</label>
                         <input class="form-control" type="text" id="" name="" size="15">
                     </div>
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" id="compraDir">
                         <label>Nro Resolución</label>
                         {{ form_errors(form.nroResolucionCompdirecta) }}
                     {{ form_widget(form.nroResolucionCompdirecta,{'attr': {'class': 'form-control'}})  }}
@@ -303,16 +303,17 @@ function actualizarRama(ramas) {
 
 //tipo de adquisicion
 $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function(){
+console.log($('#bien_tipoAdquisicionIdtipoAdquisicion').val());
 
 //console.log(($('#bien_tipoAdquisicionIdtipoAdquisicion').val()));
 
  //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
 let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
-var url =  'tipoAdq/'+adquisicion;  //que llame a la url con el id que tiene guardado de la seleccion
+var url2 =  'tipoAdq/'+adquisicion;  //que llame a la url con el id que tiene guardado de la seleccion
 
 
 
-fetch(url, {
+fetch(url2, {
         method: 'GET',
         params: JSON.stringify(adquisicion), // data can be `string` or {object}! el dato que le paso al php
         headers:{
@@ -330,7 +331,7 @@ fetch(url, {
 function actualizarVistaTipoAdq(tipo){
 
     switch(tipo){
-        case 'Compra por Licitación':
+        case "Compra por Licitación":
          
         //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
         document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
@@ -339,27 +340,24 @@ function actualizarVistaTipoAdq(tipo){
         document.getElementById('bien_nroGestionDirecta').style.display='none'; //desaparecen los que no van
         document.getElementById('gesDir').style.display='none';
 
-          document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
+        document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
+        document.getElementById('compraDir').style.display='none';
+        
+        
+        document.getElementById('iniGstion').style.display='none';
         break;
 
-        case 'Compra por Gestión Directa':
+        case "Compra por Gestión Directa":
+
+        document.getElementById('bien_nroLicitacion').style.display='none';
+        document.getElementById('fechaLic').style.display='none';
+        document.getElementById('nExp').style.display='none';
+        document.getElementById('nLic').style.display='none';
+        document.getElementById('resnro').style.display='none';
 
         break;
 
-        case '':
-        break;
-
-        case '':
-        break;
-
-        case '':
-        break;
-
-        case '':
-        break;
-
-        case '':
-        break;
+        
     }
    
 }

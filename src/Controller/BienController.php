@@ -79,7 +79,7 @@ class BienController extends AbstractController {
         ]);
     }
 
-     /**
+       /**
      * devuelve las ramas asociadas al tipo
      * 
      * @param Request $request Solicitud
@@ -96,12 +96,23 @@ class BienController extends AbstractController {
        return $this->json($ramas);
     }
 
-    #[Route('/tipoAdq/{idTipoAdquisicion}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
+    /**
+     * devuelve las ramas asociadas al tipo
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/tipoAdq/{idTipoAdquisicion}', name: 'app_tipoAdq', methods: ['GET'], requirements:['idTipoAdquisicion'=>'\d+'])]
     public function tipoAquisicion(Request $request,$idTipoAdquisicion,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
     {
      $tipo= $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);    
        return $this->json($tipo);
     }
+
+    
 
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
