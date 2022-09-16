@@ -19,9 +19,10 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class AsignacionType extends AbstractType {
 
@@ -49,6 +50,7 @@ class AsignacionType extends AbstractType {
                         ->orderBy('o.nombreOficina', 'ASC');
                     }
                 ))
+                ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
                 ->add('agregar', SubmitType::class, ['label' => 'Agregar'])
         /* ->add('idResponsable', EntityType::class, array(
           'required' => true,

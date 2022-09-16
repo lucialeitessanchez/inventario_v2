@@ -6,7 +6,7 @@ use App\Entity\Bien;
 use App\Entity\Tipo;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
-use App\Entity\ResponsableArea;
+
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Form\AsignacionType;
@@ -26,16 +26,28 @@ class AsignacionController extends AbstractController {
         $asignacion = new Asignacion();
         $form = $this->createForm(AsignacionType::class, $asignacion);
         $form->handleRequest($request);
-        $usuario = ' -';
+        //  $arr_usuario = array();
         //$data = $request->request->get('form');
         //$data = $request->getContent('form');
         //$data=$form['usuario']->getData();
 
+        $arr_usuario = array();
         if ($form->isSubmitted() && $form->isValid()) {
-            if ($form->get('agregar')->isClicked()) {
-                var_dump($form);
+
+            if ($form->get('buscar')->isClicked()) {
+                $codigoBien = $request->request->get('codigoBien');
+                var_dump($codigoBien);
                 die();
-                //$usuario.=$usuario.",".$data['usuario'];
+                $bien = $entityManager->getRepository(Bien::class)->findBy(array('codigo' => $codigoBien));
+            }
+
+            if ($form->get('agregar')->isClicked()) {
+                //$request->request->get('idActoAdministrativo_filtra')
+                //$request->request->get('usuario')
+
+                var_dump($arr_usuario);
+
+                return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
             } else {
                 $entityManager->persist($asignacion);
                 $entityManager->flush();
@@ -43,11 +55,13 @@ class AsignacionController extends AbstractController {
                 return $this->redirectToRoute('app_asignacion_index', [], Response::HTTP_SEE_OTHER);
             }
         }
+        return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
+        /* return $this->renderForm('asignacion/new.html.twig', [
+          'asignacion' => $asignacion,
+          'form' => $form,
+          'arr_usuario'=>$arr_usuario
 
-        return $this->renderForm('asignacion/new.html.twig', [
-                    'asignacion' => $asignacion,
-                    'form' => $form,
-        ]);
+          ]); */
     }
 
     /**
@@ -62,16 +76,25 @@ class AsignacionController extends AbstractController {
     //#[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
 
     #[Route('/ubicacion/{idOficina}', name: 'app_ubicacion_oficina', methods: ['GET'], requirements: ['idOficina' => '\d+'])]
-    public function ubicacionOficina(Request $request, $idOficina,EntityManagerInterface $entityManager): Response {
-       
+    public function ubicacionOficina(Request $request, $idOficina, EntityManagerInterface $entityManager): Response {
+
         $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
-        
+
         $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
 
         $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
 
         return new JsonResponse($ubicacion_text);
-        
+    }
+
+    #[Route('/buscabien/{idBien}', name: 'app_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+
+        $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+
+        //$ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+        $dato = $bienDatos->getIdBien();
+        return new JsonResponse($dato);
     }
 
 }
