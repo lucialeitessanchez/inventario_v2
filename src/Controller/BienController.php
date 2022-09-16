@@ -21,13 +21,14 @@ use Doctrine\Persistence\ManagerRegistry;
 class BienController extends AbstractController {
 
 
-    #[Route('/bien_list_facturas', name: 'bien_list_facturas', methods: ['GET','POST'])]
+    
     /**
      * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
      * 
      * @param Request $request
      * @return JsonResponse
      */
+    #[Route('/bien_list_facturas', name: 'bien_list_facturas', methods: ['GET','POST'])]
     public function listFacturasOfProveedorAction(Request $request)
     {
         // Obtener administrador de entidades y repositorio
@@ -50,10 +51,10 @@ class BienController extends AbstractController {
         // Nota: también puede usar un serializador, para fines explicativos, lo haremos manualmente
         $responseArray = array();
         foreach($facturas as $factura){
-           $proveedor=$facturasProveedor->find($factura->getProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
+           $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
 
             $responseArray[] = array(
-                "esOrganismoPublico" => $proveedor->getOrganismoPublico(), 
+                "esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
                 "id" => $factura->getId(),
                 "name" => $factura->getNumeroFactura(),
                 

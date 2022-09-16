@@ -56,12 +56,12 @@ class Proveedor
      */
     private $email;
 
-    /**
-     * @var string
+     /**
+     * @var bool
      *
-     * @ORM\Column(name="organismo_publico", type="string", length=45, nullable=false)
+     * @ORM\Column(name="organismo_publico", type="boolean", nullable=true)
      */
-    private $organismoPublico;
+    private $organismo_publico;
 
     /**
      * @var string|null
@@ -145,17 +145,7 @@ class Proveedor
         return $this;
     }
 
-    public function getOrganismoPublico(): ?string
-    {
-        return $this->organismoPublico;
-    }
-
-    public function setOrganismoPublico(string $organismoPublico): self
-    {
-        $this->organismoPublico = $organismoPublico;
-
-        return $this;
-    }
+   
 
     public function getFechaBaja(): ?string
     {
@@ -183,4 +173,16 @@ class Proveedor
 
     public function __toString() {
         return strval($this->getNombre()); }
+
+    public function isOrganismoPublico(): ?bool
+    {
+        return $this->organismo_publico;
+    }
+
+    public function setOrganismoPublico(?bool $organismo_publico): self
+    {
+        $this->organismo_publico = $organismo_publico;
+
+        return $this;
+    }
 }

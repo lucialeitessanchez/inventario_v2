@@ -259,10 +259,10 @@ function actualizarRama(ramas) {
 
 
 // SELECT DEPENDIENTE DE PROVEEDOR FACTURA
-
+console.log($('#bien_proveedorIdProveedor').val());
    $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-
+            
             // Solicite las facturas del proveedor seleccionado.
             $.ajax({
                 url: "{{ path('bien_list_facturas') }}",
@@ -272,6 +272,7 @@ function actualizarRama(ramas) {
                    proveedorid: proveedorSelector.val()
                 },
                 success: function (facturas) {
+                    console.log(facturas);
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
                   
                     // Eliminar opciones actuales
@@ -336,14 +337,10 @@ function actualizarVistaTipoAdq(tipo){
         //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
         document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
         document.getElementById('resnro').style.display='none';
-
         document.getElementById('bien_nroGestionDirecta').style.display='none'; //desaparecen los que no van
         document.getElementById('gesDir').style.display='none';
-
         document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
         document.getElementById('compraDir').style.display='none';
-        
-        
         document.getElementById('iniGstion').style.display='none';
         break;
 
@@ -354,9 +351,13 @@ function actualizarVistaTipoAdq(tipo){
         document.getElementById('nExp').style.display='none';
         document.getElementById('nLic').style.display='none';
         document.getElementById('resnro').style.display='none';
+        document.getElementById('iniLic').style.display='none'; 
 
+        
         break;
 
+        default:
+        break;
         
     }
    
