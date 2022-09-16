@@ -214,7 +214,155 @@
    
    <script>
 
+//select dependiente de tipo y rama
 
+  $('#bien_ramaIdRama').empty(); //vacia las opciones de rama para que no pueda seleccionar antes de elegir el tipo
+
+ $('#bien_tipo').change(function(){ //cuando cambia la seleccion del boton de tipo
+  
+   //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
+var url =  'ramas/tipo/'+tipo;  //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+
+fetch(url, {
+        method: 'GET',
+        params: JSON.stringify(tipo), // data can be `string` or {object}! el dato que le paso al php
+        headers:{
+    'Content-Type': 'application/json'
+                }
+    })
+  .then(response => response.json())
+.catch(error => console.error('Error:', error))
+.then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
+
+});
+
+
+function actualizarRama(ramas) {
+      $('#bien_ramaIdRama').empty(); //la vacia
+      $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
+    //console.log(temas);
+   if (typeof ramas !== "undefined") { //verifica que no este indefinido
+    ramas.forEach((rama)=>{ //por cada rama
+        //console.log(rama.rama); los nombres de cada rama
+         $('#bien_ramaIdRama').append($('<option value="' + rama.idRama + '" >' + rama.rama + '</option>')); //agrega cada opcion al select
+      
+                        });
+       
+    }
+
+   
+                             }
+
+
+// SELECT DEPENDIENTE DE PROVEEDOR FACTURA
+
+   $('#bien_proveedorIdProveedor').change(function () {
+            var proveedorSelector = $(this);
+
+            // Solicite las facturas del proveedor seleccionado.
+            $.ajax({
+                url: "{{ path('bien_list_facturas') }}",
+                type: "GET",
+                dataType: "JSON",
+                data: {
+                   proveedorid: proveedorSelector.val()
+                },
+                success: function (facturas) {
+                    var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
+                  
+                    // Eliminar opciones actuales
+                    facturaSelect.html('');
+                    
+                    // Valor vacío...
+                    facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
+                    
+                
+                    $.each(facturas, function (key, factura) {
+                        console.log(factura);
+                       
+                        if(factura.esOrganismoPublico){ //si es organismo publico
+                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",true); //desabilito la funcion de seleccionar factura
+                        }
+                        else{
+                       $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled",false);
+                        facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>'); 
+                        }
+                    });
+                },
+                error: function (err) {
+                    alert("Hay un error");
+                }
+            });
+            
+            
+        });
+
+//tipo de adquisicion
+$('#bien_tipoAdquisicionIdtipoAdquisicion').change(function(){
+
+//console.log(($('#bien_tipoAdquisicionIdtipoAdquisicion').val()));
+
+ //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
+var url =  'tipoAdq/'+adquisicion;  //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+fetch(url, {
+        method: 'GET',
+        params: JSON.stringify(adquisicion), // data can be `string` or {object}! el dato que le paso al php
+        headers:{
+    'Content-Type': 'application/json'
+                }
+    })
+  .then(response => response.json())
+.catch(error => console.error('Error:', error))
+.then(response => actualizarVistaTipoAdq(response.tipoAdquisicion)); // esto me devuelve el cambio de tipo
+
+
+});
+
+
+function actualizarVistaTipoAdq(tipo){
+
+    switch(tipo){
+        case 'Compra por Licitación':
+         
+        //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
+        document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
+        document.getElementById('resnro').style.display='none';
+
+        document.getElementById('bien_nroGestionDirecta').style.display='none'; //desaparecen los que no van
+        document.getElementById('gesDir').style.display='none';
+
+          document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
+        break;
+
+        case 'Compra por Gestión Directa':
+
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+
+        case '':
+        break;
+    }
+   
+}
 
 
 </script>
