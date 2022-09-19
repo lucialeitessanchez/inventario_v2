@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Proveedores{% endblock %}
+
+{% block body %}
+    <h1>Proveedores</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>IdProveedor</th>
+                <th>Nombre</th>
+                <th>Cuil</th>
+                <th>Direccion</th>
+                <th>Telefono</th>
+                <th>Email</th>
+                <th>Es organismo publico</th>
+                
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for proveedor in proveedors %}
+            <tr>
+                <td>{{ proveedor.idProveedor }}</td>
+                <td>{{ proveedor.nombre }}</td>
+                <td>{{ proveedor.cuil }}</td>
+                <td>{{ proveedor.direccion }}</td>
+                <td>{{ proveedor.telefono }}</td>
+                <td>{{ proveedor.email }}</td>
+                <td>{{ proveedor.organismoPublico ? 'Si' : 'No' }}</td>
+             
+                <td>
+                    <a href="{{ path('app_proveedor_show', {'idProveedor': proveedor.idProveedor}) }}">show</a>
+                    <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_proveedor_new') }}">Create new</a>
+{% endblock %}
