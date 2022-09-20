@@ -7,7 +7,6 @@ use App\Entity\Rama;
 use App\Entity\Bien;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
-use App\Entity\ResponsableArea;
 use App\Entity\Oficina;
 //use App\Entity\Proveedor;
 use Symfony\Component\Form\AbstractType;
@@ -51,7 +50,7 @@ class AsignacionType extends AbstractType {
                     }
                 ))
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
-                ->add('agregar', SubmitType::class, ['label' => 'Agregar'])
+                ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
         /* ->add('idResponsable', EntityType::class, array(
           'required' => true,
           'label' => 'Superior Responsable',

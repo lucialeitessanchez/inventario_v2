@@ -4,9 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Bien;
 use App\Entity\Tipo;
+use App\Entity\Rama;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
-
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Form\AsignacionType;
@@ -34,26 +34,11 @@ class AsignacionController extends AbstractController {
         $arr_usuario = array();
         if ($form->isSubmitted() && $form->isValid()) {
 
-            if ($form->get('buscar')->isClicked()) {
-                $codigoBien = $request->request->get('codigoBien');
-                var_dump($codigoBien);
-                die();
-                $bien = $entityManager->getRepository(Bien::class)->findBy(array('codigo' => $codigoBien));
-            }
 
-            if ($form->get('agregar')->isClicked()) {
-                //$request->request->get('idActoAdministrativo_filtra')
-                //$request->request->get('usuario')
+          //  $entityManager->persist($asignacion);
+        //    $entityManager->flush();
 
-                var_dump($arr_usuario);
-
-                return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
-            } else {
-                $entityManager->persist($asignacion);
-                $entityManager->flush();
-
-                return $this->redirectToRoute('app_asignacion_index', [], Response::HTTP_SEE_OTHER);
-            }
+            return $this->redirectToRoute('app_asignacion_index', [], Response::HTTP_SEE_OTHER);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
         /* return $this->renderForm('asignacion/new.html.twig', [
@@ -91,9 +76,26 @@ class AsignacionController extends AbstractController {
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 
         $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        if (isset($bienDatos)) {
+            if ($bienDatos->getRamaIdRama()) {
 
-        //$ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-        $dato = $bienDatos->getIdBien();
+                $rama = $entityManager->getRepository(Rama::class)->find($bienDatos->getRamaIdRama());
+                $rama_desc = $rama->getRama();
+
+                $tipo = $entityManager->getRepository(Tipo::class)->find($rama->getTipoIdTipo());
+                $tipo_desc = $tipo->getNombreTipo();
+            }
+            $dato['tipo'] = $tipo_desc;
+            $dato['rama'] = $rama_desc;
+            $dato['marca'] = $bienDatos->getMarca();
+            $dato['modelo'] = $bienDatos->getModelo();
+            $dato['color'] = $bienDatos->getColor();
+            $dato['nro_serie'] = $bienDatos->getNroSerie();
+            $dato['nro_imei'] = $bienDatos->getNroImei();
+            $dato['nro_sari'] = $bienDatos->getNroSari();
+            $dato['estado'] = $bienDatos->getEstado();
+            $dato['descripcion_observacion'] = $bienDatos->getDescripcionObservacion();
+        }
         return new JsonResponse($dato);
     }
 

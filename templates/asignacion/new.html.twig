@@ -11,16 +11,16 @@
             <div class="form-row" >
                 <div class="form-group col-md-2">
                     <label>Código Identificación</label>
-                    <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" >
+                    <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
                 </div>
                 <div class="form-group col-md-1">
                     <label> &nbsp; </label>
-                     {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
+                    {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
                 </div>
                 <div class="form-group col-md-1"></div>
                 <div class="form-group col-md-4">
                     <label>Nro Comprobante</label>
-                    <input class="form-control" type="text" id="" name="" size="15" disabled="true">
+                    <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
                 </div>
             </div>
             <div class="form-row" >
@@ -29,45 +29,45 @@
                         <div class="form-row">
                             <div class="form-group col-md-4">
                                 <label>Tipo de Bien</label>
-                                <input class="form-control" type="text" id="" name="" size="15" disabled="true">
+                                <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
                             </div>
                             <div class="form-group col-md-8">
                                 <label>Rama Bien</label>
-                                <input class="form-control" type="text" id="" name="" size="15" disabled="true">
+                                <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-4">
                                 <label>Marca</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="marca" name="marca" disabled="true">
                             </div>
                             <div class="form-group col-md-4">
                                 <label>Modelo</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true" >
+                                <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
                             </div>
                             <div class="form-group col-md-4">
                                 <label>Color</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="color" name="color" disabled="true">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-4">
                                 <label>Nro Serie/Licencia</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
                             </div>
                             <div class="form-group col-md-4">
                                 <label>Nro Imei</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
                             </div>
                             <div class="form-group col-md-4">
                                 <label>Nro Sari</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-12">
                                 <label>Descripción Complementaria / Condición</label>
-                                <input class="form-control" type="text" id="" name="" disabled="true">
+                                <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
                             </div>
                         </div>
                     </div>
@@ -114,6 +114,7 @@
                 <div class="form-group col-md-4">
                     <label>Apellido y nombre Usuario/s</label>
                     <input class="form-control" type="text" id="usuario" name="usuario" >
+                    <input class="form-control" type="text" id="lista_usuarios" name="lista_usuario">
                 </div>
                 <div class="form-group col-md-1">
                     <label> </label>
