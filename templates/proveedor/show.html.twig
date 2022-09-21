@@ -4,11 +4,11 @@
 
 {% block body %}
     <h1>Proveedor</h1>
-
-    <table class="table">
+<div class="table-responsive">
+    <table class="table-sm table-striped mb-3">
         <tbody>
             <tr>
-                <th>IdProveedor</th>
+                <th>Id Proveedor</th>
                 <td>{{ proveedor.idProveedor }}</td>
             </tr>
             <tr>
@@ -32,19 +32,29 @@
                 <td>{{ proveedor.email }}</td>
             </tr>
             <tr>
-                <th>Organismo_publico</th>
-                <td>{{ proveedor.organismoPublico ? 'Yes' : 'No' }}</td>
+                <th>Organismo publico</th>
+                <td>{{ proveedor.organismoPublico ? 'Si' : 'No' }}</td>
             </tr>
             <tr>
-                <th>FechaBaja</th>
+                <th>Fecha de Baja</th>
                 <td>{{ proveedor.fechaBaja }}</td>
             </tr>
         </tbody>
     </table>
+</div>
+<div class="btn-group mb-3" role="group" aria-label="Basic outlined example">
 
-    <a href="{{ path('app_proveedor_index') }}">back to list</a>
+		<a class="btn btn-sm btn-outline-primary" href="{{ path('app_proveedor_index') }}">
+			Volver a los proveedores
+		</a>
 
-    <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">edit</a>
+		<a class="btn btn-sm btn-outline-primary" href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">
+			Editar
+		</a>
 
-    {{ include('proveedor/_delete_form.html.twig') }}
+	</div>
+
+
+
+  
 {% endblock %}

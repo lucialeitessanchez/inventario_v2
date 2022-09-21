@@ -3,20 +3,22 @@
 {% block title %}Proveedores{% endblock %}
 
 {% block body %}
-    <h1>Proveedores</h1>
 
-    <table class="table">
-        <thead>
+    
+<div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh">
+<h1>Proveedores</h1>
+    <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
+        <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
             <tr>
-                <th>IdProveedor</th>
+                <th>Id</th>
                 <th>Nombre</th>
                 <th>Cuil</th>
                 <th>Direccion</th>
                 <th>Telefono</th>
                 <th>Email</th>
-                <th>Es organismo publico</th>
+                <th>Organismo publico</th>
                 
-                <th>actions</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -31,8 +33,8 @@
                 <td>{{ proveedor.organismoPublico ? 'Si' : 'No' }}</td>
              
                 <td>
-                    <a href="{{ path('app_proveedor_show', {'idProveedor': proveedor.idProveedor}) }}">show</a>
-                    <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">edit</a>
+                    <a href="{{ path('app_proveedor_show', {'idProveedor': proveedor.idProveedor}) }}">ver</a>
+                    <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">editar</a>
                 </td>
             </tr>
         {% else %}
@@ -42,6 +44,7 @@
         {% endfor %}
         </tbody>
     </table>
-
+  </div>
     <a href="{{ path('app_proveedor_new') }}">Create new</a>
+  
 {% endblock %}
