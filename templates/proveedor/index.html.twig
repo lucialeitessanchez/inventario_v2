@@ -4,11 +4,17 @@
 
 {% block body %}
 
-    
-<div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh">
+
+
 <h1>Proveedores</h1>
+
+
+
+<h3>
+ <div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh">
     <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
         <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
+          
             <tr>
                 <th>Id</th>
                 <th>Nombre</th>
@@ -21,6 +27,7 @@
                 <th>Acciones</th>
             </tr>
         </thead>
+       
         <tbody>
         {% for proveedor in proveedors %}
             <tr>
@@ -45,6 +52,20 @@
         </tbody>
     </table>
   </div>
+ </h3>
     <a href="{{ path('app_proveedor_new') }}">Create new</a>
   
+  <style type="text/css"> 
+        thead tr th { 
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #cccccc;
+        }
+    
+        .table-responsive { 
+            overflow:scroll;
+        }
+    </style>
+
 {% endblock %}
