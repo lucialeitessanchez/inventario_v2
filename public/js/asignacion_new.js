@@ -33,22 +33,24 @@ $(document).ready(function () {
         $('#ubicacion').empty(); //la vacia
         $('#ubicacion').val(dato_ubicacion);
     }
-
-
 });
 
 // =======================================================================
 $('#asignacion_agregar').click(function () {
-    var usuario = $('#usuario').val();
-    var lista_usuarios=$('#lista_usuarios').val();
+    var usuarioasig = $('#usuario').val();
+    //var lista_usuarios = $('#lista_usuarios').val();
     if (usuario.length != 0) {
-        if (lista_usuarios.length==0){
-            $('#lista_usuarios').val(usuario);
+        if ($('#lista_usuarios').val().length == 0) {
+            $('#lista_usuarios').val(usuarioasig);
+            $(".inner").append("<li>" + usuarioasig + "</li>");
         } else {
-        $('#lista_usuarios').val($('#lista_usuarios').val() + "," + usuario);
-        $('#usuario').val('');
+            $('#lista_usuarios').val($('#lista_usuarios').val() + "," + usuarioasig);
+            $(".inner").append("<li style='background-color: #d4d6d0; margin-left: 2px;'>" + usuarioasig + "</li>");
+
+        }
     }
-    }
+    $('#usuario').val('');
+   
 });
 // =======================================================================
 $('#asignacion_buscar').click(function () {
