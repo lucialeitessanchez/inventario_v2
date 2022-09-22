@@ -39,12 +39,12 @@ $(document).ready(function () {
 $('#asignacion_agregar').click(function () {
     var usuarioasig = $('#usuario').val();
     //var lista_usuarios = $('#lista_usuarios').val();
-    if (usuario.length != 0) {
-        if ($('#lista_usuarios').val().length == 0) {
-            $('#lista_usuarios').val(usuarioasig);
-            $(".inner").append("<li>" + usuarioasig + "</li>");
+    if (usuarioasig.length != 0) {
+        if ($('#lista_usuario').val().length == 0) {
+            $('#lista_usuario').val(usuarioasig);
+            $(".inner").append("<li style='background-color: #d4d6d0; margin-left: 2px;'>" + usuarioasig + "</li>");
         } else {
-            $('#lista_usuarios').val($('#lista_usuarios').val() + "," + usuarioasig);
+            $('#lista_usuario').val($('#lista_usuario').val() + "," + usuarioasig);
             $(".inner").append("<li style='background-color: #d4d6d0; margin-left: 2px;'>" + usuarioasig + "</li>");
 
         }

@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    {{ form_start(form) }}
+  <form action= "{{ path('app_asignacion_new') }}"  method="post" enctype="multipart/form-data">  
     <div class="container">    
         <div class="card-body">
             <div align="left"> <h1>Asignación de Bien</h1> </div>
@@ -114,7 +114,7 @@
                 <div class="form-group col-md-4">
                     <label>Apellido y nombre Usuario/s</label>
                     <input class="form-control" type="text" id="usuario" name="usuario" >
-                    <input class="form-control" type="hidden" id="lista_usuarios" name="lista_usuario">
+                    <input class="form-control" type="text" id="lista_usuario" name="lista_usuario" value="{{ lista_usuarios }}">
                 </div>
                 <div class="form-group col-md-1">
                     <label> </label>
@@ -171,8 +171,7 @@
     {{ form_widget(form) }}
 
 
-    {{ form_end(form) }}
-
+  </form>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
     {% block javascript %}

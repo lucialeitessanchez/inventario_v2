@@ -26,21 +26,31 @@ class AsignacionController extends AbstractController {
         $asignacion = new Asignacion();
         $form = $this->createForm(AsignacionType::class, $asignacion);
         $form->handleRequest($request);
-        //  $arr_usuario = array();
-        //$data = $request->request->get('form');
+        
+        $data = $request->request->get('form');
         //$data = $request->getContent('form');
         //$data=$form['usuario']->getData();
-
-        $arr_usuario = array();
-        if ($form->isSubmitted() && $form->isValid()) {
-
-
+         $data = $request->request->get('form');
+        var_dump($data);
+        //die();
+         $usuario_lista = $request->request->get('lista_usuario');
+       
+         
+        if ($form->isSubmitted()&& $form->isValid() ) {
+            
+         
+            if($request->request->get('lista_usuario')){
+                
+                echo $request->request->get('lista_usuario');
+                die();
+            }
+            
           //  $entityManager->persist($asignacion);
         //    $entityManager->flush();
 
-            return $this->redirectToRoute('app_asignacion_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_asignacion_index',array('lista_usuarios'=>''), Response::HTTP_SEE_OTHER);
         }
-        return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
+        return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'lista_usuarios' => ''));
         /* return $this->renderForm('asignacion/new.html.twig', [
           'asignacion' => $asignacion,
           'form' => $form,
