@@ -6,6 +6,7 @@ use App\Entity\Proveedor;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 class ProveedorType extends AbstractType
 {
@@ -17,8 +18,14 @@ class ProveedorType extends AbstractType
             ->add('direccion')
             ->add('telefono')
             ->add('email')
-            ->add('organismo_publico')
-            ->add('fechaBaja')
+            ->add('organismo_publico', ChoiceType::class, 
+            ['label' => '¿Es un organismo publico?',
+                'choices'  => [
+                    'Si' => true,
+                    'No' => false,
+                ],
+            ])
+        
             ->add('localidad')
         ;
     }
