@@ -49,8 +49,17 @@ class AsignacionType extends AbstractType {
                         ->orderBy('o.nombreOficina', 'ASC');
                     }
                 ))
+                ->add('apenomQuienEntrego', TextType::class, [
+                    'label' => 'Apellido y Nombre quien entrega',
+                    'required' => false,
+                ])
+                ->add('apenomReceptorFirmante', TextType::class, [
+                    'label' => 'Apellido y Nombre quien recibe',
+                    'required' => false,
+                ])
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
                 ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
+
         /* ->add('idResponsable', EntityType::class, array(
           'required' => true,
           'label' => 'Superior Responsable',

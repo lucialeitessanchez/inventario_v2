@@ -4,7 +4,7 @@
 
 {% block body %}
 
-  <form action= "{{ path('app_asignacion_new') }}"  method="post" enctype="multipart/form-data">  
+    {{ form_start(form) }}
     <div class="container">    
         <div class="card-body">
             <div align="left"> <h1>Asignación de Bien</h1> </div>
@@ -74,6 +74,7 @@
                 </div></div>
             <div class="form-row">
                 <div class="form-group col-md-3">
+                    <input class="form-control" type="date" id="fechaAsignacion" name="fechaAsignacion" >
                     {{ form_label(form.fechaAsignacion) }}
                     {{ form_errors(form.fechaAsignacion) }}
                     {{ form_widget(form.fechaAsignacion,{'attr': {'class': 'form-control'}})}}
@@ -114,7 +115,7 @@
                 <div class="form-group col-md-4">
                     <label>Apellido y nombre Usuario/s</label>
                     <input class="form-control" type="text" id="usuario" name="usuario" >
-                    <input class="form-control" type="text" id="lista_usuario" name="lista_usuario" value="{{ lista_usuarios }}">
+                    <input class="form-control" type="text" id="lista_usuario" name="lista_usuario" value="">
                 </div>
                 <div class="form-group col-md-1">
                     <label> </label>
@@ -126,7 +127,7 @@
                             <label >Usuario/s asignados</label>
                             <div class="col-md-1"></div>
                             <div class="inner" id="divscrol" >
-                                
+
                             </div>
                         </div>
                     </div>
@@ -140,18 +141,21 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-5">
-                    <label>Apellido y Nombre quien entrega</label>
-                    <input class="form-control" type="text" id="" name="" placeholder="Quién firmó la entrega">
+                    {{ form_label(form.apenomQuienEntrego) }}
+                    {{ form_errors(form.apenomQuienEntrego) }}
+                    {{ form_widget(form.apenomQuienEntrego,{'attr': {'class': 'form-control'}})}}
                 </div>
                 <div class="form-group col-md-4">
-                    <label>Apellido y Nombre quien recibe</label>
-                    <input class="form-control" type="text" id="" name="" placeholder="Quién firmó la recepción">
+                    {{ form_label(form.apenomReceptorFirmante) }}
+                    {{ form_errors(form.apenomReceptorFirmante) }}
+                    {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
             <div class="form-row">
                 <div class="col-md-9"  align="right">
                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <a href="#" class="btn btn-outline-primary"> Guardar </a>
+
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
                     </div>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
                         <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
@@ -162,7 +166,7 @@
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
-                <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">
+                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
                 <a href="" class="btn btn-outline-primary"> Volver al listado de bienes asignados </a>
                 <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
@@ -171,7 +175,8 @@
     {{ form_widget(form) }}
 
 
-  </form>
+    {{ form_end(form) }}
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
     {% block javascript %}

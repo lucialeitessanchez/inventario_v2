@@ -7,6 +7,8 @@ use App\Entity\Tipo;
 use App\Entity\Rama;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
+use App\Entity\TipoMovimiento;
+use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Form\AsignacionType;
@@ -26,31 +28,69 @@ class AsignacionController extends AbstractController {
         $asignacion = new Asignacion();
         $form = $this->createForm(AsignacionType::class, $asignacion);
         $form->handleRequest($request);
-        
-        $data = $request->request->get('form');
-        //$data = $request->getContent('form');
-        //$data=$form['usuario']->getData();
-         $data = $request->request->get('form');
-        var_dump($data);
-        //die();
-         $usuario_lista = $request->request->get('lista_usuario');
-       
-         
-        if ($form->isSubmitted()&& $form->isValid() ) {
-            
-         
-            if($request->request->get('lista_usuario')){
-                
-                echo $request->request->get('lista_usuario');
-                die();
-            }
-            
-          //  $entityManager->persist($asignacion);
-        //    $entityManager->flush();
 
-            return $this->redirectToRoute('app_asignacion_index',array('lista_usuarios'=>''), Response::HTTP_SEE_OTHER);
+        // los que son del formulario 
+        // $asignacion
+        // los que no son del formulario es decir estan sueltos
+        // POST -> $request->request->get('campo');
+        // GET -> $request->query->get('campo');
+        // POST|GET -> $request->get('campo');
+
+        $data = $request->request->all();
+
+        $data1 = $request->query->all();
+
+        $usuario_lista = $request->get('lista_usuario');
+
+//        var_dump($request->request->all());
+        //       var_dump($request->query->all());
+        var_dump($data);
+        //$data['asignacion']['fechaAsignacion']
+        //var_dump($data1);
+        //var_dump($data['codigoBien']);
+        //die();
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            if ($request->request->get('lista_usuario')) {
+                $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
+                var_dump($request->request->get('lista_usuario'));
+                var_dump($request->query->get('lista_usuario'));
+                //var_dump($form['fechaAsignacion']->getData());
+
+                $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(2);
+                $bien = $entityManager->getRepository(Bien::class)->find($data['codigoBien']);
+                $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
+                //   $respoPlanta=$entityManager->getRepository(Responsable::class)->find(3);
+                //   $respoFunc=$entityManager->getRepository(Responsable::class)->find(1);
+
+                $movimiento = new Movimiento();
+                $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+                $movimiento->setEstadoBien('ACTIVO');
+                $movimiento->setBienIdBien($bien);
+                $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+                $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+                $movimiento->setFechaMovimiento($fechaMovimiento);
+                $movimiento->setUsuarioAlta('usuarioprueba');
+                $movimiento->setFechaAlta(new \DateTime());
+                //$movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+                //$movimiento->setResponsableIdResponsableFunc($respoFunc);
+
+
+                $movimiento->setObservacion('pruebo asignacion');
+                $entityManager->persist($movimiento);
+                $entityManager->flush();
+                var_dump($movimiento);
+
+                $entityManager->persist($asignacion);
+                //$entityManager->flush();
+            }
+
+            //  $entityManager->persist($asignacion);
+            //    $entityManager->flush();
+
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
         }
-        return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'lista_usuarios' => ''));
+        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         /* return $this->renderForm('asignacion/new.html.twig', [
           'asignacion' => $asignacion,
           'form' => $form,
