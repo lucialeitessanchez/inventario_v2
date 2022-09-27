@@ -3,7 +3,18 @@
 {% block title %}Asignación{% endblock %}
 
 {% block body %}
+    {% for flashMessage in app.session.flashBag.get('aviso') %}
+        <div class="alert alert-success">                                
+            {{ flashMessage|nl2br }}
+        </div>
+    {% endfor %}
 
+    {% for flashMessage in app.session.flashBag.get('error') %}
+        <div class="alert alert-danger">
+
+            {{ flashMessage|nl2br }}
+        </div>
+    {% endfor %}
     {{ form_start(form) }}
     <div class="container">    
         <div class="card-body">
@@ -18,10 +29,10 @@
                     {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
                 </div>
                 <div class="form-group col-md-1"></div>
-                <div class="form-group col-md-4">
+                <!--<div class="form-group col-md-4">
                     <label>Nro Comprobante</label>
                     <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
-                </div>
+                </div>-->
             </div>
             <div class="form-row" >
                 <div class="form-group col-md-8">
@@ -71,10 +82,21 @@
                             </div>
                         </div>
                     </div>
-                </div></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                                Historico asignaciones
+                                <table id="tabla_componente" class="table table-responsive table-sm" whith="100%" style="font-size:12px;" cellspacing="0" cellpadding="0" >
+                                </table>
+                            </div>
+                        </div>    
+                    </div>    
+                </div>
+            </div>
             <div class="form-row">
                 <div class="form-group col-md-3">
-                    <input class="form-control" type="date" id="fechaAsignacion" name="fechaAsignacion" >
                     {{ form_label(form.fechaAsignacion) }}
                     {{ form_errors(form.fechaAsignacion) }}
                     {{ form_widget(form.fechaAsignacion,{'attr': {'class': 'form-control'}})}}
@@ -115,19 +137,21 @@
                 <div class="form-group col-md-4">
                     <label>Apellido y nombre Usuario/s</label>
                     <input class="form-control" type="text" id="usuario" name="usuario" >
-                    <input class="form-control" type="text" id="lista_usuario" name="lista_usuario" value="">
+                    <input class="form-control" type="hidden" id="lista_usuario" name="lista_usuario" value="">
                 </div>
                 <div class="form-group col-md-1">
                     <label> </label>
                     {{ form_widget(form.agregar, {'attr': {'class': 'btn btn-dark'}})  }}
                 </div>
                 <div class="form-group col-md-6">
-                    <div  style="max-height: 62vh; border-style: solid 1px;">
+                    <div  >
                         <div class="form-group col-md-6">
                             <label >Usuario/s asignados</label>
-                            <div class="col-md-1"></div>
-                            <div class="inner" id="divscrol" >
-
+                            
+                            <div class="card-block" style="background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                            
+                                <div class="inner" id="divscrol" >
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -135,8 +159,9 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-9">
-                    <label>Observación asignación</label>
-                    <input class="form-control" type="text" id="" name=""  >
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
             <div class="form-row">

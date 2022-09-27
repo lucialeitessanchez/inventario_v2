@@ -51,10 +51,14 @@ class AsignacionType extends AbstractType {
                 ))
                 ->add('apenomQuienEntrego', TextType::class, [
                     'label' => 'Apellido y Nombre quien entrega',
-                    'required' => false,
+                    'required' => true,
                 ])
                 ->add('apenomReceptorFirmante', TextType::class, [
                     'label' => 'Apellido y Nombre quien recibe',
+                    'required' => false,
+                ])
+                ->add('observacion', TextType::class, [
+                    'label' => 'Observación asignación',
                     'required' => false,
                 ])
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])

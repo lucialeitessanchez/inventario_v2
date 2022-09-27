@@ -42,10 +42,10 @@ $('#asignacion_agregar').click(function () {
     if (usuarioasig.length != 0) {
         if ($('#lista_usuario').val().length == 0) {
             $('#lista_usuario').val(usuarioasig);
-            $(".inner").append("<li style='background-color: #d4d6d0; margin-left: 2px;'>" + usuarioasig + "</li>");
+            $(".inner").append("<li style='margin-left: 15px;'>" + usuarioasig + "</li>");
         } else {
             $('#lista_usuario').val($('#lista_usuario').val() + "," + usuarioasig);
-            $(".inner").append("<li style='background-color: #d4d6d0; margin-left: 2px;'>" + usuarioasig + "</li>");
+            $(".inner").append("<li style='margin-left: 15px;'>" + usuarioasig + "</li>");
 
         }
     }
@@ -97,6 +97,16 @@ function setDatosBien(bien) {
         $('#nro_sari').val(bien.nro_sari);
         $texto = bien.descripcion_observacion + " - " + bien.estado;
         $('#descripcion_observacion').val($texto);
+        
+        if (typeof bien.historico!=="undefined"){
+             $.each(bien.historico, function (index, unMov) {
+
+            $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
+                                                <td>'+unMov.tipomovimiento+'</td>\n\
+                                                <td>'+unMov.oficina+'</td><td>'+unMov.ubicacion+'</td>\n\
+                                    </tr>');
+        });
+        }
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }
