@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
+
 #[Route('/asignacion')]
 class AsignacionController extends AbstractController {
 
@@ -100,7 +101,8 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            //return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+             return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         /* return $this->renderForm('asignacion/new.html.twig', [
@@ -110,7 +112,7 @@ class AsignacionController extends AbstractController {
 
           ]); */
     }
-
+// -------------------------------------------------------------------
     /**
      * Registra una instacia de respuesta
      * 
@@ -133,7 +135,8 @@ class AsignacionController extends AbstractController {
 
         return new JsonResponse($ubicacion_text);
     }
-
+// -------------------------------------------------------------------
+    
     #[Route('/buscabien/{idBien}', name: 'app_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 
@@ -206,4 +209,18 @@ class AsignacionController extends AbstractController {
         return new JsonResponse($dato);
     }
 
+// -------------------------------------------------------------------
+    
+     public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+         
+         //obterner datos del bien
+       //  $bien=getDatosBien($idBien);
+          $datosBien= new ObtenerDatosBien($entityManager);
+          
+          $arr_datos_bien=$datosBien->getDatosBien($idBien);
+          
+         //obtener ultimo movimiento del bien y datos del movimiento
+         
+         
+     }
 }
