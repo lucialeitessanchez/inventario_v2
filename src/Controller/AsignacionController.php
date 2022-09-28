@@ -101,8 +101,8 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            //return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
-             return $this->pdfAsignacion($request,$idBien[2]);
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            // return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         /* return $this->renderForm('asignacion/new.html.twig', [
