@@ -2,6 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}SIB-MIGYD{% endblock %}</title>{# SISTEMA DE INVENTARIOS DE BIENES #}
         <link rel="icon" href="https://www.santafe.gob.ar/assets/standard/images/favicon.ico" >
         {# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
@@ -28,11 +29,15 @@
         <nav class="navbar navbar-expand-md navbar-light fixed-top">
             <a class="navbar-brand" href="https://www.santafe.gob.ar"><img
                     src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+<div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="row" >
                 <div class="col-lg-12">
                     <nav aria-label="breadcrumb" role="navigation">
                         <ul class="breadcrumb" style="padding: 0.25px; background-color: #e3e1e2">
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown active">
                                 <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Factura
                                 </a>
@@ -40,7 +45,7 @@
                                     <a  class="dropdown-item"  href="#">Alta Factura</a>
                                 </div>
                             </li>
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown active">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Adquisición de Bien
                                 </a>
@@ -49,7 +54,7 @@
 
                                 </div>
                             </li>
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown active">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Movimientos
                                 </a>
@@ -63,7 +68,7 @@
                                 </div>
 
                             </li>
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown active">
                                 <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Reportes
                                 </a>
@@ -131,9 +136,10 @@
                         </ul>
                     </nav>
                 </div>
-            </div>      
+            </div>
+
     </body>
-    <div class="collapse navbar-collapse" id="navbarCollapse">
+    <!--<div class="collapse navbar-collapse" id="navbarCollapse">-->
         <ul class="list-inline custom-icon-middle">
             <li class="list-inline-item">
 
@@ -149,7 +155,7 @@
             <li class="list-inline-item"><a href={{  ('logout') }} title="Salir"><i class="material-icons">exit_to_app</i></a>
             </li>
         </ul>
-    </div>
+    <!--</div>-->
     <!--<div class="collapse navbar-collapse" id="navbarCollapse">
         <ul class="navbar-nav mr-auto">
             <li><a class="nav-link dropdown-toggle" href="#">Factura</a>
@@ -219,7 +225,7 @@
             </li>
         </ul>
     </div>-->
-
+</div>
 </nav>
  
 <br><br>

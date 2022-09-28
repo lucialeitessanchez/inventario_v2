@@ -7,7 +7,6 @@ use App\Entity\Rama;
 use App\Entity\Bien;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
-use App\Entity\ResponsableArea;
 use App\Entity\Oficina;
 //use App\Entity\Proveedor;
 use Symfony\Component\Form\AbstractType;
@@ -50,8 +49,21 @@ class AsignacionType extends AbstractType {
                         ->orderBy('o.nombreOficina', 'ASC');
                     }
                 ))
+                ->add('apenomQuienEntrego', TextType::class, [
+                    'label' => 'Apellido y Nombre quien entrega',
+                    'required' => true,
+                ])
+                ->add('apenomReceptorFirmante', TextType::class, [
+                    'label' => 'Apellido y Nombre quien recibe',
+                    'required' => false,
+                ])
+                ->add('observacion', TextType::class, [
+                    'label' => 'Observación asignación',
+                    'required' => false,
+                ])
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
-                ->add('agregar', SubmitType::class, ['label' => 'Agregar'])
+                ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
+
         /* ->add('idResponsable', EntityType::class, array(
           'required' => true,
           'label' => 'Superior Responsable',

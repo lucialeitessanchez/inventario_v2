@@ -4,11 +4,14 @@ namespace App\Controller;
 
 use App\Entity\Bien;
 use App\Entity\Tipo;
+use App\Entity\Rama;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
-
+use App\Entity\TipoMovimiento;
+use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
+use App\Entity\Usuario;
 use App\Form\AsignacionType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,45 +20,91 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
+
 #[Route('/asignacion')]
 class AsignacionController extends AbstractController {
 
     #[Route('/new', name: 'app_asignacion_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
+        $session = $request->getSession();
+
         $asignacion = new Asignacion();
         $form = $this->createForm(AsignacionType::class, $asignacion);
         $form->handleRequest($request);
-        //  $arr_usuario = array();
-        //$data = $request->request->get('form');
-        //$data = $request->getContent('form');
-        //$data=$form['usuario']->getData();
 
-        $arr_usuario = array();
+        // los que son del formulario 
+        // $asignacion
+        // los que no son del formulario es decir estan sueltos
+        // POST -> $request->request->get('campo');
+        // GET -> $request->query->get('campo');
+        // POST|GET -> $request->get('campo');
+
+        $data = $request->request->all();
+
+        $usuario_lista = $request->get('lista_usuario');
+
         if ($form->isSubmitted() && $form->isValid()) {
 
-            if ($form->get('buscar')->isClicked()) {
-                $codigoBien = $request->request->get('codigoBien');
-                var_dump($codigoBien);
-                die();
-                $bien = $entityManager->getRepository(Bien::class)->findBy(array('codigo' => $codigoBien));
+
+            $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
+
+            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(2);
+            $idBien = preg_split("/[-]/", $request->request->get('codigoBien'));
+            $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
+            $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
+            //   $respoPlanta=$entityManager->getRepository(Responsable::class)->find(3);
+            //   $respoFunc=$entityManager->getRepository(Responsable::class)->find(1);
+            //agrego movimiento
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+            $movimiento->setEstadoBien('ACTIVO');
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+            $movimiento->setFechaMovimiento($fechaMovimiento);
+            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setFechaAlta(new \DateTime());
+            //$movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            //$movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setObservacion($data['asignacion']['observacion']);
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
+
+            //tomo el ultimo movimiento
+            $idMovimiento = $movimiento->getIdMovimiento();
+
+            //agrego asignacion
+            $asignacion->setMovimientoIdMovimiento($movimiento);
+            $entityManager->persist($asignacion);
+            $entityManager->flush();
+
+            //guardo usuarios asignados
+            if ($request->request->get('lista_usuario')) {
+                $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
+                for ($i = 0; $i < count($arr_usuarios); $i++) {
+                    $objUsuario = new Usuario();
+                    $objUsuario->setApenomUsuario($arr_usuarios[$i]);
+                    $objUsuario->setMovimientoIdMovimiento($movimiento);
+                    $entityManager->persist($objUsuario);
+                    $entityManager->flush();
+                    unset($objUsuario);
+                }
             }
 
-            if ($form->get('agregar')->isClicked()) {
-                //$request->request->get('idActoAdministrativo_filtra')
-                //$request->request->get('usuario')
+            //actualizo ultimo movimiento en Bien
+            $bien->setUltimoIdMovimiento($idMovimiento);
 
-                var_dump($arr_usuario);
+            $entityManager->flush();
+            //  }
 
-                return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
-            } else {
-                $entityManager->persist($asignacion);
-                $entityManager->flush();
+            $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
+            $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-                return $this->redirectToRoute('app_asignacion_index', [], Response::HTTP_SEE_OTHER);
-            }
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            // return $this->pdfAsignacion($request,$idBien[2]);
         }
-        return $this->render('asignacion/new.html.twig', array('form' => $form->createView(), 'array_usuario' => $arr_usuario));
+        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         /* return $this->renderForm('asignacion/new.html.twig', [
           'asignacion' => $asignacion,
           'form' => $form,
@@ -63,7 +112,7 @@ class AsignacionController extends AbstractController {
 
           ]); */
     }
-
+// -------------------------------------------------------------------
     /**
      * Registra una instacia de respuesta
      * 
@@ -86,15 +135,92 @@ class AsignacionController extends AbstractController {
 
         return new JsonResponse($ubicacion_text);
     }
-
+// -------------------------------------------------------------------
+    
     #[Route('/buscabien/{idBien}', name: 'app_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 
         $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        if (isset($bienDatos)) {
+            if ($bienDatos->getRamaIdRama()) {
 
-        //$ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-        $dato = $bienDatos->getIdBien();
+                $rama = $entityManager->getRepository(Rama::class)->find($bienDatos->getRamaIdRama());
+                $rama_desc = $rama->getRama();
+
+                $tipo = $entityManager->getRepository(Tipo::class)->find($rama->getTipoIdTipo());
+                $tipo_desc = $tipo->getNombreTipo();
+            }
+            //historicos movimientos del bien
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()));
+            if ($movimiento_hist) {
+                $n = 0;
+                foreach ($movimiento_hist as $un_mov) {
+
+                    $respoPlanta = $un_mov->getResponsableIdResponsablePlanta();
+                    $respoFunc = $un_mov->getResponsableIdResponsableFunc();
+                    $tipo_movimiento = $un_mov->getTipoMovimientoIdtipoMovimiento();
+                    //$idOficina=$movimiento->getOficinaIdOficina();
+                    $oficina = $entityManager->getRepository(Oficina::class)->find($un_mov->getOficinaIdOficina());
+                    $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                    $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+
+                    $historico[$n]['fechamov'] = $un_mov->getFechaMovimiento()->format("d-m-y");
+                    $historico[$n]['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                    // $historico[$n]['respoplanta'] = $respoPlanta->getNombre();
+                    //  $historico[$n]['respofunc'] = $respoFunc->getNombre();
+                    $historico[$n]['oficina'] = $oficina->getNombreOficina();
+                    $historico[$n]['ubicacion'] = $ubicacion_text;
+                    $n++;
+                }
+            }
+            //ultimo movimiento del bien
+            if ($bienDatos->getUltimoIdMovimiento()) {
+                $movimiento = $entityManager->getRepository(Movimiento::class)->find($bienDatos->getUltimoIdMovimiento());
+                $respoPlanta = $movimiento->getResponsableIdResponsablePlanta();
+                $respoFunc = $movimiento->getResponsableIdResponsableFunc();
+                $tipo_movimiento = $movimiento->getTipoMovimientoIdtipoMovimiento();
+                //$idOficina=$movimiento->getOficinaIdOficina();
+                $oficina = $entityManager->getRepository(Oficina::class)->find($movimiento->getOficinaIdOficina());
+                $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+            }
+
+            $dato['tipo'] = $tipo_desc;
+            $dato['rama'] = $rama_desc;
+            $dato['marca'] = $bienDatos->getMarca();
+            $dato['modelo'] = $bienDatos->getModelo();
+            $dato['color'] = $bienDatos->getColor();
+            $dato['nro_serie'] = $bienDatos->getNroSerie();
+            $dato['nro_imei'] = $bienDatos->getNroImei();
+            $dato['nro_sari'] = $bienDatos->getNroSari();
+            $dato['estado'] = $bienDatos->getEstado();
+            $dato['descripcion_observacion'] = $bienDatos->getDescripcionObservacion();
+            $dato['historico'] = $historico;
+
+            if ($movimiento->getidMovimiento()) {
+                $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                // $dato['historico']['respoplanta'] = $respoPlanta->getNombre();
+                //  $dato['historico']['respofunc'] = $respoFunc->getNombre();
+                $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
+                $dato['ult_mov']['ubicacion'] = $ubicacion_text;
+                $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
+            }
+        }
         return new JsonResponse($dato);
     }
 
+// -------------------------------------------------------------------
+    
+     public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+         
+         //obterner datos del bien
+       //  $bien=getDatosBien($idBien);
+          $datosBien= new ObtenerDatosBien($entityManager);
+          
+          $arr_datos_bien=$datosBien->getDatosBien($idBien);
+          
+         //obtener ultimo movimiento del bien y datos del movimiento
+         
+         
+     }
 }
