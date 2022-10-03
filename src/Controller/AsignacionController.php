@@ -54,20 +54,20 @@ class AsignacionController extends AbstractController {
             $idBien = preg_split("/[-]/", $request->request->get('codigoBien'));
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
             $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
-            //   $respoPlanta=$entityManager->getRepository(Responsable::class)->find(3);
-            //   $respoFunc=$entityManager->getRepository(Responsable::class)->find(1);
+            $respoPlanta=$entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
+            $respoFunc=$entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
             //agrego movimiento
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
             $movimiento->setBienIdBien($bien);
-            //$movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
             $movimiento->setUsuarioAlta('usuarioprueba');
             $movimiento->setFechaAlta(new \DateTime());
-            //$movimiento->setResponsableIdResponsablePlanta($respoPlanta);
-            //$movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            $movimiento->setResponsableIdResponsableFunc($respoFunc);
             $movimiento->setObservacion($data['asignacion']['observacion']);
             $entityManager->persist($movimiento);
             $entityManager->flush();
@@ -102,8 +102,8 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-          //  return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
-            return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+          //  return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
@@ -138,7 +138,17 @@ class AsignacionController extends AbstractController {
         return new JsonResponse($ubicacion_text);
     }
 // -------------------------------------------------------------------
-    
+
+    #[Route('/dni/{idResponsable}', name: 'app_dni_responsable', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
+    public function dniResponsable(Request $request, $idResponsable, EntityManagerInterface $entityManager): Response {
+
+        $responsable = $entityManager->getRepository(Responsable::class)->find($idResponsable);
+
+        $responsable_dni = $responsable->getDni();
+
+        return new JsonResponse($responsable_dni);
+    }
+// -------------------------------------------------------------------    
     #[Route('/buscabien/{idBien}', name: 'app_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 

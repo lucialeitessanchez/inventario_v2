@@ -8,7 +8,7 @@ use App\Entity\Bien;
 use App\Entity\Asignacion;
 use App\Entity\Responsable;
 use App\Entity\Oficina;
-//use App\Entity\Proveedor;
+use App\Entity\Proveedor;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -33,14 +33,16 @@ class AsignacionType extends AbstractType {
                     'html5' => true,
                     'mapped' => false
                 ])
-                /*  ->add('idResponsable', EntityType::class, array(
-                  'required' => true,
-                  'placeholder' => 'Seleccionar Responsable',
-                  'class' => Responsable::class,
-                  'mapped' => false
-                  )) */
+                ->add('idResponsable', EntityType::class, array(
+                    'required' => true,
+                     'label' => 'Responsable',
+                    'placeholder' => 'Seleccionar Responsable',
+                    'class' => Responsable::class,
+                    'mapped' => false
+                ))
                 ->add('idOficina', EntityType::class, array(
                     'required' => true,
+                    'label' => 'Oficina',
                     'placeholder' => 'Seleccionar Oficina',
                     'mapped' => false,
                     'class' => Oficina::class,
@@ -64,7 +66,7 @@ class AsignacionType extends AbstractType {
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
                 ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
 
-        /* ->add('idResponsable', EntityType::class, array(
+         ->add('idResponsableFunc', EntityType::class, array(
           'required' => true,
           'label' => 'Superior Responsable',
           'placeholder' => 'Seleccionar Responsable',
@@ -75,7 +77,7 @@ class AsignacionType extends AbstractType {
           ->where('r.areaIdArea!=0')
           ->orderBy('r.nombre', 'ASC');
           }
-          )) */
+          )) 
         ;
     }
 
