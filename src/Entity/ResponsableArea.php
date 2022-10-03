@@ -25,6 +25,13 @@ class ResponsableArea
     /**
      * @var string
      *
+     * @ORM\Column(name="responsable_id_responsable", type="string", length=45, nullable=false)
+     */
+    private $responsableIdResponsable;
+
+    /**
+     * @var string
+     *
      * @ORM\Column(name="area", type="string", length=45, nullable=false)
      */
     private $area;
@@ -46,6 +53,18 @@ class ResponsableArea
     public function getIdResponsableArea(): ?int
     {
         return $this->idResponsableArea;
+    }
+
+    public function getResponsableIdResponsable(): ?string
+    {
+        return $this->responsableIdResponsable;
+    }
+
+    public function setResponsableIdResponsable(string $responsableIdResponsable): self
+    {
+        $this->responsableIdResponsable = $responsableIdResponsable;
+
+        return $this;
     }
 
     public function getArea(): ?string

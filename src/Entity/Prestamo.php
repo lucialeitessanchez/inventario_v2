@@ -46,14 +46,14 @@ class Prestamo
     /**
      * @var string
      *
-     * @ORM\Column(name="apenom_quien_entrego", type="string", length=55, nullable=false)
+     * @ORM\Column(name="apenom_quien_entrego", type="string", length=255, nullable=false)
      */
     private $apenomQuienEntrego;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=255, nullable=true)
      */
     private $apenomReceptorFirmante;
 

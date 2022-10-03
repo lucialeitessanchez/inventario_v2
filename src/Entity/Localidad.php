@@ -31,7 +31,7 @@ class Localidad
     /**
      * @var string
      *
-     * @ORM\Column(name="nom_pcia", type="string", length=45, nullable=false)
+     * @ORM\Column(name="nom_pcia", type="string", length=100, nullable=false)
      */
     private $nomPcia;
 
@@ -45,21 +45,21 @@ class Localidad
     /**
      * @var string
      *
-     * @ORM\Column(name="nom_dpto", type="string", length=45, nullable=false)
+     * @ORM\Column(name="nom_dpto", type="string", length=200, nullable=false)
      */
     private $nomDpto;
 
     /**
      * @var string
      *
-     * @ORM\Column(name="cod_ase", type="string", length=10, nullable=false, options={"comment"="este es el codigo que se guarda"})
+     * @ORM\Column(name="cod_ase", type="string", length=45, nullable=false, options={"comment"="este es el codigo que se guarda"})
      */
     private $codAse;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="nombre", type="string", length=45, nullable=true)
+     * @ORM\Column(name="nombre", type="string", length=255, nullable=true)
      */
     private $nombre;
 
@@ -180,6 +180,4 @@ class Localidad
 
     public function __toString() {
         return strval($this->getNombre()); }
-
-
 }

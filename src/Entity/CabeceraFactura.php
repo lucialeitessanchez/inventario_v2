@@ -37,16 +37,16 @@ class CabeceraFactura
     private $fechaFactura;
 
     /**
-     * @var string|null
+     * @var float
      *
-     * @ORM\Column(name="importe_total", type="string", length=45, nullable=true)
+     * @ORM\Column(name="importe_total", type="float", precision=10, scale=0, nullable=false)
      */
     private $importeTotal;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="observacion", type="string", length=45, nullable=true)
+     * @ORM\Column(name="observacion", type="string", length=255, nullable=true)
      */
     private $observacion;
 
@@ -110,12 +110,12 @@ class CabeceraFactura
         return $this;
     }
 
-    public function getImporteTotal(): ?string
+    public function getImporteTotal(): ?float
     {
         return $this->importeTotal;
     }
 
-    public function setImporteTotal(?string $importeTotal): self
+    public function setImporteTotal(float $importeTotal): self
     {
         $this->importeTotal = $importeTotal;
 

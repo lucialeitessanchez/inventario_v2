@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -56,17 +57,17 @@ class Proveedor
      */
     private $email;
 
-     /**
-     * @var bool
+    /**
+     * @var string
      *
-     * @ORM\Column(name="organismo_publico", type="boolean", nullable=true)
+     * @ORM\Column(name="organismo_publico", type="string", length=45, nullable=false)
      */
-    private $organismo_publico;
+    private $organismoPublico;
 
     /**
-     * @var string|null
+     * @var \DateTime|null
      *
-     * @ORM\Column(name="fecha_baja", type="string", length=45, nullable=true, options={"comment"="baja por error de carga"})
+     * @ORM\Column(name="fecha_baja", type="date", nullable=true, options={"comment"="baja por error de carga"})
      */
     private $fechaBaja;
 
@@ -145,14 +146,24 @@ class Proveedor
         return $this;
     }
 
-   
+    public function getOrganismoPublico(): ?string
+    {
+        return $this->organismoPublico;
+    }
 
-    public function getFechaBaja(): ?string
+    public function setOrganismoPublico(string $organismoPublico): self
+    {
+        $this->organismoPublico = $organismoPublico;
+
+        return $this;
+    }
+
+    public function getFechaBaja(): ?\DateTimeInterface
     {
         return $this->fechaBaja;
     }
 
-    public function setFechaBaja(?string $fechaBaja): self
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
     {
         $this->fechaBaja = $fechaBaja;
 
@@ -174,15 +185,4 @@ class Proveedor
     public function __toString() {
         return strval($this->getNombre()); }
 
-    public function isOrganismoPublico(): ?bool
-    {
-        return $this->organismo_publico;
-    }
-
-    public function setOrganismoPublico(?bool $organismo_publico): self
-    {
-        $this->organismo_publico = $organismo_publico;
-
-        return $this;
-    }
 }

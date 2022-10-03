@@ -7,7 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * User
  *
- * @ORM\Table(name="user", uniqueConstraints={@ORM\UniqueConstraint(name="UNIQ_8D93D649F85E0677", columns={"username"})})
+ * @ORM\Table(name="user", indexes={@ORM\Index(name="fk_user_oficina1_idx", columns={"oficina_id_oficina"})})
  * @ORM\Entity
  */
 class User
@@ -48,6 +48,16 @@ class User
      * @ORM\Column(name="is_active", type="boolean", nullable=false)
      */
     private $isActive;
+
+    /**
+     * @var \Oficina
+     *
+     * @ORM\ManyToOne(targetEntity="Oficina")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="oficina_id_oficina", referencedColumnName="id_oficina")
+     * })
+     */
+    private $oficinaIdOficina;
 
     public function getId(): ?int
     {
@@ -102,7 +112,17 @@ class User
         return $this;
     }
 
-    public function __toString() {
-        return strval($this->getId()); }
+    public function getOficinaIdOficina(): ?Oficina
+    {
+        return $this->oficinaIdOficina;
+    }
+
+    public function setOficinaIdOficina(?Oficina $oficinaIdOficina): self
+    {
+        $this->oficinaIdOficina = $oficinaIdOficina;
+
+        return $this;
+    }
+
 
 }

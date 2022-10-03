@@ -24,7 +24,7 @@ class Ubicacion
     /**
      * @var string|null
      *
-     * @ORM\Column(name="calle", type="string", length=45, nullable=true)
+     * @ORM\Column(name="calle", type="string", length=150, nullable=true)
      */
     private $calle;
 
@@ -38,7 +38,7 @@ class Ubicacion
     /**
      * @var string
      *
-     * @ORM\Column(name="observacion", type="string", length=45, nullable=false)
+     * @ORM\Column(name="observacion", type="string", length=255, nullable=false)
      */
     private $observacion;
 

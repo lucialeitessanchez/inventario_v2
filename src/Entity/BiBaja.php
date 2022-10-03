@@ -32,7 +32,7 @@ class BiBaja
     /**
      * @var string|null
      *
-     * @ORM\Column(name="motivo", type="string", length=45, nullable=true)
+     * @ORM\Column(name="motivo", type="string", length=255, nullable=true)
      */
     private $motivo;
 

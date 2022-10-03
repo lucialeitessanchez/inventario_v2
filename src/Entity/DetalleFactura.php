@@ -30,9 +30,9 @@ class DetalleFactura
     private $descripcion;
 
     /**
-     * @var string
+     * @var float
      *
-     * @ORM\Column(name="importe_unitario", type="string", length=45, nullable=false)
+     * @ORM\Column(name="importe_unitario", type="float", precision=10, scale=0, nullable=false)
      */
     private $importeUnitario;
 
@@ -46,7 +46,7 @@ class DetalleFactura
     /**
      * @var string|null
      *
-     * @ORM\Column(name="observacion", type="string", length=200, nullable=true)
+     * @ORM\Column(name="observacion", type="string", length=255, nullable=true)
      */
     private $observacion;
 
@@ -84,12 +84,12 @@ class DetalleFactura
         return $this;
     }
 
-    public function getImporteUnitario(): ?string
+    public function getImporteUnitario(): ?float
     {
         return $this->importeUnitario;
     }
 
-    public function setImporteUnitario(string $importeUnitario): self
+    public function setImporteUnitario(float $importeUnitario): self
     {
         $this->importeUnitario = $importeUnitario;
 

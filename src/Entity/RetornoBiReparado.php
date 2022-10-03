@@ -32,14 +32,14 @@ class RetornoBiReparado
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_responsable_entrega", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_responsable_entrega", type="string", length=255, nullable=true)
      */
     private $apenomResponsableEntrega;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=255, nullable=true)
      */
     private $apenomReceptorFirmante;
 

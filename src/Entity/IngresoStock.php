@@ -53,7 +53,7 @@ class IngresoStock
     /**
      * @var string
      *
-     * @ORM\Column(name="usuario_alta", type="string", length=45, nullable=false)
+     * @ORM\Column(name="usuario_alta", type="string", length=100, nullable=false)
      */
     private $usuarioAlta;
 

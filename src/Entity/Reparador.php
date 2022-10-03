@@ -24,21 +24,21 @@ class Reparador
     /**
      * @var string
      *
-     * @ORM\Column(name="reparador", type="string", length=45, nullable=false)
+     * @ORM\Column(name="reparador", type="string", length=255, nullable=false)
      */
     private $reparador;
 
     /**
      * @var string
      *
-     * @ORM\Column(name="domicilio reparador", type="string", length=45, nullable=false)
+     * @ORM\Column(name="domicilio reparador", type="string", length=255, nullable=false)
      */
     private $domicilioReparador;
 
     /**
      * @var string
      *
-     * @ORM\Column(name="contacto_reparador", type="string", length=45, nullable=false)
+     * @ORM\Column(name="contacto_reparador", type="string", length=255, nullable=false)
      */
     private $contactoReparador;
 

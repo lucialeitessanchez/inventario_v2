@@ -24,7 +24,7 @@ class TipoAdquisicion
     /**
      * @var string
      *
-     * @ORM\Column(name="tipo_adquisicion", type="string", length=45, nullable=false)
+     * @ORM\Column(name="tipo_adquisicion", type="string", length=255, nullable=false)
      */
     private $tipoAdquisicion;
 
@@ -44,7 +44,6 @@ class TipoAdquisicion
 
         return $this;
     }
-
 
     public function __toString() {
         return strval($this->getTipoAdquisicion()); }

@@ -46,14 +46,14 @@ class Devolucion
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_quien_devuelve", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_quien_devuelve", type="string", length=255, nullable=true)
      */
     private $apenomQuienDevuelve;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_receptor_firmante", type="string", length=255, nullable=true)
      */
     private $apenomReceptorFirmante;
 
