@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * Stock
  *
- * @ORM\Table(name="stock", indexes={@ORM\Index(name="fk_stock_rama1_idx", columns={"rama_id_rama"})})
+ * @ORM\Table(name="stock", indexes={@ORM\Index(name="fk_stock_user1_idx", columns={"user_id"}), @ORM\Index(name="fk_stock_stock1_idx", columns={"stock_id_stock"}), @ORM\Index(name="fk_stock_responsable1_idx", columns={"responsable_id_responsable"}), @ORM\Index(name="fk_stock_rama1_idx", columns={"rama_id_rama"})})
  * @ORM\Entity
  */
 class Stock
@@ -58,13 +58,6 @@ class Stock
     private $fechaActualizacion;
 
     /**
-     * @var \DateTime
-     *
-     * @ORM\Column(name="usuario_actualizacion", type="datetime", nullable=false)
-     */
-    private $usuarioActualizacion;
-
-    /**
      * @var \Rama
      *
      * @ORM\ManyToOne(targetEntity="Rama")
@@ -73,6 +66,36 @@ class Stock
      * })
      */
     private $ramaIdRama;
+
+    /**
+     * @var \Responsable
+     *
+     * @ORM\ManyToOne(targetEntity="Responsable")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="responsable_id_responsable", referencedColumnName="id_responsable")
+     * })
+     */
+    private $responsableIdResponsable;
+
+    /**
+     * @var \Stock
+     *
+     * @ORM\ManyToOne(targetEntity="Stock")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="stock_id_stock", referencedColumnName="id_stock")
+     * })
+     */
+    private $stockIdStock;
+
+    /**
+     * @var \User
+     *
+     * @ORM\ManyToOne(targetEntity="User")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="user_id", referencedColumnName="id")
+     * })
+     */
+    private $user;
 
     public function getIdStock(): ?int
     {
@@ -139,18 +162,6 @@ class Stock
         return $this;
     }
 
-    public function getUsuarioActualizacion(): ?\DateTimeInterface
-    {
-        return $this->usuarioActualizacion;
-    }
-
-    public function setUsuarioActualizacion(\DateTimeInterface $usuarioActualizacion): self
-    {
-        $this->usuarioActualizacion = $usuarioActualizacion;
-
-        return $this;
-    }
-
     public function getRamaIdRama(): ?Rama
     {
         return $this->ramaIdRama;
@@ -159,6 +170,42 @@ class Stock
     public function setRamaIdRama(?Rama $ramaIdRama): self
     {
         $this->ramaIdRama = $ramaIdRama;
+
+        return $this;
+    }
+
+    public function getResponsableIdResponsable(): ?Responsable
+    {
+        return $this->responsableIdResponsable;
+    }
+
+    public function setResponsableIdResponsable(?Responsable $responsableIdResponsable): self
+    {
+        $this->responsableIdResponsable = $responsableIdResponsable;
+
+        return $this;
+    }
+
+    public function getStockIdStock(): ?self
+    {
+        return $this->stockIdStock;
+    }
+
+    public function setStockIdStock(?self $stockIdStock): self
+    {
+        $this->stockIdStock = $stockIdStock;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
 
         return $this;
     }

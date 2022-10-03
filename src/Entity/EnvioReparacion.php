@@ -37,13 +37,6 @@ class EnvioReparacion
     private $tipoReparacion;
 
     /**
-     * @var int
-     *
-     * @ORM\Column(name="reparador", type="integer", nullable=false)
-     */
-    private $reparador;
-
-    /**
      * @var \DateTime|null
      *
      * @ORM\Column(name="fecha_estimada_devolucion", type="date", nullable=true)
@@ -53,14 +46,14 @@ class EnvioReparacion
     /**
      * @var string|null
      *
-     * @ORM\Column(name="domicilio reparador", type="string", length=45, nullable=true)
+     * @ORM\Column(name="domicilio reparador", type="string", length=255, nullable=true)
      */
     private $domicilioReparador;
 
     /**
      * @var string
      *
-     * @ORM\Column(name="contacto_reparador", type="string", length=45, nullable=false, options={"comment"="nombre o dato de con quien comunicarse"})
+     * @ORM\Column(name="contacto_reparador", type="string", length=255, nullable=false, options={"comment"="nombre o dato de con quien comunicarse"})
      */
     private $contactoReparador;
 
@@ -93,14 +86,14 @@ class EnvioReparacion
     private $fechaBaja;
 
     /**
-     * @var \Reparador
+     * @var \BiDaniado
      *
-     * @ORM\ManyToOne(targetEntity="Reparador")
+     * @ORM\ManyToOne(targetEntity="BiDaniado")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="reparador_id_reparador", referencedColumnName="id_reparador")
+     *   @ORM\JoinColumn(name="bi_daniado_id_bi_daniado", referencedColumnName="id_bi_daniado")
      * })
      */
-    private $reparadorIdReparador;
+    private $biDaniadoIdBiDaniado;
 
     /**
      * @var \Movimiento
@@ -113,14 +106,14 @@ class EnvioReparacion
     private $movimientoIdMovimiento;
 
     /**
-     * @var \BiDaniado
+     * @var \Reparador
      *
-     * @ORM\ManyToOne(targetEntity="BiDaniado")
+     * @ORM\ManyToOne(targetEntity="Reparador")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="bi_daniado_id_bi_daniado", referencedColumnName="id_bi_daniado")
+     *   @ORM\JoinColumn(name="reparador_id_reparador", referencedColumnName="id_reparador")
      * })
      */
-    private $biDaniadoIdBiDaniado;
+    private $reparadorIdReparador;
 
     public function getIdEnvioReparacion(): ?int
     {
@@ -147,18 +140,6 @@ class EnvioReparacion
     public function setTipoReparacion(string $tipoReparacion): self
     {
         $this->tipoReparacion = $tipoReparacion;
-
-        return $this;
-    }
-
-    public function getReparador(): ?int
-    {
-        return $this->reparador;
-    }
-
-    public function setReparador(int $reparador): self
-    {
-        $this->reparador = $reparador;
 
         return $this;
     }
@@ -247,14 +228,14 @@ class EnvioReparacion
         return $this;
     }
 
-    public function getReparadorIdReparador(): ?Reparador
+    public function getBiDaniadoIdBiDaniado(): ?BiDaniado
     {
-        return $this->reparadorIdReparador;
+        return $this->biDaniadoIdBiDaniado;
     }
 
-    public function setReparadorIdReparador(?Reparador $reparadorIdReparador): self
+    public function setBiDaniadoIdBiDaniado(?BiDaniado $biDaniadoIdBiDaniado): self
     {
-        $this->reparadorIdReparador = $reparadorIdReparador;
+        $this->biDaniadoIdBiDaniado = $biDaniadoIdBiDaniado;
 
         return $this;
     }
@@ -271,14 +252,14 @@ class EnvioReparacion
         return $this;
     }
 
-    public function getBiDaniadoIdBiDaniado(): ?BiDaniado
+    public function getReparadorIdReparador(): ?Reparador
     {
-        return $this->biDaniadoIdBiDaniado;
+        return $this->reparadorIdReparador;
     }
 
-    public function setBiDaniadoIdBiDaniado(?BiDaniado $biDaniadoIdBiDaniado): self
+    public function setReparadorIdReparador(?Reparador $reparadorIdReparador): self
     {
-        $this->biDaniadoIdBiDaniado = $biDaniadoIdBiDaniado;
+        $this->reparadorIdReparador = $reparadorIdReparador;
 
         return $this;
     }

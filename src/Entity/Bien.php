@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * Bien
  *
- * @ORM\Table(name="bien", indexes={@ORM\Index(name="fk_bien_user1_idx", columns={"user_id"}), @ORM\Index(name="fk_bien_tipo_adquisicion1_idx", columns={"tipo_adquisicion_idtipo_adquisicion"}), @ORM\Index(name="fk_bien_rama1_idx", columns={"rama_id_rama"}), @ORM\Index(name="fk_bien_proveedor1_idx", columns={"proveedor_id_proveedor"}), @ORM\Index(name="fk_bien_cabecera_factura1_idx", columns={"cabecera_factura_id_cabecera_factura"})})
+ * @ORM\Table(name="bien", indexes={@ORM\Index(name="fk_bien_user2_idx", columns={"id_user"}), @ORM\Index(name="fk_bien_tipo_adquisicion1_idx", columns={"tipo_adquisicion_idtipo_adquisicion"}), @ORM\Index(name="fk_bien_rama1_idx", columns={"rama_id_rama"}), @ORM\Index(name="fk_bien_proveedor1_idx", columns={"proveedor_id_proveedor"}), @ORM\Index(name="fk_bien_cabecera_factura1_idx", columns={"cabecera_factura_id_cabecera_factura"})})
  * @ORM\Entity
  */
 class Bien
@@ -44,9 +44,9 @@ class Bien
     private $nroSerie;
 
     /**
-     * @var int|null
+     * @var string|null
      *
-     * @ORM\Column(name="nro_sari", type="integer", nullable=true)
+     * @ORM\Column(name="nro_sari", type="string", length=45, nullable=true)
      */
     private $nroSari;
 
@@ -67,15 +67,14 @@ class Bien
     /**
      * @var string|null
      *
-     * @ORM\Column(name="modelo", type="string", length=45, nullable=true)
+     * @ORM\Column(name="modelo", type="string", length=100, nullable=true)
      */
     private $modelo;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="estado", type="string", length=100, nullable=true, options={"comment"="refiere a la condicion del bien de uso al momento de la adquisicion (Nuevo - Usado - Buen estado - Mal estado)
-"})
+     * @ORM\Column(name="estado", type="string", length=100, nullable=true, options={"comment"="refiere a la condicion del bien de uso al momento de la adquisicion (Nuevo - Usado - Buen estado - Mal estado)"})
      */
     private $estado;
 
@@ -108,6 +107,13 @@ class Bien
     private $expteLicitacion;
 
     /**
+     * @var \DateTime|null
+     *
+     * @ORM\Column(name="fecha_licitacion", type="date", nullable=true)
+     */
+    private $fechaLicitacion;
+
+    /**
      * @var string|null
      *
      * @ORM\Column(name="nro_resolucion_comLicitacion", type="string", length=45, nullable=true)
@@ -120,6 +126,13 @@ class Bien
      * @ORM\Column(name="nro_gestion_directa", type="string", length=45, nullable=true)
      */
     private $nroGestionDirecta;
+
+    /**
+     * @var \DateTime|null
+     *
+     * @ORM\Column(name="fecha_gestion_directa", type="date", nullable=true)
+     */
+    private $fechaGestionDirecta;
 
     /**
      * @var string|null
@@ -138,14 +151,21 @@ class Bien
     /**
      * @var string|null
      *
-     * @ORM\Column(name="observacion", type="string", length=45, nullable=true)
+     * @ORM\Column(name="iniciador", type="string", length=255, nullable=true)
+     */
+    private $iniciador;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="observacion", type="string", length=255, nullable=true)
      */
     private $observacion;
 
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      *
-     * @ORM\Column(name="fecha_alta", type="datetime", nullable=true)
+     * @ORM\Column(name="fecha_alta", type="datetime", nullable=false)
      */
     private $fechaAlta;
 
@@ -162,6 +182,13 @@ class Bien
      * @ORM\Column(name="ultimo_id_movimiento", type="integer", nullable=false)
      */
     private $ultimoIdMovimiento;
+
+    /**
+     * @var float|null
+     *
+     * @ORM\Column(name="cantidad", type="float", precision=10, scale=0, nullable=true)
+     */
+    private $cantidad;
 
     /**
      * @var \CabeceraFactura
@@ -208,10 +235,10 @@ class Bien
      *
      * @ORM\ManyToOne(targetEntity="User")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="user_id", referencedColumnName="id")
+     *   @ORM\JoinColumn(name="id_user", referencedColumnName="id")
      * })
      */
-    private $user;
+    private $idUser;
 
     public function getIdBien(): ?int
     {
@@ -254,12 +281,12 @@ class Bien
         return $this;
     }
 
-    public function getNroSari(): ?int
+    public function getNroSari(): ?string
     {
         return $this->nroSari;
     }
 
-    public function setNroSari(?int $nroSari): self
+    public function setNroSari(?string $nroSari): self
     {
         $this->nroSari = $nroSari;
 
@@ -362,6 +389,18 @@ class Bien
         return $this;
     }
 
+    public function getFechaLicitacion(): ?\DateTimeInterface
+    {
+        return $this->fechaLicitacion;
+    }
+
+    public function setFechaLicitacion(?\DateTimeInterface $fechaLicitacion): self
+    {
+        $this->fechaLicitacion = $fechaLicitacion;
+
+        return $this;
+    }
+
     public function getNroResolucionComlicitacion(): ?string
     {
         return $this->nroResolucionComlicitacion;
@@ -382,6 +421,18 @@ class Bien
     public function setNroGestionDirecta(?string $nroGestionDirecta): self
     {
         $this->nroGestionDirecta = $nroGestionDirecta;
+
+        return $this;
+    }
+
+    public function getFechaGestionDirecta(): ?\DateTimeInterface
+    {
+        return $this->fechaGestionDirecta;
+    }
+
+    public function setFechaGestionDirecta(?\DateTimeInterface $fechaGestionDirecta): self
+    {
+        $this->fechaGestionDirecta = $fechaGestionDirecta;
 
         return $this;
     }
@@ -410,6 +461,18 @@ class Bien
         return $this;
     }
 
+    public function getIniciador(): ?string
+    {
+        return $this->iniciador;
+    }
+
+    public function setIniciador(?string $iniciador): self
+    {
+        $this->iniciador = $iniciador;
+
+        return $this;
+    }
+
     public function getObservacion(): ?string
     {
         return $this->observacion;
@@ -427,7 +490,7 @@ class Bien
         return $this->fechaAlta;
     }
 
-    public function setFechaAlta(?\DateTimeInterface $fechaAlta): self
+    public function setFechaAlta(\DateTimeInterface $fechaAlta): self
     {
         $this->fechaAlta = $fechaAlta;
 
@@ -454,6 +517,18 @@ class Bien
     public function setUltimoIdMovimiento(int $ultimoIdMovimiento): self
     {
         $this->ultimoIdMovimiento = $ultimoIdMovimiento;
+
+        return $this;
+    }
+
+    public function getCantidad(): ?float
+    {
+        return $this->cantidad;
+    }
+
+    public function setCantidad(?float $cantidad): self
+    {
+        $this->cantidad = $cantidad;
 
         return $this;
     }
@@ -506,14 +581,14 @@ class Bien
         return $this;
     }
 
-    public function getUser(): ?User
+    public function getIdUser(): ?User
     {
-        return $this->user;
+        return $this->idUser;
     }
 
-    public function setUser(?User $user): self
+    public function setIdUser(?User $idUser): self
     {
-        $this->user = $user;
+        $this->idUser = $idUser;
 
         return $this;
     }

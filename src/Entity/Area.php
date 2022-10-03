@@ -32,7 +32,7 @@ class Area
     /**
      * @var string|null
      *
-     * @ORM\Column(name="observacion", type="string", length=255, nullable=true)
+     * @ORM\Column(name="observacion", type="string", length=45, nullable=true)
      */
     private $observacion;
 

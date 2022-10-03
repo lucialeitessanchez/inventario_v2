@@ -7,7 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * Oficina
  *
- * @ORM\Table(name="oficina", indexes={@ORM\Index(name="fk_oficina_ubicacion1_idx", columns={"ubicacion_id_ubicacion"})})
+ * @ORM\Table(name="oficina", indexes={@ORM\Index(name="fk_oficina_ubicacion1_idx", columns={"ubicacion_id_ubicacion"}), @ORM\Index(name="fk_oficina_area1_idx", columns={"area_id_area"})})
  * @ORM\Entity
  */
 class Oficina
@@ -24,9 +24,19 @@ class Oficina
     /**
      * @var string
      *
-     * @ORM\Column(name="nombre_oficina", type="string", length=45, nullable=false)
+     * @ORM\Column(name="nombre_oficina", type="string", length=255, nullable=false)
      */
     private $nombreOficina;
+
+    /**
+     * @var \Area
+     *
+     * @ORM\ManyToOne(targetEntity="Area")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="area_id_area", referencedColumnName="id_area")
+     * })
+     */
+    private $areaIdArea;
 
     /**
      * @var \Ubicacion
@@ -55,6 +65,18 @@ class Oficina
         return $this;
     }
 
+    public function getAreaIdArea(): ?Area
+    {
+        return $this->areaIdArea;
+    }
+
+    public function setAreaIdArea(?Area $areaIdArea): self
+    {
+        $this->areaIdArea = $areaIdArea;
+
+        return $this;
+    }
+
     public function getUbicacionIdUbicacion(): ?Ubicacion
     {
         return $this->ubicacionIdUbicacion;
@@ -67,6 +89,5 @@ class Oficina
         return $this;
     }
 
-public function __toString() {
-        return strval($this->getNombreOficina()); }
+
 }

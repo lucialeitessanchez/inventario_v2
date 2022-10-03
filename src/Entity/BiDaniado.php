@@ -32,14 +32,14 @@ class BiDaniado
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_responsable_retiro", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_responsable_retiro", type="string", length=255, nullable=true)
      */
     private $apenomResponsableRetiro;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="apenom_responsable_entrega", type="string", length=45, nullable=true)
+     * @ORM\Column(name="apenom_responsable_entrega", type="string", length=255, nullable=true)
      */
     private $apenomResponsableEntrega;
 

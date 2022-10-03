@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * Responsable
  *
- * @ORM\Table(name="responsable", indexes={@ORM\Index(name="fk_responsable_responsable_area1_idx", columns={"responsable_area_id_responsable_area"}), @ORM\Index(name="fk_responsable_oficina1_idx", columns={"oficina_id_oficina"})})
+ * @ORM\Table(name="responsable", indexes={@ORM\Index(name="fk_responsable_oficina1_idx", columns={"oficina_id_oficina"}), @ORM\Index(name="fk_responsable_area1_idx", columns={"area_id_area"})})
  * @ORM\Entity
  */
 class Responsable
@@ -25,7 +25,7 @@ class Responsable
     /**
      * @var string
      *
-     * @ORM\Column(name="nombre", type="string", length=45, nullable=false)
+     * @ORM\Column(name="nombre", type="string", length=255, nullable=false)
      */
     private $nombre;
 
@@ -37,16 +37,16 @@ class Responsable
     private $dni;
 
     /**
-     * @var bool
+     * @var bool|null
      *
-     * @ORM\Column(name="funcionario", type="boolean", nullable=false)
+     * @ORM\Column(name="funcionario", type="boolean", nullable=true)
      */
     private $funcionario;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="cargo", type="string", length=45, nullable=true)
+     * @ORM\Column(name="cargo", type="string", length=255, nullable=true)
      */
     private $cargo;
 
@@ -58,6 +58,16 @@ class Responsable
     private $fechaBaja;
 
     /**
+     * @var \Area
+     *
+     * @ORM\ManyToOne(targetEntity="Area")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="area_id_area", referencedColumnName="id_area")
+     * })
+     */
+    private $areaIdArea;
+
+    /**
      * @var \Oficina
      *
      * @ORM\ManyToOne(targetEntity="Oficina")
@@ -66,16 +76,6 @@ class Responsable
      * })
      */
     private $oficinaIdOficina;
-
-    /**
-     * @var \ResponsableArea
-     *
-     * @ORM\ManyToOne(targetEntity="ResponsableArea")
-     * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="responsable_area_id_responsable_area", referencedColumnName="id_responsable_area")
-     * })
-     */
-    private $responsableAreaIdResponsableArea;
 
     public function getIdResponsable(): ?int
     {
@@ -111,7 +111,7 @@ class Responsable
         return $this->funcionario;
     }
 
-    public function setFuncionario(bool $funcionario): self
+    public function setFuncionario(?bool $funcionario): self
     {
         $this->funcionario = $funcionario;
 
@@ -142,6 +142,18 @@ class Responsable
         return $this;
     }
 
+    public function getAreaIdArea(): ?Area
+    {
+        return $this->areaIdArea;
+    }
+
+    public function setAreaIdArea(?Area $areaIdArea): self
+    {
+        $this->areaIdArea = $areaIdArea;
+
+        return $this;
+    }
+
     public function getOficinaIdOficina(): ?Oficina
     {
         return $this->oficinaIdOficina;
@@ -150,18 +162,6 @@ class Responsable
     public function setOficinaIdOficina(?Oficina $oficinaIdOficina): self
     {
         $this->oficinaIdOficina = $oficinaIdOficina;
-
-        return $this;
-    }
-
-    public function getResponsableAreaIdResponsableArea(): ?ResponsableArea
-    {
-        return $this->responsableAreaIdResponsableArea;
-    }
-
-    public function setResponsableAreaIdResponsableArea(?ResponsableArea $responsableAreaIdResponsableArea): self
-    {
-        $this->responsableAreaIdResponsableArea = $responsableAreaIdResponsableArea;
 
         return $this;
     }

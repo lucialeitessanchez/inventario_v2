@@ -23,6 +23,13 @@ class Asignacion
     private $idasignacion;
 
     /**
+     * @var \DateTime|null
+     *
+     * @ORM\Column(name="fecha_asignacion", type="date", nullable=true)
+     */
+    private $fechaAsignacion;
+
+    /**
      * @var string
      *
      * @ORM\Column(name="apenom_quien_entrego", type="string", length=45, nullable=false)
@@ -44,13 +51,6 @@ class Asignacion
     private $observacion;
 
     /**
-     * @var \DateTime|null
-     *
-     * @ORM\Column(name="fecha_baja", type="datetime", nullable=true, options={"comment"="bajas solo por error de carga"})
-     */
-    private $fechaBaja;
-
-    /**
      * @var \Movimiento
      *
      * @ORM\ManyToOne(targetEntity="Movimiento")
@@ -63,6 +63,18 @@ class Asignacion
     public function getIdasignacion(): ?int
     {
         return $this->idasignacion;
+    }
+
+    public function getFechaAsignacion(): ?\DateTimeInterface
+    {
+        return $this->fechaAsignacion;
+    }
+
+    public function setFechaAsignacion(?\DateTimeInterface $fechaAsignacion): self
+    {
+        $this->fechaAsignacion = $fechaAsignacion;
+
+        return $this;
     }
 
     public function getApenomQuienEntrego(): ?string
@@ -97,18 +109,6 @@ class Asignacion
     public function setObservacion(?string $observacion): self
     {
         $this->observacion = $observacion;
-
-        return $this;
-    }
-
-    public function getFechaBaja(): ?\DateTimeInterface
-    {
-        return $this->fechaBaja;
-    }
-
-    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
-    {
-        $this->fechaBaja = $fechaBaja;
 
         return $this;
     }

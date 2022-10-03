@@ -14,9 +14,9 @@ use Doctrine\ORM\Mapping as ORM;
 class Usuario
 {
     /**
-     * @var string
+     * @var int
      *
-     * @ORM\Column(name="id_usuario", type="string", length=45, nullable=false)
+     * @ORM\Column(name="id_usuario", type="integer", nullable=false)
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="IDENTITY")
      */
@@ -53,7 +53,7 @@ class Usuario
      */
     private $movimientoIdMovimiento;
 
-    public function getIdUsuario(): ?string
+    public function getIdUsuario(): ?int
     {
         return $this->idUsuario;
     }

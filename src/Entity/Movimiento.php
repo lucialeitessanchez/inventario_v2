@@ -46,7 +46,7 @@ class Movimiento
     /**
      * @var string
      *
-     * @ORM\Column(name="estado_bien", type="string", length=0, nullable=false)
+     * @ORM\Column(name="estado_bien", type="string", length=0, nullable=false, options={"comment"="es el estado que esta en rama"})
      */
     private $estadoBien;
 
@@ -60,7 +60,7 @@ class Movimiento
     /**
      * @var string
      *
-     * @ORM\Column(name="usuario_alta", type="string", length=45, nullable=false)
+     * @ORM\Column(name="usuario_alta", type="string", length=100, nullable=false)
      */
     private $usuarioAlta;
 

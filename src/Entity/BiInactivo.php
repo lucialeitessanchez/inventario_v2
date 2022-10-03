@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * BiInactivo
  *
- * @ORM\Table(name="bi_inactivo")
+ * @ORM\Table(name="bi_inactivo", indexes={@ORM\Index(name="fk_bi_inactivo_movimiento1_idx", columns={"movimiento_id_movimiento"})})
  * @ORM\Entity
  */
 class BiInactivo
@@ -25,21 +25,21 @@ class BiInactivo
     /**
      * @var string
      *
-     * @ORM\Column(name="motivo", type="string", length=45, nullable=false)
+     * @ORM\Column(name="motivo", type="string", length=255, nullable=false)
      */
     private $motivo;
 
     /**
      * @var string
      *
-     * @ORM\Column(name="responsable_indica_cambio", type="string", length=45, nullable=false)
+     * @ORM\Column(name="responsable_indica_cambio", type="string", length=255, nullable=false)
      */
     private $responsableIndicaCambio;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="responsable_superior_firmante", type="string", length=45, nullable=true)
+     * @ORM\Column(name="responsable_superior_firmante", type="string", length=255, nullable=true)
      */
     private $responsableSuperiorFirmante;
 
@@ -51,18 +51,21 @@ class BiInactivo
     private $observacion;
 
     /**
-     * @var \DateTime
+     * @var \DateTime|null
      *
-     * @ORM\Column(name="movimiento_id_movimiento", type="datetime", nullable=false)
-     */
-    private $movimientoIdMovimiento;
-
-    /**
-     * @var string|null
-     *
-     * @ORM\Column(name="fecha_baja", type="string", length=45, nullable=true, options={"comment"="solo por error de carga"})
+     * @ORM\Column(name="fecha_baja", type="datetime", nullable=true, options={"comment"="solo por error de carga"})
      */
     private $fechaBaja;
+
+    /**
+     * @var \Movimiento
+     *
+     * @ORM\ManyToOne(targetEntity="Movimiento")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="movimiento_id_movimiento", referencedColumnName="id_movimiento")
+     * })
+     */
+    private $movimientoIdMovimiento;
 
     public function getIdBiInactivo(): ?int
     {
@@ -117,26 +120,26 @@ class BiInactivo
         return $this;
     }
 
-    public function getMovimientoIdMovimiento(): ?\DateTimeInterface
-    {
-        return $this->movimientoIdMovimiento;
-    }
-
-    public function setMovimientoIdMovimiento(\DateTimeInterface $movimientoIdMovimiento): self
-    {
-        $this->movimientoIdMovimiento = $movimientoIdMovimiento;
-
-        return $this;
-    }
-
-    public function getFechaBaja(): ?string
+    public function getFechaBaja(): ?\DateTimeInterface
     {
         return $this->fechaBaja;
     }
 
-    public function setFechaBaja(?string $fechaBaja): self
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
     {
         $this->fechaBaja = $fechaBaja;
+
+        return $this;
+    }
+
+    public function getMovimientoIdMovimiento(): ?Movimiento
+    {
+        return $this->movimientoIdMovimiento;
+    }
+
+    public function setMovimientoIdMovimiento(?Movimiento $movimientoIdMovimiento): self
+    {
+        $this->movimientoIdMovimiento = $movimientoIdMovimiento;
 
         return $this;
     }

@@ -16,7 +16,7 @@ composer require webapp
                     tinyblob: text 
 
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
+# -------------------- mapear entre la base de datos y symfony ------------------------
 php+version+ bin/console doctrine:mapping:import "App\Entity" annotation --path=src/Entity
 
 

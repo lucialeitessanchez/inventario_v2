@@ -7,15 +7,15 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * UserRol
  *
- * @ORM\Table(name="user_rol", uniqueConstraints={@ORM\UniqueConstraint(name="uq_user_rol", columns={"user", "rol"})}, indexes={@ORM\Index(name="fk_rol_has_user_user1_idx", columns={"user"}), @ORM\Index(name="fk_rol_has_user_rol1_idx", columns={"rol"})})
+ * @ORM\Table(name="user_rol", indexes={@ORM\Index(name="fk_user_has_rol_user1_idx", columns={"user"}), @ORM\Index(name="fk_user_has_rol_rol1_idx", columns={"rol"})})
  * @ORM\Entity
  */
 class UserRol
 {
     /**
-     * @var int
+     * @var string
      *
-     * @ORM\Column(name="user_rol_id", type="integer", nullable=false)
+     * @ORM\Column(name="user_rol_id", type="string", length=45, nullable=false)
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="IDENTITY")
      */
@@ -41,7 +41,7 @@ class UserRol
      */
     private $user;
 
-    public function getUserRolId(): ?int
+    public function getUserRolId(): ?string
     {
         return $this->userRolId;
     }
