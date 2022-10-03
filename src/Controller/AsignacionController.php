@@ -61,7 +61,7 @@ class AsignacionController extends AbstractController {
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
             $movimiento->setBienIdBien($bien);
-            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            //$movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
             $movimiento->setUsuarioAlta('usuarioprueba');
