@@ -12,6 +12,7 @@ use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Entity\Usuario;
+use App\Service\ObtenerDatosBien;
 use App\Form\AsignacionType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -101,7 +102,8 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+          //  return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
@@ -210,8 +212,9 @@ class AsignacionController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
-    
-     public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+    #[Route('/pdf/{idBien}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+     //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
          
          //obterner datos del bien
        //  $bien=getDatosBien($idBien);
@@ -221,6 +224,6 @@ class AsignacionController extends AbstractController {
           
          //obtener ultimo movimiento del bien y datos del movimiento
          
-         
+         return $arr_datos_bien;
      }
 }
