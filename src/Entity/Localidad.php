@@ -178,5 +178,6 @@ class Localidad
         return $this;
     }
 
-
+    public function __toString() {
+        return strval($this->getNombre()); }
 }
