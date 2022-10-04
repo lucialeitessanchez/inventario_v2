@@ -137,3 +137,11 @@ function actualizarRama(ramas) {    //ramas es lo que tengo en response
         
        return $this->json($ramas);
     }
+
+
+# ------------- install TCPDF Bundle
+composer require qipsius/tcpdf-bundle
+
+
+# ------------- volver todo atras
+git reset --hard
