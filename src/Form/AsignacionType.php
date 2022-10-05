@@ -31,7 +31,7 @@ class AsignacionType extends AbstractType {
                     'label' => 'Fecha de Asignación',
                     'widget' => 'single_text',
                     'html5' => true,
-                    'mapped' => false
+                    'mapped' => true
                 ])
                 ->add('idResponsable', EntityType::class, array(
                     'required' => true,
