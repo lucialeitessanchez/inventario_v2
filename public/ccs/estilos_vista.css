@@ -57,31 +57,26 @@
     display:block;
 }
 
-
-
-@media only screen and (min-width: 900px) {
-    .navClass{
-        width: 900px !important;
-        margin: auto !important;
-    }
+.dropdown-submenu {
+  position: relative;
 }
 
-.megasubmenu{ padding:1rem; }
+.dropdown-submenu a::after {
+  transform: rotate(-90deg);
+  position: absolute;
+  right: 6px;
+  top: .8em;
+}
 
-/* ============ desktop view ============ */
-@media all and (min-width: 992px) {
-	.dropdown-menu .dropdown-toggle::after{
-		border-top: .3em solid transparent;
-	    border-right: 0;
-	    border-bottom: .3em solid transparent;
-	    border-left: .3em solid;
-	}
+.dropdown-submenu .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-left: .1rem;
+  margin-right: .1rem;
+}
 
-	.megasubmenu{ 
-		left:100%; top:0; min-height: 100%; min-width:500px;
-	}
 
-	.dropdown-menu > li:hover .megasubmenu{
-		display: block;
-	}
-}	
+
+
+
+	
