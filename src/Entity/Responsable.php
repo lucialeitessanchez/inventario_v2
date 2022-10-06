@@ -166,5 +166,6 @@ class Responsable
         return $this;
     }
 
-
+public function __toString() {
+        return strval($this->getNombre()); }
 }

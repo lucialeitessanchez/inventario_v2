@@ -6,7 +6,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
-use App\Entity\TipoMovimiento;
+//use App\Entity\TipoMovimiento;
+use App\Entity\Rama;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Entity\Usuario;
@@ -55,12 +56,50 @@ class ObtenerDatosBien {
             $oficina = $this->entityManager->getRepository(Oficina::class)->find($movimiento->getOficinaIdOficina());
             $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
             $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-        
+
 //usuarios asignados
-            $usuarios=$this->entityManager->getRepository(Usuario::Class)->findBy(array('movimientoIdMovimiento'=>$bien->getUltimoIdMovimiento()));
-            
+            $usuarios = $this->entityManager->getRepository(Usuario::Class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
+
+            $arr_bien['nro_comp'] = $bien->getUltimoIdMovimiento();
+            $arr_bien['fecha_ultimo_mov'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
+            $arr_bien['tipo_ultimo_mov'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento();
+            $arr_bien['oficina'] = $oficina->getNombreOficina();
+            $arr_bien['ubicacion'] = $oficina->getUbicacionIdUbicacion()->getCalle() . " " . $oficina->getUbicacionIdUbicacion()->getNro();
+            $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
+            $arr_bien['responsablefunc'] = $respoFunc->getNombre();
+            $arr_bien['area'] = $respoFunc->getAreaIdArea()->getArea();
+
+            $rama = $this->entityManager->getRepository(Rama::class)->find($bien->getRamaIdRama());
+            $arr_bien['codigo'] = $rama->getTipoIdTipo()->getIdTipo() . "-" . $rama->getIdRama() . "-" . $bien->getIdBien();
+
+            //descripcion del bien
+            $tipoDesc = $rama->getTipoIdTipo()->getNombreTipo();
+            $ramaDesc = $rama->getRama();
+            $arr_bien['descripcion'] = $tipoDesc . " " . $ramaDesc;
+            $arr_bien['marca'] = $bien->getMarca();
+            $arr_bien['modelo'] = $bien->getModelo();
+            $arr_bien['nroserie'] = $bien->getNroSerie();
+            $arr_bien['nroimei'] = $bien->getNroImei();
+            $arr_bien['nrosari'] = $bien->getNroSari();
+            $arr_bien['detalle'] = $bien->getDescripcionObservacion();
+
+            switch ($movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento()) {
+                case 2:
+                    $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
+                    foreach ($asignacion as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                    }
+                    
+                    break;
+                case 3:
+                    echo "i es igual a 1";
+                    break;
+                case 7:
+                    echo "i es igual a 2";
+                    break;
+            }
         }
-        
+        return $arr_bien;
     }
 
 }

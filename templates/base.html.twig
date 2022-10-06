@@ -23,259 +23,267 @@
         {% endblock %}
     </head>
     {% block navbar %}
-    <body>
-    
+        <body>
+            <nav class="navbar navbar-expand-md navbar-light fixed-top">
+                <a class="navbar-brand" href="https://www.santafe.gob.ar"><img
+                        src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="row" >
+                        <div class="col-lg-12">
+                            <nav aria-label="breadcrumb" role="navigation">
+                                <ul class="breadcrumb" style="padding: 0.25px; background-color: #e3e1e2">
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Factura
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Alta Factura</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Adquisición de Bien
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
 
-        <nav class="navbar navbar-expand-md navbar-light fixed-top">
-            <a class="navbar-brand" href="https://www.santafe.gob.ar"><img
-                    src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-<div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="row" >
-                <div class="col-lg-12">
-                    <nav aria-label="breadcrumb" role="navigation">
-                        <ul class="breadcrumb" style="padding: 0.25px; background-color: #e3e1e2">
-                            <li class="nav-item dropdown active">
-                                <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Factura
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a  class="dropdown-item"  href="#">Alta Factura</a>
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown active">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Adquisición de Bien
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Movimientos
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
+                                            <a href="#" class="dropdown-item">Completar Asignación</a>
+                                            <!--
+                                                    <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
+                                                    <a href="#" class="dropdown-item">Completar Asignación</a>
+                                            -->
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="#">Préstamo </a>                                        
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="#">Devolución </a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="#">BI Dañado </a> 
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="#">Envio a Reparación </a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="#">Devolución Reparador </a>
+                                        </div>
+                                    </li>
 
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown active">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Movimientos
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a class="dropdown-item"   href="{{ path('app_asignacion_new') }}">Asignación </a>
-                                    <a class="dropdown-item"   href="#">Préstamo </a>
-                                    <a class="dropdown-item"   href="#">Devolución </a>
-                                    <a class="dropdown-item"   href="#">BI Dañado </a> 
-                                    <a class="dropdown-item"   href="#">Envio a Reparación </a>
-                                    <a class="dropdown-item"   href="#">Devolución Reparador </a>
-                                </div>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Reportes
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="{{ path('app_ejemplo_reporte') }}">Seguimiento de Bienes</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Stock
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Egresos</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Administración
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Edición de Bien</a>
+                                            <a  class="dropdown-item"  href="{{ path('app_proveedor_index') }}">Proveedor</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Utilidades
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">ABM Tipo</a>
+                                            <a  class="dropdown-item"  href="#">ABM Bien</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
-                            </li>
-                            <li class="nav-item dropdown active">
-                                <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Reportes
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a  class="dropdown-item"  href="#">Seguimiento de Bienes</a>
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Stock
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a  class="dropdown-item"  href="#">Egresos</a>
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Administración
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a  class="dropdown-item"  href="#">Edición de Bien</a>
-                                    <a  class="dropdown-item"  href="{{ path('app_proveedor_index') }}">Proveedor</a>
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Utilidades
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                    <a  class="dropdown-item"  href="#">ABM Tipo</a>
-                                    <a  class="dropdown-item"  href="#">ABM Bien</a>
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
-                                </div>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        </div>
+                                    </li><li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
-                                </div>
-                            </li><li class="nav-item dropdown">
-                                <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        </div>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
 
-                                </div>
-                            </li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-
-    </body>
-    <!--<div class="collapse navbar-collapse" id="navbarCollapse">-->
-        <ul class="list-inline custom-icon-middle">
-            <li class="list-inline-item">
-
-                <a href="#" class="dropdown-toggle" id="dropdownMenuLinkPerson" data-toggle="dropdown"
-                   aria-haspopup="true"
-                   aria-expanded="false" title="Usuario logeado"><i class="material-icons">person</i></a>
-                <div class="dropdown-menu custom-dropdown-menu-right" aria-labelledby="dropdownMenuLinkPerson">
-                    <a class="dropdown-item" href="#">Perfil</a>
-                    <a class="dropdown-item" href="#">Configuración</a>
-                    <a class="dropdown-item" href="#">Acerca de</a>
-                </div>
-            </li>
-            <li class="list-inline-item"><a href={{  ('logout') }} title="Salir"><i class="material-icons">exit_to_app</i></a>
-            </li>
-        </ul>
-    <!--</div>-->
-    <!--<div class="collapse navbar-collapse" id="navbarCollapse">
-        <ul class="navbar-nav mr-auto">
-            <li><a class="nav-link dropdown-toggle" href="#">Factura</a>
-                <ul>
-                    <li><a  href="#">Alta Factura</a></li>
-                </ul>
-            </li>
-            <li><a class="nav-link dropdown-toggle" href="#">Adquisición de Bien</a>
-                <ul>
-                    <li><a href="{{ path('app_bien_new') }}">Alta adquisición bien</a></li>
-                </ul>
-            </li>
-            <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Movimientos</a>
-                <ul>
-                    <li><a href="{{ path('app_asignacion_new') }}">Asignación</a></li>
-                    <li><a href="#">Préstamo</a></li>
-                    <li><a href="#">Devolución</a></li>
-                    <li><a href="#">BI Dañado</a></li>
-                    <li><a href="#">Envio a Reparación</a></li>
-                    <li><a href="#">Devolución Reparador</a></li>
-
-                </ul>
-            </li>
-            <li><a class="nav-link dropdown-toggle" href="#">Reportes</a>
-                <ul>
-                    <li><a href="#">Seguimiento bienes </a></li>
-                </ul>
-            </li>
-            <li><a class="nav-link dropdown-toggle" href="#">Stock</a>
-                <ul>
-                    <li><a href="#">Egresos</a></li>
-                </ul>
-            </li>
-            <li><a class="nav-link dropdown-toggle" href="#">Administración</a>
-                <ul>
-                    <li><a href="#">Edición bien</a></li>
-                    <li><a href="#">ABM Proveedor</a></li>
-                   
-                    <li><a href="#">ABM Tipo Adquisición</a></li>
-                </ul>
-            </li>
-            <li><a class="nav-link dropdown-toggle" href="#">Utilidades</a>
-                <ul>
-                    <li><a href="#">ABM Tipo</a></li>
-                    <li><a href="#">ABM Bien</a></li>
-                    <li><a href="#">ABM Ubicación</a></li>
-                    <li><a href="#">ABM Oficina</a></li>
-                    <li><a href="#">ABM Responsable</a></li>
-                    <li><a href="#">ABM Responsable Area</a></li>
-                    <li><a href="#">ABM Reparador</a></li>
-                </ul>
-            </li>
-        </ul>
-        <ul class="list-inline custom-icon-middle">
-            <li class="list-inline-item">
-
-                <a href="#" class="dropdown-toggle" id="dropdownMenuLinkPerson" data-toggle="dropdown"
-                   aria-haspopup="true"
-                   aria-expanded="false" title="Usuario logeado"><i class="material-icons">person</i></a>
-                <div class="dropdown-menu custom-dropdown-menu-right" aria-labelledby="dropdownMenuLinkPerson">
-                    <a class="dropdown-item" href="#">Perfil</a>
-                    <a class="dropdown-item" href="#">Configuración</a>
-                    <a class="dropdown-item" href="#">Acerca de</a>
-                </div>
-            </li>
-            <li class="list-inline-item"><a href={{  ('logout') }} title="Salir"><i class="material-icons">exit_to_app</i></a>
-            </li>
-        </ul>
-    </div>-->
-</div>
-</nav>
- 
-<br><br>
-  {% endblock %}
-<div class="clearfix"><br></div>
-<footer class="footer text-muted">
-    <div class="container container-footer">
-        <div class="row">
-            <div class="col-sm-12 col-md-4">
-                <div class="sociales">
-                    <p>
-                        <a href="//www.santafe.gob.ar/index.php/web/content/view/full/117678">RSS / SUSCRIPCIÓN A NOTICIAS</a>
-                    </p>
-                    <ul class="list-inline footer-ul">
+                    </body>
+                    <!--<div class="collapse navbar-collapse" id="navbarCollapse">-->
+                    <ul class="list-inline custom-icon-middle">
                         <li class="list-inline-item">
-                            <a target="_blank" href="http://www.twitter.com/GobSantaFe">
-                                <i class="icon-footertwitter"></i>
-                            </a>
+
+                            <a href="#" class="dropdown-toggle" id="dropdownMenuLinkPerson" data-toggle="dropdown"
+                               aria-haspopup="true"
+                               aria-expanded="false" title="Usuario logeado"><i class="material-icons">person</i></a>
+                            <div class="dropdown-menu custom-dropdown-menu-right" aria-labelledby="dropdownMenuLinkPerson">
+                                <a class="dropdown-item" href="#">Perfil</a>
+                                <a class="dropdown-item" href="#">Configuración</a>
+                                <a class="dropdown-item" href="#">Acerca de</a>
+                            </div>
                         </li>
-                        <li class="list-inline-item">
-                            <a target="_blank" href="http://www.facebook.com/GobSantaFe">
-                                <i class="icon-footerfacebook"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a target="_blank" href="http://www.youtube.com/GobSantaFe">
-                                <i class="icon-footeryoutube"></i>
-                            </a>
+                        <li class="list-inline-item"><a href={{  ('logout') }} title="Salir"><i class="material-icons">exit_to_app</i></a>
                         </li>
                     </ul>
+                    <!--</div>-->
+                    <!--<div class="collapse navbar-collapse" id="navbarCollapse">
+                        <ul class="navbar-nav mr-auto">
+                            <li><a class="nav-link dropdown-toggle" href="#">Factura</a>
+                                <ul>
+                                    <li><a  href="#">Alta Factura</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="nav-link dropdown-toggle" href="#">Adquisición de Bien</a>
+                                <ul>
+                                    <li><a href="{{ path('app_bien_new') }}">Alta adquisición bien</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Movimientos</a>
+                                <ul>
+                                    <li><a href="{{ path('app_asignacion_new') }}">Asignación</a></li>
+                                    <li><a href="#">Préstamo</a></li>
+                                    <li><a href="#">Devolución</a></li>
+                                    <li><a href="#">BI Dañado</a></li>
+                                    <li><a href="#">Envio a Reparación</a></li>
+                                    <li><a href="#">Devolución Reparador</a></li>
+                
+                                </ul>
+                            </li>
+                            <li><a class="nav-link dropdown-toggle" href="#">Reportes</a>
+                                <ul>
+                                    <li><a href="#">Seguimiento bienes </a></li>
+                                </ul>
+                            </li>
+                            <li><a class="nav-link dropdown-toggle" href="#">Stock</a>
+                                <ul>
+                                    <li><a href="#">Egresos</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="nav-link dropdown-toggle" href="#">Administración</a>
+                                <ul>
+                                    <li><a href="#">Edición bien</a></li>
+                                    <li><a href="#">ABM Proveedor</a></li>
+                                   
+                                    <li><a href="#">ABM Tipo Adquisición</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="nav-link dropdown-toggle" href="#">Utilidades</a>
+                                <ul>
+                                    <li><a href="#">ABM Tipo</a></li>
+                                    <li><a href="#">ABM Bien</a></li>
+                                    <li><a href="#">ABM Ubicación</a></li>
+                                    <li><a href="#">ABM Oficina</a></li>
+                                    <li><a href="#">ABM Responsable</a></li>
+                                    <li><a href="#">ABM Responsable Area</a></li>
+                                    <li><a href="#">ABM Reparador</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <ul class="list-inline custom-icon-middle">
+                            <li class="list-inline-item">
+                
+                                <a href="#" class="dropdown-toggle" id="dropdownMenuLinkPerson" data-toggle="dropdown"
+                                   aria-haspopup="true"
+                                   aria-expanded="false" title="Usuario logeado"><i class="material-icons">person</i></a>
+                                <div class="dropdown-menu custom-dropdown-menu-right" aria-labelledby="dropdownMenuLinkPerson">
+                                    <a class="dropdown-item" href="#">Perfil</a>
+                                    <a class="dropdown-item" href="#">Configuración</a>
+                                    <a class="dropdown-item" href="#">Acerca de</a>
+                                </div>
+                            </li>
+                            <li class="list-inline-item"><a href={{  ('logout') }} title="Salir"><i class="material-icons">exit_to_app</i></a>
+                            </li>
+                        </ul>
+                    </div>-->
                 </div>
-            </div>
-            <div class="col-sm-12 col-md-4">
-                <div class="stg-logos" style="text-align:center">
-                    <img src="//www.santafe.gob.ar/assets/standard/images/marca-footer.png" alt="Santa Fe" style="margin-bottom:10px;">
-                </div>
-            </div>
-            <div class="col-sm-12 col-md-4 contact-data-footer">
-                <p>
-                    Atenci&oacute;n telef&oacute;nica: (342) 4572888<br/>Lunes a viernes de 7 a 16 hs
-                </p>
-                <p>
-                    <span class="cc">c</span>
-                    Atribución-CompartirIgual 2.5 Argentina</p>
-            </div>
-        </div>
-    </div>
+            </nav>
 
-</footer>
-</head>
+            <br><br>
+        {% endblock %}
+        <div class="clearfix"><br></div>
+        <footer class="footer text-muted">
+            <div class="container container-footer">
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <div class="sociales">
+                            <p>
+                                <a href="//www.santafe.gob.ar/index.php/web/content/view/full/117678">RSS / SUSCRIPCIÓN A NOTICIAS</a>
+                            </p>
+                            <ul class="list-inline footer-ul">
+                                <li class="list-inline-item">
+                                    <a target="_blank" href="http://www.twitter.com/GobSantaFe">
+                                        <i class="icon-footertwitter"></i>
+                                    </a>
+                                </li>
+                                <li class="list-inline-item">
+                                    <a target="_blank" href="http://www.facebook.com/GobSantaFe">
+                                        <i class="icon-footerfacebook"></i>
+                                    </a>
+                                </li>
+                                <li class="list-inline-item">
+                                    <a target="_blank" href="http://www.youtube.com/GobSantaFe">
+                                        <i class="icon-footeryoutube"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-4">
+                        <div class="stg-logos" style="text-align:center">
+                            <img src="//www.santafe.gob.ar/assets/standard/images/marca-footer.png" alt="Santa Fe" style="margin-bottom:10px;">
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-4 contact-data-footer">
+                        <p>
+                            Atenci&oacute;n telef&oacute;nica: (342) 4572888<br/>Lunes a viernes de 7 a 16 hs
+                        </p>
+                        <p>
+                            <span class="cc">c</span>
+                            Atribución-CompartirIgual 2.5 Argentina</p>
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+    </head>
 <body>
 
 
