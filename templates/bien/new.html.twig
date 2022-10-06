@@ -339,7 +339,7 @@ function actualizarVistaTipoAdq(tipo){
         case "Compra por Licitación":
         
         window.alert("a");
-         document.getElementById('bien_nroLicitacion').style.display='';
+        $("#bien_nroLicitacion").show();
         //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
         document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
         document.getElementById('resnro').style.display='none';
@@ -352,8 +352,13 @@ function actualizarVistaTipoAdq(tipo){
 
         case "Compra por Gestión Directa":
         
-        window.alert("b");
-        document.getElementById('bien_expteGestionDirecta').style.display=''; 
+        $("#bien_nroLicitacion").toggleClass("hide");
+        if(! $("#bien_nroGestionDirecta").hasClass("hide")){ //no esta visible
+            window.alert("entro al if");
+            $("#bien_nroGestionDirecta").addClass("hide");
+        }
+        
+        document.getElementById('bien_expteGestionDirecta').style.display='hide'; 
         document.getElementById('bien_nroLicitacion').style.display='none';
         document.getElementById('fechaLic').style.display='none';
         document.getElementById('nExp').style.display='none';
