@@ -1,5 +1,5 @@
 $(document).ready(function () {
-  
+
 
     /* $('#asignacion_idOficina').change(function () {
      alert("SELECCIONO" + $('#asignacion_idOficina').val());
@@ -9,7 +9,7 @@ $(document).ready(function () {
 
 
     $('#asignacion_idOficina').change(function () {
-        alert("SELECCIONO" + $('#asignacion_idOficina').val());
+        //  alert("SELECCIONO" + $('#asignacion_idOficina').val());
         let idOficina = $('#asignacion_idOficina').val();
         var url = 'ubicacion/' + idOficina; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -28,7 +28,7 @@ $(document).ready(function () {
     });
 // =======================================================================
     $('#asignacion_idResponsable').change(function () {
-        alert("SELECCIONO" + $('#asignacion_idResponsable').val());
+        //   alert("SELECCIONO" + $('#asignacion_idResponsable').val());
         let idResponsable = $('#asignacion_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -90,7 +90,7 @@ $('#asignacion_buscar').click(function () {
 
         let idBien = arrcodigo[2];
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        alert(url);
+        // alert(url);
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idBien), // data can be `string` or {object}!
@@ -133,5 +133,5 @@ function setDatosBien(bien) {
 }
 // =======================================================================
 
- 
+
 // DOMContentLoaded  end
