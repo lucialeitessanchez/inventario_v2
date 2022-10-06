@@ -1,0 +1,341 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Bien;
+use App\Entity\Tipo;
+use App\Entity\Rama;
+use App\Entity\Asignacion;
+use App\Entity\Responsable;
+use App\Entity\TipoMovimiento;
+use App\Entity\Movimiento;
+use App\Entity\Oficina;
+use App\Entity\Ubicacion;
+use App\Entity\Usuario;
+use App\Service\ObtenerDatosBien;
+use App\Report\Reportes;
+use App\Form\CompletarAsignacionType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\HttpFoundation\JsonResponse;
+
+#[Route('/completarasignacion')]
+class CompletarAsignacionController extends AbstractController {
+
+    #[Route('/completar', name: 'app_completarasignacion_completar', methods: ['GET', 'POST'])]
+    public function completar(Request $request, EntityManagerInterface $entityManager): Response {
+
+        $session = $request->getSession();
+
+        $asignacion = new Asignacion();
+        $form = $this->createForm(CompletarAsignacionType::class, $asignacion);
+        $form->handleRequest($request);
+
+        // los que son del formulario 
+        // $asignacion
+        // los que no son del formulario es decir estan sueltos
+        // POST -> $request->request->get('campo');
+        // GET -> $request->query->get('campo');
+        // POST|GET -> $request->get('campo');
+
+        $data = $request->request->all();
+
+        $usuario_lista = $request->get('lista_usuario');
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+
+            $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
+
+            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(2);
+            $idBien = preg_split("/[-]/", $request->request->get('codigoBien'));
+            $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
+            $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
+            $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
+            //agrego movimiento
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+            $movimiento->setEstadoBien('ACTIVO');
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+            $movimiento->setFechaMovimiento($fechaMovimiento);
+            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setFechaAlta(new \DateTime());
+            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            $movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setObservacion($data['asignacion']['observacion']);
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
+
+            //tomo el ultimo movimiento
+            $idMovimiento = $movimiento->getIdMovimiento();
+
+            //agrego asignacion
+            $asignacion->setMovimientoIdMovimiento($movimiento);
+            $entityManager->persist($asignacion);
+            $entityManager->flush();
+
+            //guardo usuarios asignados
+            if ($request->request->get('lista_usuario')) {
+                $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
+                for ($i = 0; $i < count($arr_usuarios); $i++) {
+                    $objUsuario = new Usuario();
+                    $objUsuario->setApenomUsuario($arr_usuarios[$i]);
+                    $objUsuario->setMovimientoIdMovimiento($movimiento);
+                    $entityManager->persist($objUsuario);
+                    $entityManager->flush();
+                    unset($objUsuario);
+                }
+            }
+
+            //actualizo ultimo movimiento en Bien
+            $bien->setUltimoIdMovimiento($idMovimiento);
+
+            $entityManager->flush();
+            //  }
+
+            $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
+            $session->getFlashBag()->add('aviso', $mensaje_txt);
+
+            //return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
+            // return $this->pdfAsignacion($request,$idBien[2]);
+        }
+        return $this->render('asignacion/completarAsignacion.html.twig', array('form' => $form->createView()));
+        /* return $this->renderForm('asignacion/new.html.twig', [
+          'asignacion' => $asignacion,
+          'form' => $form,
+          'arr_usuario'=>$arr_usuario
+
+          ]); */
+    }
+
+// -------------------------------------------------------------------
+
+    /**
+     * Registra una instacia de respuesta
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    //#[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
+
+    #[Route('/ubicacion/{idOficina}', name: 'app_completarasignacion_ubicacion_oficina', methods: ['GET'], requirements: ['idOficina' => '\d+'])]
+    public function ubicacionOficina(Request $request, $idOficina, EntityManagerInterface $entityManager): Response {
+
+        $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
+
+        $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+
+        $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+
+        return new JsonResponse($ubicacion_text);
+    }
+
+// -------------------------------------------------------------------
+
+    #[Route('/dni/{idResponsable}', name: 'app_dni_responsable', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
+    public function dniResponsable(Request $request, $idResponsable, EntityManagerInterface $entityManager): Response {
+
+        $responsable = $entityManager->getRepository(Responsable::class)->find($idResponsable);
+
+        $responsable_dni = $responsable->getDni();
+
+        return new JsonResponse($responsable_dni);
+    }
+
+// -------------------------------------------------------------------    
+    #[Route('/buscabien/{idBien}', name: 'app_completarasignacion_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+
+        $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        if (isset($bienDatos)) {
+            if ($bienDatos->getRamaIdRama()) {
+
+                $rama = $entityManager->getRepository(Rama::class)->find($bienDatos->getRamaIdRama());
+                $rama_desc = $rama->getRama();
+
+                $tipo = $entityManager->getRepository(Tipo::class)->find($rama->getTipoIdTipo());
+                $tipo_desc = $tipo->getNombreTipo();
+            }
+            //historicos movimientos del bien
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()));
+            if ($movimiento_hist) {
+                $n = 0;
+                foreach ($movimiento_hist as $un_mov) {
+
+                    $respoPlanta = $un_mov->getResponsableIdResponsablePlanta();
+                    $respoFunc = $un_mov->getResponsableIdResponsableFunc();
+                    $tipo_movimiento = $un_mov->getTipoMovimientoIdtipoMovimiento();
+                    //$idOficina=$movimiento->getOficinaIdOficina();
+                    $oficina = $entityManager->getRepository(Oficina::class)->find($un_mov->getOficinaIdOficina());
+                    $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                    $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+
+                    $historico[$n]['fechamov'] = $un_mov->getFechaMovimiento()->format("d-m-y");
+                    $historico[$n]['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                    // $historico[$n]['respoplanta'] = $respoPlanta->getNombre();
+                    //  $historico[$n]['respofunc'] = $respoFunc->getNombre();
+                    $historico[$n]['oficina'] = $oficina->getNombreOficina();
+                    $historico[$n]['ubicacion'] = $ubicacion_text;
+                    $n++;
+                }
+            }
+            //ultimo movimiento del bien
+            if ($bienDatos->getUltimoIdMovimiento()) {
+                $movimiento = $entityManager->getRepository(Movimiento::class)->find($bienDatos->getUltimoIdMovimiento());
+                $respoPlanta = $movimiento->getResponsableIdResponsablePlanta();
+                $respoFunc = $movimiento->getResponsableIdResponsableFunc();
+                $tipo_movimiento = $movimiento->getTipoMovimientoIdtipoMovimiento();
+                //$idOficina=$movimiento->getOficinaIdOficina();
+                $oficina = $entityManager->getRepository(Oficina::class)->find($movimiento->getOficinaIdOficina());
+                $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+            }
+
+            $dato['tipo'] = $tipo_desc;
+            $dato['rama'] = $rama_desc;
+            $dato['marca'] = $bienDatos->getMarca();
+            $dato['modelo'] = $bienDatos->getModelo();
+            $dato['color'] = $bienDatos->getColor();
+            $dato['nro_serie'] = $bienDatos->getNroSerie();
+            $dato['nro_imei'] = $bienDatos->getNroImei();
+            $dato['nro_sari'] = $bienDatos->getNroSari();
+            $dato['estado'] = $bienDatos->getEstado();
+            $dato['descripcion_observacion'] = $bienDatos->getDescripcionObservacion();
+            $dato['historico'] = $historico;
+
+            if ($movimiento->getidMovimiento()) {
+                $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                // $dato['historico']['respoplanta'] = $respoPlanta->getNombre();
+                //  $dato['historico']['respofunc'] = $respoFunc->getNombre();
+                $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
+                $dato['ult_mov']['ubicacion'] = $ubicacion_text;
+                $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
+            }
+        }
+        return new JsonResponse($dato);
+    }
+
+// -------------------------------------------------------------------
+    #[Route('/pdf/{idBien}', name: 'app_completarasignacion_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+        //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+        //obterner datos del bien
+        //  $bien=getDatosBien($idBien);
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+
+        //obtener ultimo movimiento del bien y datos del movimiento
+        $pdf = new Reportes('P');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+
+        // limpiar el buffer de datos
+        //   $filename = 'alta.pdf';
+        // $cache_dir = $this->getParameter('kernel.cache_dir');
+        //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
+        //$file = tempnam($cache_dir, 'reporte_bien');
+        $pdf->SetFont('helvetica', 'B', 12);
+        $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->Ln(4);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+
+//para alinear middle 
+//$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->Ln(10);
+//$tpdf->MultiCell(12,15,'','LRB','C',1,0);
+        // $pdf->MultiCell(60, 6, "", '', 'C', 0, 0, '', '', true);
+        $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Responsable Superior: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['codigo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['descripcion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(30, 7, $arr_datos_bien['nroserie'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Nro Imei: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(15, 7, $arr_datos_bien['nroimei'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Nro Sari: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(15, 7, $arr_datos_bien['nrosari'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['observacion'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
+        $pdf->Ln(5);
+
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
+        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+
+        ob_end_clean();
+        $pdf->Output("prueba.pdf", 'I');
+
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($file);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+    }
+
+}

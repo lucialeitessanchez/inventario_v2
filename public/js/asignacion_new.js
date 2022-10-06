@@ -77,11 +77,12 @@ $('#asignacion_agregar').click(function () {
 // =======================================================================
 $('#asignacion_buscar').click(function () {
 
-// alert($('#codigoBien').val());
+ alert($('#codigoBien').val());
     var codigo = $('#codigoBien').val();
     //saco solo el id
     var arrcodigo = codigo.split('-');
     console.log(arrcodigo[2]);
+    alert(arrcodigo[2]);
     if (arrcodigo.length < 3) {
 
         alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
@@ -89,8 +90,9 @@ $('#asignacion_buscar').click(function () {
 // var idBien=arrcodigo[2];   
 
         let idBien = arrcodigo[2];
+        alert (idBien);
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        // alert(url);
+         alert(url);
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idBien), // data can be `string` or {object}!

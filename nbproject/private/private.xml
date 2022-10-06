@@ -7,8 +7,7 @@
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/base.html.twig</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/AsignacionController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/asignacion/new.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/ccs/estilos_vista.css</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/js/submenu.js</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/js/asignacion_new.js</file>
         </group>
     </open-files>
 </project-private>
