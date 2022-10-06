@@ -142,7 +142,7 @@ class CompletarAsignacionController extends AbstractController {
 
 // -------------------------------------------------------------------
 
-    #[Route('/dni/{idResponsable}', name: 'app_dni_responsable', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
+    #[Route('/dni/{idResponsable}', name: 'app_completarasignacion_dni_responsable', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
     public function dniResponsable(Request $request, $idResponsable, EntityManagerInterface $entityManager): Response {
 
         $responsable = $entityManager->getRepository(Responsable::class)->find($idResponsable);
@@ -256,8 +256,7 @@ class CompletarAsignacionController extends AbstractController {
         $pdf->MultiCell(90, 15, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->MultiCell(90, 15, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->Ln(10);
-//$tpdf->MultiCell(12,15,'','LRB','C',1,0);
-        // $pdf->MultiCell(60, 6, "", '', 'C', 0, 0, '', '', true);
+
         $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
@@ -323,9 +322,10 @@ class CompletarAsignacionController extends AbstractController {
 
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-
+        
+        $file="asignacion_".$idBien;
         ob_end_clean();
-        $pdf->Output("prueba.pdf", 'I');
+        $pdf->Output("$file.pdf", 'I');
 
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($file);

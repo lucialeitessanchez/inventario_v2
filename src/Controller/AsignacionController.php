@@ -102,17 +102,11 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = 'Se guardó correctamente la ASIGNACION con el Nro de Comprobante: ' . $idMovimiento;
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            //return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            // return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
             return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
-        /* return $this->renderForm('asignacion/new.html.twig', [
-          'asignacion' => $asignacion,
-          'form' => $form,
-          'arr_usuario'=>$arr_usuario
-
-          ]); */
     }
 
 // -------------------------------------------------------------------
@@ -213,8 +207,8 @@ class AsignacionController extends AbstractController {
 
             if ($movimiento->getidMovimiento()) {
                 $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
-                // $dato['historico']['respoplanta'] = $respoPlanta->getNombre();
-                //  $dato['historico']['respofunc'] = $respoFunc->getNombre();
+                //$dato['historico']['respoplanta'] = $respoPlanta->getNombre();
+                //$dato['historico']['respofunc'] = $respoFunc->getNombre();
                 $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
                 $dato['ult_mov']['ubicacion'] = $ubicacion_text;
                 $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
@@ -254,8 +248,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 15, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->MultiCell(90, 15, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->Ln(10);
-//$tpdf->MultiCell(12,15,'','LRB','C',1,0);
-        // $pdf->MultiCell(60, 6, "", '', 'C', 0, 0, '', '', true);
+
         $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
@@ -322,9 +315,10 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
+        $filename = "asignacion_" . $idBien;
         ob_end_clean();
-        $pdf->Output("prueba.pdf", 'I');
-
+        $pdf->Output("$filename.pdf", 'I');
+//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($file);
         $response->setContentDisposition(
