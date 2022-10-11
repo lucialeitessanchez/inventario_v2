@@ -343,7 +343,7 @@ function actualizarVistaTipoAdq(tipo){
         //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
         document.getElementById('bien_nroResolucionComlicitacion').style.display='none'; //desaparecen los que no van
         document.getElementById('resnro').style.display='none';
-        document.getElementById('bien_nroGestionDirecta').style.display='none'; //desaparecen los que no van
+        document.getElementById('bien_nroGestionDirecta').style.visibility = "visible"; //desaparecen los que no van
         document.getElementById('gesDir').style.display='none';
         document.getElementById('bien_expteGestionDirecta').style.display='none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
         document.getElementById('compraDir').style.display='none';
@@ -351,11 +351,12 @@ function actualizarVistaTipoAdq(tipo){
         break;
 
         case "Compra por Gestión Directa":
-        
+        document.getElementById('bien_nroGestionDirecta').style.visibility = "visible"
         $("#bien_nroLicitacion").toggleClass("hide");
         if(! $("#bien_nroGestionDirecta").hasClass("hide")){ //no esta visible
             window.alert("entro al if");
-            $("#bien_nroGestionDirecta").addClass("hide");
+        document.getElementById('bien_nroGestionDirecta').style.visibility = "visible"  
+        console.log( document.getElementById('bien_nroGestionDirecta'))
         }
         
         document.getElementById('bien_expteGestionDirecta').style.display='hide'; 

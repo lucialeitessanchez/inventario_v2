@@ -89,7 +89,8 @@ $('#asignacion_buscar').click(function () {
 // var idBien=arrcodigo[2];   
 
         let idBien = arrcodigo[2];
-        var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
+        
+        var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
         // alert(url);
         fetch(url, {
             method: 'GET',
