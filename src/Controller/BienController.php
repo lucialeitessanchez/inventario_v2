@@ -38,15 +38,24 @@ class BienController extends AbstractController {
         
      
        
+        $provedorEs = $request->request->all();
+      //  $idProveedor=$provedorEs["bien"]["proveedorIdProveedor"];
+        $provedorEs = $facturasProveedor->find($request->get("proveedorIdProveedor"));
 
-        
+
+        if($provedorEs->getOrganismoPublico()){
+            $responseArray[] = array(
+                "esOrganismoPublico" => $provedorEs->getOrganismoPublico(), 
+            );
+        }
+        else{
         // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
         $facturas = $facturasRepository->createQueryBuilder("q")
             ->where("q.proveedorIdProveedor = :idproveedor")
             ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
             ->getQuery()
             ->getResult();
-      
+        
         // Serializar en una matriz los datos que necesitamos, en este caso solo el nombre y la identificación
         // Nota: también puede usar un serializador, para fines explicativos, lo haremos manualmente
         $responseArray = array();
@@ -61,7 +70,7 @@ class BienController extends AbstractController {
                 
             );
         }
-    
+    }
         // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
         return new JsonResponse($responseArray);
 

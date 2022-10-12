@@ -102,7 +102,7 @@
                     </div>
                 </div>
             </div>
-            <div class="form-row">
+            <div class="form-row" id="divProvFac">
                 <div class="form-group col-md-4">
                     <label>Proveedor / Abastecedor</label>
                     {{ form_errors(form.proveedorIdProveedor) }}
@@ -120,12 +120,6 @@
                     <label>Tipo de Bien</label>
                     {{ form_errors(form.tipo) }}
                     {{ form_widget(form.tipo,{'attr': {'class': 'form-control'}})  }}
-                    {#
-                    <select class="form-control">
-                    {% for tip in tipo%}
-                        <option value=""> {{ tip.nombreTipo }} </option>
-                    {% endfor %}
-                    </select>#}
                 </div>
                 <div class="form-group col-md-4">
                     <label>Rama Bien</label>
@@ -261,11 +255,10 @@
         }
 
 
-        // SELECT DEPENDIENTE DE PROVEEDOR FACTURA
-
+//proveedor factura relacion
         $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-            // Solicite las facturas del proveedor seleccionado.
+           
             $.ajax({
                 url: "{{ path('bien_list_facturas') }}",
                 type: "GET",
@@ -274,8 +267,15 @@
                     proveedorid: proveedorSelector.val()
                 },
                 success: function (facturas) {
+                   
                     console.log(facturas);
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
+
+                    if(facturas.length == 0){ //si no tiene facturas
+                         console.log(proveedorSelector.val());
+                    }
+                    else{
+                        
                     // Eliminar opciones actuales
                     facturaSelect.html('');
                     // Valor vacío...
@@ -288,18 +288,21 @@
                             $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
                             facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
                         }
-                    });
+                    }); 
+                    }
+
+                    
                 },
                 error: function (err) {
                     alert("Hay un error");
                 }
             });
         });
+
+
         //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
-            console.log($('#bien_tipoAdquisicionIdtipoAdquisicion').val());
-            //console.log(($('#bien_tipoAdquisicionIdtipoAdquisicion').val()));
-
+            
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
@@ -320,52 +323,34 @@
 
         });
         function actualizarVistaTipoAdq(tipo) {
-            alert(tipo);
+           
             switch (tipo) {
                 case "Compra por Licitación":
-
-                  //  window.alert("a");
                     $('#div_licitacion').show();
                     $('#div_gestionDirecta').hide();
-                    /*  
-                     $("#bien_nroLicitacion").show();
-                     //   $("#bien_nroResolucionComlicitacion").attr("disabled",true);resnro
-                     document.getElementById('bien_nroResolucionComlicitacion').style.display = 'none'; //desaparecen los que no van
-                     document.getElementById('resnro').style.display = 'none';
-                     document.getElementById('bien_nroGestionDirecta').style.display = 'none'; //desaparecen los que no van
-                     document.getElementById('gesDir').style.display = 'none';
-                     document.getElementById('bien_expteGestionDirecta').style.display = 'none'; //desaparecen los que no vanid="bien_expteGestionDirecta"
-                     document.getElementById('compraDir').style.display = 'none';
-                     document.getElementById('iniGstion').style.display = 'none';
-                     * 
-                     */
+                     $('#divProvFac').show();
                     break;
                 case "Compra por Gestión Directa":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').show();
-                    /*
-                     $("#bien_nroLicitacion").toggleClass("hide");
-                     if (!$("#bien_nroGestionDirecta").hasClass("hide")) { //no esta visible
-                     window.alert("entro al if");
-                     $("#bien_nroGestionDirecta").addClass("hide");
-                     }
-                     
-                     document.getElementById('bien_expteGestionDirecta').style.display = 'hide';
-                     document.getElementById('bien_nroLicitacion').style.display = 'none';
-                     document.getElementById('fechaLic').style.display = 'none';
-                     document.getElementById('nExp').style.display = 'none';
-                     document.getElementById('nLic').style.display = 'none';
-                     document.getElementById('resnro').style.display = 'none';
-                     document.getElementById('iniLic').style.display = 'none';
-                     */
-
+                     $('#divProvFac').show();
                     break;
                 case "Compra por Habilitación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
+                     $('#divProvFac').show();
                     break;
+                case "Préstamo":
+                case "Heredado":
+                case "Donación":
+                    $('#div_licitacion').hide();
+                     $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
+                break;  
                 default:
-                   
+                     $('#div_licitacion').hide();
+                     $('#div_gestionDirecta').hide();
+                     $('#divProvFac').hide();
                     break;
             }
 
