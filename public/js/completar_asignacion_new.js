@@ -79,19 +79,19 @@ $('#completar_asignacion_buscar').click(function () {
 //alert("busca"+$('#idAsignacion').val());
     var idMovimiento = $('#idAsignacion').val();
     //saco solo el id
- //   var arrcodigo = codigo.split('-');
- //   console.log(arrcodigo[2]);
-   
+    //   var arrcodigo = codigo.split('-');
+    //   console.log(arrcodigo[2]);
+
     if (idMovimiento.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
     } else {
 // var idBien=arrcodigo[2];   
 
-      //  let idMovimiento = arrcodigo[2];
-       
+        //  let idMovimiento = arrcodigo[2];
+
         var url = 'buscacomprobante/' + idMovimiento; //que llame a la url con el id que tiene guardado de la seleccion
-        
+
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idMovimiento), // data can be `string` or {object}!
@@ -146,20 +146,22 @@ function setDatosMovimiento(movimiento) {
         $('#nro_serie').val(movimiento.nroserie);
         $('#nro_imei').val(movimiento.nroimei);
         $('#nro_sari').val(movimiento.nrosari);
-        $texto = movimiento.descripcion+ " " +movimiento.detalle;
+        $texto = movimiento.descripcion + " " + movimiento.detalle;
         $('#descripcion_observacion').val($texto);
-        $('#movimiento').val(movimiento.tipo_mov + ' - ' +movimiento.movimiento);
+        $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
         $('#fechaAsignacion').val(movimiento.fecha_mov);
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
         //if (typeof movimiento.quienrecibio !== "undefined"){
         $('#completar_asignacion_apenomReceptorFirmante').val(movimiento.quienrecibio);
-        if ($('#completar_asignacion_apenomReceptorFirmante').length !=0){
-            alert("tiene dato");
-           $('#completar_asignacion_apenomReceptorFirmante').attr("disabled", true);
-            
+        //alert(movimiento.quienrecibio.length);
+
+        if (typeof movimiento.quienrecibio !== "undefined") {
+
+            $('#completar_asignacion_apenomReceptorFirmante').attr("disabled", true);
+
         } else {
             $('#completar_asignacion_apenomReceptorFirmante').attr("disabled", false)
-        }  
+        }
         //}
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
