@@ -79,6 +79,7 @@ $('#asignacion_buscar').click(function () {
 
     var codigo = $('#codigoBien').val();
     //saco solo el id
+    
     var arrcodigo = codigo.split('-');
     console.log(arrcodigo[2]);
    
@@ -119,6 +120,7 @@ function setDatosBien(bien) {
         $('#nro_sari').val(bien.nro_sari);
         $texto = bien.descripcion_observacion + " - " + bien.estado;
         $('#descripcion_observacion').val($texto);
+        $('#tabla_componente').empty();
         if (typeof bien.historico !== "undefined") {
             $.each(bien.historico, function (index, unMov) {
 
