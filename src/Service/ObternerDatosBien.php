@@ -59,7 +59,7 @@ class ObtenerDatosBien {
 
 //usuarios asignados
             $usuarios = $this->entityManager->getRepository(Usuario::Class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
-
+            $arr_bien['idBien'] = $bien->getIdBien();
             $arr_bien['nro_comp'] = $bien->getUltimoIdMovimiento();
             $arr_bien['fecha_ultimo_mov'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
             $arr_bien['tipo_ultimo_mov'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento();

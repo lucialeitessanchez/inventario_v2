@@ -5,7 +5,7 @@
 {% block body %}
     {% for flashMessage in app.session.flashBag.get('aviso') %}
         <div class="alert alert-success">                                
-            {{ flashMessage|nl2br }}
+            {{ flashMessage|raw|nl2br }}
         </div>
     {% endfor %}
 
@@ -182,7 +182,7 @@
                         <input type="submit" class="btn btn-outline-primary" value="Guardar">
                     </div>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
+                     <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
                     </div>
                 </div>
             </div>

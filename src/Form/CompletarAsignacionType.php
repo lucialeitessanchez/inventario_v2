@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Tipo;
+use App\Entity\Rama;
+use App\Entity\Bien;
+use App\Entity\Asignacion;
+use App\Entity\Responsable;
+use App\Entity\Oficina;
+use App\Entity\Proveedor;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormEvents;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\ButtonType;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+
+class CompletarAsignacionType extends AbstractType {
+
+    public function buildForm(FormBuilderInterface $builder, array $options): void {
+        $builder
+                 
+              
+              
+                ->add('apenomReceptorFirmante', TextType::class, [
+                    'label' => 'Apellido y Nombre quien recibe',
+                    'required' => false,
+                ])
+                
+                ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
+                
+     
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void {
+        $resolver->setDefaults([
+            'data_class' => Asignacion::class,
+        ]);
+    }
+
+}

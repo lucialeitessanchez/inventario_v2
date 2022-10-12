@@ -77,11 +77,12 @@ $('#asignacion_agregar').click(function () {
 // =======================================================================
 $('#asignacion_buscar').click(function () {
 
-// alert($('#codigoBien').val());
     var codigo = $('#codigoBien').val();
     //saco solo el id
+    
     var arrcodigo = codigo.split('-');
     console.log(arrcodigo[2]);
+   
     if (arrcodigo.length < 3) {
 
         alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
@@ -89,8 +90,9 @@ $('#asignacion_buscar').click(function () {
 // var idBien=arrcodigo[2];   
 
         let idBien = arrcodigo[2];
+       
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        // alert(url);
+        
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idBien), // data can be `string` or {object}!
@@ -118,11 +120,12 @@ function setDatosBien(bien) {
         $('#nro_sari').val(bien.nro_sari);
         $texto = bien.descripcion_observacion + " - " + bien.estado;
         $('#descripcion_observacion').val($texto);
+        $('#tabla_componente').empty();
         if (typeof bien.historico !== "undefined") {
             $.each(bien.historico, function (index, unMov) {
 
                 $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
-                                                <td>' + unMov.tipomovimiento + '</td>\n\
+                                                <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
                                                 <td>' + unMov.oficina + '</td><td>' + unMov.ubicacion + '</td>\n\
                                     </tr>');
             });
