@@ -134,7 +134,6 @@ function setDatosBien(bien) {
 }
 // =======================================================================
 
-
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined") {
