@@ -123,7 +123,7 @@ function setDatosBien(bien) {
             $.each(bien.historico, function (index, unMov) {
 
                 $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
-                                                <td>' + unMov.tipomovimiento + '</td>\n\
+                                                <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
                                                 <td>' + unMov.oficina + '</td><td>' + unMov.ubicacion + '</td>\n\
                                     </tr>');
             });

@@ -174,6 +174,7 @@ class AsignacionController extends AbstractController {
 
                     $historico[$n]['fechamov'] = $un_mov->getFechaMovimiento()->format("d-m-y");
                     $historico[$n]['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                    $historico[$n]['idmovimiento'] = $un_mov->getIdMovimiento();
                     // $historico[$n]['respoplanta'] = $respoPlanta->getNombre();
                     //  $historico[$n]['respofunc'] = $respoFunc->getNombre();
                     $historico[$n]['oficina'] = $oficina->getNombreOficina();
