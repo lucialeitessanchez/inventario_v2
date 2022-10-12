@@ -128,11 +128,13 @@ function setDatosBien(bien) {
         $('#descripcion_observacion').val($texto);
         $('#tabla_componente').empty();
         if (typeof bien.historico !== "undefined") {
+            $('#tabla_componente').append('<tr><td>Fecha</td><td>Tipo</td><td>Resp.Planta</td>\n\
+            <td>Resp.Superior</td><td>Oficina</td></tr>');
             $.each(bien.historico, function (index, unMov) {
 
                 $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
                                                 <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
-                                                <td>' + unMov.oficina + '</td><td>' + unMov.ubicacion + '</td>\n\
+                                                <td>' + unMov.respoplanta + '</td><td>' + unMov.respofunc + '</td><td>' + unMov.oficina + '</td>\n\
                                     </tr>');
             });
         }

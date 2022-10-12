@@ -102,7 +102,7 @@ class AsignacionController extends AbstractController {
             $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
             //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
@@ -163,9 +163,14 @@ class AsignacionController extends AbstractController {
             if ($movimiento_hist) {
                 $n = 0;
                 foreach ($movimiento_hist as $un_mov) {
-
-                    $respoPlanta = $un_mov->getResponsableIdResponsablePlanta();
-                    $respoFunc = $un_mov->getResponsableIdResponsableFunc();
+                    $mov = $entityManager->getRepository(Movimiento::class)->find($un_mov->getIdMovimiento());
+                    $respoPlantaH = "";
+                    $respoFuncH = "";
+                    // $respoPlantaH = $un_mov->getResponsableIdResponsablePlanta();
+                    if ($mov->getResponsableIdResponsablePlanta())
+                        $respoPlantaH = $mov->getResponsableIdResponsablePlanta()->getNombre();
+                    if ($mov->getResponsableIdResponsableFunc())
+                        $respoFuncH = $mov->getResponsableIdResponsableFunc()->getNombre();
                     $tipo_movimiento = $un_mov->getTipoMovimientoIdtipoMovimiento();
                     //$idOficina=$movimiento->getOficinaIdOficina();
                     $oficina = $entityManager->getRepository(Oficina::class)->find($un_mov->getOficinaIdOficina());
@@ -175,11 +180,13 @@ class AsignacionController extends AbstractController {
                     $historico[$n]['fechamov'] = $un_mov->getFechaMovimiento()->format("d-m-y");
                     $historico[$n]['tipomovimiento'] = $tipo_movimiento->getMovimiento();
                     $historico[$n]['idmovimiento'] = $un_mov->getIdMovimiento();
-                    // $historico[$n]['respoplanta'] = $respoPlanta->getNombre();
-                    //  $historico[$n]['respofunc'] = $respoFunc->getNombre();
+                    $historico[$n]['respoplanta'] = $respoPlantaH;
+                    $historico[$n]['respofunc'] = $respoFuncH;
                     $historico[$n]['oficina'] = $oficina->getNombreOficina();
                     $historico[$n]['ubicacion'] = $ubicacion_text;
+
                     $n++;
+                    unset($mov);
                 }
             }
             //ultimo movimiento del bien
@@ -208,8 +215,8 @@ class AsignacionController extends AbstractController {
 
             if ($movimiento->getidMovimiento()) {
                 $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
-                //$dato['historico']['respoplanta'] = $respoPlanta->getNombre();
-                //$dato['historico']['respofunc'] = $respoFunc->getNombre();
+                $dato['ult_mov']['respoplanta'] = $respoPlanta->getNombre();
+                $dato['ult_mov']['respofunc'] = $respoFunc->getNombre();
                 $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
                 $dato['ult_mov']['ubicacion'] = $ubicacion_text;
                 $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
