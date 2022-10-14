@@ -28,8 +28,6 @@ class CompletarPrestamoType extends AbstractType {
     public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
                  
-              
-              
                 ->add('apenomReceptorFirmante', TextType::class, [
                     'label' => 'Apellido y Nombre quien recibe',
                     'required' => false,

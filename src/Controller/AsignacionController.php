@@ -47,7 +47,6 @@ class AsignacionController extends AbstractController {
 
         if ($form->isSubmitted() && $form->isValid()) {
 
-
             $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
 
             $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(2);
@@ -97,7 +96,7 @@ class AsignacionController extends AbstractController {
             $bien->setUltimoIdMovimiento($idMovimiento);
 
             $entityManager->flush();
-            //  }
+            
 
             $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
