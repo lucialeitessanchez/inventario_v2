@@ -120,7 +120,7 @@ class PrestamoController extends AbstractController {
      * 
      * @return Response Objeto JsonResponse
      */
-    #[Route('/ubicacion/{idOficina}', name: 'app_ubicacion_oficina', methods: ['GET'], requirements: ['idOficina' => '\d+'])]
+    #[Route('/ubicacion/{idOficina}', name: 'app_ubicacion_oficina_prestamo', methods: ['GET'], requirements: ['idOficina' => '\d+'])]
     public function ubicacionOficina(Request $request, $idOficina, EntityManagerInterface $entityManager): Response {
 
         $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
@@ -134,7 +134,7 @@ class PrestamoController extends AbstractController {
 
 // -------------------------------------------------------------------
 
-    #[Route('/dni/{idResponsable}', name: 'app_dni_responsable', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
+    #[Route('/dni/{idResponsable}', name: 'app_dni_responsable_prestamo', methods: ['GET'], requirements: ['idResponsable' => '\d+'])]
     public function dniResponsable(Request $request, $idResponsable, EntityManagerInterface $entityManager): Response {
 
         $responsable = $entityManager->getRepository(Responsable::class)->find($idResponsable);
@@ -145,7 +145,7 @@ class PrestamoController extends AbstractController {
     }
 
 // -------------------------------------------------------------------    
-    #[Route('/buscabien/{idBien}', name: 'app_busca_bien', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    #[Route('/buscabien/{idBien}', name: 'app_busca_bien_prestamo', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 
         $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);

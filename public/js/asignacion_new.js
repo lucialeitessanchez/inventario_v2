@@ -82,7 +82,7 @@ $('#asignacion_buscar').click(function () {
     
     var arrcodigo = codigo.split('-');
     console.log(arrcodigo[2]);
-   
+   alert (arrcodigo[2]);
     if (arrcodigo.length < 3) {
 
         alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");

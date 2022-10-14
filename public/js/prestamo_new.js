@@ -1,15 +1,8 @@
 $(document).ready(function () {
 
 
-    /* $('#asignacion_idOficina').change(function () {
-     alert("SELECCIONO" + $('#asignacion_idOficina').val());
-     let idOficina = $('#asignacion_idOficina').val();
-     var url = 'ubicacion/' + idOficina;  //que llame a la url con el id que tiene guardado de la seleccion
-     */
-
-
     $('#prestamo_idOficina').change(function () {
-        //  alert("SELECCIONO" + $('#asignacion_idOficina').val());
+        
         let idOficina = $('#prestamo_idOficina').val();
         var url = 'ubicacion/' + idOficina; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -28,7 +21,7 @@ $(document).ready(function () {
     });
 // =======================================================================
     $('#prestamo_idResponsable').change(function () {
-        //   alert("SELECCIONO" + $('#asignacion_idResponsable').val());
+        
         let idResponsable = $('#prestamo_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -90,11 +83,8 @@ $('#prestamo_buscar').click(function () {
 // var idBien=arrcodigo[2];   
 
         let idBien = arrcodigo[2];
-
        
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        
-
         
        // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
         // alert(url);

@@ -6,6 +6,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
+use App\Entity\Prestamo;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
@@ -104,7 +105,15 @@ class ObtenerDatosMovimiento {
 
                     break;
                 case 3:
-                    echo "i es igual a 1";
+                    $prestamo = $this->entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($prestamo as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                        $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
+                        //$arr_bien['quienrecibio'] = null;
+                        $arr_bien['fecha_devolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
+                        if ($value->getApenomReceptorFirmante())
+                            $arr_bien['quienrecibio'] = $value->getApenomReceptorFirmante();
+                    }
                     break;
                 case 7:
                     echo "i es igual a 2";

@@ -163,7 +163,7 @@ function setDatosMovimiento(movimiento) {
         }
         //}
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        alert("NO SE ENCONTRARON DATOS PARA ESE NRO DE COMPROBANTE. VERIFIQUE");
     }
 }
 // =======================================================================
