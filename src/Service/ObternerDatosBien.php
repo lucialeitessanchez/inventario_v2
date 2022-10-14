@@ -6,12 +6,18 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
+
 use App\Entity\Prestamo;
+
+use App\Entity\CabeceraFactura;
+
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
+use App\Entity\TipoAdquisicion;
 use App\Entity\Ubicacion;
 use App\Entity\Usuario;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -36,7 +42,7 @@ class ObtenerDatosBien {
         $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
 
         $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-
+        
         return new JsonResponse($ubicacion_text);
     }
 
@@ -58,8 +64,21 @@ class ObtenerDatosBien {
             $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
             $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
 
+//factura FALTA corroborar si es organismo publico no va a tener factura
+
+            $factura=$this->entityManager->getRepository(CabeceraFactura::class)->find($bien->getCabeceraFacturaIdCabeceraFactura());
+            $arr_bien['nrofactura'] = $factura->getNroFactura();
+            $arr_bien['importeFactura'] = $factura-> getImporteTotal();
+//proveedor
+            $proveedor=$factura->getProveedorIdProveedor();
+            $arr_bien['proveedor'] = $proveedor->getNombre();  
+            
+            
+
+            $tipoAdquisicion=$this->entityManager->getRepository(TipoAdquisicion::class)->find($bien-> getTipoAdquisicionIdtipoAdquisicion());  
+            $arr_bien['tipoAquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();  
 //usuarios asignados
-            $usuarios = $this->entityManager->getRepository(Usuario::Class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
+            $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
             $arr_bien['idBien'] = $bien->getIdBien();
             $arr_bien['nro_comp'] = $bien->getUltimoIdMovimiento();
             $arr_bien['fecha_ultimo_mov'] = $movimiento->getFechaMovimiento()->format("d-m-Y");

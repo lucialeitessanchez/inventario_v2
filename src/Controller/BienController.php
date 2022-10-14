@@ -12,11 +12,17 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\CabeceraFactura;
+use App\Entity\Movimiento;
 use App\Entity\Proveedor;
 use App\Entity\TipoAdquisicion;
+use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
 
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+
 #[Route('/bien')]
 class BienController extends AbstractController {
 
@@ -37,19 +43,24 @@ class BienController extends AbstractController {
         $facturasProveedor = $em->getRepository(Proveedor::class); //tengo todos los objetos proveedor
         
      
-       
+       $pr = $request->get('proveedorid'); //lo que tiene el ajax en data se lo pido
+     
+        $provedorEs = $facturasProveedor->find($pr); //busca ese id de proveedor en la base de datos
 
-        
+        $responseArray = array();
+        if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
+            $responseArray[] = array(
+                "esOrganismoPublico" => $provedorEs->getOrganismoPublico(), 
+            );
+        }
+        else{ // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
         // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
         $facturas = $facturasRepository->createQueryBuilder("q")
             ->where("q.proveedorIdProveedor = :idproveedor")
             ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
             ->getQuery()
             ->getResult();
-      
-        // Serializar en una matriz los datos que necesitamos, en este caso solo el nombre y la identificación
-        // Nota: también puede usar un serializador, para fines explicativos, lo haremos manualmente
-        $responseArray = array();
+               
         foreach($facturas as $factura){
            $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
 
@@ -61,7 +72,7 @@ class BienController extends AbstractController {
                 
             );
         }
-    
+    }
         // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
         return new JsonResponse($responseArray);
 
@@ -122,8 +133,48 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        $data = $request->request->all(); //me traigo todo lo que esta en el form
+
+        if ($form->isSubmitted() && $form->isValid()) { //si todo esta bien que vaya a imprimir
+            
+            $bien->setCodigo(0);
+         //   $bien->setUltimoIdMovimiento(1);
+            $repository = $this->getDoctrine()->getRepository(Rama::class);
+            $rame=$repository->find($bien->getRamaIdRama()); //guardo la entidad rama referenciada a ese bien
+            $rama=intval($rame->getId()); //transforme el id en un entero para poder guardarlo
+
+            $repository2 = $this->getDoctrine()->getRepository(Tipo::class);
+            $tipe=$repository2->find($rame->getTipoIdTipo()); //la rama tiene el tipo asociado, lo pido para obtener el tipo 
+            $tipo=intval($tipe->getId()); 
+
+            $idB = intval($bien->getIdBien());
+
+            $codigo=($tipo."-".$rama."-".$idB);
+            $bien->setCodigo($codigo);
+
             $entityManager->persist($bien);
+            $entityManager->flush();
+
+            //agrego movimiento
+            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(1); //busco porque se que el tipo es 1(alta) y le tengo que pasar un objeto al setMovimiento
+            $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
+            $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
+            $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
+            
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+            $movimiento->setEstadoBien('ACTIVO');
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+            $movimiento->setFechaMovimiento($fechaMovimiento);
+            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setFechaAlta(new \DateTime());
+            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            $movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setObservacion($data['asignacion']['observacion']);
+            $entityManager->persist($movimiento);
             $entityManager->flush();
 
             return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
@@ -172,4 +223,127 @@ class BienController extends AbstractController {
         return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
     }
 
+    #[Route('/pdf/{idBien}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+        //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+        //obterner datos del bien
+        //  $bien=getDatosBien($idBien);
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+
+        //obtener ultimo movimiento del bien y datos del movimiento
+        $pdf = new Reportes('P');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+
+        // limpiar el buffer de datos
+        //   $filename = 'alta.pdf';
+        // $cache_dir = $this->getParameter('kernel.cache_dir');
+        //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
+        //$file = tempnam($cache_dir, 'reporte_bien');
+        $pdf->SetFont('helvetica', 'B', 12);
+        $pdf->MultiCell(180, 6, "BI-01 [INGRESO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->Ln(4);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+
+//para alinear middle 
+//$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->Ln(10);
+
+        $pdf->MultiCell(180, 6, "CARGO BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "Datos de Aquisición: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        
+        $pdf->MultiCell(40, 7, "Tipo adquisición: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['tipoAdquisicion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Proveedor: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['proveedor'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        
+        if($arr_datos_bien['nrofactura']){
+            $pdf->MultiCell(40, 7, "Nro Factura: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(140, 7, $arr_datos_bien['nrofactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        }
+       
+
+        $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['codigo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['descripcion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(30, 7, $arr_datos_bien['nroserie'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Nro Imei: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(15, 7, $arr_datos_bien['nroimei'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Nro Sari: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(15, 7, $arr_datos_bien['nrosari'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['observacion'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
+        $pdf->Ln(5);
+
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
+        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+
+        $filename = "ingreso_" . $idBien;
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($filename);
+        $response->setContentDisposition(
+               ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+    }
 }
