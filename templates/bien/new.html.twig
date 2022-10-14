@@ -169,7 +169,7 @@
                     {{ form_widget(form.descripcionObservacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-            <div class="form-row">
+            {# <div class="form-row">
                 <div class="form-group col-md-2">
                     <label>Cantidad</label>
                     <input class="form-control" type="text" id="" name="" >
@@ -178,7 +178,7 @@
                     <label>Unidad de Medida</label>
                     <input class="form-control" type="text" id="" name="" placeholder="Kg" disabled="true">
                 </div>
-            </div>
+            </div>#}
             <div class="form-row">
                 <div class="form-group col-md-8">
                     <label>Observaciones</label>
@@ -200,8 +200,7 @@
             <br>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
-                <input type="submit" class="btn btn-outline-primary" value="Nueva Adquisición">  </input>   {# al guardar llevar a imprimir #}
+             <button class="btn btn-outline-primary" id="btnGuardar">{{ button_label|default('Nueva Adquisición') }}</button>   {# al guardar llevar a imprimir #}
                 <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
                 <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
@@ -268,11 +267,12 @@
                 },
                 success: function (facturas) {
                    
-                    console.log(facturas);
+                    
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
 
                     if(facturas.length == 0){ //si no tiene facturas
-                         console.log(proveedorSelector.val());
+                         alert("El proveedor no posee facturas, debe dar de alta");
+                        $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
                     }
                     else{
                         
@@ -281,7 +281,7 @@
                     // Valor vacío...
                     facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
                     $.each(facturas, function (key, factura) {
-                        console.log(factura);
+                      //  console.log(factura);
                         if (factura.esOrganismoPublico) { //si es organismo publico
                             $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
                         } else {
