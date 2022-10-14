@@ -81,7 +81,7 @@ $('#completar_prestamo_buscar').click(function () {
     //saco solo el id
     //   var arrcodigo = codigo.split('-');
     //   console.log(arrcodigo[2]);
-alert(idMovimiento);
+
     if (idMovimiento.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
@@ -152,15 +152,15 @@ function setDatosMovimiento(movimiento) {
         $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
         
-        $('#completar_asignacion_apenomReceptorFirmante').val(movimiento.quienrecibio);
+        $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
         //alert(movimiento.quienrecibio.length);
 
         if (typeof movimiento.quienrecibio !== "undefined") {
 
-            $('#completar_asignacion_apenomReceptorFirmante').attr("disabled", true);
+            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
 
         } else {
-            $('#completar_asignacion_apenomReceptorFirmante').attr("disabled", false)
+            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
         }
         //}
     } else {

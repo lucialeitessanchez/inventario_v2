@@ -109,7 +109,6 @@ class ObtenerDatosMovimiento {
                     foreach ($prestamo as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
-                        //$arr_bien['quienrecibio'] = null;
                         $arr_bien['fecha_devolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
                         if ($value->getApenomReceptorFirmante())
                             $arr_bien['quienrecibio'] = $value->getApenomReceptorFirmante();
