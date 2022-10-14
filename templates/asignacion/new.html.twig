@@ -24,6 +24,7 @@
                     <label>Código Identificación</label>
                     <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
                 </div>
+
                 <div class="form-group col-md-1">
                     <label> &nbsp; </label>
                     {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
@@ -33,16 +34,17 @@
                     <label>Nro Comprobante</label>
                     <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
                 </div>-->
-            </div>
+            </div><!--cierro div row-->
+           
             <div class="form-row" >
-                <div class="form-group col-md-8">
+                <div class="form-group col-md-7">
                     <div class="card-block" style="border-radius: 12px; padding: 8px;">
                         <div class="form-row">
                             <div class="form-group col-md-4">
                                 <label>Tipo de Bien</label>
                                 <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
                             </div>
-                            <div class="form-group col-md-8">
+                            <div class="form-group col-md-6">
                                 <label>Rama Bien</label>
                                 <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
                             </div>
@@ -52,11 +54,11 @@
                                 <label>Marca</label>
                                 <input class="form-control" type="text" id="marca" name="marca" disabled="true">
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label>Modelo</label>
                                 <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label>Color</label>
                                 <input class="form-control" type="text" id="color" name="color" disabled="true">
                             </div>
@@ -66,28 +68,28 @@
                                 <label>Nro Serie/Licencia</label>
                                 <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label>Nro Imei</label>
                                 <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label>Nro Sari</label>
                                 <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
                             </div>
                         </div>
                         <div class="form-row">
-                            <div class="form-group col-md-12">
+                            <div class="form-group col-md-10">
                                 <label>Descripción Complementaria / Condición</label>
                                 <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-5">
                     <div class="form-row">
                         <div class="col-md-12">
                             <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
-                                Historico asignaciones
+                                Historico movimientos
                                 <table id="tabla_componente" class="table table-responsive table-sm" whith="100%" style="font-size:12px;" cellspacing="0" cellpadding="0" >
                                 </table>
                             </div>
@@ -182,7 +184,7 @@
                         <input type="submit" class="btn btn-outline-primary" value="Guardar">
                     </div>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                     <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
+                        <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
                     </div>
                 </div>
             </div>

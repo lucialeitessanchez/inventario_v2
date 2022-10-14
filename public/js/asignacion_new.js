@@ -74,31 +74,47 @@ $('#asignacion_agregar').click(function () {
     }
     $('#usuario').val('');
 });
+
+// =======================================================================
+
 // =======================================================================
 $('#asignacion_buscar').click(function () {
 
     var codigo = $('#codigoBien').val();
+    var nro_serie = $('#nro_serie_buscar').val();
+    var nro_sari = $('#nro_sari_buscar').val();
     //saco solo el id
-    
-    var arrcodigo = codigo.split('-');
-    console.log(arrcodigo[2]);
-   
-    if (arrcodigo.length < 3) {
+    if (codigo.length !== 0) {
+        //busca por codigo de bien
+        var arrcodigo = codigo.split('-');
+        if (arrcodigo.length < 3) {
 
-        alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
-    } else {
+            alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+        } else {
+            // var idBien=arrcodigo[2];   
+
+            var idBien = arrcodigo[2];
+            
+            var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
+            var busca = 1;
+        }
+    }
+    
+    //var arrcodigo = codigo.split('-');
+
+    //if (arrcodigo.length < 3) {
+
+    //  alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+    //} else {
 // var idBien=arrcodigo[2];   
 
-        let idBien = arrcodigo[2];
+    //  let idBien = arrcodigo[2];
 
-       
-        var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        
-
-        
-       // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        // alert(url);
-
+    //   var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
+    // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
+    // alert(url);
+    if (busca == 1) {
+       //  let idBien = arrcodigo[2];
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idBien), // data can be `string` or {object}!
@@ -111,6 +127,7 @@ $('#asignacion_buscar').click(function () {
                 // .then(response => console.log(response)); // esto me devuelve el cambio de tipo
                 .then(response => setDatosBien(response)); // esto setea la ubicacion
     }
+
 });
 // =======================================================================
 function setDatosBien(bien) {
@@ -128,11 +145,13 @@ function setDatosBien(bien) {
         $('#descripcion_observacion').val($texto);
         $('#tabla_componente').empty();
         if (typeof bien.historico !== "undefined") {
+            $('#tabla_componente').append('<tr><td>Fecha</td><td>Tipo</td><td>Resp.Planta</td>\n\
+            <td>Resp.Superior</td><td>Oficina</td></tr>');
             $.each(bien.historico, function (index, unMov) {
 
                 $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
-                                                <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
-                                                <td>' + unMov.oficina + '</td><td>' + unMov.ubicacion + '</td>\n\
+                                                <td>' + unMov.tipomovimiento + ' Nro: ' + unMov.idmovimiento + '</td>\n\
+                                                <td>' + unMov.respoplanta + '</td><td>' + unMov.respofunc + '</td><td>' + unMov.oficina + '</td>\n\
                                     </tr>');
             });
         }
