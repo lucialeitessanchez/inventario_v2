@@ -6,11 +6,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
-
 use App\Entity\Prestamo;
-
 use App\Entity\CabeceraFactura;
-
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
@@ -42,7 +39,7 @@ class ObtenerDatosBien {
         $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
 
         $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-        
+
         return new JsonResponse($ubicacion_text);
     }
 
@@ -66,17 +63,15 @@ class ObtenerDatosBien {
 
 //factura FALTA corroborar si es organismo publico no va a tener factura
 
-            $factura=$this->entityManager->getRepository(CabeceraFactura::class)->find($bien->getCabeceraFacturaIdCabeceraFactura());
+            $factura = $this->entityManager->getRepository(CabeceraFactura::class)->find($bien->getCabeceraFacturaIdCabeceraFactura());
             $arr_bien['nrofactura'] = $factura->getNroFactura();
-            $arr_bien['importeFactura'] = $factura-> getImporteTotal();
+            $arr_bien['importeFactura'] = $factura->getImporteTotal();
 //proveedor
-            $proveedor=$factura->getProveedorIdProveedor();
-            $arr_bien['proveedor'] = $proveedor->getNombre();  
-            
-            
+            $proveedor = $factura->getProveedorIdProveedor();
+            $arr_bien['proveedor'] = $proveedor->getNombre();
 
-            $tipoAdquisicion=$this->entityManager->getRepository(TipoAdquisicion::class)->find($bien-> getTipoAdquisicionIdtipoAdquisicion());  
-            $arr_bien['tipoAquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();  
+            $tipoAdquisicion = $this->entityManager->getRepository(TipoAdquisicion::class)->find($bien->getTipoAdquisicionIdtipoAdquisicion()->getIdtipoAdquisicion());
+            $arr_bien['tipoAdquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();
 //usuarios asignados
             $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
             $arr_bien['idBien'] = $bien->getIdBien();
@@ -102,21 +97,22 @@ class ObtenerDatosBien {
             $arr_bien['nroimei'] = $bien->getNroImei();
             $arr_bien['nrosari'] = $bien->getNroSari();
             $arr_bien['detalle'] = $bien->getDescripcionObservacion();
-
+            $arr_bien['observacionMov'] = $bien->getObservacion();
             switch ($movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento()) {
+
                 case 2:
                     $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
                     foreach ($asignacion as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
                     }
-                    
+
                     break;
                 case 3:
-                   $prestamo = $this->entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
+                    $prestamo = $this->entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
                     foreach ($prestamo as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
-                        $arr_bien['condicionBiPrestado']=$value->getCondicionBiPrestado();
-                        $arr_bien['fechaEstimadaDevolucion']=$value->getFechaEstimadaDevolucion()->format("d-m-Y");
+                        $arr_bien['condicionBiPrestado'] = $value->getCondicionBiPrestado();
+                        $arr_bien['fechaEstimadaDevolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
                     }
                     break;
                 case 7:

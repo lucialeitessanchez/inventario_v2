@@ -41,15 +41,17 @@ class BienType extends AbstractType {
                     'label' => 'Fecha de Licitación',
                     'widget' => 'single_text',
                     'html5' => true,
+                    'required' => false,
                     'mapped' => false
                 ])
                 ->add('nroLicitacion')
                 ->add('expteLicitacion')
                 ->add('nroResolucionComlicitacion')
-                   ->add('fechaGestionDirecta', DateType::class, [
+                ->add('fechaGestionDirecta', DateType::class, [
                     'label' => 'Fecha de Gestión',
                     'widget' => 'single_text',
                     'html5' => true,
+                    'required' => false,
                     'mapped' => false
                 ])
                 ->add('nroGestionDirecta')
@@ -101,9 +103,8 @@ class BienType extends AbstractType {
                 ->add('tipoAdquisicionIdtipoAdquisicion');
 
         //    $builder->setMethod('GET');
-
-     //   $builder->addEventListener(FormEvents::PRE_SET_DATA, [$this, 'onPreSetData']);
-     //   $builder->addEventListener(FormEvents::PRE_SUBMIT, [$this, 'onPreSubmit']);
+        //   $builder->addEventListener(FormEvents::PRE_SET_DATA, [$this, 'onPreSetData']);
+        //   $builder->addEventListener(FormEvents::PRE_SUBMIT, [$this, 'onPreSubmit']);
     }
 
     public function configureOptions(OptionsResolver $resolver): void {
@@ -112,7 +113,7 @@ class BienType extends AbstractType {
         ]);
     }
 
-   protected function addElements(FormInterface $form, Proveedor $proveedor = null) {
+    protected function addElements(FormInterface $form, Proveedor $proveedor = null) {
         //logica de proveedor y factura
         $form->add('proveedorIdProveedor', EntityType::class, array(
             'required' => true,
@@ -147,23 +148,22 @@ class BienType extends AbstractType {
         ));
     }
 
-  /*  function onPreSubmit(FormEvent $event) {
-        $form = $event->getForm();
-        $data = $event->getData();
+    /*  function onPreSubmit(FormEvent $event) {
+      $form = $event->getForm();
+      $data = $event->getData();
 
-        $prov = $this->em->getRepository(Proveedor::class)->find($data['proveedor']);
+      $prov = $this->em->getRepository(Proveedor::class)->find($data['proveedor']);
 
-        $this->addElements($form, $prov);
-    }
-*/
-   /* function onPreSetData(FormEvent $event) {
-        $bien = $event->getData();
-        $form = $event->getForm();
+      $this->addElements($form, $prov);
+      }
+     */
+    /* function onPreSetData(FormEvent $event) {
+      $bien = $event->getData();
+      $form = $event->getForm();
 
-        // Cuando creas una nueva persona, la ciudad siempre está vacía
+      // Cuando creas una nueva persona, la ciudad siempre está vacía
 
-        $proveedor = $bien->getProveedorIdProveedor() ? $bien->getProveedorIdProveedor() : null;
-        $this->addElements($form, $proveedor);
-    }*/
-
+      $proveedor = $bien->getProveedorIdProveedor() ? $bien->getProveedorIdProveedor() : null;
+      $this->addElements($form, $proveedor);
+      } */
 }

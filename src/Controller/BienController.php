@@ -5,6 +5,10 @@ namespace App\Controller;
 use App\Entity\Bien;
 use App\Entity\Rama;
 use App\Entity\Tipo;
+use App\Entity\User;
+use App\Entity\TipoMovimiento;
+use App\Entity\Oficina;
+use App\Entity\Responsable;
 use App\Form\BienType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,7 +35,7 @@ class BienController extends AbstractController {
      * @param Request $request
      * @return JsonResponse
      */
-   //CAMBIO QUE PASE EL idProveedor seleccionado como parametro 17-10-22
+    //CAMBIO QUE PASE EL idProveedor seleccionado como parametro 17-10-22
     #[Route('/bien_list_facturas/{idProveedor}', name: 'bien_list_facturas', methods: ['GET', 'POST'], requirements: ['idProveedor' => '\d+'])]
     public function listFacturasOfProveedorAction(Request $request, $idProveedor): Response {
         // Obtener administrador de entidades y repositorio
@@ -47,7 +51,7 @@ class BienController extends AbstractController {
 
         $responseArray = array();
         //if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
-        if ($proveedor->getOrganismoPublico()=='1') { //si el proveedor es organismo publico, devuelve que es organismo publico
+        if ($proveedor->getOrganismoPublico() == '1') { //si el proveedor es organismo publico, devuelve que es organismo publico
             $responseArray[] = array(
                 "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
             );
@@ -65,7 +69,7 @@ class BienController extends AbstractController {
 
                 $responseArray[] = array(
                     //"esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
-                    "esOrganismoPublico" => $proveedor->getOrganismoPublico(), 
+                    "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
                     "id" => $factura->getIdCabeceraFactura(),
                     "name" => $factura->getNroFactura(),
                 );
@@ -118,9 +122,11 @@ class BienController extends AbstractController {
         return $this->json($tipo);
     }
 
+//----------------------------------------------------------------
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
+        $session = $request->getSession();
         $bien = new Bien();
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
@@ -132,43 +138,75 @@ class BienController extends AbstractController {
             //   $bien->setUltimoIdMovimiento(1);
             $repository = $this->getDoctrine()->getRepository(Rama::class);
             $rame = $repository->find($bien->getRamaIdRama()); //guardo la entidad rama referenciada a ese bien
-            $rama = intval($rame->getId()); //transforme el id en un entero para poder guardarlo
+            $rama = intval($rame->getIdRama()); //transforme el id en un entero para poder guardarlo
 
             $repository2 = $this->getDoctrine()->getRepository(Tipo::class);
             $tipe = $repository2->find($rame->getTipoIdTipo()); //la rama tiene el tipo asociado, lo pido para obtener el tipo 
-            $tipo = intval($tipe->getId());
+            $tipo = intval($tipe->getIdTipo());
 
-            $idB = intval($bien->getIdBien());
+            $fechaAlta = new \DateTime ();
+            $fechaAdquisicion = new \DateTime($data['bien']['fechaAdquisicion']);
+            //$idB = intval($bien->getIdBien());
 
-            $codigo = ($tipo . "-" . $rama . "-" . $idB);
+            $bien->setFechaAdquisicion($fechaAdquisicion);
+            $bien->setFechaAlta($fechaAlta);
+            $codigo = ($tipo . "-" . $rama . "-" . 0);
             $bien->setCodigo($codigo);
+            $bien->setUltimoIdMovimiento(0);
 
+            $user = $entityManager->getRepository(User::class)->find(1);
+
+            $bien->setIdUser($user);
             $entityManager->persist($bien);
             $entityManager->flush();
 
+            $idB = $bien->getIdBien();
+
             //agrego movimiento
             $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(1); //busco porque se que el tipo es 1(alta) y le tengo que pasar un objeto al setMovimiento
-            $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
-            $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
-            $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
+
+            $fechaMovimiento = new \DateTime($data['bien']['fechaAdquisicion']);
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find(2); //idUser de la sesion
+            $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
+            $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
+            $idArea = $respoPlanta->getAreaIdArea()->getIdArea();
+
+            $respoFunc = $entityManager->getRepository(Responsable::class)->findBy(array('areaIdArea' => $idArea, 'funcionario' => 1));
+            foreach ($respoFunc as $respo) {
+                $idRespoFunc = $respo->getIdResponsable();
+            }
+            $objRespofunc = $entityManager->getRepository(Responsable::class)->find($idRespoFunc);
 
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
             $movimiento->setBienIdBien($bien);
-            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setOficinaIdOficina($idOficina); //buscar la oficina del usuario
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
             $movimiento->setUsuarioAlta('usuarioprueba');
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
-            $movimiento->setResponsableIdResponsableFunc($respoFunc);
-            $movimiento->setObservacion($data['asignacion']['observacion']);
+            $movimiento->setResponsableIdResponsableFunc($objRespofunc); //BUSCAR RESPONSABLE DE AREA PARA ESE USUARIO
+            $movimiento->setObservacion($data['bien']['observacion']);
             $entityManager->persist($movimiento);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
+            $idMovimiento = $movimiento->getIdMovimiento();
+
+            //actualizo ultimo movimiento en Bien y el codigo
+            $bien_up = $entityManager->getRepository(Bien::class)->find($idB);
+            $codigo = $tipo . "-" . $rama . "-" . $idB;
+
+            $bien_up->setUltimoIdMovimiento($idMovimiento);
+            $bien_up->setCodigo($codigo);
+            $entityManager->persist($bien_up);
+            $entityManager->flush();
+
+            $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}' target='_blank'>Imprimir Comprobante</a> ";
+            $session->getFlashBag()->add('aviso', $mensaje_txt);
+
+            return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('bien/new.html.twig', [
@@ -177,6 +215,7 @@ class BienController extends AbstractController {
         ]);
     }
 
+// -------------------------------------------------------------------
     #[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
     public function show(Bien $bien): Response {
         return $this->render('bien/show.html.twig', [
@@ -204,6 +243,7 @@ class BienController extends AbstractController {
         ]);
     }
 
+// -------------------------------------------------------------------
     #[Route('/{idBien}/delete', name: 'app_bien_delete', methods: ['POST'])]
     public function delete(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
         if ($this->isCsrfTokenValid('delete' . $bien->getIdBien(), $request->request->get('_token'))) {
@@ -214,8 +254,9 @@ class BienController extends AbstractController {
         return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/pdf/{idBien}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+// -------------------------------------------------------------------
+    #[Route('/pdf/{idBien}', name: 'app_pdfAdquisicion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAdquisicion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
@@ -260,7 +301,7 @@ class BienController extends AbstractController {
 
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos de Aquisición: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
+        $pdf->SetFont('helvetica', '', 11);
         $pdf->MultiCell(40, 7, "Tipo adquisición: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['tipoAdquisicion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
@@ -293,26 +334,24 @@ class BienController extends AbstractController {
         $pdf->MultiCell(30, 7, $arr_datos_bien['nroserie'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "Nro Imei: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(15, 7, $arr_datos_bien['nroimei'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Nro Sari: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Nro Sari: ", " ", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(15, 7, $arr_datos_bien['nrosari'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['observacionMov'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['observacion'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        // $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        // $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
-        $pdf->Ln(5);
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->Ln(1);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -338,4 +377,5 @@ class BienController extends AbstractController {
         return $response;
     }
 
+// -------------------------------------------------------------------
 }
