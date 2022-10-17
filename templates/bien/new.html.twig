@@ -200,7 +200,7 @@
             <br>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-             <button class="btn btn-outline-primary" id="btnGuardar">{{ button_label|default('Nueva Adquisición') }}</button>   {# al guardar llevar a imprimir #}
+                <button class="btn btn-outline-primary" id="btnGuardar">{{ button_label|default('Nueva Adquisición') }}</button>   {# al guardar llevar a imprimir #}
                 <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
                 <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
@@ -252,46 +252,51 @@
 
 
         }
-
-
 //proveedor factura relacion
         $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-           
+            alert(proveedorSelector.val());
+            var url_path = 'bien_list_facturas/' + proveedorSelector.val();
             $.ajax({
-                url: "{{ path('bien_list_facturas') }}",
+                url: url_path,
                 type: "GET",
                 dataType: "JSON",
                 data: {
                     proveedorid: proveedorSelector.val()
                 },
                 success: function (facturas) {
-                   
-                    
+
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
 
-                    if(facturas.length == 0){ //si no tiene facturas
-                         alert("El proveedor no posee facturas, debe dar de alta");
-                        $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
-                    }
-                    else{
-                        
-                    // Eliminar opciones actuales
-                    facturaSelect.html('');
-                    // Valor vacío...
-                    facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
-                    $.each(facturas, function (key, factura) {
-                      //  console.log(factura);
-                        if (factura.esOrganismoPublico) { //si es organismo publico
-                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
-                        } else {
-                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
-                            facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
-                        }
-                    }); 
-                    }
+                    /*  if(facturas.length == 0){ //si no tiene facturas
+                     alert("El proveedor no posee facturas, debe dar de alta");
+                     $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
+                     }
+                     else{*/
 
-                    
+                    // Eliminar opciones actuales
+                    //facturaSelect.html('');
+                    if (typeof facturas !== "undefined") {
+                        facturaSelect.html('');
+                        // Valor vacío...
+                        facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
+                        $.each(facturas, function (key, factura) {
+                            //  console.log(factura);
+                            alert("org pub" + factura.esOrganismoPublico);
+                            if (factura.esOrganismoPublico == '1') { //si es organismo publico
+
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
+                            } else {
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
+                                facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
+                            }
+                        });
+                    } /*else {
+                        facturaSelect.html('');
+                        facturaSelect.append('<option value="0">No seleccionar</option>');
+                    }*/
+
+
                 },
                 error: function (err) {
                     alert("Hay un error");
@@ -302,7 +307,7 @@
 
         //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
-            
+
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
@@ -323,39 +328,39 @@
 
         });
         function actualizarVistaTipoAdq(tipo) {
-           
+
             switch (tipo) {
                 case "Compra por Licitación":
                     $('#div_licitacion').show();
                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Compra por Gestión Directa":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').show();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Compra por Habilitación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Préstamo":
                 case "Heredado":
                 case "Donación":
                     $('#div_licitacion').hide();
-                     $('#div_gestionDirecta').hide();
+                    $('#div_gestionDirecta').hide();
                     $('#divProvFac').hide();
-                break;  
+                    break;
                 default:
-                     $('#div_licitacion').hide();
-                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').hide();
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
                     break;
             }
 
         }
 
-</script>
+    </script>
 
 {% endblock %}

@@ -18,7 +18,6 @@ use App\Entity\TipoAdquisicion;
 use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
-
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -26,59 +25,56 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
-
-    
     /**
      * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
      * 
      * @param Request $request
      * @return JsonResponse
      */
-    #[Route('/bien_list_facturas', name: 'bien_list_facturas', methods: ['GET','POST'])]
-    public function listFacturasOfProveedorAction(Request $request)
-    {
+   //CAMBIO QUE PASE EL idProveedor seleccionado como parametro 17-10-22
+    #[Route('/bien_list_facturas/{idProveedor}', name: 'bien_list_facturas', methods: ['GET', 'POST'], requirements: ['idProveedor' => '\d+'])]
+    public function listFacturasOfProveedorAction(Request $request, $idProveedor): Response {
         // Obtener administrador de entidades y repositorio
         $em = $this->getDoctrine()->getManager();
-        $facturasRepository = $em->getRepository(CabeceraFactura::class);
-        $facturasProveedor = $em->getRepository(Proveedor::class); //tengo todos los objetos proveedor
-        
-     
-       $pr = $request->get('proveedorid'); //lo que tiene el ajax en data se lo pido
-     
-        $provedorEs = $facturasProveedor->find($pr); //busca ese id de proveedor en la base de datos
+        //   $facturasRepository = $em->getRepository(CabeceraFactura::class);
+        //   $facturasProveedor = $em->getRepository(Proveedor::class); //tengo todos los objetos proveedor
+
+        $proveedor = $em->getRepository(Proveedor::class)->find($idProveedor);
+
+        // $pr = $request->get('proveedorid'); //lo que tiene el ajax en data se lo pido
+        //$pr = $request->get('bien_proveedorIdProveedor'); //lo que tiene el ajax en data se lo pido
+        // $provedorEs = $facturasProveedor->find(5); //busca ese id de proveedor en la base de datos
 
         $responseArray = array();
-        if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
+        //if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
+        if ($proveedor->getOrganismoPublico()=='1') { //si el proveedor es organismo publico, devuelve que es organismo publico
             $responseArray[] = array(
-                "esOrganismoPublico" => $provedorEs->getOrganismoPublico(), 
+                "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
             );
-        }
-        else{ // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
-        // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
-        $facturas = $facturasRepository->createQueryBuilder("q")
-            ->where("q.proveedorIdProveedor = :idproveedor")
-            ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
-            ->getQuery()
-            ->getResult();
-               
-        foreach($facturas as $factura){
-           $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
+        } else { // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
+            // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
+            $facturas = $em->getRepository(CabeceraFactura::class)->findBy(array('proveedorIdProveedor' => $idProveedor));
+            /*  $facturas = $facturasRepository->createQueryBuilder("q")
+              ->where("q.proveedorIdProveedor = :idproveedor")
+              ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
+              ->getQuery()
+              ->getResult();
+             */
+            foreach ($facturas as $factura) {
+                // $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
 
-            $responseArray[] = array(
-                "esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
-                "id" => $factura->getId(),
-                "name" => $factura->getNumeroFactura(),
-                
-                
-            );
+                $responseArray[] = array(
+                    //"esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
+                    "esOrganismoPublico" => $proveedor->getOrganismoPublico(), 
+                    "id" => $factura->getIdCabeceraFactura(),
+                    "name" => $factura->getNroFactura(),
+                );
+            }
         }
-    }
         // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
         return new JsonResponse($responseArray);
-
-       
+//return new JsonResponse($proveedor->getOrganismoPublico());
     }
-
 
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
@@ -91,7 +87,7 @@ class BienController extends AbstractController {
         ]);
     }
 
-       /**
+    /**
      * devuelve las ramas asociadas al tipo
      * 
      * @param Request $request Solicitud
@@ -100,12 +96,11 @@ class BienController extends AbstractController {
      * 
      * @return Response Objeto JsonResponse
      */
-    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements:['idTipo'=>'\d+'])]
-    public function ramasTipo(Request $request,$idTipo,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
-    {
-     $ramas= $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo ]);    
-        
-       return $this->json($ramas);
+    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
+    public function ramasTipo(Request $request, $idTipo, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
+
+        return $this->json($ramas);
     }
 
     /**
@@ -117,14 +112,11 @@ class BienController extends AbstractController {
      * 
      * @return Response Objeto JsonResponse
      */
-    #[Route('/tipoAdq/{idTipoAdquisicion}', name: 'app_tipoAdq', methods: ['GET'], requirements:['idTipoAdquisicion'=>'\d+'])]
-    public function tipoAquisicion(Request $request,$idTipoAdquisicion,EntityManagerInterface $entityManager,ManagerRegistry $doctrine): Response 
-    {
-     $tipo= $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);    
-       return $this->json($tipo);
+    #[Route('/tipoAdq/{idTipoAdquisicion}', name: 'app_tipoAdq', methods: ['GET'], requirements: ['idTipoAdquisicion' => '\d+'])]
+    public function tipoAquisicion(Request $request, $idTipoAdquisicion, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $tipo = $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);
+        return $this->json($tipo);
     }
-
-    
 
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
@@ -136,20 +128,19 @@ class BienController extends AbstractController {
         $data = $request->request->all(); //me traigo todo lo que esta en el form
 
         if ($form->isSubmitted() && $form->isValid()) { //si todo esta bien que vaya a imprimir
-            
             $bien->setCodigo(0);
-         //   $bien->setUltimoIdMovimiento(1);
+            //   $bien->setUltimoIdMovimiento(1);
             $repository = $this->getDoctrine()->getRepository(Rama::class);
-            $rame=$repository->find($bien->getRamaIdRama()); //guardo la entidad rama referenciada a ese bien
-            $rama=intval($rame->getId()); //transforme el id en un entero para poder guardarlo
+            $rame = $repository->find($bien->getRamaIdRama()); //guardo la entidad rama referenciada a ese bien
+            $rama = intval($rame->getId()); //transforme el id en un entero para poder guardarlo
 
             $repository2 = $this->getDoctrine()->getRepository(Tipo::class);
-            $tipe=$repository2->find($rame->getTipoIdTipo()); //la rama tiene el tipo asociado, lo pido para obtener el tipo 
-            $tipo=intval($tipe->getId()); 
+            $tipe = $repository2->find($rame->getTipoIdTipo()); //la rama tiene el tipo asociado, lo pido para obtener el tipo 
+            $tipo = intval($tipe->getId());
 
             $idB = intval($bien->getIdBien());
 
-            $codigo=($tipo."-".$rama."-".$idB);
+            $codigo = ($tipo . "-" . $rama . "-" . $idB);
             $bien->setCodigo($codigo);
 
             $entityManager->persist($bien);
@@ -161,7 +152,7 @@ class BienController extends AbstractController {
             $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
-            
+
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
@@ -266,25 +257,25 @@ class BienController extends AbstractController {
 
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
+
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos de Aquisición: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        
+
         $pdf->MultiCell(40, 7, "Tipo adquisición: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['tipoAdquisicion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Proveedor: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['proveedor'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
-        if($arr_datos_bien['nrofactura']){
+
+        if ($arr_datos_bien['nrofactura']) {
             $pdf->MultiCell(40, 7, "Nro Factura: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(140, 7, $arr_datos_bien['nrofactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-       
+
 
         $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
+
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
@@ -339,11 +330,12 @@ class BienController extends AbstractController {
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($filename);
         $response->setContentDisposition(
-               ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
                 $filename
         );
         $response->deleteFileAfterSend(true);
 
         return $response;
     }
+
 }
