@@ -50,8 +50,9 @@
                         {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-2" id="fechaLic">
-                        <label>Fecha Licitación</label>
-                        <input class="form-control" type="text" id="" name="" size="15">
+                        {{ form_label(form.fechaLicitacion) }}
+                        {{ form_errors(form.fechaLicitacion) }}
+                        {{ form_widget(form.fechaLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-4" id="nExp">
                         <label>Nro Expediente</label>
@@ -81,8 +82,9 @@
                         {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-2">
-                        <label>Fecha Gestión</label>
-                        <input class="form-control" type="text" id="" name="" size="15">
+                        {{ form_label(form.fechaGestionDirecta) }}
+                        {{ form_errors(form.fechaGestionDirecta) }}
+                        {{ form_widget(form.fechaGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-4">
                         <label>Nro Expediente</label>
@@ -198,9 +200,15 @@
                 </div>
             </div> #}
             <br>
+            <div class="form-row">
+                      <div class="col-md-9"  align="right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
+                    </div>
+            </div>
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                <button class="btn btn-outline-primary" id="btnGuardar">{{ button_label|default('Nueva Adquisición') }}</button>   {# al guardar llevar a imprimir #}
+                
                 <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
                 <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
@@ -292,9 +300,9 @@
                             }
                         });
                     } /*else {
-                        facturaSelect.html('');
-                        facturaSelect.append('<option value="0">No seleccionar</option>');
-                    }*/
+                     facturaSelect.html('');
+                     facturaSelect.append('<option value="0">No seleccionar</option>');
+                     }*/
 
 
                 },

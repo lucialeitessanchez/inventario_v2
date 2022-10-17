@@ -128,7 +128,7 @@ class BienController extends AbstractController {
         $data = $request->request->all(); //me traigo todo lo que esta en el form
 
         if ($form->isSubmitted() && $form->isValid()) { //si todo esta bien que vaya a imprimir
-            $bien->setCodigo(0);
+            //$bien->setCodigo(0);
             //   $bien->setUltimoIdMovimiento(1);
             $repository = $this->getDoctrine()->getRepository(Rama::class);
             $rame = $repository->find($bien->getRamaIdRama()); //guardo la entidad rama referenciada a ese bien
