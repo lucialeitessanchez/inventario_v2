@@ -33,7 +33,7 @@ class ObtenerDatosBien {
 // -------------------------------------------------------------------
     public function getUbicacionOficina($idOficina) {
 
-        //$actoHasComponente = $this->em->getRepository(ActoadministrativoHasComponente::class)->findBy(array('actoadministrativoIdactoadministrativo' => $id));
+//$actoHasComponente = $this->em->getRepository(ActoadministrativoHasComponente::class)->findBy(array('actoadministrativoIdactoadministrativo' => $id));
         $oficina = $this->entityManager->getRepository(Oficina::class)->find($idOficina);
 
         $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
@@ -50,7 +50,7 @@ class ObtenerDatosBien {
         $bien = $this->entityManager->getRepository(Bien::class)->find($idBien);
 
         if ($bien->getUltimoIdMovimiento()) {
-            //datos de ultimo movimiento, responsable, oficina, ubicacion,fecha)
+//datos de ultimo movimiento, responsable, oficina, ubicacion,fecha)
             $movimiento = $this->entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
 //responsables
             $respoPlanta = $movimiento->getResponsableIdResponsablePlanta();
@@ -67,27 +67,64 @@ class ObtenerDatosBien {
             $arr_bien['nrofactura'] = $factura->getNroFactura();
             $arr_bien['importeFactura'] = $factura->getImporteTotal();
 //proveedor
-            $proveedor = $factura->getProveedorIdProveedor();
+//$proveedor = $factura->getProveedorIdProveedor();
+            $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
             $arr_bien['proveedor'] = $proveedor->getNombre();
 
             $tipoAdquisicion = $this->entityManager->getRepository(TipoAdquisicion::class)->find($bien->getTipoAdquisicionIdtipoAdquisicion()->getIdtipoAdquisicion());
             $arr_bien['tipoAdquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();
+            $arr_bien['tipoAdquisicion_text'] = $tipoAdquisicion->getTipoAdquisicion();
+            $arr_bien['datos_compra1'] = "";
+            $arr_bien['datos_compra2'] = "";
+            $arr_bien['datos_compra3'] = "";
+            $arr_bien['datos_compra4'] = "";
+            switch ($arr_bien['tipoAdquisicion']) {
+
+                case 1:
+                    $arr_bien['datos_compra1'] ="Nro Licitación: ".$bien->getNroLicitacion();
+                    if ($bien->getFechaLicitacion())
+                        $arr_bien['datos_compra2'] ="Fecha Licitación: ". $bien->getFechaLicitacion()->format("d-m-Y");
+                    if ($bien->getExpteLicitacion())
+                        $arr_bien['datos_compra3'] ="Expte.Licitación: ". $bien->getExpteLicitacion();
+                    $arr_bien['datos_compra4'] = "Resolución: ".$bien->getNroResolucionComLicitacion();
+                    break;
+                    
+                case 2:
+                    $arr_bien['datos_compra1'] = "Nro. Gestión: ".$bien->getNroGestionDirecta();
+                    if ($bien->getFechaGestionDirecta())
+                        $arr_bien['datos_compra2'] = "Fecha Gestión: ".$bien->getFechaGestionDirecta()->format("d-m-Y");
+                    $arr_bien['datos_compra3'] = "Expte.Gestión: ".$bien->getExpteGestionDirecta();
+                    $arr_bien['datos_compra4'] = "Resolución: ".$bien->getNroResolucionCompDirecta();
+                    break;
+                case 3:
+                    $arr_bien['datos_compra1'] = "";
+                    $arr_bien['datos_compra2'] = "";
+                    $arr_bien['datos_compra3'] = "";
+                    $arr_bien['datos_compra4'] = "";
+                    break;
+            }
 //usuarios asignados
             $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
             $arr_bien['idBien'] = $bien->getIdBien();
             $arr_bien['nro_comp'] = $bien->getUltimoIdMovimiento();
             $arr_bien['fecha_ultimo_mov'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
             $arr_bien['tipo_ultimo_mov'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento();
+            $arr_bien['tipo_ultimo_mov_text'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getMovimiento();
             $arr_bien['oficina'] = $oficina->getNombreOficina();
             $arr_bien['ubicacion'] = $oficina->getUbicacionIdUbicacion()->getCalle() . " " . $oficina->getUbicacionIdUbicacion()->getNro();
-            $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
-            $arr_bien['responsablefunc'] = $respoFunc->getNombre();
-            $arr_bien['area'] = $respoFunc->getAreaIdArea()->getArea();
-
+            $arr_bien['responsableplanta'] = "";
+            $arr_bien['responsablefunc'] = "";
+            $arr_bien['area'] = "";
+            if ($respoPlanta)
+                $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
+            if ($respoFunc) {
+                $arr_bien['responsablefunc'] = $respoFunc->getNombre();
+                $arr_bien['area'] = $respoFunc->getAreaIdArea()->getArea();
+            }
             $rama = $this->entityManager->getRepository(Rama::class)->find($bien->getRamaIdRama());
             $arr_bien['codigo'] = $rama->getTipoIdTipo()->getIdTipo() . "-" . $rama->getIdRama() . "-" . $bien->getIdBien();
 
-            //descripcion del bien
+//descripcion del bien
             $tipoDesc = $rama->getTipoIdTipo()->getNombreTipo();
             $ramaDesc = $rama->getRama();
             $arr_bien['descripcion'] = $tipoDesc . " " . $ramaDesc;

@@ -3,32 +3,65 @@
 {% block title %}Bien{% endblock %}
 
 {% block body %}
+<div class="container">     
     <h1>Bien</h1>
-
+<div class="card-body">
     <table class="table">
         <tbody>
+            
+            <tr><th colspan="4"><h3>Del Bien</h3></th></tr>
             <tr>
-                <th>IdBien</th>
+                <th>Id</th>
+                <th>Código</th>
+                <th>Tipo Adquisición</th>
+                <th>Proveedor / Abastecedor</th>
+                <th colspan="4">Datos de la adquisición</th>
+            </tr>
+              {% if bien|length != 0 %}
+            
+            <tr>
+               
                 <td>{{ bien.idBien }}</td>
+                <td>{{ bien.codigo }}</td>
+                <td>{{ bien.tipoAdquisicion_text }}</td>
+                <td>{{ bien.proveedor }}</td>
+                <td>{{ bien.datos_compra1 }}</td>
+                <td>{{ bien.datos_compra2 }}</td>
+                <td>{{ bien.datos_compra3 }}</td>
+                <td>{{ bien.datos_compra4 }}</td>
+                
+              </tr>  
+              
+              <tr><th colspan="4"><h3>Del último Movimiento</h3></th></tr>
+              <tr>
+                  <th >Movimiento</th>
+                  <th >Oficina</th>
+                  <th >Responsable</th>
+                  <th >Ubicación</th>
+              <tr>  
+                <td>{{ bien.tipo_ultimo_mov }}-{{ bien.tipo_ultimo_mov_text }}</td>
+                 <td>{{ bien.oficina }}</td>
+                <td>{{ bien.responsableplanta ? bien.responsableplanta}}</td>
+                <td>{{ bien.ubicacion }}</td>
+            </tr>
+           {# <tr>
+                <th>Fecha Adquisición</th>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
             </tr>
             <tr>
-                <th>FechaAdquisicion</th>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Codigo</th>
+                <th>Código</th>
                 <td>{{ bien.codigo }}</td>
             </tr>
             <tr>
-                <th>NroSerie</th>
+                <th>Nro Serie</th>
                 <td>{{ bien.nroSerie }}</td>
             </tr>
             <tr>
-                <th>NroSari</th>
+                <th>Nro Sari</th>
                 <td>{{ bien.nroSari }}</td>
             </tr>
             <tr>
-                <th>NroImei</th>
+                <th>Nro Imei</th>
                 <td>{{ bien.nroImei }}</td>
             </tr>
             <tr>
@@ -48,40 +81,40 @@
                 <td>{{ bien.color }}</td>
             </tr>
             <tr>
-                <th>DescripcionObservacion</th>
+                <th>Descripción Observación</th>
                 <td>{{ bien.descripcionObservacion }}</td>
             </tr>
             <tr>
-                <th>NroLicitacion</th>
+                <th>Nro Licitación</th>
                 <td>{{ bien.nroLicitacion }}</td>
             </tr>
             <tr>
-                <th>ExpteLicitacion</th>
+                <th>Expte Licitación</th>
                 <td>{{ bien.expteLicitacion }}</td>
             </tr>
             <tr>
-                <th>NroResolucionComlicitacion</th>
+                <th>Nro Resolución licitación</th>
                 <td>{{ bien.nroResolucionComlicitacion }}</td>
             </tr>
             <tr>
-                <th>NroGestionDirecta</th>
+                <th>Nro Gestión Directa</th>
                 <td>{{ bien.nroGestionDirecta }}</td>
             </tr>
             <tr>
-                <th>ExpteGestionDirecta</th>
+                <th>Expte Gestión Directa</th>
                 <td>{{ bien.expteGestionDirecta }}</td>
             </tr>
             <tr>
-                <th>NroResolucionCompdirecta</th>
+                <th>Nro Resolución Comp Directa</th>
                 <td>{{ bien.nroResolucionCompdirecta }}</td>
             </tr>
             <tr>
-                <th>Observacion</th>
+                <th>Observación</th>
                 <td>{{ bien.observacion }}</td>
             </tr>
             <tr>
-                <th>UsuarioAlta</th>
-                <td>{{ bien.usuarioAlta }}</td>
+                <th>Usuario Alta</th>
+                <td>{{ bien.idUser }}</td>
             </tr>
             <tr>
                 <th>FechaAlta</th>
@@ -94,13 +127,16 @@
             <tr>
                 <th>UltimoIdMovimiento</th>
                 <td>{{ bien.ultimoIdMovimiento }}</td>
-            </tr>
+            </tr>#}
+            {% endif %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_bien_index') }}">back to list</a>
+        <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+</div>
 
-    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">edit</a>
+    <!--<a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">edit</a>-->
 
-    {{ include('bien/_delete_form.html.twig') }}
+  <!--  {{ include('bien/_delete_form.html.twig') }}-->
+    </div>
 {% endblock %}

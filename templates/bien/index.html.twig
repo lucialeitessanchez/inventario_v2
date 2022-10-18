@@ -3,35 +3,36 @@
 {% block title %}Bien index{% endblock %}
 
 {% block body %}
-
-    <h1>Bien index</h1>
-
-    <table class="table">
+    <div class="container">   
+    <h1>Bien adquiridos</h1>
+<div class="card-block" style="height:500px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px; font-size:11px;">
+    <table class="table table-striped " width="100%" >
         <thead>
             <tr>
-                <th>IdBien</th>
-                <th>FechaAdquisicion</th>
+                <th>Id</th>
+                <th>F.Adquisición</th>
                 <th>Codigo</th>
-                <th>NroSerie</th>
-                <th>NroSari</th>
-                <th>NroImei</th>
+                <th>Descripcion</th>
+                <th>Nro Serie</th>
+                <th>Nro Sari</th>
+                <th>Nro Imei</th>
                 <th>Marca</th>
                 <th>Modelo</th>
                 <th>Estado</th>
                 <th>Color</th>
-                <th>DescripcionObservacion</th>
-                <th>NroLicitacion</th>
+                <th>Descripción Observación</th>
+               {# <th>NroLicitacion</th>
                 <th>ExpteLicitacion</th>
                 <th>NroResolucionComlicitacion</th>
                 <th>NroGestionDirecta</th>
                 <th>ExpteGestionDirecta</th>
-                <th>NroResolucionCompdirecta</th>
-                <th>Observacion</th>
-                <th>UsuarioAlta</th>
-                <th>FechaAlta</th>
-                <th>FechaBaja</th>
-                <th>UltimoIdMovimiento</th>
-                <th>actions</th>
+                <th>NroResolucionCompdirecta</th>#}
+                <th>Observación</th>
+                <th>Usuario Alta</th>
+                <th>F.Alta</th>
+                <th>F.Baja</th>
+                {#<th>UltimoIdMovimiento</th>#}
+                <th>Acciones</th>
             </tr>
 
         </thead>
@@ -39,8 +40,9 @@
         {% for bien in biens %}
             <tr>
                 <td>{{ bien.idBien }}</td>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('Y-m-d') : '' }}</td>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
+                <td>mostrar tipo y rama</td>
                 <td>{{ bien.nroSerie }}</td>
                 <td>{{ bien.nroSari }}</td>
                 <td>{{ bien.nroImei }}</td>
@@ -49,20 +51,20 @@
                 <td>{{ bien.estado }}</td>
                 <td>{{ bien.color }}</td>
                 <td>{{ bien.descripcionObservacion }}</td>
-                <td>{{ bien.nroLicitacion }}</td>
+                {#<td>{{ bien.nroLicitacion }}</td>
                 <td>{{ bien.expteLicitacion }}</td>
                 <td>{{ bien.nroResolucionComlicitacion }}</td>
                 <td>{{ bien.nroGestionDirecta }}</td>
                 <td>{{ bien.expteGestionDirecta }}</td>
-                <td>{{ bien.nroResolucionCompdirecta }}</td>
+                <td>{{ bien.nroResolucionCompdirecta }}</td>#}
                 <td>{{ bien.observacion }}</td>
-              
+              <td>usuario alta</td>
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ bien.ultimoIdMovimiento }}</td>
+               {#<td>{{ bien.ultimoIdMovimiento }}</td>#}
                 <td>
-                    <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">show</a>
-                    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">edit</a>
+                    <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
+                    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
                 </td>
             </tr>
         {% else %}
@@ -72,6 +74,7 @@
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_bien_new') }}">Create new</a>
+</div>
+</div>
+    <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
 {% endblock %}

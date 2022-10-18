@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Entity\TipoMovimiento;
 use App\Entity\Oficina;
 use App\Entity\Responsable;
+use App\Form\BienShowType;
 use App\Form\BienType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -217,11 +218,27 @@ class BienController extends AbstractController {
 
 // -------------------------------------------------------------------
     #[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
-    public function show(Bien $bien): Response {
-        return $this->render('bien/show.html.twig', [
-                    'bien' => $bien,
-        ]);
+    public function show(Request $request, $idBien, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $session = $request->getSession();
+
+        $bien = new Bien();
+        $form = $this->createForm(BienShowType::class, $bien);
+        $form->handleRequest($request);
+
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
+        echo "<pre>";
+        print_r($arr_datos_bien);
+        echo "</pre>";
+        //die();
+
+        //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
+        return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
+
+    // -------------------------------------------------------------------
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
