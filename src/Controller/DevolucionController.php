@@ -57,6 +57,7 @@ class DevolucionController extends AbstractController {
             $oficina = $entityManager->getRepository(Oficina::class)->find($data['devolucion']['idOficina']);
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['devolucion']['idResponsable']);
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['devolucion']['idResponsableFunc']);
+            $prestamo=$entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
             //agrego movimiento
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
@@ -65,6 +66,7 @@ class DevolucionController extends AbstractController {
             $movimiento->setOficinaIdOficina($data['devolucion']['idOficina']);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
+            
             $movimiento->setUsuarioAlta('usuarioprueba');
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
@@ -76,8 +78,10 @@ class DevolucionController extends AbstractController {
             //tomo el ultimo movimiento
             $idMovimiento = $movimiento->getIdMovimiento();
 
-            //agrego prestamo
+            //agrego movimiento
+            
             $devolucion->setMovimientoIdMovimiento($movimiento);
+            $devolucion->setPrestamoIdPrestamo($prestamo);
             $entityManager->persist($devolucion);
             $entityManager->flush();
 

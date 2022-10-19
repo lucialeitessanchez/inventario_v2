@@ -20,9 +20,9 @@ $(document).ready(function () {
                 .then(response => setUbicacion(response)); // esto setea la ubicacion
     });
 // =======================================================================
-    $('#prestamo_idResponsable').change(function () {
+    $('#devolucion_idResponsable').change(function () {
         
-        let idResponsable = $('#prestamo_idResponsable').val();
+        let idResponsable = $('#devolucion_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
 
