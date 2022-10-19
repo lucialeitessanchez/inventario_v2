@@ -46,11 +46,14 @@
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Adquisición de Bien
-                                        </a>
+                                        </a>                                      
+                                        
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                             <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
-
-                                        </div>
+                                             <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="{{ path('app_bien_index') }}">Listar bienes adquiridos </a>
+                                        </div>                                     
+                                        
                                     </li>
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -67,8 +70,9 @@
                                             <div class="dropdown-divider"></div>
                                             <a class="dropdown-item"   href="{{ path('app_prestamo_new') }}">Préstamo </a>  
                                             <a href="{{ path('app_completarprestamo_completar') }}" class="dropdown-item">Completar Préstamo</a>
-                                            <div class="dropdown-divider"></div>
-                                            <a class="dropdown-item"   href="#">Devolución </a>
+                                        
+                                            <a class="dropdown-item"   href="{{ path('app_devolucion_new') }}">Devolución </a>
+                                            <a href="#" class="dropdown-item">Completar Devolución</a>
                                             <div class="dropdown-divider"></div>
                                             <a class="dropdown-item"   href="#">BI Dañado </a> 
                                             <div class="dropdown-divider"></div>
@@ -240,7 +244,7 @@
                 </div>
             </nav>
 
-            <br><br>
+            <br>
         {% endblock %}
         <div class="clearfix"><br></div>
         <footer class="footer text-muted">

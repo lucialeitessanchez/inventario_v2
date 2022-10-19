@@ -49,6 +49,7 @@ class ObtenerDatosBien {
 
         $bien = $this->entityManager->getRepository(Bien::class)->find($idBien);
 
+        $arr_bien=array();
         if ($bien->getUltimoIdMovimiento()) {
 //datos de ultimo movimiento, responsable, oficina, ubicacion,fecha)
             $movimiento = $this->entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
@@ -60,12 +61,14 @@ class ObtenerDatosBien {
             $oficina = $this->entityManager->getRepository(Oficina::class)->find($movimiento->getOficinaIdOficina());
             $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
             $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-
+            $arr_bien['nrofactura'] = "";
+            $arr_bien['importeFactura'] = "";
 //factura FALTA corroborar si es organismo publico no va a tener factura
-
-            $factura = $this->entityManager->getRepository(CabeceraFactura::class)->find($bien->getCabeceraFacturaIdCabeceraFactura());
-            $arr_bien['nrofactura'] = $factura->getNroFactura();
-            $arr_bien['importeFactura'] = $factura->getImporteTotal();
+            if ($bien->getCabeceraFacturaIdCabeceraFactura()) {
+                $factura = $this->entityManager->getRepository(CabeceraFactura::class)->find($bien->getCabeceraFacturaIdCabeceraFactura());
+                $arr_bien['nrofactura'] = $factura->getNroFactura();
+                $arr_bien['importeFactura'] = $factura->getImporteTotal();
+            }
 //proveedor
 //$proveedor = $factura->getProveedorIdProveedor();
             $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
@@ -81,20 +84,20 @@ class ObtenerDatosBien {
             switch ($arr_bien['tipoAdquisicion']) {
 
                 case 1:
-                    $arr_bien['datos_compra1'] ="Nro Licitación: ".$bien->getNroLicitacion();
+                    $arr_bien['datos_compra1'] = "Nro Licitación: " . $bien->getNroLicitacion();
                     if ($bien->getFechaLicitacion())
-                        $arr_bien['datos_compra2'] ="Fecha Licitación: ". $bien->getFechaLicitacion()->format("d-m-Y");
+                        $arr_bien['datos_compra2'] = "Fecha Licitación: " . $bien->getFechaLicitacion()->format("d-m-Y");
                     if ($bien->getExpteLicitacion())
-                        $arr_bien['datos_compra3'] ="Expte.Licitación: ". $bien->getExpteLicitacion();
-                    $arr_bien['datos_compra4'] = "Resolución: ".$bien->getNroResolucionComLicitacion();
+                        $arr_bien['datos_compra3'] = "Expte.Licitación: " . $bien->getExpteLicitacion();
+                    $arr_bien['datos_compra4'] = "Resolución: " . $bien->getNroResolucionComLicitacion();
                     break;
-                    
+
                 case 2:
-                    $arr_bien['datos_compra1'] = "Nro. Gestión: ".$bien->getNroGestionDirecta();
+                    $arr_bien['datos_compra1'] = "Nro. Gestión: " . $bien->getNroGestionDirecta();
                     if ($bien->getFechaGestionDirecta())
-                        $arr_bien['datos_compra2'] = "Fecha Gestión: ".$bien->getFechaGestionDirecta()->format("d-m-Y");
-                    $arr_bien['datos_compra3'] = "Expte.Gestión: ".$bien->getExpteGestionDirecta();
-                    $arr_bien['datos_compra4'] = "Resolución: ".$bien->getNroResolucionCompDirecta();
+                        $arr_bien['datos_compra2'] = "Fecha Gestión: " . $bien->getFechaGestionDirecta()->format("d-m-Y");
+                    $arr_bien['datos_compra3'] = "Expte.Gestión: " . $bien->getExpteGestionDirecta();
+                    $arr_bien['datos_compra4'] = "Resolución: " . $bien->getNroResolucionCompDirecta();
                     break;
                 case 3:
                     $arr_bien['datos_compra1'] = "";

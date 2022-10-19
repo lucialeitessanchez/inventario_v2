@@ -83,10 +83,12 @@ class BienController extends AbstractController {
 
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
+
         $biens = $entityManager
                 ->getRepository(Bien::class)
                 ->findAll();
 
+        
         return $this->render('bien/index.html.twig', [
                     'biens' => $biens,
         ]);
@@ -229,11 +231,7 @@ class BienController extends AbstractController {
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien);
         //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
-        echo "<pre>";
-        print_r($arr_datos_bien);
-        echo "</pre>";
         //die();
-
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
@@ -320,7 +318,7 @@ class BienController extends AbstractController {
         $pdf->MultiCell(180, 6, "Datos de Aquisición: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->SetFont('helvetica', '', 11);
         $pdf->MultiCell(40, 7, "Tipo adquisición: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['tipoAdquisicion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['tipoAdquisicion_text'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Proveedor: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['proveedor'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
@@ -346,29 +344,21 @@ class BienController extends AbstractController {
 
         $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $textoDetalle = "                  Nro Serie: " . $arr_datos_bien['nroserie'] . "   Nro Imei: " . $arr_datos_bien['nroimei'] . " Nro Sari: " . $arr_datos_bien['nrosari'];
+        $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(30, 7, $arr_datos_bien['nroserie'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Nro Imei: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(15, 7, $arr_datos_bien['nroimei'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Nro Sari: ", " ", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(15, 7, $arr_datos_bien['nrosari'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['observacionMov'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
+        $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        // $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        // $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->Ln(1);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 10, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->Ln(5);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);

@@ -1,13 +1,16 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Bien index{% endblock %}
-
 {% block body %}
     <div class="container">   
-    <h1>Bien adquiridos</h1>
-<div class="card-block" style="height:500px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px; font-size:11px;">
-    <table class="table table-striped " width="100%" >
-        <thead>
+        <br><br>
+    <h1>Bienes adquiridos</h1>
+<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+    <table class="table table-striped " width="100%" style=" height:400px;
+            overflow:scroll;" >
+        <thead class="table-tr-bg" style="position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #ffffff;"  >
             <tr>
                 <th>Id</th>
                 <th>F.Adquisición</th>
@@ -42,7 +45,10 @@
                 <td>{{ bien.idBien }}</td>
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
-                <td>mostrar tipo y rama</td>
+                <td>
+                    {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
+                    {{ bien.ramaIdRama }}
+                  </td>
                 <td>{{ bien.nroSerie }}</td>
                 <td>{{ bien.nroSari }}</td>
                 <td>{{ bien.nroImei }}</td>
@@ -75,6 +81,7 @@
         </tbody>
     </table>
 </div>
+        <br><br>
 </div>
     <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
 {% endblock %}

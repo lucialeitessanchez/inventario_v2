@@ -3,140 +3,66 @@
 {% block title %}Bien{% endblock %}
 
 {% block body %}
-<div class="container">     
-    <h1>Bien</h1>
-<div class="card-body">
-    <table class="table">
-        <tbody>
-            
-            <tr><th colspan="4"><h3>Del Bien</h3></th></tr>
-            <tr>
-                <th>Id</th>
-                <th>Código</th>
-                <th>Tipo Adquisición</th>
-                <th>Proveedor / Abastecedor</th>
-                <th colspan="4">Datos de la adquisición</th>
-            </tr>
-              {% if bien|length != 0 %}
-            
-            <tr>
-               
-                <td>{{ bien.idBien }}</td>
-                <td>{{ bien.codigo }}</td>
-                <td>{{ bien.tipoAdquisicion_text }}</td>
-                <td>{{ bien.proveedor }}</td>
-                <td>{{ bien.datos_compra1 }}</td>
-                <td>{{ bien.datos_compra2 }}</td>
-                <td>{{ bien.datos_compra3 }}</td>
-                <td>{{ bien.datos_compra4 }}</td>
-                
-              </tr>  
-              
-              <tr><th colspan="4"><h3>Del último Movimiento</h3></th></tr>
-              <tr>
-                  <th >Movimiento</th>
-                  <th >Oficina</th>
-                  <th >Responsable</th>
-                  <th >Ubicación</th>
-              <tr>  
-                <td>{{ bien.tipo_ultimo_mov }}-{{ bien.tipo_ultimo_mov_text }}</td>
-                 <td>{{ bien.oficina }}</td>
-                <td>{{ bien.responsableplanta ? bien.responsableplanta}}</td>
-                <td>{{ bien.ubicacion }}</td>
-            </tr>
-           {# <tr>
-                <th>Fecha Adquisición</th>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Código</th>
-                <td>{{ bien.codigo }}</td>
-            </tr>
-            <tr>
-                <th>Nro Serie</th>
-                <td>{{ bien.nroSerie }}</td>
-            </tr>
-            <tr>
-                <th>Nro Sari</th>
-                <td>{{ bien.nroSari }}</td>
-            </tr>
-            <tr>
-                <th>Nro Imei</th>
-                <td>{{ bien.nroImei }}</td>
-            </tr>
-            <tr>
-                <th>Marca</th>
-                <td>{{ bien.marca }}</td>
-            </tr>
-            <tr>
-                <th>Modelo</th>
-                <td>{{ bien.modelo }}</td>
-            </tr>
-            <tr>
-                <th>Estado</th>
-                <td>{{ bien.estado }}</td>
-            </tr>
-            <tr>
-                <th>Color</th>
-                <td>{{ bien.color }}</td>
-            </tr>
-            <tr>
-                <th>Descripción Observación</th>
-                <td>{{ bien.descripcionObservacion }}</td>
-            </tr>
-            <tr>
-                <th>Nro Licitación</th>
-                <td>{{ bien.nroLicitacion }}</td>
-            </tr>
-            <tr>
-                <th>Expte Licitación</th>
-                <td>{{ bien.expteLicitacion }}</td>
-            </tr>
-            <tr>
-                <th>Nro Resolución licitación</th>
-                <td>{{ bien.nroResolucionComlicitacion }}</td>
-            </tr>
-            <tr>
-                <th>Nro Gestión Directa</th>
-                <td>{{ bien.nroGestionDirecta }}</td>
-            </tr>
-            <tr>
-                <th>Expte Gestión Directa</th>
-                <td>{{ bien.expteGestionDirecta }}</td>
-            </tr>
-            <tr>
-                <th>Nro Resolución Comp Directa</th>
-                <td>{{ bien.nroResolucionCompdirecta }}</td>
-            </tr>
-            <tr>
-                <th>Observación</th>
-                <td>{{ bien.observacion }}</td>
-            </tr>
-            <tr>
-                <th>Usuario Alta</th>
-                <td>{{ bien.idUser }}</td>
-            </tr>
-            <tr>
-                <th>FechaAlta</th>
-                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>FechaBaja</th>
-                <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>UltimoIdMovimiento</th>
-                <td>{{ bien.ultimoIdMovimiento }}</td>
-            </tr>#}
-            {% endif %}
-        </tbody>
-    </table>
 
-        <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
-</div>
+    <div class="container">  
 
-    <!--<a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">edit</a>-->
+        <h1>Bien</h1>
+        <div class="card-body">
 
-  <!--  {{ include('bien/_delete_form.html.twig') }}-->
+            <table class="table">
+                <tbody>
+                    {% if bien|length != 0 %}
+                        <tr><th colspan="4"><h3>Del Bien</h3></th></tr>
+                        <tr>
+                            <th>Id</th>
+                            <th>Código</th>
+                            <th>Tipo Adquisición</th>
+                            <th>Proveedor / Abastecedor</th>
+                            <th colspan="4">Datos de la adquisición</th>
+                        </tr>
+
+
+                        <tr>
+
+                            <td>{{ bien.idBien }}</td>
+                            <td>{{ bien.codigo }}</td>
+                            <td>{{ bien.tipoAdquisicion_text }}</td>
+                            <td>{{ bien.proveedor }}</td>
+                            <td>{{ bien.datos_compra1 }}</td>
+                            <td>{{ bien.datos_compra2 }}</td>
+                            <td>{{ bien.datos_compra3 }}</td>
+                            <td>{{ bien.datos_compra4 }}</td>
+
+                        </tr>  
+
+                        <tr><th colspan="4"><h3>Del último Movimiento</h3></th></tr>
+                        <tr>
+                            <th >Movimiento</th>
+                            <th >Fecha</th>
+                            <th >Oficina</th>
+                            <th >Responsable</th>
+                            <th >Ubicación</th>
+                        <tr>  
+                            <td>{{ bien.tipo_ultimo_mov }}-{{ bien.tipo_ultimo_mov_text }}</td>
+                            <td>{{ bien.fecha_ultimo_mov}}
+                            <td>{{ bien.oficina }}</td>
+                            <td>{{ bien.responsableplanta ? bien.responsableplanta}}</td>
+                            <td>{{ bien.ubicacion }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">NO SE ENCONTRARON DATOS</td>
+                        </tr>
+
+                    {% endif %}
+                </tbody>
+            </table>
+
+            <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+        </div>
+
     </div>
+
+
+
 {% endblock %}
