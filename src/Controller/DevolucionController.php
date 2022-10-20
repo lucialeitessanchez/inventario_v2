@@ -110,8 +110,9 @@ class DevolucionController extends AbstractController {
 
             $entityManager->flush();
             //  }
-            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
-            //     $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}' target='_blank'> ->>Imprimir comprobante</a> ";
+            
+            
+            $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_devolucion_new', [], Response::HTTP_SEE_OTHER);
@@ -278,21 +279,21 @@ class DevolucionController extends AbstractController {
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-03 [PRESTAMO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "BI-04 [DEVOLUCION] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 10, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", "RLT", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-        $pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
-        $pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-        $pdf->MultiCell(90, 10, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaEstimadaDevolucion'] . "....", "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: ...." . $arr_datos_bien['nro_comp'] . "....", "RLTB", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+        //$pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+        //$pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 12, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaDevolucion'] . "....", "TRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
 
-        $pdf->Ln(10);
+        $pdf->Ln(6);
 
-        $pdf->MultiCell(180, 6, "PRÉSTAMO BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "DEVOLUCIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
@@ -334,8 +335,8 @@ class DevolucionController extends AbstractController {
         $pdf->MultiCell(40, 7, "Detalles: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "Condición al prestar: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['condicionBiPrestado'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "Condición al devolver: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['condicionBiDevuelto'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -358,7 +359,7 @@ class DevolucionController extends AbstractController {
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
         $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Devolución", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "prestamo" . $idBien;

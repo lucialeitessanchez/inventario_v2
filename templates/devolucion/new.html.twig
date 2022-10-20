@@ -7,7 +7,7 @@
         <br>
     {% for flashMessage in app.session.flashBag.get('aviso') %}
         <div class="alert alert-success">                                
-            {{ flashMessage|nl2br }}
+            {{ flashMessage|raw|nl2br }}
         </div>
     {% endfor %}
 

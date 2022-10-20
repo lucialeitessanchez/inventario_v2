@@ -7,6 +7,7 @@ use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
 use App\Entity\Prestamo;
+use App\Entity\Devolucion;
 use App\Entity\CabeceraFactura;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
@@ -153,6 +154,16 @@ class ObtenerDatosBien {
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['condicionBiPrestado'] = $value->getCondicionBiPrestado();
                         $arr_bien['fechaEstimadaDevolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
+                    }
+                    break;
+                case 4:
+                    $devolucion = $this->entityManager->getRepository(Devolucion::class)->findBy(array('movimientoIdMovimiento' => $bien->getUltimoIdMovimiento()));
+                    foreach ($devolucion as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                        $arr_bien['condicionBiDevuelto'] = $value->getCondicionBiDevuelto();
+                        $arr_bien['fechaDevolucion'] = $value->getFechaDevolucion()->format("d-m-Y");
+                        $arr_bien['quienDevuelve'] = $value->getApenomQuienDevuelve();
+                        $arr_bien['quienRecibe'] = $value->getApenomReceptorFirmante();
                     }
                     break;
                 case 7:
