@@ -14,6 +14,7 @@ use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Entity\Usuario;
 use App\Service\ObtenerDatosBien;
+use App\Service\ObtenerDatosMovimiento;
 use App\Report\Reportes;
 use App\Form\DevolucionType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -52,21 +53,29 @@ class DevolucionController extends AbstractController {
             $fechaMovimiento = new \DateTime($data['devolucion']['fechaDevolucion']);
 
             $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(4);
-            $idBien = preg_split("/[-]/", $request->request->get('codigoBien'));
+            
+            $idBien = preg_split("/[-]/", $request->get('codigo'));
+            //print_r($idBien);
+           // die();
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
-            $oficina = $entityManager->getRepository(Oficina::class)->find($data['devolucion']['idOficina']);
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['devolucion']['idResponsable']);
-            $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['devolucion']['idResponsableFunc']);
-            $prestamo=$entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
+
+            //oficina a la que se devuelve ->"informatica"->id:19
+            $oficina = $entityManager->getRepository(Oficina::class)->find(19);
+            //id_responsable que tiene dato de area_idArea
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find(2);
+            //id_responsable que coincida con area_idArea del responsable y sea funcionario
+            $respoFunc = $entityManager->getRepository(Responsable::class)->find(61);
+
+            $prestamo = $entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
             //agrego movimiento
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
             $movimiento->setBienIdBien($bien);
-            $movimiento->setOficinaIdOficina($data['devolucion']['idOficina']);
+            $movimiento->setOficinaIdOficina(19);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
-            
+
             $movimiento->setUsuarioAlta('usuarioprueba');
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
@@ -79,28 +88,32 @@ class DevolucionController extends AbstractController {
             $idMovimiento = $movimiento->getIdMovimiento();
 
             //agrego movimiento
-            
+
             $devolucion->setMovimientoIdMovimiento($movimiento);
             $devolucion->setPrestamoIdPrestamo($prestamo);
+            $devolucion->setCondicionBiDevuelto($data['devolucion']['condicionBiDevuelto']);
+            $devolucion->setObservacion($data['devolucion']['observacion']);
+            $devolucion->setApenomQuienDevuelve($data['devolucion']['apenomQuienDevuelve']);
+            $devolucion->setApenomReceptorFirmante($data['devolucion']['apenomReceptorFirmante']);
             $entityManager->persist($devolucion);
             $entityManager->flush();
 
             //guardo usuarios del prestamo
-           /* if ($request->request->get('lista_usuario')) {
-                $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
-                for ($i = 0; $i < count($arr_usuarios); $i++) {
-                    $objUsuario = new Usuario();
-                    $objUsuario->setApenomUsuario($arr_usuarios[$i]);
-                    $objUsuario->setMovimientoIdMovimiento($movimiento);
-                    $entityManager->persist($objUsuario);
-                    $entityManager->flush();
-                    unset($objUsuario);
-                }
-            }
-*/
+            /* if ($request->request->get('lista_usuario')) {
+              $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
+              for ($i = 0; $i < count($arr_usuarios); $i++) {
+              $objUsuario = new Usuario();
+              $objUsuario->setApenomUsuario($arr_usuarios[$i]);
+              $objUsuario->setMovimientoIdMovimiento($movimiento);
+              $entityManager->persist($objUsuario);
+              $entityManager->flush();
+              unset($objUsuario);
+              }
+              }
+             */
             //actualizo ultimo movimiento en Bien
             $bien->setUltimoIdMovimiento($idMovimiento);
-
+            
             $entityManager->flush();
             //  }
 
@@ -164,7 +177,7 @@ class DevolucionController extends AbstractController {
                 $tipo_desc = $tipo->getNombreTipo();
             }
             //historicos movimientos del bien
-            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()),array('fechaMovimiento' => 'desc'));
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()), array('fechaMovimiento' => 'desc'));
             if ($movimiento_hist) {
                 $n = 0;
                 foreach ($movimiento_hist as $un_mov) {
@@ -231,6 +244,26 @@ class DevolucionController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
+
+    #[Route('/buscacomprobante/{idPrestamo}', name: 'app_devolucion_busca_comprobante', methods: ['GET'], requirements: ['idPrestamo' => '\d+'])]
+    public function buscaComprobante(Request $request, $idPrestamo, EntityManagerInterface $entityManager): Response {
+
+        $prestamo = $entityManager->getRepository(Prestamo::class)->find($idPrestamo);
+
+        if (isset($prestamo)) {
+            $idMovimiento = $prestamo->getMovimientoIdMovimiento();
+            //$dato=$movimiento->getIdMovimiento();
+
+            $datosMovimiento = new ObtenerDatosMovimiento($entityManager);
+
+            $arr_datos_movimiento = $datosMovimiento->getDatosMovimiento($idMovimiento);
+
+            $dato = $arr_datos_movimiento;
+        }
+        return new JsonResponse($dato);
+    }
+
+// -------------------------------------------------------------------
     #[Route('/pdf/{idBien}', name: 'app_pdfDevolucion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function pdfDevolucion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
@@ -262,7 +295,7 @@ class DevolucionController extends AbstractController {
         $pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->MultiCell(90, 10, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaEstimadaDevolucion'] . "....", "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
-        
+
         $pdf->Ln(10);
 
         $pdf->MultiCell(180, 6, "PRÉSTAMO BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
@@ -309,7 +342,7 @@ class DevolucionController extends AbstractController {
 
         $pdf->MultiCell(40, 7, "Condición al prestar: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['condicionBiPrestado'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
+
         $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 

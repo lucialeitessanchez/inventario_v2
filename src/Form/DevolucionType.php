@@ -40,7 +40,7 @@ class DevolucionType extends AbstractType {
                     'mapped' => false
                 ))
                 ->add('fechaDevolucion', DateType::class, [
-                    'label' => 'Fecha de Devolución',
+                    'label' => 'Fecha de Devolución Efectiva',
                     'widget' => 'single_text',
                     'html5' => true,
                     'mapped' => true
@@ -49,7 +49,8 @@ class DevolucionType extends AbstractType {
                     'label' => 'Condición del BI al ser devuelto',
                     'required' => true,
                 ])
-                ->add('idResponsable', EntityType::class, array(
+                            
+            /*    ->add('idResponsable', EntityType::class, array(
                     'required' => true,
                     'label' => 'Responsable',
                     'placeholder' => 'Seleccionar Responsable',
@@ -66,10 +67,14 @@ class DevolucionType extends AbstractType {
                         return $er->createQueryBuilder('o')
                         ->orderBy('o.nombreOficina', 'ASC');
                     }
-                ))
+                ))*/
                 ->add('apenomQuienDevuelve', TextType::class, [
                     'label' => 'Apellido y Nombre quien devuelve',
                     'required' => true,
+                ])
+                ->add('apenomQuienDevuelve', TextType::class, [
+                    'label' => 'Apellido y Nombre quien devuelve',
+                    'required' => false,
                 ])
                 ->add('apenomReceptorFirmante', TextType::class, [
                     'label' => 'Apellido y Nombre quien recibe',
@@ -80,19 +85,9 @@ class DevolucionType extends AbstractType {
                     'required' => false,
                 ])
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
-                ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
-                ->add('idResponsableFunc', EntityType::class, array(
-                    'required' => true,
-                    'label' => 'Superior Responsable',
-                    'placeholder' => 'Seleccionar Responsable',
-                    'mapped' => false,
-                    'class' => Responsable::class,
-                    'query_builder' => function (EntityRepository $er) {
-                        return $er->createQueryBuilder('r')
-                        ->where('r.areaIdArea!=0')
-                        ->orderBy('r.nombre', 'ASC');
-                    }
-                ))
+                //->add('agregar', ButtonType::class, ['label' => 'Agregar'])
+                        
+                
         ;
     }
 

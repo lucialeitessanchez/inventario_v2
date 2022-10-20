@@ -2,7 +2,7 @@ $(document).ready(function () {
 
 
     $('#devolucion_idOficina').change(function () {
-        
+
         let idOficina = $('#devolucion_idOficina').val();
         var url = 'ubicacion/' + idOficina; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -21,7 +21,7 @@ $(document).ready(function () {
     });
 // =======================================================================
     $('#devolucion_idResponsable').change(function () {
-        
+
         let idResponsable = $('#devolucion_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -56,28 +56,22 @@ function setDni(dato_dni) {
 
 $('#devolucion_buscar').click(function () {
 
-    var codigo = $('#codigoBien').val();
-    //saco solo el id
-    
-    var arrcodigo = codigo.split('-');
-    console.log(arrcodigo[2]);
-   
-    if (arrcodigo.length < 3) {
+    var idPrestamo = $('#devolucion_idPrestamo').val();
 
-        alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+
+    if (idPrestamo.length === 0) {
+
+        alert("DEBE INGRESAR NRO de COMPROBANTE DE Préstamo");
     } else {
 // var idBien=arrcodigo[2];   
 
-        let idBien = arrcodigo[2];
-       
-        var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        
-       // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        // alert(url);
+        //  let idMovimiento = arrcodigo[2];
+
+        var url = 'buscacomprobante/' + idPrestamo; //que llame a la url con el id que tiene guardado de la seleccion
 
         fetch(url, {
             method: 'GET',
-            params: JSON.stringify(idBien), // data can be `string` or {object}!
+            params: JSON.stringify(idPrestamo), // data can be `string` or {object}!
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -85,9 +79,10 @@ $('#devolucion_buscar').click(function () {
                 .then(response => response.json())
                 .catch(error => console.error('Error:', error))
                 // .then(response => console.log(response)); // esto me devuelve el cambio de tipo
-                .then(response => setDatosBien(response)); // esto setea la ubicacion
+                .then(response => setDatosMovimiento(response)); // esto setea la ubicacion
     }
 });
+
 // =======================================================================
 function setDatosBien(bien) {
 
@@ -109,7 +104,7 @@ function setDatosBien(bien) {
             $.each(bien.historico, function (index, unMov) {
 
                 $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
-                                                <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
+                                                <td>' + unMov.tipomovimiento + ' Nro: ' + unMov.idmovimiento + '</td>\n\
                                                 <td>' + unMov.respoplanta + '</td><td>' + unMov.respofunc + '</td><td>' + unMov.oficina + '</td>\n\
                                     </tr>');
             });
@@ -120,5 +115,43 @@ function setDatosBien(bien) {
 }
 // =======================================================================
 
+
+function setDatosMovimiento(movimiento) {
+
+    if (typeof movimiento !== "undefined") {
+        $('#codigo').val(movimiento.codigo);
+        $('#tipo').val(movimiento.tipo);
+        $('#rama').val(movimiento.rama);
+        $('#marca').val(movimiento.marca);
+        $('#modelo').val(movimiento.modelo);
+        $('#color').val(movimiento.color);
+        $('#nro_serie').val(movimiento.nroserie);
+        $('#nro_imei').val(movimiento.nroimei);
+        $('#nro_sari').val(movimiento.nrosari);
+        $texto = movimiento.descripcion + " " + movimiento.detalle;
+        $('#descripcion_observacion').val($texto);
+        $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
+        $('#fechaPrestamo').val(movimiento.fecha_mov);
+        $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);
+        $('#responsableplanta').val(movimiento.responsableplanta);
+        $('#oficina').val(movimiento.oficina);
+        $('#apenomQuienEntrego').val(movimiento.quienentrego);
+/*
+        $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
+        //alert(movimiento.quienrecibio.length);
+
+        if (typeof movimiento.quienrecibio !== "undefined") {
+
+            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
+
+        } else {
+            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
+        }*/
+        //}
+    } else {
+        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+    }
+}
+// =======================================================================
 
 // DOMContentLoaded  end
