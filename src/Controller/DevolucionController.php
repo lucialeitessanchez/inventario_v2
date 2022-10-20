@@ -33,6 +33,7 @@ class DevolucionController extends AbstractController {
         $session = $request->getSession();
 
         $devolucion = new Devolucion();
+
         $form = $this->createForm(DevolucionType::class, $devolucion);
         $form->handleRequest($request);
 
@@ -49,14 +50,15 @@ class DevolucionController extends AbstractController {
 
         if ($form->isSubmitted() && $form->isValid()) {
 
-
+           
+            
             $fechaMovimiento = new \DateTime($data['devolucion']['fechaDevolucion']);
 
             $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(4);
-            
+
             $idBien = preg_split("/[-]/", $request->get('codigo'));
             //print_r($idBien);
-           // die();
+            // die();
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
 
             //oficina a la que se devuelve ->"informatica"->id:19
@@ -66,7 +68,7 @@ class DevolucionController extends AbstractController {
             //id_responsable que coincida con area_idArea del responsable y sea funcionario
             $respoFunc = $entityManager->getRepository(Responsable::class)->find(61);
 
-            $prestamo = $entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
+            
             //agrego movimiento
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
@@ -88,36 +90,28 @@ class DevolucionController extends AbstractController {
             $idMovimiento = $movimiento->getIdMovimiento();
 
             //agrego movimiento
-
+            $prestamo = $entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
             $devolucion->setMovimientoIdMovimiento($movimiento);
             $devolucion->setPrestamoIdPrestamo($prestamo);
             $devolucion->setCondicionBiDevuelto($data['devolucion']['condicionBiDevuelto']);
             $devolucion->setObservacion($data['devolucion']['observacion']);
             $devolucion->setApenomQuienDevuelve($data['devolucion']['apenomQuienDevuelve']);
             $devolucion->setApenomReceptorFirmante($data['devolucion']['apenomReceptorFirmante']);
+
             $entityManager->persist($devolucion);
             $entityManager->flush();
-
-            //guardo usuarios del prestamo
-            /* if ($request->request->get('lista_usuario')) {
-              $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
-              for ($i = 0; $i < count($arr_usuarios); $i++) {
-              $objUsuario = new Usuario();
-              $objUsuario->setApenomUsuario($arr_usuarios[$i]);
-              $objUsuario->setMovimientoIdMovimiento($movimiento);
-              $entityManager->persist($objUsuario);
-              $entityManager->flush();
-              unset($objUsuario);
-              }
-              }
-             */
+//doy de baja el prestamo
+            
+            $prestamo->setFechaBaja($fechaMovimiento);
+            //$entityManager->persist($prestamo);
+            //$prestamo->flush();
             //actualizo ultimo movimiento en Bien
             $bien->setUltimoIdMovimiento($idMovimiento);
-            
+
             $entityManager->flush();
             //  }
-$mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
-       //     $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
+            //     $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_devolucion_new', [], Response::HTTP_SEE_OTHER);

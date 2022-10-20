@@ -35,6 +35,7 @@ class DevolucionType extends AbstractType {
                     'class' => Prestamo::class,
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('p')
+                        ->where('p.fechaBaja is null')        
                         ->orderBy('p.idPrestamo', 'ASC');
                     },
                     'mapped' => false
