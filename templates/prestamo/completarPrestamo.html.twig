@@ -3,6 +3,8 @@
 {% block title %}Completar Préstamo{% endblock %}
 
 {% block body %}
+    <div class="container">    
+        <br>
     {% for flashMessage in app.session.flashBag.get('aviso') %}
         <div class="alert alert-success">                                
             {{ flashMessage|nl2br }}
@@ -16,8 +18,7 @@
         </div>
     {% endfor %}
     {{ form_start(form) }}
-    <div class="container">    
-        <br>
+    
         <div class="card-body">
             <div align="left"> <h1>Completar Préstamo de Bien</h1> </div>
 
