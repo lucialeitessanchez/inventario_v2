@@ -17,11 +17,19 @@ class MovimientoController extends AbstractController {
         $movimientos = $entityManager
                 ->getRepository(Movimiento::class)
                 //->findAll();
-                ->findBy(array(),array('bienIdBien'=>'DESC'));
+                ->findBy(array(), array('bienIdBien' => 'DESC'));
 
         return $this->render('movimiento/index.html.twig', [
                     'movimientos' => $movimientos,
         ]);
     }
-
+/*
+//-------------------------------------------------------------
+    #[Route('/reimprimir/{idMovimiento}', name: 'app_reimprimir_comprobante', methods: ['GET'], requirements: ['idMovimiento' => '\d+'])]
+    public function reimprimir(Request $request, $idMovimiento, EntityManagerInterface $entityManager): Response {
+        
+    
+        
+    }
+*/
 }

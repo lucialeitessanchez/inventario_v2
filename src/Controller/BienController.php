@@ -206,7 +206,7 @@ class BienController extends AbstractController {
             $entityManager->persist($bien_up);
             $entityManager->flush();
 
-            $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}' target='_blank'>Imprimir Comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
@@ -229,7 +229,7 @@ class BienController extends AbstractController {
 
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien,0);
         //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
         //die();
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
@@ -270,14 +270,14 @@ class BienController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
-    #[Route('/pdf/{idBien}', name: 'app_pdfAdquisicion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAdquisicion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+    #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAdquisicion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAdquisicion(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
