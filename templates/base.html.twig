@@ -67,20 +67,24 @@
                                                     <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
                                                     <a href="#" class="dropdown-item">Completar Asignación</a>
                                             -->
-                                            <div class="dropdown-divider"></div>
+                                            <div class="dropdown-divider alert-dark"></div>
                                             <a class="dropdown-item"   href="{{ path('app_prestamo_new') }}">Préstamo </a>  
                                             <a href="{{ path('app_completarprestamo_completar') }}" class="dropdown-item">Completar Préstamo</a>
                                         
                                             <a class="dropdown-item"   href="{{ path('app_devolucion_new') }}">Devolución </a>
-                                            <a href="#" class="dropdown-item">Completar Devolución</a>
-                                            <div class="dropdown-divider"></div>
+                                            <!--<a href="#" class="dropdown-item">Completar Devolución</a>-->
+                                            <div class="dropdown-divider alert-dark"></div>
                                             <a class="dropdown-item"   href="#">BI Dañado </a> 
-                                            <div class="dropdown-divider"></div>
+                                            
                                             <a class="dropdown-item"   href="#">Envio a Reparación </a>
-                                            <div class="dropdown-divider"></div>
+                                            
                                             <a class="dropdown-item"   href="#">Devolución Reparador </a>
+                                            
+                                            <a class="dropdown-item"   href="#">Retorno BI Reparado al usuario </a>
                                             <div class="dropdown-divider alert-dark"></div>
                                             <a class="dropdown-item"   href="#">Reimprimir comprobante</a>
+                                            <div class="dropdown-divider alert-dark"></div>
+                                            <a class="dropdown-item"   href="{{ path('app_index_movimiento') }}">Listado de Movimientos</a>
                                         </div>
                                     </li>
 
