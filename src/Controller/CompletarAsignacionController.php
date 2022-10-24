@@ -49,17 +49,21 @@ class CompletarAsignacionController extends AbstractController {
             $idMovimiento = $request->request->get('idAsignacion');
             $movimiento = $entityManager->getRepository(Movimiento::class)->find($idMovimiento);
             $asignacion = $entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
-            foreach ($asignacion as $unaAsignacion) {
-                $asignacion_up = $entityManager->getRepository(Asignacion::class)->find($unaAsignacion->getIdasignacion());
+            if ($asignacion->getIdasignacion()) {
+                foreach ($asignacion as $unaAsignacion) {
+                    $asignacion_up = $entityManager->getRepository(Asignacion::class)->find($unaAsignacion->getIdasignacion());
+                }
+                $asignacion_up->setApenomReceptorFirmante($data['completar_asignacion']['apenomReceptorFirmante']);
+
+                $entityManager->persist($asignacion_up);
+                $entityManager->flush();
+
+                $mensaje_txt = 'Se completo la ASIGNACION correctamente';
+                $session->getFlashBag()->add('aviso', $mensaje_txt);
+            } else {
+                $mensaje_txt = 'No se encontraron asignaciones para es bien';
+                $session->getFlashBag()->add('error', $mensaje_txt);
             }
-            $asignacion_up->setApenomReceptorFirmante($data['completar_asignacion']['apenomReceptorFirmante']);
-
-            $entityManager->persist($asignacion_up);
-            $entityManager->flush();
-
-            $mensaje_txt = 'Se completo la ASIGNACION correctamente';
-            $session->getFlashBag()->add('aviso', $mensaje_txt);
-
             return $this->redirectToRoute('app_completarasignacion_completar', [], Response::HTTP_SEE_OTHER);
             // return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
@@ -125,6 +129,7 @@ class CompletarAsignacionController extends AbstractController {
 
             $dato = $arr_datos_movimiento;
         }
+       
         return new JsonResponse($dato);
     }
 

@@ -98,7 +98,7 @@ class AsignacionController extends AbstractController {
             $entityManager->flush();
             
 
-            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
@@ -225,14 +225,14 @@ class AsignacionController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
-    #[Route('/pdf/{idBien}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+    #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacion(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
@@ -287,19 +287,11 @@ class AsignacionController extends AbstractController {
 
         $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $textoDetalle = "                  Nro Serie: " . $arr_datos_bien['nroserie'] . "   Nro Imei: " . $arr_datos_bien['nroimei'] . " Nro Sari: " . $arr_datos_bien['nrosari'];
+        $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(30, 7, $arr_datos_bien['nroserie'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Nro Imei: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(15, 7, $arr_datos_bien['nroimei'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(40, 7, "Nro Sari: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(15, 7, $arr_datos_bien['nrosari'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Detalles: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['detalle'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Observaciones: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['observacion'] . "", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);

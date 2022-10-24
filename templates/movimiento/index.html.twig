@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+{% block title %}Movimiento index{% endblock %}
+{% block body %}
+    <div class="container">   
+        <br><br>
+        <h1>Movimientos de Bienes</h1>
+        <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+            <table class="table table-striped " width="100%" style=" height:400px;
+                   overflow:scroll;" >
+                <thead class="table-tr-bg" style="position: sticky;
+                       top: 0;
+                       z-index: 10;
+                       background-color: #ffffff;"  >
+                    <tr>
+
+                        <th>F.Movimiento</th>
+                        <th>Comprobante Movimiento</th>
+                        <!-- <th>Tipo Movimiento</th>-->
+                        <th>Codigo</th>
+                        <th>Descripcion</th>
+                        <th>Nro Serie</th>
+                        <th>Nro Sari</th>
+                        <th>Nro Imei</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Estado</th>
+                        <th>Color</th>
+                        <th>Responsable</th>
+                        <th>Superior Responsable</th>
+                        <th>Descripción Observación</th>
+                            {# <th>NroLicitacion</th>
+                             <th>ExpteLicitacion</th>
+                             <th>NroResolucionComlicitacion</th>
+                             <th>NroGestionDirecta</th>
+                             <th>ExpteGestionDirecta</th>
+                             <th>NroResolucionCompdirecta</th>#}
+                        <th>Observación del Movimiento</th>
+                        <th>Usuario Alta</th>
+
+                        {#<th>UltimoIdMovimiento</th>#}
+                        <th>Acciones</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                    {% for movimiento in movimientos %}
+                        <tr>
+
+                            <td>{{ movimiento.fechaMovimiento ? movimiento.fechaMovimiento|date('d-m-Y') : '' }}</td>
+                            <td>{{ movimiento.idMovimiento }} - {{ movimiento.tipoMovimientoIdtipoMovimiento.movimiento }}</td>
+
+                            <td>{{ movimiento.bienIdBien.codigo }}</td>
+                            <td>
+                                {{ movimiento.bienIdBien.ramaIdRama.tipoIdTipo.nombreTipo }}-
+                                {{ movimiento.bienIdBien.ramaIdRama }}
+                            </td>
+                            <td>{{ movimiento.bienIdBien.nroSerie }}</td>
+                            <td>{{ movimiento.bienIdBien.nroSari }}</td>
+                            <td>{{ movimiento.bienIdBien.nroImei }}</td>
+                            <td>{{ movimiento.bienIdBien.marca }}</td>
+                            <td>{{ movimiento.bienIdBien.modelo }}</td>
+                            <td>{{ movimiento.bienIdBien.estado }}</td>
+                            <td>{{ movimiento.bienIdBien.color }}</td>
+                            <td>{{ movimiento.responsableIdResponsablePlanta }}</td>
+                            <td>{{ movimiento.responsableIdResponsableFunc }}</td>
+                            <td>{{ movimiento.bienIdBien.descripcionObservacion }}</td>
+                            <td>{{ movimiento.observacion }}</td>
+                            <td>{{ movimiento.usuarioAlta }}</td>
+                            <td> 
+
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==1) %}
+                                    <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }} " target='_blank'>Reimprimir Comprobante</a>
+                                {% endif %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
+                                    <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                {% endif %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
+                                    <a href="{{ path('app_pdfPrestamo', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                {% endif %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==4) %}
+                                    <a href="{{ path('app_pdfDevolucion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                {% endif %}
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="23">no records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br><br>
+    </div>
+        <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+{% endblock %}

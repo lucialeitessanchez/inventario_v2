@@ -105,7 +105,7 @@ $('#prestamo_buscar').click(function () {
 // =======================================================================
 function setDatosBien(bien) {
 
-    if (typeof bien !== "undefined") {
+    if (typeof bien !== "undefined" && (bien.ult_mov.idtipomovimiento==1 || bien.ult_mov.idtipomovimiento==2 || bien.ult_mov.idtipomovimiento==4)) {
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);

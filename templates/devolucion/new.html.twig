@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Devolución{% endblock %}
+
+{% block body %}
+    <div class="container"> 
+        <br>
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
+
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
+
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+
+        <div class="card-body">
+            <div align="left"> <h1>Devolución de Bien</h1> </div>
+
+            <!--<div class="card-header" style="background-color: #eae9e9;">Criterios de selección</div>
+            <!--<div class="card-body" style="background-color: #eae9e9 ;">-->
+            <div class="form-row" >
+
+                <div class="form-group col-md-4">
+                    <label>Nro Comprobante de Préstamo </label>
+                    <input class="form-control" type="text" id="idPrestamo" name="idPrestamo" size="15" >
+                   
+                </div>
+                <div class="form-group col-md-1">
+                    <label> &nbsp; </label>
+                    {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
+                </div>
+            </div>
+            <!--  </div>
+        </div>-->
+
+            <div class="form-row" >
+                <div class="form-group col-md-8">
+                    <div class="card-block" style="border-radius: 12px; padding: 8px;">
+                        <div class="form-row">
+                            <div class="form-group col-md-2">
+                                <label>Código</label>
+                                <input class="form-control" type="text" id="codigo" name="codigo" size="15" readonly="true" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Tipo de Bien</label>
+                                <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Rama Bien</label>
+                                <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Marca</label>
+                                <input class="form-control" type="text" id="marca" name="marca" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Modelo</label>
+                                <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Color</label>
+                                <input class="form-control" type="text" id="color" name="color" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Nro Serie/Licencia</label>
+                                <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Nro Imei</label>
+                                <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Nro Sari</label>
+                                <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label>Descripción Complementaria / Condición</label>
+                                <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-5">
+                                <label>Tipo Movimiento</label>
+                                <input class="form-control" type="text" id="movimiento" name="movimiento" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Fecha Movimiento</label>
+                                <input class="form-control" type="text" id="fechaPrestamo" name="fechaPrestamo" disabled="true">
+
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Fecha Estimada Devolución</label>
+                                <input class="form-control" type="text" id="fechaEstimadaDevolucion" name="fechaEstimadaDevolucion" disabled="true">
+
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="form-group col-md-6">
+                                <label>Prestado a</label>
+                                <input class="form-control" type="text" id="responsableplanta" name="responsableplanta" disabled="true">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Oficina </label>
+                                <input class="form-control" type="text" id="oficina" name="oficina" disabled="true">
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="form-group col-md-6">
+                                {{ form_label(form.fechaDevolucion) }}
+                                {{ form_errors(form.fechaDevolucion) }}
+                                {{ form_widget(form.fechaDevolucion,{'attr': {'class': 'form-control'}})}}
+
+                            </div>
+                            <div class="form-group col-md-6">
+
+                                {{ form_label(form.condicionBiDevuelto) }}
+                                {{ form_errors(form.condicionBiDevuelto) }}
+                                {{ form_widget(form.condicionBiDevuelto,{'attr': {'class': 'form-control'}})}}
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                {{ form_label(form.observacion) }}
+                                {{ form_errors(form.observacion) }}
+                                {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                            </div>
+
+
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form_label(form.apenomQuienDevuelve) }}
+                                {{ form_errors(form.apenomQuienDevuelve) }}
+                                {{ form_widget(form.apenomQuienDevuelve,{'attr': {'class': 'form-control'}})}}
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                {{ form_label(form.apenomReceptorFirmante) }}
+                                {{ form_errors(form.apenomReceptorFirmante) }}
+                                {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-9"  align="right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                    </div>
+                    <!--<div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                        <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
+                    </div>-->
+                </div>
+            </div>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+                <a href="" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
+                <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
+            </div>
+            <br>
+        </div>
+        {{ form_widget(form) }}
+        {{ form_end(form) }}
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+        {% block javascript %}
+            <script src="{{ asset('js/devolucion_new.js') }}"></script>
+        {% endblock %}
+    {% endblock %}

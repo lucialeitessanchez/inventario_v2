@@ -11,8 +11,15 @@ use Doctrine\ORM\Mapping as ORM;
  * @ORM\Table(name="prestamo", indexes={@ORM\Index(name="fk_prestamo_movimiento1_idx", columns={"movimiento_id_movimiento"})})
  * @ORM\Entity
  */
-class Prestamo
-{
+class Prestamo {
+
+    public function __toString() {
+        return strval($this->getIdPrestamo());
+        
+    }
+
+   
+
     /**
      * @var int
      *
@@ -81,106 +88,88 @@ class Prestamo
      */
     private $movimientoIdMovimiento;
 
-    public function getIdPrestamo(): ?int
-    {
+    public function getIdPrestamo(): ?int {
         return $this->idPrestamo;
     }
 
-    public function getFechaPrestamo(): ?\DateTimeInterface
-    {
+    public function getFechaPrestamo(): ?\DateTimeInterface {
         return $this->fechaPrestamo;
     }
 
-    public function setFechaPrestamo(\DateTimeInterface $fechaPrestamo): self
-    {
+    public function setFechaPrestamo(\DateTimeInterface $fechaPrestamo): self {
         $this->fechaPrestamo = $fechaPrestamo;
 
         return $this;
     }
 
-    public function getFechaEstimadaDevolucion(): ?\DateTimeInterface
-    {
+    public function getFechaEstimadaDevolucion(): ?\DateTimeInterface {
         return $this->fechaEstimadaDevolucion;
     }
 
-    public function setFechaEstimadaDevolucion(\DateTimeInterface $fechaEstimadaDevolucion): self
-    {
+    public function setFechaEstimadaDevolucion(\DateTimeInterface $fechaEstimadaDevolucion): self {
         $this->fechaEstimadaDevolucion = $fechaEstimadaDevolucion;
 
         return $this;
     }
 
-    public function getCondicionBiPrestado(): ?string
-    {
+    public function getCondicionBiPrestado(): ?string {
         return $this->condicionBiPrestado;
     }
 
-    public function setCondicionBiPrestado(?string $condicionBiPrestado): self
-    {
+    public function setCondicionBiPrestado(?string $condicionBiPrestado): self {
         $this->condicionBiPrestado = $condicionBiPrestado;
 
         return $this;
     }
 
-    public function getApenomQuienEntrego(): ?string
-    {
+    public function getApenomQuienEntrego(): ?string {
         return $this->apenomQuienEntrego;
     }
 
-    public function setApenomQuienEntrego(string $apenomQuienEntrego): self
-    {
+    public function setApenomQuienEntrego(string $apenomQuienEntrego): self {
         $this->apenomQuienEntrego = $apenomQuienEntrego;
 
         return $this;
     }
 
-    public function getApenomReceptorFirmante(): ?string
-    {
+    public function getApenomReceptorFirmante(): ?string {
         return $this->apenomReceptorFirmante;
     }
 
-    public function setApenomReceptorFirmante(?string $apenomReceptorFirmante): self
-    {
+    public function setApenomReceptorFirmante(?string $apenomReceptorFirmante): self {
         $this->apenomReceptorFirmante = $apenomReceptorFirmante;
 
         return $this;
     }
 
-    public function getObservacion(): ?string
-    {
+    public function getObservacion(): ?string {
         return $this->observacion;
     }
 
-    public function setObservacion(?string $observacion): self
-    {
+    public function setObservacion(?string $observacion): self {
         $this->observacion = $observacion;
 
         return $this;
     }
 
-    public function getFechaBaja(): ?\DateTimeInterface
-    {
+    public function getFechaBaja(): ?\DateTimeInterface {
         return $this->fechaBaja;
     }
 
-    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
-    {
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self {
         $this->fechaBaja = $fechaBaja;
 
         return $this;
     }
 
-    public function getMovimientoIdMovimiento(): ?Movimiento
-    {
+    public function getMovimientoIdMovimiento(): ?Movimiento {
         return $this->movimientoIdMovimiento;
     }
 
-    public function setMovimientoIdMovimiento(?Movimiento $movimientoIdMovimiento): self
-    {
+    public function setMovimientoIdMovimiento(?Movimiento $movimientoIdMovimiento): self {
         $this->movimientoIdMovimiento = $movimientoIdMovimiento;
 
         return $this;
     }
-
 
 }

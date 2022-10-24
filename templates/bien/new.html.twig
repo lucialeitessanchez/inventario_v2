@@ -3,27 +3,26 @@
 {% block title %}Adquisicion nuevo Bien{% endblock %}
 
 {% block body %}
-    <div class="container">  
-        <div align="center"> <h1>Adquisicion nuevo Bien</h1> </div>
+<div class="container">  
+        <br>
+    {% for flashMessage in app.session.flashBag.get('aviso') %}
+        <div class="alert alert-success">                                
+            {{ flashMessage|raw|nl2br }}
+        </div>
+    {% endfor %}
 
-        {{ form_start(form) }}
+    {% for flashMessage in app.session.flashBag.get('error') %}
+        <div class="alert alert-danger">
 
+            {{ flashMessage|nl2br }}
+        </div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+
+    
         <div class="card-body">
-            <div class="form-group col-md-8">
-                <div class="card-block" style="background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
-                    <div class="form-row" >
-                        <div class="form-group col-md-4">
-                            <label>Código Identificación</label>
-                            <input class="form-control" type="text" id="" name="" size="15" disabled="true">
-                        </div>
-                        <div class="form-group col-md-3"></div>
-                        <div class="form-group col-md-4">
-                            <label>Nro Comprobante</label>
-                            <input class="form-control" type="text" id="" name="" size="15" disabled="true">
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div align="left"> <h1>Adquisicion nuevo Bien</h1> </div>
             <div class="form-row">
                 <div class="form-group col-md-2">
                     {{ form_label(form.fechaAdquisicion) }}
@@ -50,8 +49,9 @@
                         {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-2" id="fechaLic">
-                        <label>Fecha Licitación</label>
-                        <input class="form-control" type="text" id="" name="" size="15">
+                        {{ form_label(form.fechaLicitacion) }}
+                        {{ form_errors(form.fechaLicitacion) }}
+                        {{ form_widget(form.fechaLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-4" id="nExp">
                         <label>Nro Expediente</label>
@@ -81,8 +81,9 @@
                         {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-2">
-                        <label>Fecha Gestión</label>
-                        <input class="form-control" type="text" id="" name="" size="15">
+                        {{ form_label(form.fechaGestionDirecta) }}
+                        {{ form_errors(form.fechaGestionDirecta) }}
+                        {{ form_widget(form.fechaGestionDirecta,{'attr': {'class': 'form-control'}})  }}
                     </div>
                     <div class="form-group col-md-4">
                         <label>Nro Expediente</label>
@@ -198,14 +199,22 @@
                 </div>
             </div> #}
             <br>
+            <div class="form-row">
+                <div class="col-md-9"  align="right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
-            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-             <button class="btn btn-outline-primary" id="btnGuardar">{{ button_label|default('Nueva Adquisición') }}</button>   {# al guardar llevar a imprimir #}
-                <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
-                <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
+                    </div>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                    <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
             </div>
         </div>
-    </div>{{ form_widget(form) }}
+    </div>
+    {{ form_widget(form) }}
     {# <button class="btn">{{ button_label|default('Save') }}</button> #}
 
     {{ form_end(form) }}
@@ -252,46 +261,51 @@
 
 
         }
-
-
-//proveedor factura relacion
+        //proveedor factura relacion
         $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-           
+            alert(proveedorSelector.val());
+            var url_path = 'bien_list_facturas/' + proveedorSelector.val();
             $.ajax({
-                url: "{{ path('bien_list_facturas') }}",
+                url: url_path,
                 type: "GET",
                 dataType: "JSON",
                 data: {
                     proveedorid: proveedorSelector.val()
                 },
                 success: function (facturas) {
-                   
-                    
+
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
 
-                    if(facturas.length == 0){ //si no tiene facturas
-                         alert("El proveedor no posee facturas, debe dar de alta");
-                        $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
-                    }
-                    else{
-                        
-                    // Eliminar opciones actuales
-                    facturaSelect.html('');
-                    // Valor vacío...
-                    facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
-                    $.each(facturas, function (key, factura) {
-                      //  console.log(factura);
-                        if (factura.esOrganismoPublico) { //si es organismo publico
-                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
-                        } else {
-                            $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
-                            facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
-                        }
-                    }); 
-                    }
+                    /*  if(facturas.length == 0){ //si no tiene facturas
+                     alert("El proveedor no posee facturas, debe dar de alta");
+                     $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
+                     }
+                     else{*/
 
-                    
+                    // Eliminar opciones actuales
+                    //facturaSelect.html('');
+                    if (typeof facturas !== "undefined") {
+                        facturaSelect.html('');
+                        // Valor vacío...
+                        facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
+                        $.each(facturas, function (key, factura) {
+                            //  console.log(factura);
+                            alert("org pub" + factura.esOrganismoPublico);
+                            if (factura.esOrganismoPublico == '1') { //si es organismo publico
+
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
+                            } else {
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
+                                facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
+                            }
+                        });
+                    } /*else {
+                     facturaSelect.html('');
+                     facturaSelect.append('<option value="0">No seleccionar</option>');
+                     }*/
+
+
                 },
                 error: function (err) {
                     alert("Hay un error");
@@ -302,7 +316,7 @@
 
         //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
-            
+
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
@@ -323,39 +337,39 @@
 
         });
         function actualizarVistaTipoAdq(tipo) {
-           
+
             switch (tipo) {
                 case "Compra por Licitación":
                     $('#div_licitacion').show();
                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Compra por Gestión Directa":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').show();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Compra por Habilitación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').show();
+                    $('#divProvFac').show();
                     break;
                 case "Préstamo":
                 case "Heredado":
                 case "Donación":
                     $('#div_licitacion').hide();
-                     $('#div_gestionDirecta').hide();
+                    $('#div_gestionDirecta').hide();
                     $('#divProvFac').hide();
-                break;  
+                    break;
                 default:
-                     $('#div_licitacion').hide();
-                     $('#div_gestionDirecta').hide();
-                     $('#divProvFac').hide();
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
                     break;
             }
 
         }
 
-</script>
+    </script>
 
 {% endblock %}
