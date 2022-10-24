@@ -98,7 +98,7 @@ class AsignacionController extends AbstractController {
             $entityManager->flush();
             
 
-            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}' target='_blank'>Imprimir Comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
@@ -225,14 +225,14 @@ class AsignacionController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
-    #[Route('/pdf/{idBien}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacion(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+    #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacion(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');

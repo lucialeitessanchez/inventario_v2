@@ -68,7 +68,7 @@
                                     <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}">Reimprimir Comprobante</a>
                                 {% endif %}
                                 {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
-                                    <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien}) }}">Reimprimir Comprobante</a>
+                                    <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}">Reimprimir Comprobante</a>
                                 {% endif %}
                         </tr>
                     {% else %}
