@@ -15,7 +15,10 @@ class Prestamo {
 
     public function __toString() {
         return strval($this->getIdPrestamo());
+        
     }
+
+   
 
     /**
      * @var int

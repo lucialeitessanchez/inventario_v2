@@ -56,7 +56,7 @@ function setDni(dato_dni) {
 
 $('#devolucion_buscar').click(function () {
 
-    var idPrestamo = $('#devolucion_idPrestamo').val();
+    var idPrestamo = $('#idPrestamo').val();
 
 
     if (idPrestamo.length === 0) {
@@ -118,7 +118,7 @@ function setDatosBien(bien) {
 
 function setDatosMovimiento(movimiento) {
 
-    if (typeof movimiento !== "undefined") {
+    if (typeof movimiento !== "undefined" && movimiento.tipo_mov==3) {
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
@@ -149,7 +149,7 @@ function setDatosMovimiento(movimiento) {
         }*/
         //}
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE PRÉSTAMO. VERIFIQUE");
     }
 }
 // =======================================================================

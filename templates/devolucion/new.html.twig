@@ -5,21 +5,21 @@
 {% block body %}
     <div class="container"> 
         <br>
-    {% for flashMessage in app.session.flashBag.get('aviso') %}
-        <div class="alert alert-success">                                
-            {{ flashMessage|raw|nl2br }}
-        </div>
-    {% endfor %}
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
 
-    {% for flashMessage in app.session.flashBag.get('error') %}
-        <div class="alert alert-danger">
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
 
-            {{ flashMessage|nl2br }}
-        </div>
-    {% endfor %}
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
 
-    {{ form_start(form) }}
-           
+        {{ form_start(form) }}
+
         <div class="card-body">
             <div align="left"> <h1>Devolución de Bien</h1> </div>
 
@@ -28,10 +28,9 @@
             <div class="form-row" >
 
                 <div class="form-group col-md-4">
-
-                    {{ form_label(form.idPrestamo) }}
-                    {{ form_errors(form.idPrestamo) }}
-                    {{ form_widget(form.idPrestamo,{'attr': {'class': 'form-control'}})}}
+                    <label>Nro Comprobante de Préstamo </label>
+                    <input class="form-control" type="text" id="idPrestamo" name="idPrestamo" size="15" >
+                   
                 </div>
                 <div class="form-group col-md-1">
                     <label> &nbsp; </label>

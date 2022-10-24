@@ -25,6 +25,8 @@
                         <th>Modelo</th>
                         <th>Estado</th>
                         <th>Color</th>
+                        <th>Responsable</th>
+                        <th>Superior Responsable</th>
                         <th>Descripción Observación</th>
                             {# <th>NroLicitacion</th>
                              <th>ExpteLicitacion</th>
@@ -59,6 +61,8 @@
                             <td>{{ movimiento.bienIdBien.modelo }}</td>
                             <td>{{ movimiento.bienIdBien.estado }}</td>
                             <td>{{ movimiento.bienIdBien.color }}</td>
+                            <td>{{ movimiento.responsableIdResponsablePlanta }}</td>
+                            <td>{{ movimiento.responsableIdResponsableFunc }}</td>
                             <td>{{ movimiento.bienIdBien.descripcionObservacion }}</td>
                             <td>{{ movimiento.observacion }}</td>
                             <td>{{ movimiento.usuarioAlta }}</td>

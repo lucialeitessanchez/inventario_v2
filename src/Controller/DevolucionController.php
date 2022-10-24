@@ -243,15 +243,16 @@ class DevolucionController extends AbstractController {
     #[Route('/buscacomprobante/{idPrestamo}', name: 'app_devolucion_busca_comprobante', methods: ['GET'], requirements: ['idPrestamo' => '\d+'])]
     public function buscaComprobante(Request $request, $idPrestamo, EntityManagerInterface $entityManager): Response {
 
-        $prestamo = $entityManager->getRepository(Prestamo::class)->find($idPrestamo);
+        $prestamo = $entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento'=>$idPrestamo));
 
         if (isset($prestamo)) {
-            $idMovimiento = $prestamo->getMovimientoIdMovimiento();
+          //  foreach($prestamo as $value)
+        //$idMovimiento = $prestamo['movimientoIdMovimiento'];
             //$dato=$movimiento->getIdMovimiento();
 
             $datosMovimiento = new ObtenerDatosMovimiento($entityManager);
 
-            $arr_datos_movimiento = $datosMovimiento->getDatosMovimiento($idMovimiento);
+            $arr_datos_movimiento = $datosMovimiento->getDatosMovimiento($idPrestamo);
 
             $dato = $arr_datos_movimiento;
         }

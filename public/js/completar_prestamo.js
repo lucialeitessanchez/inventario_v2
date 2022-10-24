@@ -136,7 +136,7 @@ function setDatosBien(bien) {
 
 function setDatosMovimiento(movimiento) {
 
-    if (typeof movimiento !== "undefined") {
+    if (typeof movimiento !== "undefined" && movimiento.tipo_mov==3) {
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
         $('#marca').val(movimiento.marca);
@@ -164,7 +164,7 @@ function setDatosMovimiento(movimiento) {
         }
         //}
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE, VERIFIQUE");
     }
 }
 // =======================================================================

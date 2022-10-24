@@ -28,18 +28,19 @@ class DevolucionType extends AbstractType {
 
     public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
-                ->add('idPrestamo', EntityType::class, array(
+               /* ->add('idPrestamo', EntityType::class, array(
                     'required' => true,
                     'label' => 'Comprobante de Préstamo',
                     'placeholder' => 'Comprobante de Préstamo',
                     'class' => Prestamo::class,
+                    
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('p')
                         ->where('p.fechaBaja is null')        
                         ->orderBy('p.idPrestamo', 'ASC');
                     },
                     'mapped' => false
-                ))
+                ))*/
                 ->add('fechaDevolucion', DateType::class, [
                     'label' => 'Fecha de Devolución Efectiva',
                     'widget' => 'single_text',

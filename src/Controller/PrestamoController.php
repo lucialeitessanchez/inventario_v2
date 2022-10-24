@@ -99,7 +99,7 @@ class PrestamoController extends AbstractController {
             $entityManager->flush();
             //  }
 
-            $mensaje_txt = "Se guardó correctamente el PRESTAMO con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente el PRESTAMO con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_prestamo_new', [], Response::HTTP_SEE_OTHER);
@@ -214,6 +214,7 @@ class PrestamoController extends AbstractController {
             $dato['historico'] = $historico;
 
             if ($movimiento->getidMovimiento()) {
+                $dato['ult_mov']['idtipomovimiento'] = $tipo_movimiento->getIdtipoMovimiento();
                 $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
                 $dato['ult_mov']['respoplanta'] = $respoPlanta->getNombre();
                 $dato['ult_mov']['respofunc'] = $respoFunc->getNombre();
@@ -226,14 +227,14 @@ class PrestamoController extends AbstractController {
     }
 
 // -------------------------------------------------------------------
-    #[Route('/pdf/{idBien}', name: 'app_pdfPrestamo', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfPrestamo(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+    #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfPrestamo', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfPrestamo(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
