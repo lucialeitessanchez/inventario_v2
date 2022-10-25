@@ -64,8 +64,8 @@ class Reportes extends \TCPDF {
 // Page number, fecha generacion
         $fechaGen = new \Datetime("now");
 
-        $this->Cell(80, 15, 'Fecha generacion: ' . $fechaGen->format('d-m-Y H:i:s'), 0, false, 'L', 0, '', 0, false, 'T', 'M');
-        $this->Cell(180, 15, 'Pagina ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'R', 0, '', 0, false, 'T', 'M');
+        $this->Cell(80, 15, 'Fecha generación: ' . $fechaGen->format('d-m-Y H:i:s'), 0, false, 'L', 0, '', 0, false, 'T', 'M');
+        $this->Cell(110, 15, 'Página ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'R', 0, '', 0, false, 'T', 'M');
     }
 
 // ---------------------------------------- 

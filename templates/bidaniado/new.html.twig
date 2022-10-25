@@ -1,0 +1,191 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BI Dañado{% endblock %}
+
+{% block body %}
+    <div class="container">    
+        <br>
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
+
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
+
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+        {{ form_start(form) }}
+
+        <div class="card-body">
+            <div align="left"> <h1>Bien Dañado</h1></div>
+            <div class="form-row" >
+                <div class="form-group col-md-2">
+                    <label>Código Identificación</label>
+                    <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
+                </div>
+                <div class="form-group col-md-1">
+                    <label> &nbsp; </label>
+                    {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
+                </div>
+                <div class="form-group col-md-1"></div>
+                <!--<div class="form-group col-md-4">
+                    <label>Nro Comprobante</label>
+                    <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
+                </div>-->
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-7">
+                    <div class="card-block" style="border-radius: 12px; padding: 8px;">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Tipo de Bien</label>
+                                <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Rama Bien</label>
+                                <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Marca</label>
+                                <input class="form-control" type="text" id="marca" name="marca" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Modelo</label>
+                                <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Color</label>
+                                <input class="form-control" type="text" id="color" name="color" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Nro Serie/Licencia</label>
+                                <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Nro Imei</label>
+                                <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Nro Sari</label>
+                                <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-10">
+                                <label>Descripción Complementaria / Condición</label>
+                                <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                                Ultimo Movimiento
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Tipo</label>
+                                        <input class="form-control" type="text" id="tipomovimiento" name="tipomovimiento" disabled="true">
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Fecha</label>
+                                        <input class="form-control" type="text" id="fecha_movimiento" name="fecha_movimiento" disabled="true">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable</label>
+                                        <input class="form-control" type="text" id="responsableplanta" name="responsableplanta" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsableplanta" name="idresponsableplanta" >
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable Superior</label>
+                                        <input class="form-control" type="text" id="responsablesuperior" name="responsablesuperior" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsablesuperior" name="idresponsablesuperior" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        <label>Oficina</label>
+                                        <input class="form-control" type="text" id="oficina" name="oficina" disabled="true">
+                                        <input class="form-control" type="hidden" id="idoficina" name="idoficina" >
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>    
+                    </div>    
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    {{ form_label(form.fechaRetiro) }}
+                    {{ form_errors(form.fechaRetiro) }}
+                    {{ form_widget(form.fechaRetiro,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-7">
+                    {{ form_label(form.danioDetectado) }}
+                    {{ form_errors(form.danioDetectado) }}
+                    {{ form_widget(form.danioDetectado,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-5">
+                    {{ form_label(form.apenomResponsableRetiro) }}
+                    {{ form_errors(form.apenomResponsableRetiro) }}
+                    {{ form_widget(form.apenomResponsableRetiro,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomResponsableEntrega) }}
+                    {{ form_errors(form.apenomResponsableEntrega) }}
+                    {{ form_widget(form.apenomResponsableEntrega,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-9"  align="right">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                        <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
+                    </div>
+                </div>
+            </div>
+            <br>
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+                <a href="" class="btn btn-outline-primary"> Volver al listado de bienes prestados </a>
+                <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
+            </div>
+        </div>
+    </div>
+    {{ form_widget(form) }}
+
+
+    {{ form_end(form) }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    {% block javascript %}
+        <script src="{{ asset('js/bidaniado_new.js') }}"></script>
+    {% endblock %}
+{% endblock %}
