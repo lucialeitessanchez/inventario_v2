@@ -326,11 +326,9 @@ class BienController extends AbstractController {
         if ($arr_datos_bien['nrofactura']) {
             $pdf->MultiCell(40, 7, "Nro Factura: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(140, 7, $arr_datos_bien['nrofactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-
-
-        $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);

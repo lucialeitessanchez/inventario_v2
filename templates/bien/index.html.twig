@@ -1,9 +1,24 @@
 {% extends 'base.html.twig' %}
-{% block title %}Bien index{% endblock %}
+{% block title %}Bien {% endblock %}
+
 {% block body %}
     <div class="container">   
         <br><br>
-    <h1>Bienes adquiridos</h1>
+ <div class="box" style=" display: flex;
+  align-items: safe center;" > 
+   <div> <h1>Bienes adquiridos</h1></div>
+          <div> <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                             <input id="searchbox" class="form-control form-control-sm mt-1 ml-2" type="text" placeholder="Buscar por.." disabled="">
+                                            {% for label in ["getDescripcion", "getNroSerie", "getNroSari"] %}
+                                                <div class="form-check form-check-inline">
+                                                    <input id={{label}} class="form-check-input" type="radio" name="selectorCampo" value={{label}}>
+                                                    <label class="form-check-label" for="inlineRadio1">{{label|slice(3)}}</label>
+                                                </div>
+
+                                            {% endfor %}
+                                        </a></div>
+        </div>                          
+
 <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table class="table table-striped " width="100%" style=" height:400px;
             overflow:scroll;" >
@@ -39,7 +54,7 @@
             </tr>
 
         </thead>
-        <tbody>
+        <tbody id="tableData">
         {% for bien in biens %}
             <tr>
               <!--  <td>{{ bien.idBien }}</td>-->
@@ -65,8 +80,8 @@
                 <td>{{ bien.nroResolucionCompdirecta }}</td>#}
                 <td>{{ bien.observacion }}</td>
               <td>usuario alta</td>
-                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
+                <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d ') : '' }}</td>
                {#<td>{{ bien.ultimoIdMovimiento }}</td>#}
                 <td>
                     <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
@@ -83,5 +98,49 @@
 </div>
         <br><br>
 </div>
-    <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+    <script>
+    
+    // ------ search box --------------- 
+        let input = document.getElementById('searchbox'); 
+        let rowsData = Array.prototype.slice.call(document.getElementById("tableData").rows).filter((r,i) => (i % 2) === 0);
+       
+         input.addEventListener('input', (e) => { 
+            inputVal = e.target.value.toUpperCase();
+            let matcher = new RegExp (`${inputVal}`);
+            rowsData.map((row) => { 
+                let description = row.cells[2].innerHTML.toUpperCase() 
+                let serie = row.cells[3].innerHTML.toUpperCase() 
+                let sari = row.cells[4].innerHTML.toUpperCase()
+
+                 switch (radioCheck) { 
+                            case 'getResponsable': 
+                                if (usuario.match(matcher))
+                                row.style.display = "table-row" 
+                                else row.style.display = "none"
+                            break 
+                            case 'getDescripcion': 
+                                if (description.match(matcher)) row.style.display = "table-row" 
+                                else row.style.display = "none" 
+                            break
+                            case 'getUbicacion': 
+                                if (lugar.match(matcher)) row.style.display = "table-row" 
+                                else row.style.display = "none"
+                            break 
+                            default: 
+                            break 
+                }   
+            })
+        })  
+               
+
+        // ------ selector ---------------
+        document.querySelectorAll('input[name="selectorCampo"]').forEach((elem) => {
+           
+            elem.addEventListener("change", (e) => { 
+                radioCheck = e.target.value;
+                input.disabled = false 
+                input.placeholder = 'Buscar' 
+            }); 
+        })
+    </script>
 {% endblock %}
