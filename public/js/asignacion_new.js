@@ -131,8 +131,11 @@ $('#asignacion_buscar').click(function () {
 });
 // =======================================================================
 function setDatosBien(bien) {
-
-    if (typeof bien !== "undefined") {
+    
+//tipo de movimientos no validos para ser asignado
+var tiposNoValidos=[3,5,6,9,10];
+    if (typeof bien !== "undefined" && (!tiposNoValidos.includes(bien.ult_mov.idtipomovimiento))) {
+        
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -156,7 +159,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO ESTA DISPONIBLE PARA SU ASIGNACIÓN. VERIFIQUE");
     }
 }
 // =======================================================================
