@@ -259,7 +259,6 @@
         //proveedor factura relacion
         $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-            alert(proveedorSelector.val());
             var url_path = 'bien_list_facturas/' + proveedorSelector.val();
             $.ajax({
                 url: url_path,
@@ -286,7 +285,6 @@
                         facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
                         $.each(facturas, function (key, factura) {
                             //  console.log(factura);
-                            alert("org pub" + factura.esOrganismoPublico);
                             if (factura.esOrganismoPublico == '1') { //si es organismo publico
 
                                 $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
@@ -295,10 +293,7 @@
                                 facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
                             }
                         });
-                    } /*else {
-                     facturaSelect.html('');
-                     facturaSelect.append('<option value="0">No seleccionar</option>');
-                     }*/
+                    } 
 
 
                 },

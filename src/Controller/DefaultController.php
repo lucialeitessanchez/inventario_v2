@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 
-#[Route(path: '/default' )]
+#[Route(path: '/' )]
 class DefaultController extends AbstractController {
  #[Route('/', name: 'app_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response

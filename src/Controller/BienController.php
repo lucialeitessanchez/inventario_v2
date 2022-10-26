@@ -209,7 +209,7 @@ class BienController extends AbstractController {
             $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_bien_edit', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('bien/new.html.twig', [
@@ -370,7 +370,7 @@ class BienController extends AbstractController {
         $filename = "ingreso_" . $idBien;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
-//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($filename);
         $response->setContentDisposition(
