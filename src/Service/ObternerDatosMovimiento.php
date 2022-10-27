@@ -7,6 +7,7 @@ use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
 use App\Entity\Prestamo;
+use App\Entity\BiDaniado;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
@@ -112,6 +113,15 @@ class ObtenerDatosMovimiento {
                         $arr_bien['fecha_devolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
                         if ($value->getApenomReceptorFirmante())
                             $arr_bien['quienrecibio'] = $value->getApenomReceptorFirmante();
+                    }
+                    break;
+                    case 5:
+                    $biDaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($biDaniado as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                      //  $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
+                        $arr_bien['fechaRetiro'] = $value->getFechaRetiro()->format("d-m-Y");
+                        
                     }
                     break;
                 case 7:
