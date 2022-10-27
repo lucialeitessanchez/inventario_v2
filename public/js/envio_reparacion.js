@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-$('#datos_reparador').hide();
+    $('#datos_reparador').hide();
 
     $('#envio_reparacion_idReparador').change(function () {
 
@@ -24,17 +24,17 @@ $('#datos_reparador').hide();
 });
 // =======================================================================
 function setDatosReparador(reparador) {
-  
-    if (typeof reparador !== "undefined"){
-        
-       $.each(reparador, function (index, dato) {
-           
-           $('#domicilio').val(dato.domicilio);
-           
+
+    if (typeof reparador !== "undefined") {
+        $('#datos_reparador').show();
+        $.each(reparador, function (index, dato) {
+
+            $('#domicilio').val(dato.domicilio);
+
         });
-   // $('#ubicacion').empty(); //la vacia
-   // $('#ubicacion').val(dato_ubicacion);
-}
+        // $('#ubicacion').empty(); //la vacia
+        // $('#ubicacion').val(dato_ubicacion);
+    }
 }
 // =======================================================================
 function setDni(dato_dni) {
@@ -48,7 +48,7 @@ $('#envio_reparacion_buscar').click(function () {
 
     var idBiDaniado = $('#idBiDaniado').val();
 
-alert(idBiDaniado);
+    alert(idBiDaniado);
     if (idBiDaniado.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
@@ -108,7 +108,7 @@ function setDatosBien(bien) {
 
 function setDatosMovimiento(movimiento) {
 
-    if (typeof movimiento !== "undefined" && movimiento.tipo_mov==5) {
+    if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
@@ -120,24 +120,24 @@ function setDatosMovimiento(movimiento) {
         $('#nro_sari').val(movimiento.nrosari);
         $texto = movimiento.descripcion + " " + movimiento.detalle;
         $('#descripcion_observacion').val($texto);
-        
+
         $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
         $('#fechaPrestamo').val(movimiento.fecha_mov);
         $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);
         $('#responsableplanta').val(movimiento.responsableplanta);
         $('#oficina').val(movimiento.oficina);
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
-/*
-        $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-        //alert(movimiento.quienrecibio.length);
-
-        if (typeof movimiento.quienrecibio !== "undefined") {
-
-            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
-
-        } else {
-            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
-        }*/
+        /*
+         $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
+         //alert(movimiento.quienrecibio.length);
+         
+         if (typeof movimiento.quienrecibio !== "undefined") {
+         
+         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
+         
+         } else {
+         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
+         }*/
         //}
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE BI DAÑADO\n\

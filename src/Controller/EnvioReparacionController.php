@@ -12,6 +12,7 @@ use App\Entity\TipoMovimiento;
 use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
+use App\Entity\Reparador;
 //use App\Entity\Usuario;
 use App\Service\ObtenerDatosBien;
 use App\Service\ObtenerDatosMovimiento;
