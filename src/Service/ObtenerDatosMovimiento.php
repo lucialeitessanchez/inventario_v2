@@ -12,6 +12,7 @@ use App\Entity\Rama;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Entity\Usuario;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -36,7 +37,7 @@ class ObtenerDatosMovimiento {
         $ubicacion = $this->entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
 
         $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
-
+        
         return new JsonResponse($ubicacion_text);
     }
 
@@ -59,7 +60,7 @@ class ObtenerDatosMovimiento {
             $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
 
 //usuarios asignados
-            $usuarios = $this->entityManager->getRepository(Usuario::Class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+            $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
             $arr_bien['idBien'] = $bien->getIdBien();
 
             $arr_bien['nro_comp'] = $idMovimiento;

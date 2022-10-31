@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
 
 /**
  * @extends ServiceEntityRepository<User>
@@ -14,7 +15,7 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method User[]    findAll()
  * @method User[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class UserRepository extends ServiceEntityRepository
+class UserRepository extends ServiceEntityRepository implements UserLoaderInterface
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -39,6 +40,24 @@ class UserRepository extends ServiceEntityRepository
         }
     }
 
+    public function loadUserByIdentifier(string $username): ?User
+    {
+        $entityManager = $this->getEntityManager();
+
+        return $entityManager->createQuery(
+                'SELECT u
+                FROM App\Entity\User u
+                WHERE u.username = :query'
+            )
+            ->setParameter('query', $username)
+            ->getOneOrNullResult();
+    }
+
+    /** @deprecated since Symfony 5.3 */
+    public function loadUserByUsername(string $username): ?User
+    {
+        return $this->loadUserByIdentifier($username);
+    }
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
