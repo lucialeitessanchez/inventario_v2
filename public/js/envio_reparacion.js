@@ -87,6 +87,13 @@ function setDatosBien(bien) {
         $('#nro_sari').val(bien.nro_sari);
         $texto = bien.descripcion_observacion + " - " + bien.estado;
         $('#descripcion_observacion').val($texto);
+        $('#idresponsableplanta').val(bien.ult_mov.idrespoplanta);
+        $('#responsableplanta').val(bien.ult_mov.respoplanta);
+        $('#idresponsablesuperior').val(bien.ult_mov.idrespofunc);
+        $('#responsablesuperior').val(bien.ult_mov.respofunc);
+        $('#fecha_movimiento').val(bien.ult_mov.fecha_movimiento);
+        $('#idoficina').val(bien.ult_mov.idoficina);
+        $('#oficina').val(bien.ult_mov.oficina);
         $('#tabla_componente').empty();
         if (typeof bien.historico !== "undefined") {
             $('#tabla_componente').append('<tr><td>Fecha</td><td>Tipo</td><td>Resp.Planta</td>\n\
@@ -122,11 +129,16 @@ function setDatosMovimiento(movimiento) {
         $('#descripcion_observacion').val($texto);
 
         $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
-        $('#fechaPrestamo').val(movimiento.fecha_mov);
+        $('#fechaEnvio').val(movimiento.fechaRetiro);
         $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);
         $('#responsableplanta').val(movimiento.responsableplanta);
+        $('#responsablesuperior').val(movimiento.responsablefunc);
+         $('#idresponsableplanta').val(movimiento.idresponsableplanta);
+        $('#idresponsablesuperior').val(movimiento.idresponsablefunc);
         $('#oficina').val(movimiento.oficina);
-        $('#apenomQuienEntrego').val(movimiento.quienentrego);
+        $('#idoficina').val(movimiento.idoficina);
+        $('#daniodetectado').val(movimiento.daniodetectado);
+         // $('#apenomQuienEntrego').val(movimiento.quienentrego);
         /*
          $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
          //alert(movimiento.quienrecibio.length);

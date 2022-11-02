@@ -54,7 +54,7 @@ class EnvioReparacionType extends AbstractType {
                     'html5' => true,
                     'mapped' => true
                 ])
-            
+               
                 ->add('tipoReparacion', ChoiceType::class, array('label' => 'Tipo de Reparación',
                     'choices' => array(
                         'En Garantia' => 'GARANTIA',

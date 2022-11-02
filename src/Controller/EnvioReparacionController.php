@@ -47,15 +47,13 @@ class EnvioReparacionController extends AbstractController {
 
         $data = $request->request->all();
 
-       // $usuario_lista = $request->get('lista_usuario');
+        // $usuario_lista = $request->get('lista_usuario');
 
         if ($form->isSubmitted() && $form->isValid()) {
 
+            $fechaMovimiento = new \DateTime($data['envio_reparacion']['fechaEnvio']);
 
-
-            $fechaMovimiento = new \DateTime($data['envio_reparacion']['fechaDevolucion']);
-
-            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(4);
+            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(6);
 
             $idBien = preg_split("/[-]/", $request->get('codigo'));
             //print_r($idBien);
@@ -63,18 +61,20 @@ class EnvioReparacionController extends AbstractController {
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
 
             //oficina a la que se devuelve ->"informatica"->id:19
-            $oficina = $entityManager->getRepository(Oficina::class)->find(19);
+            // $oficina = $entityManager->getRepository(Oficina::class)->find(19);
             //id_responsable que tiene dato de area_idArea
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->find(2);
+            //$respoPlanta = $entityManager->getRepository(Responsable::class)->find(2);
             //id_responsable que coincida con area_idArea del responsable y sea funcionario
-            $respoFunc = $entityManager->getRepository(Responsable::class)->find(61);
-
+            //$respoFunc = $entityManager->getRepository(Responsable::class)->find(61);
+            $oficina = $entityManager->getRepository(Oficina::class)->find($request->request->get('idoficina'));
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsableplanta'));
+            $respoFunc = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsablesuperior'));
             //agrego movimiento
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
             $movimiento->setEstadoBien('ACTIVO');
             $movimiento->setBienIdBien($bien);
-            $movimiento->setOficinaIdOficina(19);
+            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
 
@@ -82,33 +82,34 @@ class EnvioReparacionController extends AbstractController {
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);
-            $movimiento->setObservacion($data['devolucion']['observacion']);
+            $movimiento->setObservacion($data['envio_reparacion']['observacion']);
             $entityManager->persist($movimiento);
             $entityManager->flush();
 
             //tomo el ultimo movimiento
             $idMovimiento = $movimiento->getIdMovimiento();
 
-            //agrego movimiento
-            // $prestamo = $entityManager->getRepository(Prestamo::class)->find($data['devolucion']['idPrestamo']);
-            $prestamo = $entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $request->get('idPrestamo')));
-            foreach ($prestamo as $value) {
-                $obj_prestamo = $entityManager->getRepository(Prestamo::class)->find($value->getIdPrestamo());
-            }
-            $devolucion->setMovimientoIdMovimiento($movimiento);
-            $devolucion->setPrestamoIdPrestamo($obj_prestamo);
-            $devolucion->setCondicionBiDevuelto($data['devolucion']['condicionBiDevuelto']);
-            $devolucion->setObservacion($data['devolucion']['observacion']);
-            $devolucion->setApenomQuienDevuelve($data['devolucion']['apenomQuienDevuelve']);
-            $devolucion->setApenomReceptorFirmante($data['devolucion']['apenomReceptorFirmante']);
-
-            $entityManager->persist($devolucion);
+            //busco bi dañado y reparador
+            $bidaniado = $entityManager->getRepository(BiDaniado::class)->find($request->request->get('idBiDaniado'));
+            $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
+            /* $prestamo = $entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $request->get('idPrestamo')));
+              foreach ($prestamo as $value) {
+              $obj_prestamo = $entityManager->getRepository(Prestamo::class)->find($value->getIdPrestamo());
+              } */
+            $envioreparacion->setMovimientoIdMovimiento($movimiento);
+            $envioreparacion->setBiDaniadoIdBiDaniado($bidaniado);
+            $envioreparacion->setFechaEnvio($fechaMovimiento);
+            $fechaEstimadaDevolucion = new \DateTime($data['envio_reparacion']['fechaEstimadaDevolucion']);
+            $envioreparacion->setFechaEstimadaDevolucion($fechaEstimadaDevolucion);
+            $envioreparacion->setReparadorIdReparador($reparador);
+            $envioreparacion->setContactoReparador($reparador->getContactoReparador());
+            $envioreparacion->setDomicilioReparador($reparador->getDomicilioReparador());
+            $envioreparacion->setTelefono($reparador->getTelefonoReparador());
+            //$envioreparacion->setEmail($reparador->getEmailReparador());
+            $envioreparacion->setObservacion($data['envio_reparacion']['observacion']);
+            $entityManager->persist($envioreparacion);
             $entityManager->flush();
-//doy de baja el prestamo
 
-            $obj_prestamo->setFechaBaja($fechaMovimiento);
-            //$entityManager->persist($prestamo);
-            //$prestamo->flush();
             //actualizo ultimo movimiento en Bien
             $bien->setUltimoIdMovimiento($idMovimiento);
 
@@ -270,7 +271,7 @@ class EnvioReparacionController extends AbstractController {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
-        
+
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
@@ -291,14 +292,14 @@ class EnvioReparacionController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: ". $arr_datos_bien['nro_comp'] , "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
         //$pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         //$pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-       $pdf->SetFont('helvetica', 'B', 10);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'] , "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
-$pdf->SetFont('helvetica', 'B', 11);
-        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fecha_ultimo_mov'] , "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-$pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 10);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'], "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
         $pdf->Ln(6);
 
         $pdf->MultiCell(180, 6, "DEVOLUCIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);

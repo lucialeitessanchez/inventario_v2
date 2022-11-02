@@ -41,9 +41,10 @@
         </div>-->
 
             <div class="form-row" >
-                <div class="form-group col-md-8">
+                <div class="form-group col-md-7">
                     <div class="card-block" style="border-radius: 12px; padding: 8px;">
                         <div class="form-row">
+
                             <div class="form-group col-md-2">
                                 <label>Código</label>
                                 <input class="form-control" type="text" id="codigo" name="codigo" size="15" readonly="true" >
@@ -91,104 +92,141 @@
                                 <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
                             </div>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group col-md-5">
-                                <label>Tipo Movimiento</label>
-                                <input class="form-control" type="text" id="movimiento" name="movimiento" disabled="true">
-                            </div>
-                            <div class="form-group col-md-3">
-                                <label>Fecha Movimiento</label>
-                                <input class="form-control" type="text" id="fechaEnvio" name="fechaPrestamo" disabled="true">
+                    </div></div>
+                <div class="col-md-5">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                                Ultimo Responsable
 
-                            </div>
-                        </div>
-
-                        <div class="row form-group">
-                            <div class="form-group col-md-6">
-                                {{ form_label(form.tipoReparacion) }}
-                                {{ form_errors(form.tipoReparacion) }}
-                                {{ form_widget(form.tipoReparacion,{'attr': {'class': 'form-control'}})}}
-                            </div>
-                            <div class="form-group col-md-6">
-                                {{ form_label(form.idReparador) }}
-                                {{ form_errors(form.idReparador) }}
-                                {{ form_widget(form.idReparador,{'attr': {'class': 'form-control'}})}}
-                            </div>
-                        </div>
-                        <div id="datos_reparador">
-                            <div class="card-block" style="height: 130px;background-color: #F5F5F5; border-radius: 12px; padding: 4px;font-size: 10px; ">
-                                <div class="row form-group"  >
-                                    <div class="form-group col-md-12">
-                                        <div class="row form-group">
-                                            <div class="col-md-6">
-                                                <label>Domicilio</label>
-                                                <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label>Contacto</label>
-                                                <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
-                                            </div>
-                                        </div>
-                                        <div class="row form-group">
-                                            <div class="col-md-6">
-                                                <label>Teléfono</label>
-                                                <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label>Mail</label>
-                                                <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
-                                            </div>
-                                        </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable</label>
+                                        <input class="form-control" type="text" id="responsableplanta" name="responsableplanta" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsableplanta" name="idresponsableplanta" >
                                     </div>
-                                </div> 
-                            </div>    </div>
-                        <div class="row form-group">
-                            <div class="form-group col-md-6">
-                                {{ form_label(form.fechaEnvio) }}
-                                {{ form_errors(form.fechaEnvio) }}
-                                {{ form_widget(form.fechaEnvio,{'attr': {'class': 'form-control'}})}}
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable Superior</label>
+                                        <input class="form-control" type="text" id="responsablesuperior" name="responsablesuperior" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsablesuperior" name="idresponsablesuperior" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        <label>Oficina</label>
+                                        <input class="form-control" type="text" id="oficina" name="oficina" disabled="true">
+                                        <input class="form-control" type="hidden" id="idoficina" name="idoficina" >
+                                    </div>
+
+                                </div>
                             </div>
-                            <div class="form-group col-md-6">
-                                {{ form_label(form.fechaEstimadaDevolucion) }}
-                                {{ form_errors(form.fechaEstimadaDevolucion) }}
-                                {{ form_widget(form.fechaEstimadaDevolucion,{'attr': {'class': 'form-control'}})}}
-                            </div>
-                        </div>
-                        <div class="row form-group">
-                            <div class="form-group col-md-12">
-                                {{ form_label(form.observacion) }}
-                                {{ form_errors(form.observacion) }}
-                                {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
-                            </div>
-                        </div>
-                    </div>
+                        </div>    
+                    </div>    
+                </div></div>
+            <div class="form-row form-group">
+                <div class="form-group col-md-4">
+                    <label>Tipo Movimiento</label>
+                    <input class="form-control" type="text" id="movimiento" name="movimiento" disabled="true">
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Fecha Movimiento</label>
+                    <input class="form-control" type="text" id="fechaEnvio" name="fechaEnvio" disabled="true">
                 </div>
             </div>
-            <div class="form-row">
-                <div class="col-md-9"  align="right">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
-                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
-                    </div>
-                    <!--<div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
-                    </div>-->
+            <div class="row form-group">
+                <div class="form-group col-md-8">
+                    <label>Daño detectado</label>
+                    <input class="form-control" type="text" id="daniodetectado" name="daniodetectado" disabled="true">
                 </div>
             </div>
-            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+            <div id="datos_reparador">
+                <div class="card-block" style="height: 130px;background-color: #F5F5F5; border-radius: 12px; padding: 4px;font-size: 10px; ">
+                    <div class="row form-group"  >
+                        <div class="form-group col-md-12">
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Domicilio</label>
+                                    <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Contacto</label>
+                                    <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Teléfono</label>
+                                    <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Mail</label>
+                                    <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                </div>    </div>
+            <div class="row form-group">
+                <div class="form-group col-md-4">
+                    {{ form_label(form.fechaEnvio) }}
+                    {{ form_errors(form.fechaEnvio) }}
+                    {{ form_widget(form.fechaEnvio,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.fechaEstimadaDevolucion) }}
+                    {{ form_errors(form.fechaEstimadaDevolucion) }}
+                    {{ form_widget(form.fechaEstimadaDevolucion,{'attr': {'class': 'form-control'}})}}
+                </div>
 
-                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
-                <a href="" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
-                <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
-            <br>
+            <div class="row form-group">
+                <div class="form-group col-md-4">
+                    {{ form_label(form.tipoReparacion) }}
+                    {{ form_errors(form.tipoReparacion) }}
+                    {{ form_widget(form.tipoReparacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.idReparador) }}
+                    {{ form_errors(form.idReparador) }}
+                    {{ form_widget(form.idReparador,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="form-group col-md-8">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+                
         </div>
-        {{ form_widget(form) }}
-        {{ form_end(form) }}
+ 
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <div class="form-row">
+        <div class="col-md-9"  align="right">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">
+            </div>
+            <!--<div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
+            </div>-->
+        </div>
+    </div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
-        {% block javascript %}
-            <script src="{{ asset('js/envio_reparacion.js') }}"></script>
-        {% endblock %}
-    {% endblock %}
+        <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+        <a href="" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
+        <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
+    </div>
+    <br><br>
+</div>
+{{ form_widget(form) }}
+{{ form_end(form) }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+{% block javascript %}
+    <script src="{{ asset('js/envio_reparacion.js') }}"></script>
+{% endblock %}
+{% endblock %}
