@@ -1,22 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CabeceraFactura index{% endblock %}
+{% block title %}Factura{% endblock %}
 
 {% block body %}
-    <h1>CabeceraFactura index</h1>
+    
+       <div class="container">   
+        <br><br>
+    <h1>Facturas</h1>
+<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+    <table class="table table-striped " width="100%" style=" height:400px;
+            overflow:scroll;" >
+        <thead class="table-tr-bg" style="position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #ffffff;"  >
 
-    <table class="table">
-        <thead>
+
+  
             <tr>
-                <th>IdCabeceraFactura</th>
-                <th>NroFactura</th>
-                <th>FechaFactura</th>
-                <th>ImporteTotal</th>
+                <th>Id Factura</th>
+                <th>Nro Factura</th>
+                <th>Fecha Factura</th>
+                <th>Importe Total</th>
                 <th>Observacion</th>
-                <th>UsuarioAlta</th>
-                <th>FechaAlta</th>
-                <th>FechaBaja</th>
-                <th>actions</th>
+                <th>Usuario Alta</th>
+                <th>Fecha Alta</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -28,20 +37,19 @@
                 <td>{{ cabecera_factura.importeTotal }}</td>
                 <td>{{ cabecera_factura.observacion }}</td>
                 <td>{{ cabecera_factura.usuarioAlta }}</td>
-                <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ cabecera_factura.fechaBaja ? cabecera_factura.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('Y-m-d') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_factura_show', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">show</a>
-                    <a href="{{ path('app_factura_edit', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">edit</a>
+                    <a href="{{ path('app_factura_show', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Ver</a>
+                    <a href="{{ path('app_factura_edit', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Editar</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="9">no records found</td>
+                <td colspan="9">Vacio - Sin Facturas</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_factura_new') }}">Create new</a>
+    <a href="{{ path('app_factura_new') }}">Crear nueva</a>
 {% endblock %}

@@ -209,7 +209,7 @@ class BienController extends AbstractController {
             $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_bien_edit', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('bien/new.html.twig', [
@@ -326,11 +326,9 @@ class BienController extends AbstractController {
         if ($arr_datos_bien['nrofactura']) {
             $pdf->MultiCell(40, 7, "Nro Factura: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(140, 7, $arr_datos_bien['nrofactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-
-
-        $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -372,7 +370,7 @@ class BienController extends AbstractController {
         $filename = "ingreso_" . $idBien;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
-//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($filename);
         $response->setContentDisposition(

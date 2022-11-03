@@ -200,14 +200,9 @@
             </div> #}
             <br>
             <div class="form-row">
-                <div class="col-md-9"  align="right">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
-                        <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
-                    </div>
-                </div>
+        
                 <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
+                    <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
                     <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
                     <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
                 </div>
@@ -264,7 +259,6 @@
         //proveedor factura relacion
         $('#bien_proveedorIdProveedor').change(function () {
             var proveedorSelector = $(this);
-            alert(proveedorSelector.val());
             var url_path = 'bien_list_facturas/' + proveedorSelector.val();
             $.ajax({
                 url: url_path,
@@ -291,7 +285,6 @@
                         facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
                         $.each(facturas, function (key, factura) {
                             //  console.log(factura);
-                            alert("org pub" + factura.esOrganismoPublico);
                             if (factura.esOrganismoPublico == '1') { //si es organismo publico
 
                                 $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
@@ -300,10 +293,7 @@
                                 facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
                             }
                         });
-                    } /*else {
-                     facturaSelect.html('');
-                     facturaSelect.append('<option value="0">No seleccionar</option>');
-                     }*/
+                    } 
 
 
                 },

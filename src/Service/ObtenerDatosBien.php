@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  * and open the template in the editor.
  */
 
-class ObtenerDatosBien {
+class ObtenerDatosBien{
 
     private $entityManager;
 
