@@ -80,6 +80,9 @@
                                 {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==4) %}
                                     <a href="{{ path('app_pdfDevolucion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
+                                    <a href="{{ path('app_pdfBiDaniado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                {% endif %}
                         </tr>
                     {% else %}
                         <tr>

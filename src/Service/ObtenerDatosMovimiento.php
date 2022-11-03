@@ -7,6 +7,7 @@ use App\Entity\Bien;
 use App\Entity\Movimiento;
 use App\Entity\Asignacion;
 use App\Entity\Prestamo;
+use App\Entity\BiDaniado;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
@@ -67,13 +68,17 @@ class ObtenerDatosMovimiento {
             $arr_bien['tipo_mov'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento();
             $arr_bien['movimiento'] = $movimiento->getTipoMovimientoIdtipoMovimiento()->getMovimiento();
             $arr_bien['oficina'] = $oficina->getNombreOficina();
+            $arr_bien['idoficina'] = $oficina->getIdOficina();
             $arr_bien['ubicacion'] = $oficina->getUbicacionIdUbicacion()->getCalle() . " " . $oficina->getUbicacionIdUbicacion()->getNro();
             $arr_bien['responsableplanta'] = '';
             $arr_bien['responsableplanta'] = '';
-            if ($movimiento->getResponsableIdResponsablePlanta())
+            if ($movimiento->getResponsableIdResponsablePlanta()){
                 $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
+                $arr_bien['idresponsableplanta'] = $respoPlanta->getIdResponsable();
+            }
             if ($movimiento->getResponsableIdResponsableFunc()) {
                 $arr_bien['responsablefunc'] = $respoFunc->getNombre();
+                $arr_bien['idresponsablefunc'] = $respoFunc->getIdResponsable();
                 $arr_bien['area'] = $respoFunc->getAreaIdArea()->getArea();
             }
             $rama = $this->entityManager->getRepository(Rama::class)->find($bien->getRamaIdRama());
@@ -112,6 +117,27 @@ class ObtenerDatosMovimiento {
                         $arr_bien['fecha_devolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
                         if ($value->getApenomReceptorFirmante())
                             $arr_bien['quienrecibio'] = $value->getApenomReceptorFirmante();
+                    }
+                    break;
+                    case 5:
+                    $biDaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($biDaniado as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                      //  $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
+                        $arr_bien['fechaRetiro'] = $value->getFechaRetiro()->format("d-m-Y");
+                        $arr_bien['daniodetectado'] = $value->getDanioDetectado();
+                        
+                    }
+                    break;
+                    case 6:
+                        //busco datos del bi dañado
+                    $biDaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($biDaniado as $value) {
+                        $arr_bien['observacion'] = $value->getObservacion();
+                      //  $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
+                        $arr_bien['fechaRetiro'] = $value->getFechaRetiro()->format("d-m-Y");
+                        $arr_bien['daniodetectado'] = $value->getDanioDetectado();
+                        
                     }
                     break;
                 case 7:

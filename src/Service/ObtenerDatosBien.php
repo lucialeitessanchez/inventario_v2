@@ -8,6 +8,8 @@ use App\Entity\Movimiento;
 use App\Entity\Asignacion;
 use App\Entity\Prestamo;
 use App\Entity\Devolucion;
+use App\Entity\BiDaniado;
+use App\Entity\EnvioReparacion;
 use App\Entity\CabeceraFactura;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
@@ -171,6 +173,33 @@ class ObtenerDatosBien {
                         $arr_bien['fechaDevolucion'] = $value->getFechaDevolucion()->format("d-m-Y");
                         $arr_bien['quienDevuelve'] = $value->getApenomQuienDevuelve();
                         $arr_bien['quienRecibe'] = $value->getApenomReceptorFirmante();
+                    }
+                    break;
+                    case 5:
+                    $bidaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($bidaniado as $value) {
+                        $arr_bien['comp_bidaniado'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
+                        $arr_bien['observacion'] = $value->getObservacion();
+                        $arr_bien['daniodetectado'] = $value->getDanioDetectado();
+                        $arr_bien['fechaRetiro'] = $value->getFechaRetiro()->format("d-m-Y");
+                        $arr_bien['quienentrega'] = $value->getApenomResponsableEntrega();
+                        $arr_bien['quienretira'] = $value->getApenomResponsableRetiro();
+                    }
+                    break;
+                     case 6:
+                    $envioReparacion = $this->entityManager->getRepository(EnvioReparacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($envioReparacion as $value) {
+                        $arr_bien['comp_envio'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
+                        $arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getidBidaniado();
+                        $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
+                        $arr_bien['reparador'] = $value->getReparadorIdReparador()->getReparador();
+                        $arr_bien['daniodetectado'] = $value->getBiDaniadoIdBiDaniado()->getDanioDetectado();
+                        $arr_bien['observacion'] = $value->getObservacion();
+                        $arr_bien['fechaEnvio'] = $value->getFechaEnvio()->format("d-m-Y");
+                        $arr_bien['fechaEstimadaDevolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
+                        $arr_bien['contactoreparador'] = $value->getContactoReparador();
+                        $arr_bien['telefono'] = $value->getTelefono();
+                        
                     }
                     break;
                 case 7:

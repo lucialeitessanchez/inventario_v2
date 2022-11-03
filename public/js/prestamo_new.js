@@ -104,8 +104,11 @@ $('#prestamo_buscar').click(function () {
 });
 // =======================================================================
 function setDatosBien(bien) {
+//tipo de movimientos no validos para ser prestado
+var tiposNoValidos=[3,5,6,9,10];
+var oficinaValida=[18,19];
 
-    if (typeof bien !== "undefined" && (bien.ult_mov.idtipomovimiento==1 || bien.ult_mov.idtipomovimiento==2 || bien.ult_mov.idtipomovimiento==4)) {
+    if (typeof bien !== "undefined" && (!tiposNoValidos.includes(bien.ult_mov.idtipomovimiento))) {
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -129,7 +132,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO SE ENCUENTRA DISPONIBLE PARA PRÉSTAMO. VERIFIQUE");
     }
 }
 // =======================================================================

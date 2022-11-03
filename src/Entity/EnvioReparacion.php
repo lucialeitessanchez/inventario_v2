@@ -46,7 +46,7 @@ class EnvioReparacion
     /**
      * @var string|null
      *
-     * @ORM\Column(name="domicilio reparador", type="string", length=255, nullable=true)
+     * @ORM\Column(name="domicilio_reparador", type="string", length=255, nullable=true)
      */
     private $domicilioReparador;
 

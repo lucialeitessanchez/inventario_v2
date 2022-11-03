@@ -31,7 +31,7 @@ class Reparador
     /**
      * @var string
      *
-     * @ORM\Column(name="domicilio reparador", type="string", length=255, nullable=false)
+     * @ORM\Column(name="domicilio_reparador", type="string", length=255, nullable=false)
      */
     private $domicilioReparador;
 
@@ -120,6 +120,9 @@ class Reparador
 
         return $this;
     }
+
+    public function __toString() {
+        return strval($this->getReparador()); }
 
 
 }

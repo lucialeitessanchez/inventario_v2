@@ -96,7 +96,6 @@ class AsignacionController extends AbstractController {
             $bien->setUltimoIdMovimiento($idMovimiento);
 
             $entityManager->flush();
-            
 
             $mensaje_txt = "Se guardó correctamente la ASIGNACION con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
@@ -213,9 +212,13 @@ class AsignacionController extends AbstractController {
             $dato['historico'] = $historico;
 
             if ($movimiento->getidMovimiento()) {
+                $dato['ult_mov']['idtipomovimiento'] = $tipo_movimiento->getIdtipoMovimiento();
                 $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                $dato['ult_mov']['idrespoplanta'] = $respoPlanta->getIdResponsable();
                 $dato['ult_mov']['respoplanta'] = $respoPlanta->getNombre();
+                $dato['ult_mov']['idrespofunc'] = $respoFunc->getIdResponsable();
                 $dato['ult_mov']['respofunc'] = $respoFunc->getNombre();
+                $dato['ult_mov']['idoficina'] = $oficina->getIdOficina();
                 $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
                 $dato['ult_mov']['ubicacion'] = $ubicacion_text;
                 $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
@@ -226,13 +229,13 @@ class AsignacionController extends AbstractController {
 
 // -------------------------------------------------------------------
     #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacion(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
+    public function pdfAsignacion(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
@@ -252,8 +255,8 @@ class AsignacionController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'] , 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
-        $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'] , 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->Ln(10);
 
         $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
