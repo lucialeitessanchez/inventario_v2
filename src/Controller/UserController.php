@@ -15,6 +15,7 @@ use BienesBundle\Entity\Rol;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\Security\Core\Encoder\EncoderFactoryInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
+use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 
 #[Route('/user')]
@@ -34,34 +35,35 @@ class UserController extends AbstractController
 
 
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordHasher): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordEncoder): Response
     {
         $user = new User();
-     
+        
 
         $form = $this->createForm(UserType::class, $user);
-        $form->handleRequest($request);
+        $form->handleRequest($request); //determino si el formulario fue enviado
         
-        try {
+        
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $plaintextPassword =$user->getPassword();
-            $hashedPassword = $passwordHasher->hashPassword(
-                $user,
-                $plaintextPassword
-            );
-            $user->setPassword($hashedPassword);
-  
+            $entityManager = $this->getDoctrine()->getManager();
+            $user->setPassword($passwordEncoder->encodePassword($user,$form['password']->getData()));
+        /*  // hash the password (based on the security.yaml config for the $user class)
+        $hashedPassword = $passwordHasher->hashPassword(
+            $user,
+            $plaintextPassword
+        );
+        $user->setPassword($hashedPassword);
+        eso no se como ponerlo VERO
+        */
+        
+        
+        
             $entityManager->persist($user);
             $entityManager->flush();
-            $this->addFlash('mensaje_success','El usuario se creo correctamente!');
-
-
+            $this->addFlash('exito','Se ha registrado exitosamente');
             return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
         } 
-        } catch (\Doctrine\DBAL\Exception\UniqueConstraintViolationException $e) {
-            $this->addFlash('mensaje_notice','Ya existe un usuario registrado con el mismo nombre');
-        }
 
 
         return $this->renderForm('user/new.html.twig', [

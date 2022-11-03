@@ -71,14 +71,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     */
     private $roles;
 
-    function __construct( $id, $password, $roles ) 
+    public function __construct()
     {
-        $this->id = $id;
-        $this->password = $password;
-        $this->roles = $roles;
-        
+        $this->roles = new ArrayCollection();
     }
-
 
 
     public function getId(): ?int
