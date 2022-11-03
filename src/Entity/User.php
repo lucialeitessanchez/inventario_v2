@@ -6,7 +6,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-
+use App\Entity\Oficina;
 
 use Doctrine\ORM\Mapping as ORM;
 
@@ -27,7 +27,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var string
      *
-     * @ORM\Column(name="username", type="string", length=255, nullable=false)
+     * @ORM\Column(name="username", type="string", length=255, nullable=false, unique=true)
      */
     private $username;
 
@@ -71,10 +71,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     */
     private $roles;
 
-    public function __construct()
+    function __construct( $id, $password, $roles ) 
     {
-        $this->roles = new ArrayCollection();
+        $this->id = $id;
+        $this->password = $password;
+        $this->roles = $roles;
+        
     }
+
 
 
     public function getId(): ?int
@@ -94,7 +98,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPassword(): ?string
+    /**
+     * @return string the hashed password for this user
+     */
+    public function getPassword(): string
     {
         return $this->password;
     }

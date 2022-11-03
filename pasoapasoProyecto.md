@@ -203,8 +203,46 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
   **_  y todo lo que faltes arreglarlo con el de getters y setters ja _**
 
-php bin/console make:controller Login
-php bin/console make:auth 
+ **_ crear un UserRepository _**
+<?php
 
-El nombre que te hace elegir es LoginFormAuthenticator
-y despues todo enter, salvo si en un momento te pregunta con cual atributo iniciar sesion ( username o email)
+namespace App\Repository;
+
+use App\Entity\User;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
+
+
+class UserRepository extends ServiceEntityRepository implements UserLoaderInterface
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, User::class);
+    }
+
+
+    public function loadUserByIdentifier(string $usernameOrEmail): ?User
+    {
+        $entityManager = $this->getEntityManager();
+
+        return $entityManager->createQuery(
+                'SELECT u
+                FROM App\Entity\User u
+                WHERE u.username = :query
+                OR u.email = :query'
+            )
+            ->setParameter('query', $usernameOrEmail)
+            ->getOneOrNullResult();
+    }
+
+    /** @deprecated since Symfony 5.3 */
+    public function loadUserByUsername(string $usernameOrEmail): ?User
+    {
+        return $this->loadUserByIdentifier($usernameOrEmail);
+    }
+}
+
+**_ en la terminal __**
+php bin/console make:controller Login
+

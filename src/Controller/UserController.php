@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 use BienesBundle\Entity\Rol;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
@@ -31,27 +32,25 @@ class UserController extends AbstractController
         ]);
     }
 
-    /**
-    * @IsGranted("ROLE_ADMIN")
-    */
 
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,EncoderFactoryInterface $encoderFactory): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordHasher): Response
     {
         $user = new User();
+     
+
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
-
+        
         try {
 
         if ($form->isSubmitted() && $form->isValid()) {
-             // Obtengo el encoder que utiliza para hashear la contraseña
-             
-             $encoder = $encoderFactory->getEncoder(User::class);
-             // aplico el hash a la contraseña
-             $passwordEncode = $encoder->encodePassword($user->getPassword(),'');
-             // guardo la contraseña hash en la db
-             $user->setPassword($passwordEncode);
+            $plaintextPassword =$user->getPassword();
+            $hashedPassword = $passwordHasher->hashPassword(
+                $user,
+                $plaintextPassword
+            );
+            $user->setPassword($hashedPassword);
   
             $entityManager->persist($user);
             $entityManager->flush();
@@ -96,8 +95,7 @@ class UserController extends AbstractController
 
             $this->getDoctrine()->getManager()->flush();
 
-            return $this->redirectToRoute('user_index');
-        
+            
 
 
 
