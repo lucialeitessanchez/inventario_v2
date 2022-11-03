@@ -59,13 +59,7 @@ class EnvioReparacionController extends AbstractController {
             //print_r($idBien);
             // die();
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
-
-            //oficina a la que se devuelve ->"informatica"->id:19
-            // $oficina = $entityManager->getRepository(Oficina::class)->find(19);
-            //id_responsable que tiene dato de area_idArea
-            //$respoPlanta = $entityManager->getRepository(Responsable::class)->find(2);
-            //id_responsable que coincida con area_idArea del responsable y sea funcionario
-            //$respoFunc = $entityManager->getRepository(Responsable::class)->find(61);
+           
             $oficina = $entityManager->getRepository(Oficina::class)->find($request->request->get('idoficina'));
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsableplanta'));
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsablesuperior'));
@@ -96,10 +90,7 @@ class EnvioReparacionController extends AbstractController {
             }
 
             $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
-            /* $prestamo = $entityManager->getRepository(Prestamo::class)->findBy(array('movimientoIdMovimiento' => $request->get('idPrestamo')));
-              foreach ($prestamo as $value) {
-              $obj_prestamo = $entityManager->getRepository(Prestamo::class)->find($value->getIdPrestamo());
-              } */
+            
             $envioreparacion->setMovimientoIdMovimiento($movimiento);
             $envioreparacion->setBiDaniadoIdBiDaniado($obj_biDaniado);
             $envioreparacion->setFechaEnvio($fechaMovimiento);
@@ -109,7 +100,7 @@ class EnvioReparacionController extends AbstractController {
             $envioreparacion->setContactoReparador($reparador->getContactoReparador());
             $envioreparacion->setDomicilioReparador($reparador->getDomicilioReparador());
             $envioreparacion->setTelefono($reparador->getTelefonoReparador());
-            //$envioreparacion->setEmail($reparador->getEmailReparador());
+            $envioreparacion->setEmail($reparador->getEmailReparador());
             $envioreparacion->setObservacion($data['envio_reparacion']['observacion']);
             $entityManager->persist($envioreparacion);
             $entityManager->flush();
