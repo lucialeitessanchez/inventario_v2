@@ -12,7 +12,7 @@ composer require webapp
  **_ si tengo enum en las entidades _**
  
  en config/packages/doctrine.yaml
- 
+ debajo de url:
  mapping_types:
                     enum: string
                     set: string
@@ -22,7 +22,7 @@ composer require webapp
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 # -------------------- mapear entre la base de datos y symfony ------------------------
 php+version+ bin/console doctrine:mapping:import "App\Entity" annotation --path=src/Entity
-
+php8.1 bin/console doctrine:mapping:import "App\Entity" annotation --path=src/Entity
 
 # -------------------- generar getter/setter --------------------------------------
  php+version+ bin/console make:entity --regenerate App
