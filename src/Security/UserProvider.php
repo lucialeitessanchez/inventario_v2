@@ -12,11 +12,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use App\Entity\User;
 
-/**
- * Description of WebServiceUserProvider
- *
- * @author informatica
- */
+
 class UserProvider implements UserProviderInterface {
 
     private $em;
@@ -42,7 +38,7 @@ class UserProvider implements UserProviderInterface {
             $password = $usuario->getPassword();
             $email = $usuario->getEmail();
             $salt = null;
-
+            $oficina = $usuario->getOficina();
             $roles = [];
             foreach($usuario->getRoles() as $rol)
                 $roles[] = $rol->getIdRol(); 
@@ -50,26 +46,35 @@ class UserProvider implements UserProviderInterface {
             //return User::newFromEntity($usuario);
             
             //throw new UnsupportedUserException(sprintf('"%s" No tiene permisos para acceder al sistema "$s".', print_r($roles,1),$sistema->getSistemaNombre()));
-            $user = new User($id,$username, $password, $email, $roles,$usuario->getIsActive()); //aca guarda en la clase de seguridad
+            $user = new User($id,$username, $password, $email, $roles,$usuario->getIsActive(),$oficina); //aca guarda en la clase de seguridad
             return $user;
         } 
         
         throw new UsernameNotFoundException(sprintf('Username "%s" does not exist.', $username));
     }
 
-    public function refreshUser(UserInterface $user) {
+    public function refreshUser(UserInterface $user)
+    {
         if (!$user instanceof User) {
-            throw new UnsupportedUserException(sprintf('Instances of "%s" are not supported.', get_class($user)));
+            throw new UnsupportedUserException(sprintf('Invalid user class "%s".', get_class($user)));
         }
-        //asignacion en SQL 
-        $c = $this->em->getConnection();        
-        $sql = 'SET @user_name = :username;'; //esto es lo que guarda en la base de datos al modificar tomando el usuario logueado
-        $c->executeQuery($sql,array('username' => $user->getUsername()));
-        $sql = 'SET @dir_ip_cliente= :client_ip;';
-        $c->executeQuery($sql,array('client_ip' => $this->request->getClientIp()));
 
         return $user;
     }
+
+    public function loadUserByIdentifier(string $identifier): UserInterface
+    {
+        // Load a User object from your data source or throw UserNotFoundException.
+        // The $identifier argument is whatever value is being returned by the
+        // getUserIdentifier() method in your User class.
+        
+        //throw new UserNotFoundException('No tiene acceso para acceder al sistema');
+        $user = new User($identifier,'',['ROLE_JERARQUICO','ROLE_ADMIN']);
+
+        return $user;
+    }
+
+
 
     public function supportsClass($class) {
         //echo $class;

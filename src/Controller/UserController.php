@@ -21,6 +21,9 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 #[Route('/user')]
 class UserController extends AbstractController
 {
+
+    private $passwordEncoder;
+
     #[Route('/', name: 'app_user_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response
     {
@@ -32,7 +35,12 @@ class UserController extends AbstractController
             'users' => $users,
         ]);
     }
-
+   
+   
+	public function __construct(UserPasswordEncoderInterface $passwordEncoder)
+	{
+		$this->passwordEncoder = $passwordEncoder;
+	}
 
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordEncoder): Response
@@ -42,12 +50,12 @@ class UserController extends AbstractController
 
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request); //determino si el formulario fue enviado
+    
         
-        
-
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager = $this->getDoctrine()->getManager();
-            $user->setPassword($passwordEncoder->encodePassword($user,$form['password']->getData()));
+            $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+                
         /*  // hash the password (based on the security.yaml config for the $user class)
         $hashedPassword = $passwordHasher->hashPassword(
             $user,
@@ -87,18 +95,18 @@ class UserController extends AbstractController
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
+       
         if ($form->isSubmitted() && $form->isValid()) {
             
             if ($user->getPassword()) {
-                $encoder = $encoderFactory->getEncoder(User::class);
-                $passwordEncode = $encoder->encodePassword($user->getPassword(),'');
-                $user->setPassword($passwordEncode);
+                $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
             } else $user->setPassword($originalPassword);
 
             $this->getDoctrine()->getManager()->flush();
 
             
-
+            $entityManager->persist($user);
+            $entityManager->flush();
 
 
             return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
