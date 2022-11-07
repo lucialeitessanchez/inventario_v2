@@ -8,6 +8,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use App\Entity\Oficina;
 
+
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -62,7 +63,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $oficinaIdOficina;
 
-       /**
+    /**
      * @ORM\ManyToMany(targetEntity="Rol", inversedBy="user", orphanRemoval=true)
      * @ORM\JoinTable(name="user_rol",
      *      joinColumns={@ORM\JoinColumn(name="user", referencedColumnName="id")},
@@ -71,10 +72,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     */
     private $roles;
 
-    public function __construct()
-    {
-        $this->roles = new ArrayCollection();
-    }
+   
 
 
     public function getId(): ?int
@@ -133,6 +131,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function __construct()
+    {
+        $this->roles =  new \Doctrine\Common\Collections\ArrayCollection();
+    }
+
     public function getOficinaIdOficina(): ?Oficina
     {
         return $this->oficinaIdOficina;
@@ -147,11 +150,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @see UserInterface
+     * @return Collection
      */
-    public function getRoles(): array
+    public function getRoles(): Collection
     {
-        $roles = $this->roles;
-      return $roles;
+        
+      return $this->roles;
     }
 
 
@@ -199,5 +203,45 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserIdentifier(): string
     {
         return (string) $this->username;
+    }
+
+
+    /** @see \Serializable::serialize() */
+    public function serialize()
+    {
+        return serialize(array(
+            $this->id,
+            $this->username,
+            $this->password,
+
+            $this->isActive
+        ));
+    }
+
+    /** @see \Serializable::unserialize() */
+    public function unserialize($serialized)
+    {
+        list (
+            $this->id,
+            $this->username,
+            $this->password,
+            // ver la sección salt debajo
+            $this->isActive
+            ) = unserialize($serialized);
+    }
+
+    public function isAccountNonExpired()
+    {
+        return true;
+    }
+
+    public function isAccountNonLocked()
+    {
+        return true;
+    }
+
+    public function isCredentialsNonExpired()
+    {
+        return true;
     }
 }

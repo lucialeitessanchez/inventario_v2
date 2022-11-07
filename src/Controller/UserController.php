@@ -99,7 +99,9 @@ class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             
             if ($user->getPassword()) {
-                $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+                $encoder = $encoderFactory->getEncoder(User::class);
+                $passwordEncode = $encoder->encodePassword($user->getPassword(),'');
+                $user->setPassword($passwordEncode);
             } else $user->setPassword($originalPassword);
 
             $this->getDoctrine()->getManager()->flush();
@@ -107,7 +109,6 @@ class UserController extends AbstractController
             
             $entityManager->persist($user);
             $entityManager->flush();
-
 
             return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
         }
