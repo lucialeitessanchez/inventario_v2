@@ -4,7 +4,6 @@ security:
         # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         # auto hasher with default options for the User class (and children)
-        App\Entity\User: 'auto'
         App\Security\User: 
             algorithm: 'auto'
             migrate_from: 
@@ -13,9 +12,7 @@ security:
     
     providers:
         app_user_provider:
-            entity:
-                class: App\Entity\User
-                property: username
+            id: App\Security\UserProvider
           
     firewalls:
         dev:
@@ -44,11 +41,3 @@ security:
     access_control:
          - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
-
-    encoders:
-        # use your user class name here
-        App\Entity\User:
-            # Use native password encoder
-            # This value auto-selects the best possible hashing algorithm
-            # (i.e. Sodium when available).
-            algorithm: auto

@@ -11,9 +11,10 @@ use MDS\NuevaOportunidadBundle\Exception\GroupNotSetException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use App\Entity\User;
+use App\Security\User as UserSecurity;
+use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
-
-class UserProvider implements UserProviderInterface {
+class UserProvider implements UserProviderInterface,PasswordUpgraderInterface {
 
     private $em;
     private $permisos_to_roles;
@@ -29,16 +30,16 @@ class UserProvider implements UserProviderInterface {
   
         $usuario = $this->em->getRepository(User::class)->findOneBy(array('username' => $username)); //consulta la entidad
         
-        
-        if ($usuario && $usuario->getIsActive()) {
+        if ($usuario ) {
             
             // completamos los datos requeridos por WebserviceUser por los obtenidos desde el webservice.
             $id =  $usuario->getId();
             $username = $usuario->getUsername();
             $password = $usuario->getPassword();
+
             $email = $usuario->getEmail();
             $salt = null;
-            $oficina = $usuario->getOficina();
+            $oficina = $usuario->getOficinaIdOficina();
             $roles = [];
             foreach($usuario->getRoles() as $rol)
                 $roles[] = $rol->getIdRol(); 
@@ -46,7 +47,7 @@ class UserProvider implements UserProviderInterface {
             //return User::newFromEntity($usuario);
             
             //throw new UnsupportedUserException(sprintf('"%s" No tiene permisos para acceder al sistema "$s".', print_r($roles,1),$sistema->getSistemaNombre()));
-            $user = new User($id,$username, $password, $email, $roles,$usuario->getIsActive(),$oficina); //aca guarda en la clase de seguridad
+            $user = new UserSecurity($id,$username, $password, $email,$oficina, $roles); //aca guarda en la clase de seguridad
             return $user;
         } 
         
@@ -55,7 +56,7 @@ class UserProvider implements UserProviderInterface {
 
     public function refreshUser(UserInterface $user)
     {
-        if (!$user instanceof User) {
+        if (!$user instanceof UserSecurity) {
             throw new UnsupportedUserException(sprintf('Invalid user class "%s".', get_class($user)));
         }
 
@@ -69,19 +70,27 @@ class UserProvider implements UserProviderInterface {
         // getUserIdentifier() method in your User class.
         
         //throw new UserNotFoundException('No tiene acceso para acceder al sistema');
-        $user = new User($identifier,'',['ROLE_JERARQUICO','ROLE_ADMIN']);
-
-        return $user;
+        return $this->loadUserByUsername($identifier);
     }
 
 
 
     public function supportsClass($class) {
         //echo $class;
-        return $class === User::class;
+        return $class === UserSecurity::class;
     }
 
     public function setRequest($r) {
         
+    }
+
+    public function upgradePassword(UserInterface $user, string $newHashedPassword): void
+    {
+        // set the new hashed password on the User object
+        $usuario = $this->em->getRepository(User::class)->findOneBy(array('username' => $user->getUsername())); 
+        $usuario->setPassword($newHashedPassword);
+        $this->em->persist($usuario);
+        $this->em->flush();
+        // ... store the new password
     }
 }

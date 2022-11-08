@@ -5,7 +5,6 @@ namespace App\Security;
 use Exception;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     private $id;
