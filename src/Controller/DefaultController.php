@@ -8,7 +8,12 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-
+/**
+     * @IsGranted("ROLE_CONSULTA")
+     *
+     * or use @Security for more flexibility:
+     *
+     */
 #[Route(path: '/' )]
 class DefaultController extends AbstractController {
  #[Route('/', name: 'app_index', methods: ['GET'])]
