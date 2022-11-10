@@ -29,7 +29,9 @@ class AsignacionController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
-
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
+        
         $asignacion = new Asignacion();
         $form = $this->createForm(AsignacionType::class, $asignacion);
         $form->handleRequest($request);
@@ -63,7 +65,7 @@ class AsignacionController extends AbstractController {
             $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);

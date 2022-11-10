@@ -29,6 +29,8 @@ class BiDaniadoController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
 
         $bidaniado = new BiDaniado();
         $form = $this->createForm(BiDaniadoType::class, $bidaniado);
@@ -64,7 +66,7 @@ class BiDaniadoController extends AbstractController {
             $movimiento->setOficinaIdOficina($request->request->get('idoficina'));
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);
@@ -151,7 +153,7 @@ class BiDaniadoController extends AbstractController {
                 $tipo_desc = $tipo->getNombreTipo();
             }
             //historicos movimientos del bien
-            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()),array('fechaMovimiento' => 'desc'));
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()), array('fechaMovimiento' => 'desc'));
             if ($movimiento_hist) {
                 $n = 0;
                 foreach ($movimiento_hist as $un_mov) {
@@ -223,13 +225,13 @@ class BiDaniadoController extends AbstractController {
 
 // -------------------------------------------------------------------
     #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfBiDaniado', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfBIDaniado(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
+    public function pdfBIDaniado(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
@@ -249,11 +251,11 @@ class BiDaniadoController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 10, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'] , "BRLT", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-        $pdf->MultiCell(90, 10, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'] , "BRT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], "BRLT", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], "BRT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         //$pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-       // $pdf->MultiCell(90, 10, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaEstimadaDevolucion'] . "....", "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
-        
+        // $pdf->MultiCell(90, 10, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaEstimadaDevolucion'] . "....", "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+
         $pdf->Ln(5);
 
         $pdf->MultiCell(180, 6, "BI DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
@@ -287,7 +289,7 @@ class BiDaniadoController extends AbstractController {
 
         $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-/**/
+        /**/
         $textoDetalle = "                  Nro Serie: " . $arr_datos_bien['nroserie'] . "   Nro Imei: " . $arr_datos_bien['nroimei'] . " Nro Sari: " . $arr_datos_bien['nrosari'];
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
@@ -298,13 +300,13 @@ class BiDaniadoController extends AbstractController {
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-      //  $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-       // $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //  $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        // $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 10, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->Ln(5);
-        
+
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 

@@ -190,7 +190,7 @@ class ObtenerDatosBien{
                     $envioReparacion = $this->entityManager->getRepository(EnvioReparacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($envioReparacion as $value) {
                         $arr_bien['comp_envio'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
-                        $arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getidBidaniado();
+                        $arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
                         $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
                         $arr_bien['reparador'] = $value->getReparadorIdReparador()->getReparador();
                         $arr_bien['daniodetectado'] = $value->getBiDaniadoIdBiDaniado()->getDanioDetectado();

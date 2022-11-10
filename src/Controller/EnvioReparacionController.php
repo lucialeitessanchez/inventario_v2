@@ -32,6 +32,8 @@ class EnvioReparacionController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
 
         $envioreparacion = new EnvioReparacion();
 
@@ -59,7 +61,7 @@ class EnvioReparacionController extends AbstractController {
             //print_r($idBien);
             // die();
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
-           
+
             $oficina = $entityManager->getRepository(Oficina::class)->find($request->request->get('idoficina'));
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsableplanta'));
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsablesuperior'));
@@ -72,7 +74,7 @@ class EnvioReparacionController extends AbstractController {
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
 
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);
@@ -90,7 +92,7 @@ class EnvioReparacionController extends AbstractController {
             }
 
             $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
-            
+
             $envioreparacion->setMovimientoIdMovimiento($movimiento);
             $envioreparacion->setBiDaniadoIdBiDaniado($obj_biDaniado);
             $envioreparacion->setFechaEnvio($fechaMovimiento);

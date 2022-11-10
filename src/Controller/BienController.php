@@ -133,7 +133,10 @@ class BienController extends AbstractController {
         $bien = new Bien();
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
-
+ 
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId=$this->getUser()->getId();
+        
         $data = $request->request->all(); //me traigo todo lo que esta en el form
 
         if ($form->isSubmitted() && $form->isValid()) { //si todo esta bien que vaya a imprimir
@@ -169,7 +172,8 @@ class BienController extends AbstractController {
             $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(1); //busco porque se que el tipo es 1(alta) y le tengo que pasar un objeto al setMovimiento
 
             $fechaMovimiento = new \DateTime($data['bien']['fechaAdquisicion']);
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->find(2); //idUser de la sesion
+            //$respoPlanta = $entityManager->getRepository(Responsable::class)->find(2); //idUser de la sesion
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($userId); //idUser de la sesion
             $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
             $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
             $idArea = $respoPlanta->getAreaIdArea()->getIdArea();
@@ -209,7 +213,7 @@ class BienController extends AbstractController {
             $mensaje_txt = "Se guardó correctamente la ADQUISICIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idB}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
-            return $this->redirectToRoute('app_bien_edit', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('bien/new.html.twig', [
