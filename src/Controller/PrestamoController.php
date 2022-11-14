@@ -29,6 +29,8 @@ class PrestamoController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
 
         $prestamo = new Prestamo();
         $form = $this->createForm(PrestamoType::class, $prestamo);
@@ -64,7 +66,7 @@ class PrestamoController extends AbstractController {
             $movimiento->setOficinaIdOficina($data['prestamo']['idOficina']);
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);

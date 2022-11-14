@@ -5,20 +5,20 @@
 {% block body %}
     <div class="container">    
         <br>
-    {% for flashMessage in app.session.flashBag.get('aviso') %}
-        <div class="alert alert-success">                                
-            {{ flashMessage|nl2br }}
-        </div>
-    {% endfor %}
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
 
-    {% for flashMessage in app.session.flashBag.get('error') %}
-        <div class="alert alert-danger">
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
 
-            {{ flashMessage|nl2br }}
-        </div>
-    {% endfor %}
-    {{ form_start(form) }}
-    
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+        {{ form_start(form) }}
+
         <div class="card-body">
             <div align="left"> <h1>Completar Préstamo de Bien</h1> </div>
 
@@ -120,38 +120,26 @@
             </div>
 
         </div>
-
-
-
-        <div class="form-row">
-            <div class="col-md-9"  align="right">
-                <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
-                    <input type="submit" class="btn btn-outline-primary" value="Guardar">
-                </div>
-                <!--<div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                    <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>
-                </div>-->
-            </div>
-        </div>
-        <br>
-
+        
+       
         <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
+            <input type="submit" class="btn btn-outline-primary" value="Guardar">
             <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
-            <a href="" class="btn btn-outline-primary"> Volver al listado de bienes asignados </a>
+            <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
             <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
+ <br>
         </div>
+ <br>
     </div>
-</div>
-{{ form_widget(form) }}
+ <br>
+    {{ form_widget(form) }}
 
 
-{{ form_end(form) }}
+    {{ form_end(form) }}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
-{% block javascript %}
-    <script src="{{ asset('js/completar_prestamo.js') }}"></script>
-{% endblock %}
+    {% block javascript %}
+        <script src="{{ asset('js/completar_prestamo.js') }}"></script>
+    {% endblock %}
 {% endblock %}

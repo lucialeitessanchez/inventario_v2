@@ -31,6 +31,8 @@ class DevolucionController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
 
         $devolucion = new Devolucion();
 
@@ -77,7 +79,7 @@ class DevolucionController extends AbstractController {
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
 
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);
@@ -269,7 +271,7 @@ class DevolucionController extends AbstractController {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
-        
+
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
@@ -290,14 +292,14 @@ class DevolucionController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: ". $arr_datos_bien['nro_comp'] , "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
         //$pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         //$pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-       $pdf->SetFont('helvetica', 'B', 10);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'] , "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
-$pdf->SetFont('helvetica', 'B', 11);
-        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fecha_ultimo_mov'] , "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-$pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 10);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'], "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
         $pdf->Ln(6);
 
         $pdf->MultiCell(180, 6, "DEVOLUCIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);

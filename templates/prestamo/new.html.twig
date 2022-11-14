@@ -5,20 +5,20 @@
 {% block body %}
     <div class="container">    
         <br>
-    {% for flashMessage in app.session.flashBag.get('aviso') %}
-        <div class="alert alert-success">                                
-            {{ flashMessage|raw|nl2br }}
-        </div>
-    {% endfor %}
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
 
-    {% for flashMessage in app.session.flashBag.get('error') %}
-        <div class="alert alert-danger">
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
 
-            {{ flashMessage|nl2br }}
-        </div>
-    {% endfor %}
-    {{ form_start(form) }}
-    
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+        {{ form_start(form) }}
+
         <div class="card-body">
             <div align="left"> <h1>Préstamo de Bien</h1></div>
             <div class="form-row" >
@@ -109,13 +109,13 @@
                     {{ form_widget(form.fechaEstimadaDevolucion,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
-                <div class="form-row">
+            <div class="form-row">
                 <div class="form-group col-md-8">
                     {{ form_label(form.condicionBiPrestado) }}
                     {{ form_errors(form.condicionBiPrestado) }}
                     {{ form_widget(form.condicionBiPrestado,{'attr': {'class': 'form-control'}})}}
                 </div>
-                
+
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
@@ -190,23 +190,13 @@
                     {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
-            <div class="form-row">
-                <div class="col-md-9"  align="right">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
-                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
-                    </div>
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                     <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
-                    </div>
-                </div>
-            </div>
+            
             <br>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">
                 <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
-                <a href="" class="btn btn-outline-primary"> Volver al listado de bienes prestados </a>
+                <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
                 <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
         </div>

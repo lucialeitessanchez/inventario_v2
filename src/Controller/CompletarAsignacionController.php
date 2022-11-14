@@ -49,7 +49,7 @@ class CompletarAsignacionController extends AbstractController {
             $idMovimiento = $request->request->get('idAsignacion');
             $movimiento = $entityManager->getRepository(Movimiento::class)->find($idMovimiento);
             $asignacion = $entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
-            if ($asignacion->getIdasignacion()) {
+            if ($asignacion) {
                 foreach ($asignacion as $unaAsignacion) {
                     $asignacion_up = $entityManager->getRepository(Asignacion::class)->find($unaAsignacion->getIdasignacion());
                 }

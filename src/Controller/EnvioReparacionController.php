@@ -32,6 +32,8 @@ class EnvioReparacionController extends AbstractController {
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
 
         $envioreparacion = new EnvioReparacion();
 
@@ -59,7 +61,7 @@ class EnvioReparacionController extends AbstractController {
             //print_r($idBien);
             // die();
             $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
-           
+
             $oficina = $entityManager->getRepository(Oficina::class)->find($request->request->get('idoficina'));
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsableplanta'));
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($request->request->get('idresponsablesuperior'));
@@ -72,7 +74,7 @@ class EnvioReparacionController extends AbstractController {
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
 
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($respoFunc);
@@ -90,7 +92,7 @@ class EnvioReparacionController extends AbstractController {
             }
 
             $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
-            
+
             $envioreparacion->setMovimientoIdMovimiento($movimiento);
             $envioreparacion->setBiDaniadoIdBiDaniado($obj_biDaniado);
             $envioreparacion->setFechaEnvio($fechaMovimiento);
@@ -356,7 +358,7 @@ class EnvioReparacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Reparador", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $filename = "devolucion" . $idBien;
+        $filename = "envioReparacion" . $idBien;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 //        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));

@@ -180,23 +180,14 @@
                     {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
-            <div class="form-row">
-                <div class="col-md-9"  align="right">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-
-                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
-                    </div>
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <!--   <a href="#" class="btn btn-outline-primary"> Imprimir comprobante </a>-->
-                    </div>
-                </div>
-            </div>
+            
             <br>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 
                 <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
-                <a href="" class="btn btn-outline-primary"> Volver al listado de bienes asignados </a>
+                 <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
                 <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
             </div>
         </div>
