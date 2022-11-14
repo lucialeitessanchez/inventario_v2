@@ -92,11 +92,16 @@ class DevolucionReparadorController extends AbstractController {
                 $obj_envioreparacion = $entityManager->getRepository(EnvioReparacion::class)->find($value->getIdEnvioReparacion());
             }
 
-           // $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
+            // $reparador = $entityManager->getRepository(Reparador::class)->find($data['envio_reparacion']['idReparador']);
 
             $devolucionreparador->setMovimientoIdMovimiento($movimiento);
-            $devolucionreparador->setBiDaniadoIdBiDaniado($obj_envioreparacion);
-            $devolucionreparador->setFechaEnvio($fechaMovimiento);
+            $devolucionreparador->setEnvioReparacionIdEnvioReparacion($obj_envioreparacion);
+            $devolucionreparador->setFechaDevolucion($fechaMovimiento);
+            if ($data['devolucion_reparador']['condicion'] == 1)
+                $devolucionreparador->setCondicion('REPARADO');
+            if ($data['devolucion_reparador']['condicion'] == 0)
+                $devolucionreparador->setCondicion('NO REPARADO');
+
             //$fechaEstimadaDevolucion = new \DateTime($data['envio_reparacion']['fechaEstimadaDevolucion']);
             //$envioreparacion->setFechaEstimadaDevolucion($fechaEstimadaDevolucion);
             //$envioreparacion->setReparadorIdReparador($reparador);
@@ -290,34 +295,39 @@ class DevolucionReparadorController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE: " . $arr_datos_bien['comp_envio'], "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+      /*  $pdf->MultiCell(90, 12, "NRO COMPROBANTE: " . $arr_datos_bien['comp_devolucion'], "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->MultiCell(90, 10, "FECHA: ...." , "RT", 'R', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "", "LR", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 10);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE ENVIO: " . $arr_datos_bien['comp_envio'], "TR", 'R', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fechaDevolucion'], "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->Ln(6);
+*/
+              $pdf->MultiCell(90, 12, "NRO COMPROBANTE: " . $arr_datos_bien['comp_devolucion'], "RLT", '', 0, 0, '', '', true, 0, false, true, 10, 'M', true);
         //$pdf->MultiCell(90, 10, "FECHA: ...." . $arr_datos_bien['fecha_ultimo_mov'] . "....", "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         //$pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->SetFont('helvetica', 'B', 10);
-        $pdf->MultiCell(90, 12, "NRO COMPROBANTE BI DAÑADO: " . $arr_datos_bien['comp_bidaniado'], "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
+        $pdf->MultiCell(90, 12, "NRO COMPROBANTE ENVIO: " . $arr_datos_bien['comp_envio'], "TR", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
         $pdf->SetFont('helvetica', 'B', 11);
-        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fechaEnvio'], "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "                         FECHA: " . $arr_datos_bien['fechaDevolucion'], "LBR", 'L', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->MultiCell(90, 10, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 10, 'M', true);
         $pdf->Ln(6);
-
-        $pdf->MultiCell(180, 6, "ENVÍO REPARACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
-        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(180, 6, "DEVOLUCIÓN REPARADOR", 'LRBT', 'C', 0, 1, '', '', true);
+        //$pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
-        $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Responsable Superior: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //  $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        //  $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        //  $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //  $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //  $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //  $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //  $pdf->MultiCell(40, 7, "Responsable Superior: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //  $pdf->MultiCell(140, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //  $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //  $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -336,30 +346,37 @@ class DevolucionReparadorController extends AbstractController {
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(180, 7, "        Daño detectado: " . $arr_datos_bien['daniodetectado'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        //$pdf->MultiCell(180, 7, "        Daño detectado: " . $arr_datos_bien['daniodetectado'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "                 Reparador: " . $arr_datos_bien['reparador'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(180, 7, "   Contacto Reparador: " . $arr_datos_bien['contactoreparador'] . "    -  Teléfono: " . $arr_datos_bien['telefono'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
+        //  $pdf->MultiCell(180, 7, "   Contacto Reparador: " . $arr_datos_bien['contactoreparador'] . "    -  Teléfono: " . $arr_datos_bien['telefono'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "   Condición: " . $arr_datos_bien['condicion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        
         $pdf->MultiCell(180, 10, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->Ln(5);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Reparador", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
         $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Reparador", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaración quien entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion quien recibe", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $filename = "devolucion" . $idBien;
+        $filename = "devolucionReparador" . $idBien;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 //        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));

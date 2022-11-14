@@ -186,7 +186,11 @@
 
             </div>
             <div class="row form-group">
-
+                <div class="form-group col-md-8">
+                    {{ form_label(form.apenomReceptor) }}
+                    {{ form_errors(form.apenomReceptor) }}
+                    {{ form_widget(form.apenomReceptor,{'attr': {'class': 'form-control'}})}}
+                </div>
 
             </div>
             <div class="row form-group">

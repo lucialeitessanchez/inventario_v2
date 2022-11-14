@@ -112,7 +112,6 @@ function setDatosBien(bien) {
 }
 // =======================================================================
 
-
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
@@ -138,22 +137,10 @@ function setDatosMovimiento(movimiento) {
         $('#oficina').val(movimiento.oficina);
         $('#idoficina').val(movimiento.idoficina);
         $('#daniodetectado').val(movimiento.daniodetectado);
-         // $('#apenomQuienEntrego').val(movimiento.quienentrego);
-        /*
-         $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-         //alert(movimiento.quienrecibio.length);
-         
-         if (typeof movimiento.quienrecibio !== "undefined") {
-         
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
-         
-         } else {
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
-         }*/
-        //}
+        
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE BI DAÑADO\n\
-. VERIFIQUE");
+ó YA FUE ENVIADO A REPARAR -  VERIFIQUE");
     }
 }
 // =======================================================================

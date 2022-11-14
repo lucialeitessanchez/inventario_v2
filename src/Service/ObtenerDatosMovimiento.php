@@ -126,6 +126,7 @@ class ObtenerDatosMovimiento {
                 case 5:
 
                     $biDaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    
                     foreach ($biDaniado as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
                         //  $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();

@@ -114,7 +114,7 @@ class EnvioReparacionController extends AbstractController {
             //  }
 
 
-            $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente el ENVIO A REPARACIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_envio_reparacion_new', [], Response::HTTP_SEE_OTHER);
@@ -247,7 +247,8 @@ class EnvioReparacionController extends AbstractController {
 
         $biDaniado = $entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idBiDaniado));
 
-        if (isset($biDaniado)) {
+        $biEnviadoReparar=$entityManager->getRepository(EnvioReparacion::class)->findBy(array('movimientoIdMovimiento' => $idBiDaniado));
+        if (isset($biDaniado) && (!$biEnviadoReparar)) {
             //  foreach($prestamo as $value)
             //$idMovimiento = $prestamo['movimientoIdMovimiento'];
             //$dato=$movimiento->getIdMovimiento();
