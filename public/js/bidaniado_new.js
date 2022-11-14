@@ -91,6 +91,10 @@ $('#bi_daniado_buscar').click(function () {
 function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
+        if (bien.ult_mov.idtipomovimiento==6){
+            alert("EL BI YA FUE ENVIADO A REPARAR. VERIFIQUE");
+            die();
+        }
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
