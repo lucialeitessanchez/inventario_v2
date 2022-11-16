@@ -266,7 +266,7 @@ class RetornoBiReparadoAlUsuarioController extends AbstractController {
 
 // -------------------------------------------------------------------
     #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfRetorno_bi_reparado', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfEnvioReparacion(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
+    public function pdfRetornoBiReparado(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
@@ -285,7 +285,7 @@ class RetornoBiReparadoAlUsuarioController extends AbstractController {
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-09 [RETORNO BI REPARADO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "BI-08 [RETORNO BI REPARADO] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
