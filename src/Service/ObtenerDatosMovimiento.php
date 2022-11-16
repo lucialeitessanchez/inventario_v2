@@ -99,10 +99,11 @@ class ObtenerDatosMovimiento {
             $arr_bien['nroimei'] = $bien->getNroImei();
             $arr_bien['nrosari'] = $bien->getNroSari();
             $arr_bien['detalle'] = $bien->getDescripcionObservacion();
-            $tipoMov = $movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento();
+            $arr_bien['ult_mov']=$bien->getUltimoIdMovimiento();
+            $obj_ultMovimiento=$this->entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
+            $arr_bien['tipo_ult_mov']=$obj_ultMovimiento->getTipoMovimientoIdTipoMovimiento()->getIdtipoMovimiento();
             switch ($movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento()) {
                 case 2:
-
                     $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($asignacion as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
@@ -135,17 +136,7 @@ class ObtenerDatosMovimiento {
                     }
                     break;
                 case 6:
-                    /*
-                      //busco datos del bi dañado
-                      $biDaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
-                      foreach ($biDaniado as $value) {
-                      $arr_bien['observacion'] = $value->getObservacion();
-                      //  $arr_bien['quienentrego'] = $value->getApenomQuienEntrego();
-                      $arr_bien['fechaRetiro'] = $value->getFechaRetiro()->format("d-m-Y");
-                      $arr_bien['daniodetectado'] = $value->getDanioDetectado();
-
-
-                      } */
+               
                     $envioReparacion = $this->entityManager->getRepository(EnvioReparacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
 
                     foreach ($envioReparacion as $value) {

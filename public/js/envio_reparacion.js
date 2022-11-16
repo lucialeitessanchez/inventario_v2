@@ -77,6 +77,7 @@ $('#envio_reparacion_buscar').click(function () {
 function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
+         
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -115,6 +116,11 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
+        
+         if (movimiento.tipo_ult_mov == 6) {
+            alert("ESE NRO DE COMPROBANTE YA SE REGISTRO COMO ENVIADO A REPARAR - VERIFIQUE");
+            die();
+        }
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);

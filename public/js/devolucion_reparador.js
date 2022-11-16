@@ -32,8 +32,7 @@ function setDatosReparador(reparador) {
             $('#domicilio').val(dato.domicilio);
 
         });
-        // $('#ubicacion').empty(); //la vacia
-        // $('#ubicacion').val(dato_ubicacion);
+    
     }
 }
 // =======================================================================
@@ -48,7 +47,7 @@ $('#devolucion_reparador_buscar').click(function () {
 
     var idEnvioReparacion = $('#idEnvioReparacion').val();
 
-    
+
     if (idEnvioReparacion.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE Envio a REPARACIÓN");
@@ -58,7 +57,7 @@ $('#devolucion_reparador_buscar').click(function () {
         //  let idMovimiento = arrcodigo[2];
 
         var url = 'buscacomprobante/' + idEnvioReparacion; //que llame a la url con el id que tiene guardado de la seleccion
-alert(url);
+   //     alert(url);
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idEnvioReparacion), // data can be `string` or {object}!
@@ -116,7 +115,11 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 6) {
-      
+        
+        if (movimiento.tipo_ult_mov == 7) {
+            alert("ESE NRO DE COMPROBANTE YA FUE REGISTRADO COMO DEVUELTO REPARADOR - VERIFIQUE");
+            die();
+        }
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
@@ -139,20 +142,8 @@ function setDatosMovimiento(movimiento) {
         $('#oficina').val(movimiento.oficina);
         $('#idoficina').val(movimiento.idoficina);
         $('#daniodetectado').val(movimiento.daniodetectado);
-         $('#reparador').val(movimiento.reparador);
-         // $('#apenomQuienEntrego').val(movimiento.quienentrego);
-        /*
-         $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-         //alert(movimiento.quienrecibio.length);
-         
-         if (typeof movimiento.quienrecibio !== "undefined") {
-         
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
-         
-         } else {
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
-         }*/
-        //}
+        $('#reparador').val(movimiento.reparador);
+       
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE REPARACIÒN\n\
 - VERIFIQUE");
