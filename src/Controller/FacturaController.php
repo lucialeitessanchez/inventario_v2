@@ -37,10 +37,9 @@ class FacturaController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
              
-            $user=$this->getUser();
-            $usuario = $repository = $this->getDoctrine()->getRepository(User::class)->find($user);
-
-            $cabeceraFactura->setUsuarioAlta($usuario->getId()); // pongo el usuario que esta cargando
+            $user=$this->getUser(); //obtengo el usuario de la sesion
+        
+            $cabeceraFactura->setUsuarioAlta($user->getUsername()); // pongo el usuario que esta cargando con el nombre de usuario
             $fechaActual = new \DateTime(); //saca la fecha del sistema para la fecha de alta 
             $cabeceraFactura->setFechaAlta($fechaActual); 
             $entityManager->persist($cabeceraFactura);

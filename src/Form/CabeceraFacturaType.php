@@ -25,7 +25,6 @@ class CabeceraFacturaType extends AbstractType
             ])
             ->add('importeTotal')
             ->add('observacion')
-            ->add('usuarioAlta')
             ->add('proveedorIdProveedor')
         ;
     }
