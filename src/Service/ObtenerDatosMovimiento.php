@@ -151,6 +151,10 @@ class ObtenerDatosMovimiento {
                 case 7:
 
                     break;
+                case 8:
+                    //TENGO QUE BUSCAR EL ULTIMO MOVIMIENTO Y VER SI ES 6 (enviado a reparar) avise que no fue devuelto por reparador
+                    
+                    break;
             }
         }
         return $arr_bien;

@@ -11,6 +11,7 @@ use App\Entity\Devolucion;
 use App\Entity\BiDaniado;
 use App\Entity\EnvioReparacion;
 use App\Entity\DevolucionReparador;
+use App\Entity\RetornoBiReparado;
 use App\Entity\CabeceraFactura;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
@@ -216,6 +217,23 @@ class ObtenerDatosBien{
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['condicion'] = $value->getCondicion();
                         $arr_bien['fechaDevolucion'] = $value->getFechaDevolucion()->format("d-m-Y");
+                        //$arr_bien['contactoreparador'] = $value->getContactoReparador();
+                        //$arr_bien['telefono'] = $value->getTelefono();                        
+                    }
+                    break;
+                    case 8:
+                   $retornoBi = $this->entityManager->getRepository(RetornoBiReparado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($retornoBi as $value) {
+                        $arr_bien['comp_retorno'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
+                        //$arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
+                      //  $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
+                        //$arr_bien['reparador'] = $value->getReparadorIdReparador()->getReparador();
+                       // $arr_bien['reparador'] = $value->getEnvioReparacionIdEnvioReparacion()->getReparadorIdReparador()->getReparador();
+                        $arr_bien['comp_biDaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
+//   $arr_bien['daniodetectado'] = $value->getBiDaniadoIdBiDaniado()->getDanioDetectado();
+                        $arr_bien['observacion'] = $value->getObservacion();
+//                        $arr_bien['condicion'] = $value->getCondicion();
+                        $arr_bien['fechaRetorno'] = $value->getFechaRetorno()->format("d-m-Y");
                         //$arr_bien['contactoreparador'] = $value->getContactoReparador();
                         //$arr_bien['telefono'] = $value->getTelefono();                        
                     }
