@@ -49,7 +49,11 @@
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                             <a  class="dropdown-item"  href="{{ path('app_factura_new') }}">Alta Factura</a>
+                                             <a  class="dropdown-item"  href="{{ path('app_factura_index') }}">Listado de Facturas</a>
                                         </div>
+                                        
+                                           
+                                      
                                     </li>
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -60,6 +64,7 @@
                                             <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
                                             <div class="dropdown-divider"></div>
                                             <a class="dropdown-item"   href="{{ path('app_bien_index') }}">Listar bienes adquiridos </a>
+                                            
                                         </div>                                     
 
                                     </li>
@@ -117,7 +122,8 @@
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                             <a  class="dropdown-item"  href="#">Edición de Bien</a>
-                                            <a  class="dropdown-item"  href="{{ path('app_proveedor_index') }}">Proveedor</a>
+                                           <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item"   href="{{ path('app_proveedor_index') }}">Listar proveedores disponibles </a>
                                         </div>
                                     </li>
                                     <li class="nav-item dropdown">
@@ -170,7 +176,7 @@
 
                             <a href="#" class="dropdown-toggle" id="dropdownMenuLinkPerson" data-toggle="dropdown"
                                aria-haspopup="true"
-                               aria-expanded="false" title="Usuario logeado"><i class="material-icons">person</i></a>
+                               aria-expanded="false" title="{{ app.user.username }}"><i class="material-icons">person</i></a>
                             <div class="dropdown-menu custom-dropdown-menu-right" aria-labelledby="dropdownMenuLinkPerson">
                                 <a class="dropdown-item" href="#">Perfil</a>
                                 <a class="dropdown-item" href="#">Configuración</a>

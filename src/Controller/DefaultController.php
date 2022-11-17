@@ -19,11 +19,12 @@ class DefaultController extends AbstractController {
  #[Route('/', name: 'app_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response
     {
+      $usuario = $this->getUser();
         //$biens = $entityManager
           //  ->getRepository(Bien::class)
           //  ->findAll();
 
-        return $this->render('index.html.twig');
+        return $this->render('index.html.twig',array('' => $usuario));
     }
 
 

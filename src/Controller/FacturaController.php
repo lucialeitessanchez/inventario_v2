@@ -9,6 +9,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use App\Entity\User;
+use App\Entity\UserBase;
+use DateTime;
 
 #[Route('/factura')]
 class FacturaController extends AbstractController
@@ -33,6 +36,12 @@ class FacturaController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+             
+            $user=$this->getUser(); //obtengo el usuario de la sesion
+        
+            $cabeceraFactura->setUsuarioAlta($user->getUsername()); // pongo el usuario que esta cargando con el nombre de usuario
+            $fechaActual = new \DateTime(); //saca la fecha del sistema para la fecha de alta 
+            $cabeceraFactura->setFechaAlta($fechaActual); 
             $entityManager->persist($cabeceraFactura);
             $entityManager->flush();
 

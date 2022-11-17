@@ -2,10 +2,15 @@
 
 namespace App\Form;
 
+
 use App\Entity\CabeceraFactura;
+use App\Entity\Proveedor;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 
 class CabeceraFacturaType extends AbstractType
 {
@@ -13,11 +18,13 @@ class CabeceraFacturaType extends AbstractType
     {
         $builder
             ->add('nroFactura')
-            ->add('fechaFactura')
+            ->add('fechaFactura', DateType::class, [
+                'label' => 'Fecha de emision factura'
+                ,'widget' => 'single_text'
+                ,'html5' => true
+            ])
             ->add('importeTotal')
             ->add('observacion')
-            ->add('usuarioAlta')
-            ->add('fechaAlta')
             ->add('proveedorIdProveedor')
         ;
     }

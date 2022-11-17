@@ -3,12 +3,24 @@
 {% block title %}Editar Factura{% endblock %}
 
 {% block body %}
+<ul>
 <br><br>
+
     <h1>Editar Factura</h1>
 
-    {{ include('factura/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_factura_index') }}">back to list</a>
-
-    {{ include('factura/_delete_form.html.twig') }}
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <br><br>
+    <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+			 <input type="submit" class="btn btn-outline-primary" value="Guardar">
+            {{ form_end(form) }}
+            <a href="{{ path('app_factura_index') }}" class="btn btn-outline-primary">
+				Volver al listado de facturas
+			</a>
+			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+				Volver al menú principal
+			</a>
+		</div>
+</ul>
+   
 {% endblock %}

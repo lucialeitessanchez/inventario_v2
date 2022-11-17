@@ -33,11 +33,11 @@
             <tr>
                 <td>{{ cabecera_factura.idCabeceraFactura }}</td>
                 <td>{{ cabecera_factura.nroFactura }}</td>
-                <td>{{ cabecera_factura.fechaFactura ? cabecera_factura.fechaFactura|date('Y-m-d') : '' }}</td>
+                <td>{{ cabecera_factura.fechaFactura ? cabecera_factura.fechaFactura|date('d/m/Y') : '' }}</td>
                 <td>{{ cabecera_factura.importeTotal }}</td>
                 <td>{{ cabecera_factura.observacion }}</td>
                 <td>{{ cabecera_factura.usuarioAlta }}</td>
-                <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('Y-m-d') : '' }}</td>
+                <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('d/m/Y') : '' }}</td>
                 <td>
                     <a href="{{ path('app_factura_show', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Ver</a>
                     <a href="{{ path('app_factura_edit', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Editar</a>
@@ -51,5 +51,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_factura_new') }}">Crear nueva</a>
+
 {% endblock %}
