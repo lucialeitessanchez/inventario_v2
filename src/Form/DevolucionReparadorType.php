@@ -76,6 +76,11 @@ class DevolucionReparadorType extends AbstractType {
                   ->orderBy('o.nombreOficina', 'ASC');
                   }
                   )) */
+                ->add('apenomReceptor', TextType::class, [
+                    'label' => 'Quien recepciona',
+                    'required' => true,
+                  
+                ])
                 ->add('observacion', TextType::class, [
                     'label' => 'Observación',
                     'required' => false,

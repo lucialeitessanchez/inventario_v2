@@ -137,7 +137,7 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov==2 ) {
-        alert(movimiento.tipo);
+       // alert(movimiento.tipo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
         $('#marca').val(movimiento.marca);
