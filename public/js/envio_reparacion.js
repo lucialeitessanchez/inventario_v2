@@ -48,7 +48,7 @@ $('#envio_reparacion_buscar').click(function () {
 
     var idBiDaniado = $('#idBiDaniado').val();
 
-    alert(idBiDaniado);
+   // alert(idBiDaniado);
     if (idBiDaniado.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
@@ -116,9 +116,13 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
-        
+  
          if (movimiento.tipo_ult_mov == 6) {
             alert("ESE NRO DE COMPROBANTE YA SE REGISTRO COMO ENVIADO A REPARAR - VERIFIQUE");
+            die();
+        }
+          if (movimiento.tipo_ult_mov != 5) {
+            alert("EL BI NO FUE REGISRADO COMO DAÑADO - CODIGO BI: "+movimiento.codigo);
             die();
         }
         $('#codigo').val(movimiento.codigo);

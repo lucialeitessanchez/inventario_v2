@@ -177,8 +177,16 @@
 
             </div>
             <div class="row form-group">
-                
-                
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomResponsableEntrega) }}
+                    {{ form_errors(form.apenomResponsableEntrega) }}
+                    {{ form_widget(form.apenomResponsableEntrega,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomReceptorFirmante) }}
+                    {{ form_errors(form.apenomReceptorFirmante) }}
+                    {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
+                </div>
             </div>
             <div class="row form-group">
                 <div class="form-group col-md-8">

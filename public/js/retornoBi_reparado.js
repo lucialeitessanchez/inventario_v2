@@ -48,7 +48,7 @@ $('#retorno_bi_reparado_al_usuario_buscar').click(function () {
 
     var idBiDaniado = $('#idBiDaniado').val();
 
-    alert(idBiDaniado);
+   // alert(idBiDaniado);
     if (idBiDaniado.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
