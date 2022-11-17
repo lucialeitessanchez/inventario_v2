@@ -3,11 +3,18 @@
 namespace App\Controller;
 
 use App\Entity\Movimiento;
+use App\Entity\Bien;
+use App\Entity\Rama;
+use App\Entity\Tipo;
+use App\Entity\Oficina;
+use App\Entity\Ubicacion;
+
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route(path: '/movimiento')]
 class MovimientoController extends AbstractController {
@@ -32,4 +39,106 @@ class MovimientoController extends AbstractController {
         
     }
 */
-}
+// -------------------------------------------------------------------    
+    #[Route('/buscabien_all', name: 'app_busca_bien_all', methods: ['GET'])]
+    public function buscaBienAll(Request $request, EntityManagerInterface $entityManager): Response {
+
+        //$bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        $bienDatos=$entityManager->getRepository(Bien::class)->findAll();
+        if (isset($bienDatos)) {
+          $n=0;
+            foreach ($bienDatos as $value) {
+                $dato[$n] = $value->getCodigo();
+                $n++;
+            }
+        }
+        return new JsonResponse($dato);
+    }
+    
+ // -------------------------------------------------------------------    
+    #[Route('/buscabien/{idBien}', name: 'app_busca_bien_movimientos', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
+
+        $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        if (isset($bienDatos)) {
+            if ($bienDatos->getRamaIdRama()) {
+
+                $rama = $entityManager->getRepository(Rama::class)->find($bienDatos->getRamaIdRama());
+                $rama_desc = $rama->getRama();
+
+                $tipo = $entityManager->getRepository(Tipo::class)->find($rama->getTipoIdTipo());
+                $tipo_desc = $tipo->getNombreTipo();
+            }
+            //historicos movimientos del bien
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()));
+            if ($movimiento_hist) {
+                $n = 0;
+                foreach ($movimiento_hist as $un_mov) {
+                    $mov = $entityManager->getRepository(Movimiento::class)->find($un_mov->getIdMovimiento());
+                    $respoPlantaH = "";
+                    $respoFuncH = "";
+                    // $respoPlantaH = $un_mov->getResponsableIdResponsablePlanta();
+                    if ($mov->getResponsableIdResponsablePlanta())
+                        $respoPlantaH = $mov->getResponsableIdResponsablePlanta()->getNombre();
+                    if ($mov->getResponsableIdResponsableFunc())
+                        $respoFuncH = $mov->getResponsableIdResponsableFunc()->getNombre();
+                    $tipo_movimiento = $un_mov->getTipoMovimientoIdtipoMovimiento();
+                    //$idOficina=$movimiento->getOficinaIdOficina();
+                    $oficina = $entityManager->getRepository(Oficina::class)->find($un_mov->getOficinaIdOficina());
+                    $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                    $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+
+                    $historico[$n]['fechamov'] = $un_mov->getFechaMovimiento()->format("d-m-y");
+                    $historico[$n]['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                    $historico[$n]['idmovimiento'] = $un_mov->getIdMovimiento();
+                    $historico[$n]['respoplanta'] = $respoPlantaH;
+                    $historico[$n]['respofunc'] = $respoFuncH;
+                    $historico[$n]['oficina'] = $oficina->getNombreOficina();
+                    $historico[$n]['ubicacion'] = $ubicacion_text;
+
+                    $n++;
+                    unset($mov);
+                }
+            }
+            //ultimo movimiento del bien
+            if ($bienDatos->getUltimoIdMovimiento()) {
+                $movimiento = $entityManager->getRepository(Movimiento::class)->find($bienDatos->getUltimoIdMovimiento());
+                $respoPlanta = $movimiento->getResponsableIdResponsablePlanta();
+                $respoFunc = $movimiento->getResponsableIdResponsableFunc();
+                $tipo_movimiento = $movimiento->getTipoMovimientoIdtipoMovimiento();
+                //$idOficina=$movimiento->getOficinaIdOficina();
+                $oficina = $entityManager->getRepository(Oficina::class)->find($movimiento->getOficinaIdOficina());
+                $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
+                $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
+            }
+
+            $dato['tipo'] = $tipo_desc;
+            $dato['rama'] = $rama_desc;
+            $dato['marca'] = $bienDatos->getMarca();
+            $dato['modelo'] = $bienDatos->getModelo();
+            $dato['color'] = $bienDatos->getColor();
+            $dato['nro_serie'] = $bienDatos->getNroSerie();
+            $dato['nro_imei'] = $bienDatos->getNroImei();
+            $dato['nro_sari'] = $bienDatos->getNroSari();
+            $dato['estado'] = $bienDatos->getEstado();
+            $dato['descripcion_observacion'] = $bienDatos->getDescripcionObservacion();
+            $dato['historico'] = $historico;
+
+            if ($movimiento->getidMovimiento()) {
+                $dato['ult_mov']['idtipomovimiento'] = $tipo_movimiento->getIdtipoMovimiento();
+                $dato['ult_mov']['tipomovimiento'] = $tipo_movimiento->getMovimiento();
+                $dato['ult_mov']['idrespoplanta'] = $respoPlanta->getIdResponsable();
+                $dato['ult_mov']['respoplanta'] = $respoPlanta->getNombre();
+                $dato['ult_mov']['idrespofunc'] = $respoFunc->getIdResponsable();
+                $dato['ult_mov']['respofunc'] = $respoFunc->getNombre();
+                $dato['ult_mov']['idoficina'] = $oficina->getIdOficina();
+                $dato['ult_mov']['oficina'] = $oficina->getNombreOficina();
+                $dato['ult_mov']['ubicacion'] = $ubicacion_text;
+                $dato['ult_mov']['fecha_movimiento'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
+            }
+        }
+        return new JsonResponse($dato);
+    }
+
+// -------------------------------------------------------------------   
+    }

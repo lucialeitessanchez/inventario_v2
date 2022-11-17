@@ -4,6 +4,34 @@
     <div class="container">   
         <br><br>
         <h1>Movimientos de Bienes</h1>
+        {#<div class="form-row" >
+            <h3>Listar historicos CODIGO BIEN:</h3>
+
+            <div class="form-group col-md-2">
+                <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
+            </div>
+
+            <div class="form-group col-md-1">
+                <input class="btn btn-dark" type="button" id="buscar" name="buscar" value="Buscar">
+
+            </div>
+            <div class="col-md-5">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                            Historico movimientos
+                            <table id="tabla_componente" class="table table-responsive table-sm" whith="100%" style="font-size:12px;" cellspacing="0" cellpadding="0" >
+                            </table>
+                        </div>
+                    </div>    
+                </div>    
+            </div>
+            <div class="form-group col-md-1"></div>
+            <!--<div class="form-group col-md-4">
+                <label>Nro Comprobante</label>
+                <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
+            </div>-->
+        </div>#}
         <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
             <table class="table table-striped " width="100%" style=" height:400px;
                    overflow:scroll;" >
@@ -12,11 +40,11 @@
                        z-index: 10;
                        background-color: #ffffff;"  >
                     <tr>
-
+                        <th>Codigo</th>
                         <th>F.Movimiento</th>
                         <th>Comprobante Movimiento</th>
                         <!-- <th>Tipo Movimiento</th>-->
-                        <th>Codigo</th>
+
                         <th>Descripcion</th>
                         <th>Nro Serie</th>
                         <th>Nro Sari</th>
@@ -45,11 +73,10 @@
                 <tbody>
                     {% for movimiento in movimientos %}
                         <tr>
-
+                            <td><b>{{ movimiento.bienIdBien.codigo }}</b></td>
                             <td>{{ movimiento.fechaMovimiento ? movimiento.fechaMovimiento|date('d-m-Y') : '' }}</td>
                             <td>{{ movimiento.idMovimiento }} - {{ movimiento.tipoMovimientoIdtipoMovimiento.movimiento }}</td>
 
-                            <td>{{ movimiento.bienIdBien.codigo }}</td>
                             <td>
                                 {{ movimiento.bienIdBien.ramaIdRama.tipoIdTipo.nombreTipo }}-
                                 {{ movimiento.bienIdBien.ramaIdRama }}
@@ -67,7 +94,6 @@
                             <td>{{ movimiento.observacion }}</td>
                             <td>{{ movimiento.usuarioAlta }}</td>
                             <td> 
-
                                 {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==1) %}
                                     <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }} " target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
@@ -83,13 +109,13 @@
                                 {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
                                     <a href="{{ path('app_pdfBiDaniado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
-                                 {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==6) %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==6) %}
                                     <a href="{{ path('app_pdfEnvioReparacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
-                                    {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==7) %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==7) %}
                                     <a href="{{ path('app_pdfDevolucionReparador', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
-                                       {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
+                                {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
                                     <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                 {% endif %}
                         </tr>
@@ -104,4 +130,8 @@
         <br><br>
     </div>
         <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+
+    {% block javascript %}
+        <script src="{{ asset('js/movimientos.js') }}"></script>
+    {% endblock %}             
 {% endblock %}

@@ -19,7 +19,6 @@
     {% endfor %}
 
     {{ form_start(form) }}
-
     
         <div class="card-body">
             <div align="left"> <h1>Adquisicion nuevo Bien</h1> </div>
@@ -28,23 +27,17 @@
                     {{ form_label(form.fechaAdquisicion) }}
                     {{ form_errors(form.fechaAdquisicion) }}
                     {{ form_widget(form.fechaAdquisicion,{'attr': {'class': 'form-control'}})  }}
-
-
                 </div>
-
                 <div class="form-group col-md-6">
                     <label>Tipo adquisición</label>
-
                     {{ form_errors(form.tipoAdquisicionIdtipoAdquisicion) }}
                     {{ form_widget(form.tipoAdquisicionIdtipoAdquisicion,{'attr': {'class': 'form-control'}})  }}
-
                 </div>
             </div>
             <div id="div_licitacion">
                 <div class="form-row">
                     <div class="form-group col-md-2" id="nLic">
                         <label>Nro Licitación</label>
-
                         {{ form_errors(form.nroLicitacion) }}
                         {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
@@ -59,8 +52,6 @@
                         {{ form_widget(form.expteLicitacion,{'attr': {'class': 'form-control'}})  }}
                     </div>
                 </div>
-
-
                 <div class="form-row">
                     <div class="form-group col-md-6" id="iniLic">
                         <label>Iniciador</label>
@@ -204,7 +195,7 @@
                 <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
                     <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
                     <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
-                    <a href="#" class="btn btn-outline-primary"> Volver al menú principal </a>
+                    <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
                 </div>
             </div>
         </div>
