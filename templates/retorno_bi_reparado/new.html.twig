@@ -1,0 +1,219 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Retorno BI Reparado{% endblock %}
+
+{% block body %}
+    <div class="container"> 
+        <br>
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
+
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
+
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+
+        <div class="card-body">
+            <div align="left"> <h1>Retorno BI Reparado a usuario asignado</h1> </div>
+
+            <!--<div class="card-header" style="background-color: #eae9e9;">Criterios de selección</div>
+            <!--<div class="card-body" style="background-color: #eae9e9 ;">-->
+            <div class="form-row" >
+
+                <div class="form-group col-md-4">
+                    <label>Nro Comprobante de BI Dañado </label>
+                    <input class="form-control" type="text" id="idBiDaniado" name="idBiDaniado" size="15" >
+
+                </div>
+                <div class="form-group col-md-1">
+                    <label> &nbsp; </label>
+                    {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
+                </div>
+            </div>
+            <!--  </div>
+        </div>-->
+
+            <div class="form-row" >
+                <div class="form-group col-md-7">
+                    <div class="card-block" style="border-radius: 12px; padding: 8px;">
+                        <div class="form-row">
+
+                            <div class="form-group col-md-2">
+                                <label>Código</label>
+                                <input class="form-control" type="text" id="codigo" name="codigo" size="15" readonly="true" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Tipo de Bien</label>
+                                <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Rama Bien</label>
+                                <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Marca</label>
+                                <input class="form-control" type="text" id="marca" name="marca" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Modelo</label>
+                                <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Color</label>
+                                <input class="form-control" type="text" id="color" name="color" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Nro Serie/Licencia</label>
+                                <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Nro Imei</label>
+                                <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label>Nro Sari</label>
+                                <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label>Descripción Complementaria / Condición</label>
+                                <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
+                            </div>
+                        </div>
+                    </div></div>
+                <div class="col-md-5">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                                Ultimo Responsable
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable</label>
+                                        <input class="form-control" type="text" id="responsableplanta" name="responsableplanta" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsableplanta" name="idresponsableplanta" >
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Responsable Superior</label>
+                                        <input class="form-control" type="text" id="responsablesuperior" name="responsablesuperior" disabled="true">
+                                        <input class="form-control" type="hidden" id="idresponsablesuperior" name="idresponsablesuperior" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        <label>Oficina</label>
+                                        <input class="form-control" type="text" id="oficina" name="oficina" disabled="true">
+                                        <input class="form-control" type="hidden" id="idoficina" name="idoficina" >
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>    
+                    </div>    
+                </div></div>
+            <div class="form-row form-group">
+                <div class="form-group col-md-4">
+                    <label>Tipo Movimiento</label>
+                    <input class="form-control" type="text" id="movimiento" name="movimiento" disabled="true">
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Fecha Movimiento</label>
+                    <input class="form-control" type="text" id="fechaEnvio" name="fechaEnvio" disabled="true">
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="form-group col-md-8">
+                    <label>Daño detectado</label>
+                    <input class="form-control" type="text" id="daniodetectado" name="daniodetectado" disabled="true">
+                </div>
+            </div>
+            <div id="datos_reparador">
+                <div class="card-block" style="height: 130px;background-color: #F5F5F5; border-radius: 12px; padding: 4px;font-size: 10px; ">
+                    <div class="row form-group"  >
+                        <div class="form-group col-md-12">
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Domicilio</label>
+                                    <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Contacto</label>
+                                    <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Teléfono</label>
+                                    <input class="form-control" type="text" id="domicilio" name="domicilio" disabled="true" style="font-size: 10px;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Mail</label>
+                                    <input class="form-control" type="text" id="contacto" name="contacto" disabled="true" style="font-size: 10px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                </div>    </div>
+            <div class="row form-group">
+                <div class="form-group col-md-4">
+                    {{ form_label(form.fechaRetorno) }}
+                    {{ form_errors(form.fechaRetorno) }}
+                    {{ form_widget(form.fechaRetorno,{'attr': {'class': 'form-control'}})}}
+                </div>
+                
+
+            </div>
+            <div class="row form-group">
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomResponsableEntrega) }}
+                    {{ form_errors(form.apenomResponsableEntrega) }}
+                    {{ form_widget(form.apenomResponsableEntrega,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomReceptorFirmante) }}
+                    {{ form_errors(form.apenomReceptorFirmante) }}
+                    {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="form-group col-md-8">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+
+        </div>
+
+
+        
+        <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+            <input type="submit" class="btn btn-outline-primary" value="Guardar">
+            <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+            <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+        </div>
+        <br><br>
+    </div>
+    {{ form_widget(form) }}
+    {{ form_end(form) }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    {% block javascript %}
+        <script src="{{ asset('js/retornoBi_reparado.js') }}"></script>
+    {% endblock %}
+{% endblock %}

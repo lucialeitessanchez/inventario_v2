@@ -48,7 +48,7 @@ $('#envio_reparacion_buscar').click(function () {
 
     var idBiDaniado = $('#idBiDaniado').val();
 
-    alert(idBiDaniado);
+   // alert(idBiDaniado);
     if (idBiDaniado.length === 0) {
 
         alert("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
@@ -77,6 +77,7 @@ $('#envio_reparacion_buscar').click(function () {
 function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
+         
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -112,10 +113,18 @@ function setDatosBien(bien) {
 }
 // =======================================================================
 
-
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
+  
+         if (movimiento.tipo_ult_mov == 6) {
+            alert("ESE NRO DE COMPROBANTE YA SE REGISTRO COMO ENVIADO A REPARAR - VERIFIQUE");
+            die();
+        }
+          if (movimiento.tipo_ult_mov != 5) {
+            alert("EL BI NO FUE REGISRADO COMO DAÑADO - CODIGO BI: "+movimiento.codigo);
+            die();
+        }
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
@@ -138,22 +147,10 @@ function setDatosMovimiento(movimiento) {
         $('#oficina').val(movimiento.oficina);
         $('#idoficina').val(movimiento.idoficina);
         $('#daniodetectado').val(movimiento.daniodetectado);
-         // $('#apenomQuienEntrego').val(movimiento.quienentrego);
-        /*
-         $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-         //alert(movimiento.quienrecibio.length);
-         
-         if (typeof movimiento.quienrecibio !== "undefined") {
-         
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
-         
-         } else {
-         $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
-         }*/
-        //}
+        
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE BI DAÑADO\n\
-. VERIFIQUE");
+ó YA FUE ENVIADO A REPARAR -  VERIFIQUE");
     }
 }
 // =======================================================================

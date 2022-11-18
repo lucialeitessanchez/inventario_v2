@@ -38,7 +38,11 @@ class AsignacionType extends AbstractType {
                      'label' => 'Responsable',
                     'placeholder' => 'Seleccionar Responsable',
                     'class' => Responsable::class,
-                    'mapped' => false
+                    'mapped' => false,
+                    'query_builder' => function (EntityRepository $er) {
+                        return $er->createQueryBuilder('r')
+                        ->orderBy('r.nombre', 'ASC');
+                    }
                 ))
                 ->add('idOficina', EntityType::class, array(
                     'required' => true,

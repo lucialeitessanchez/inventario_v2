@@ -87,6 +87,7 @@ $('#devolucion_buscar').click(function () {
 function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
+        
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -119,6 +120,7 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov==3) {
+        
         $('#codigo').val(movimiento.codigo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);

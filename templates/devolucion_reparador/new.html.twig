@@ -186,7 +186,11 @@
 
             </div>
             <div class="row form-group">
-
+                <div class="form-group col-md-8">
+                    {{ form_label(form.apenomReceptor) }}
+                    {{ form_errors(form.apenomReceptor) }}
+                    {{ form_widget(form.apenomReceptor,{'attr': {'class': 'form-control'}})}}
+                </div>
 
             </div>
             <div class="row form-group">
@@ -205,7 +209,7 @@
             <input type="submit" class="btn btn-outline-primary" value="Guardar">
             <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
             <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
-            <a href="" class="btn btn-outline-primary"> Volver al menú principal </a>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
         </div>
         <br><br>
     </div>
