@@ -371,7 +371,7 @@ class BienController extends AbstractController {
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $filename = "ingreso_" . $idBien;
+        $filename = "ingreso_B" . $idBien."-C".$idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 
