@@ -6,21 +6,17 @@
         <br><br>
  <div class="box" style=" display: flex;
   align-items: safe center;" > 
+  <div class="container-fluid">
+<div class="row">
    <div> <h1>Bienes adquiridos</h1></div>
-          <div> <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                             <input id="searchbox" class="form-control form-control-sm mt-1 ml-2" type="text" placeholder="Buscar por.." disabled="">
-                                            {% for label in ["getDescripcion", "getNroSerie", "getNroSari"] %}
-                                                <div class="form-check form-check-inline">
-                                                    <input id={{label}} class="form-check-input" type="radio" name="selectorCampo" value={{label}}>
-                                                    <label class="form-check-label" for="inlineRadio1">{{label|slice(3)}}</label>
-                                                </div>
-
-                                            {% endfor %}
-                                        </a></div>
-        </div>                          
-
+           <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+ 
+                                        </a>
+<div class="col-md-4">
+   <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
+</div>
 <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
-    <table class="table table-striped " width="100%" style=" height:400px;
+    <table id="tabla" class="table table-striped " width="100%" style=" height:400px;
             overflow:scroll;" >
         <thead class="table-tr-bg" style="position: sticky;
             top: 0;
@@ -54,7 +50,7 @@
             </tr>
 
         </thead>
-        <tbody id="tableData">
+        <tbody>
         {% for bien in biens %}
             <tr>
               <!--  <td>{{ bien.idBien }}</td>-->
@@ -96,51 +92,48 @@
         </tbody>
     </table>
 </div>
-        <br><br>
 </div>
-    <script>
-    
-    // ------ search box --------------- 
-        let input = document.getElementById('searchbox'); 
-        let rowsData = Array.prototype.slice.call(document.getElementById("tableData").rows).filter((r,i) => (i % 2) === 0);
-       
-         input.addEventListener('input', (e) => { 
-            inputVal = e.target.value.toUpperCase();
-            let matcher = new RegExp (`${inputVal}`);
-            rowsData.map((row) => { 
-                let description = row.cells[2].innerHTML.toUpperCase() 
-                let serie = row.cells[3].innerHTML.toUpperCase() 
-                let sari = row.cells[4].innerHTML.toUpperCase()
+</div>
+        <br><br>
 
-                 switch (radioCheck) { 
-                            case 'getResponsable': 
-                                if (usuario.match(matcher))
-                                row.style.display = "table-row" 
-                                else row.style.display = "none"
-                            break 
-                            case 'getDescripcion': 
-                                if (description.match(matcher)) row.style.display = "table-row" 
-                                else row.style.display = "none" 
-                            break
-                            case 'getUbicacion': 
-                                if (lugar.match(matcher)) row.style.display = "table-row" 
-                                else row.style.display = "none"
-                            break 
-                            default: 
-                            break 
-                }   
-            })
-        })  
-               
+<script>
+var busqueda = document.getElementById('buscar');
+    var table = document.getElementById("tabla").tBodies[0];
 
-        // ------ selector ---------------
-        document.querySelectorAll('input[name="selectorCampo"]').forEach((elem) => {
-           
-            elem.addEventListener("change", (e) => { 
-                radioCheck = e.target.value;
-                input.disabled = false 
-                input.placeholder = 'Buscar' 
-            }); 
-        })
-    </script>
+    buscaTabla = function(){
+      texto = busqueda.value.toLowerCase();
+      var r=0;
+      while(row = table.rows[r++])
+      {
+        if ( row.innerText.toLowerCase().indexOf(texto) !== -1 )
+          row.style.display = null;
+        else
+          row.style.display = 'none';
+      }
+    }
+
+    busqueda.addEventListener('keyup', buscaTabla);
+</script>
+{#
+<script>
+   const formulario = document.querySelector('#formulario');
+   const boton = document.querySelector('#boton');
+  
+//   const resultado = document.querySelector('resultado');
+
+   const filtrar = ()=>{
+     let sel = $('input[name="seleccion"]:checked').val();
+            console.log(formulario.value);
+            console.log(sel);
+       const texto = formulario.value; 
+       //formulario.value tengo lo que escribe
+
+            //switch(get.value)
+          
+          }
+
+   boton.addEventListener('click', filtrar)
+  
+</script>
+#}
 {% endblock %}
