@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}DetalleFactura index{% endblock %}
+
+{% block body %}
+    <h1>Detalle de Facturas</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id Detalle Factura</th>
+                <th>Descripcion</th>
+                <th>Importe Unitario</th>
+                <th>Cantidad</th>
+                <th>Observacion</th>
+                <th>Fecha Baja</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for detalle_factura in detalle_facturas %}
+            <tr>
+                <td>{{ detalle_factura.idDetalleFactura }}</td>
+                <td>{{ detalle_factura.descripcion }}</td>
+                <td>{{ detalle_factura.importeUnitario }}</td>
+                <td>{{ detalle_factura.cantidad }}</td>
+                <td>{{ detalle_factura.observacion }}</td>
+
+                <td>
+                    <a href="{{ path('app_detalle_factura_show', {'idDetalleFactura': detalle_factura.idDetalleFactura}) }}">show</a>
+                    <a href="{{ path('app_detalle_factura_edit', {'idDetalleFactura': detalle_factura.idDetalleFactura}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_detalle_factura_new') }}">Create new</a>
+{% endblock %}

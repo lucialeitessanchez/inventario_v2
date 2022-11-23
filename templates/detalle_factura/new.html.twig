@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New DetalleFactura{% endblock %}
+
+{% block body %}
+<br><br>
+    <h1>Detalle Factura</h1>
+    <br> {{ idFactura }}
+    {{ include('detalle_factura/_form.html.twig') }}
+
+
+{% endblock %}

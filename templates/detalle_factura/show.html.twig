@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}DetalleFactura{% endblock %}
+
+{% block body %}
+    <h1>DetalleFactura</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>IdDetalleFactura</th>
+                <td>{{ detalle_factura.idDetalleFactura }}</td>
+            </tr>
+            <tr>
+                <th>Descripcion</th>
+                <td>{{ detalle_factura.descripcion }}</td>
+            </tr>
+            <tr>
+                <th>ImporteUnitario</th>
+                <td>{{ detalle_factura.importeUnitario }}</td>
+            </tr>
+            <tr>
+                <th>Cantidad</th>
+                <td>{{ detalle_factura.cantidad }}</td>
+            </tr>
+            <tr>
+                <th>Observacion</th>
+                <td>{{ detalle_factura.observacion }}</td>
+            </tr>
+            <tr>
+                <th>FechaBaja</th>
+                <td>{{ detalle_factura.fechaBaja ? detalle_factura.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_detalle_factura_index') }}">back to list</a>
+
+    <a href="{{ path('app_detalle_factura_edit', {'idDetalleFactura': detalle_factura.idDetalleFactura}) }}">edit</a>
+
+    {{ include('detalle_factura/_delete_form.html.twig') }}
+{% endblock %}

@@ -182,5 +182,6 @@ class CabeceraFactura
         return $this;
     }
 
-
+    public function __toString() {
+        return strval($this->getNroFactura()); }
 }

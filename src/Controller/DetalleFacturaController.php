@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\DetalleFactura;
+use App\Form\DetalleFacturaType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+#[Route('/detalle/factura')]
+class DetalleFacturaController extends AbstractController
+{
+    #[Route('/', name: 'app_detalle_factura_index', methods: ['GET'])]
+    public function index(EntityManagerInterface $entityManager): Response
+    {
+        $detalleFacturas = $entityManager
+            ->getRepository(DetalleFactura::class)
+            ->findAll();
+
+        return $this->render('detalle_factura/index.html.twig', [
+            'detalle_facturas' => $detalleFacturas,
+        ]);
+    }
+
+    #[Route('/new', name: 'app_detalle_factura_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager,$idFactura): Response
+    {
+        $detalleFactura = new DetalleFactura();
+        $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $detalleFactura->setCabeceraFacturaIdCabeceraFactura($idFactura);
+            $entityManager->persist($detalleFactura);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_factura_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->renderForm('detalle_factura/new.html.twig', [
+            'detalle_factura' => $detalleFactura,
+            'idFactura' => $idFactura,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{idDetalleFactura}', name: 'app_detalle_factura_show', methods: ['GET'])]
+    public function show(DetalleFactura $detalleFactura): Response
+    {
+        return $this->render('detalle_factura/show.html.twig', [
+            'detalle_factura' => $detalleFactura,
+        ]);
+    }
+
+    #[Route('/{idDetalleFactura}/edit', name: 'app_detalle_factura_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->renderForm('detalle_factura/edit.html.twig', [
+            'detalle_factura' => $detalleFactura,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{idDetalleFactura}', name: 'app_detalle_factura_delete', methods: ['POST'])]
+    public function delete(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$detalleFactura->getIdDetalleFactura(), $request->request->get('_token'))) {
+            $entityManager->remove($detalleFactura);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
+    }
+}
