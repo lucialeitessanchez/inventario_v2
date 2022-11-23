@@ -3,37 +3,14 @@
 {% block body %}
     <div class="container">   
         <br><br>
+        <div class="container-fluid">
+        <div class="row">
         <h1>Movimientos de Bienes</h1>
-        {#<div class="form-row" >
-            <h3>Listar historicos CODIGO BIEN:</h3>
-
-            <div class="form-group col-md-2">
-                <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
-            </div>
-
-            <div class="form-group col-md-1">
-                <input class="btn btn-dark" type="button" id="buscar" name="buscar" value="Buscar">
-
-            </div>
-            <div class="col-md-5">
-                <div class="form-row">
-                    <div class="col-md-12">
-                        <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
-                            Historico movimientos
-                            <table id="tabla_componente" class="table table-responsive table-sm" whith="100%" style="font-size:12px;" cellspacing="0" cellpadding="0" >
-                            </table>
-                        </div>
-                    </div>    
-                </div>    
-            </div>
-            <div class="form-group col-md-1"></div>
-            <!--<div class="form-group col-md-4">
-                <label>Nro Comprobante</label>
-                <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
-            </div>-->
-        </div>#}
+     <div class="col-md-4">
+   <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar referido a movimiento" />   
+</div>
         <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
-            <table class="table table-striped " width="100%" style=" height:400px;
+            <table id="tabla" class="table table-striped " width="100%" style=" height:400px;
                    overflow:scroll;" >
                 <thead class="table-tr-bg" style="position: sticky;
                        top: 0;
@@ -56,16 +33,8 @@
                         <th>Responsable</th>
                         <th>Superior Responsable</th>
                         <th>Descripción Observación</th>
-                            {# <th>NroLicitacion</th>
-                             <th>ExpteLicitacion</th>
-                             <th>NroResolucionComlicitacion</th>
-                             <th>NroGestionDirecta</th>
-                             <th>ExpteGestionDirecta</th>
-                             <th>NroResolucionCompdirecta</th>#}
                         <th>Observación del Movimiento</th>
                         <th>Usuario Alta</th>
-
-                        {#<th>UltimoIdMovimiento</th>#}
                         <th>Acciones</th>
                     </tr>
 
@@ -129,8 +98,27 @@
         </div>
         <br><br>
     </div>
+    </div>
+    </div>
         <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+    <script>
+    var busqueda = document.getElementById('buscar');
+    var table = document.getElementById("tabla").tBodies[0];
 
+    buscaTabla = function(){
+      texto = busqueda.value.toLowerCase();
+      var r=0;
+      while(row = table.rows[r++])
+      {
+        if ( row.innerText.toLowerCase().indexOf(texto) !== -1 )
+          row.style.display = null;
+        else
+          row.style.display = 'none';
+      }
+    }
+
+    busqueda.addEventListener('keyup', buscaTabla);
+    </script>
     {% block javascript %}
         <script src="{{ asset('js/movimientos.js') }}"></script>
     {% endblock %}             

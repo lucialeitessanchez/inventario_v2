@@ -104,4 +104,5 @@ function setDatosBien(bien) {
 // =======================================================================
 
 
+
 // DOMContentLoaded  end
