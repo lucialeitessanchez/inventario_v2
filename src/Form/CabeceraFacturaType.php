@@ -25,8 +25,9 @@ class CabeceraFacturaType extends AbstractType {
                 ->add('importeTotal')
                 ->add('observacion')
                 // ->add('proveedorIdProveedor')
-            ->add('proveedorIdProveedor', EntityType::class, array(
+                ->add('proveedorIdProveedor', EntityType::class, array(
                     'required' => true,
+                    'label' => 'Proveedor',
                     'placeholder' => 'Seleccionar Proveedor',
                     'class' => Proveedor::class,
                     'query_builder' => function (EntityRepository $er) {
