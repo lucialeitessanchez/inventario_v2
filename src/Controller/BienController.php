@@ -136,6 +136,7 @@ class BienController extends AbstractController {
  
         $usuariocarga = $this->getUser()->getUsername();
         $userId=$this->getUser()->getId();
+        //$userOficinaId=$this->getUser()->getOficinaIdOficina();//oficina del usuario que esta cargando y que va a quedar como responsable del bien
         
         $data = $request->request->all(); //me traigo todo lo que esta en el form
 
@@ -191,7 +192,7 @@ class BienController extends AbstractController {
             $movimiento->setOficinaIdOficina($idOficina); //buscar la oficina del usuario
             $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
             $movimiento->setFechaMovimiento($fechaMovimiento);
-            $movimiento->setUsuarioAlta('usuarioprueba');
+            $movimiento->setUsuarioAlta($usuariocarga);
             $movimiento->setFechaAlta(new \DateTime());
             $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
             $movimiento->setResponsableIdResponsableFunc($objRespofunc); //BUSCAR RESPONSABLE DE AREA PARA ESE USUARIO
@@ -371,7 +372,7 @@ class BienController extends AbstractController {
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $filename = "ingreso_" . $idBien;
+        $filename = "ingreso_B" . $idBien."-C".$idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 
