@@ -246,3 +246,36 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
 **_ en la terminal __**
 php bin/console make:controller Login
 
+
+# ------------------- scrip de filtro para tabla  -------------
+
+**_arriba del titulo __**
+
+<div class="container-fluid">
+<div class="row">
+
+acordarse de cerrarlo abajo de todo, donde termina la tabla
+
+**_ el box __**
+ <input id="buscar" type="text" class="form-control" placeholder="Escriba algo para filtrar" />
+
+**_ cuando la tabla inicia poner este nombre __**
+<table id="tabla" class="table table-striped">
+
+**_ este es el scrip __**
+var busqueda = document.getElementById('buscar');
+    var table = document.getElementById("tabla").tBodies[0];
+
+    buscaTabla = function(){
+      texto = busqueda.value.toLowerCase();
+      var r=0;
+      while(row = table.rows[r++])
+      {
+        if ( row.innerText.toLowerCase().indexOf(texto) !== -1 )
+          row.style.display = null;
+        else
+          row.style.display = 'none';
+      }
+    }
+
+    busqueda.addEventListener('keyup', buscaTabla);
