@@ -1,11 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New DetalleFactura{% endblock %}
+{% block title %}Nuevo renglon{% endblock %}
 
 {% block body %}
 <br><br>
     <h1>Detalle Factura</h1>
-    <br> {{ idFactura }}
+    <br>  <div class="form-group col-md-2">
+                          <div>
+                            <label>Nro Factura</label>
+                            <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true" value= {{ nroFactura }} > 
+                            </div>
+                        </div>  
     {{ include('detalle_factura/_form.html.twig') }}
 
 

@@ -44,8 +44,9 @@ class FacturaController extends AbstractController
             $cabeceraFactura->setFechaAlta($fechaActual); 
             $entityManager->persist($cabeceraFactura);
             $entityManager->flush();
-            $id=$cabeceraFactura->getIdCabeceraFactura();    
-            return $this->redirectToRoute('app_factura_index', array('idFactura' => $id), Response::HTTP_SEE_OTHER);
+            $id=$cabeceraFactura->getIdCabeceraFactura();  
+            $nroF = $cabeceraFactura->getNroFactura();  
+            return $this->redirectToRoute('app_detalle_factura_new', array('idFactura' => $id), Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('factura/new.html.twig', [

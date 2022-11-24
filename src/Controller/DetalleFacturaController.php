@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\CabeceraFactura;
 use App\Entity\DetalleFactura;
 use App\Form\DetalleFacturaType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -26,14 +27,18 @@ class DetalleFacturaController extends AbstractController
     }
 
     #[Route('/new', name: 'app_detalle_factura_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,$idFactura): Response
-    {
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    {   
+         
+        $id=$request->get('idFactura'); //aca esta lo que me da el controller de la factura (gracias GUS!)
+        $f=$entityManager->getRepository(CabeceraFactura::class)->find($id);
+        $nroF=$f->getNroFactura();
         $detalleFactura = new DetalleFactura();
         $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $detalleFactura->setCabeceraFacturaIdCabeceraFactura($idFactura);
+            $detalleFactura->setCabeceraFacturaIdCabeceraFactura($id);
             $entityManager->persist($detalleFactura);
             $entityManager->flush();
 
@@ -42,7 +47,8 @@ class DetalleFacturaController extends AbstractController
 
         return $this->renderForm('detalle_factura/new.html.twig', [
             'detalle_factura' => $detalleFactura,
-            'idFactura' => $idFactura,
+            'idFactura' => $id,
+            'nroFactura' => $nroF,
             'form' => $form,
         ]);
     }
