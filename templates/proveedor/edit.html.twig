@@ -3,11 +3,21 @@
 {% block title %}Edit Proveedor{% endblock %}
 
 {% block body %}
-    <h1>Edit Proveedor</h1>
+    <div class="container">
+        <br><br>
+        <div class="card-body">
+            <h1>Edit Proveedor</h1>
 
-    {{ include('proveedor/_form.html.twig', {'button_label': 'Update'}) }}
+            {{ include('proveedor/_form.html.twig', {'button_label': 'Update'}) }}
+            
+            
+            
+            
+            <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+                <a href="{{ path('app_proveedor_index') }}">back to list</a>
 
-    <a href="{{ path('app_proveedor_index') }}">back to list</a>
-
-    {{ include('proveedor/_delete_form.html.twig') }}
+                {{ include('proveedor/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
 {% endblock %}
