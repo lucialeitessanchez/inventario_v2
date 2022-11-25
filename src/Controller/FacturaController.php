@@ -45,7 +45,7 @@ class FacturaController extends AbstractController
             $entityManager->persist($cabeceraFactura);
             $entityManager->flush();
             $id=$cabeceraFactura->getIdCabeceraFactura();  
-            $nroF = $cabeceraFactura->getNroFactura();  
+    
             return $this->redirectToRoute('app_detalle_factura_new', array('idFactura' => $id), Response::HTTP_SEE_OTHER);
         }
 
