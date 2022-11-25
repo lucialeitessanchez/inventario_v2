@@ -2,7 +2,7 @@
     {% block body %}
     <br><br><br>
     {% if error %}
-        <div>{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
     {% endif %}
    <div align="center"><img src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></div>
  <div align="center"> 
