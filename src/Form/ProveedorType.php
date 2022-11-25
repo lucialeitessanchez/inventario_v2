@@ -13,7 +13,7 @@ class ProveedorType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nombre')
+        
             ->add('cuil')
             ->add('direccion')
             ->add('telefono')

@@ -35,7 +35,7 @@ class SecurityController extends AbstractController
     #[Route(path: '/denegado', name: 'app_denegado')]
     public function denegadoAction()
     {
-        return $this->render('security/denegado.html.twig');
+        return $this->render('login/denegado.html.twig');
     }
 
 
