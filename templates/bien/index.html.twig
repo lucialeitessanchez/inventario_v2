@@ -47,6 +47,7 @@
         {% for bien in biens %}
             <tr>
               <!--  <td>{{ bien.idBien }}</td>-->
+                
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
                 <td>
