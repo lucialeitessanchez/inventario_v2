@@ -3,11 +3,321 @@
 {% block title %}Edit Bien{% endblock %}
 
 {% block body %}
-    <h1>Edit Bien</h1>
+  <div class="container">  
+        <br>
+    {{ form_start(form) }}
+    
+        <div class="card-body">
+            <div align="left"> <h1>Edicion Bien</h1> </div>
+            <div class="form-row">
+                <div class="form-group col-md-2">
+                    {{ form_label(form.fechaAdquisicion) }}
+                    {{ form_errors(form.fechaAdquisicion) }}
+                    {{ form_widget(form.fechaAdquisicion,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-6">
+                    <label>Tipo adquisición</label>
+                    {{ form_errors(form.tipoAdquisicionIdtipoAdquisicion) }}
+                    {{ form_widget(form.tipoAdquisicionIdtipoAdquisicion,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
+            <div id="div_licitacion">
+                <div class="form-row">
+                    <div class="form-group col-md-2" id="nLic">
+                        <label>Nro Licitación</label>
+                        {{ form_errors(form.nroLicitacion) }}
+                        {{ form_widget(form.nroLicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-2" id="fechaLic">
+                        {{ form_label(form.fechaLicitacion) }}
+                        {{ form_errors(form.fechaLicitacion) }}
+                        {{ form_widget(form.fechaLicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-4" id="nExp">
+                        <label>Nro Expediente</label>
+                        {{ form_errors(form.expteLicitacion) }}
+                        {{ form_widget(form.expteLicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6" id="iniLic">
+                        <label>Iniciador</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-2" id="resnro">
+                        <label>Nro Resolución</label>
+                        {{ form_errors(form.nroResolucionComlicitacion) }}
+                        {{ form_widget(form.nroResolucionComlicitacion,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+            </div>
+            <div id="div_gestionDirecta">
+                <div class="form-row" id="gesDir">
+                    <div class="form-group col-md-2">
+                        <label id="gesDir">Nro Gestión Directa</label>
+                        {{ form_errors(form.nroGestionDirecta) }}
+                        {{ form_widget(form.nroGestionDirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-2">
+                        {{ form_label(form.fechaGestionDirecta) }}
+                        {{ form_errors(form.fechaGestionDirecta) }}
+                        {{ form_widget(form.fechaGestionDirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Nro Expediente</label>
+                        {{ form_errors(form.expteGestionDirecta) }}
+                        {{ form_widget(form.expteGestionDirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6" id="iniGstion">
+                        <label>Iniciador</label>
+                        <input class="form-control" type="text" id="" name="" size="15">
+                    </div>
+                    <div class="form-group col-md-2" id="compraDir">
+                        <label>Nro Resolución</label>
+                        {{ form_errors(form.nroResolucionCompdirecta) }}
+                        {{ form_widget(form.nroResolucionCompdirecta,{'attr': {'class': 'form-control'}})  }}
+                    </div>
+                </div>
+            </div>
+            <div class="form-row" id="divProvFac">
+                <div class="form-group col-md-4">
+                    <label>Proveedor / Abastecedor</label>
+                    {{ form_errors(form.proveedorIdProveedor) }}
+                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Nro Factura</label>
+                    {{ form_errors(form.cabeceraFacturaIdCabeceraFactura) }}
+                    {{ form_widget(form.cabeceraFacturaIdCabeceraFactura,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
 
-    {{ include('bien/_form.html.twig', {'button_label': 'Update'}) }}
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label>Tipo de Bien</label>
+                    {{ form_errors(form.tipo) }}
+                    {{ form_widget(form.tipo,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Rama Bien</label>
+                    {{ form_errors(form.ramaIdRama) }}
+                    {{ form_widget(form.ramaIdRama,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
 
-    <a href="{{ path('app_bien_index') }}">back to list</a>
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label>Marca</label>
+                    {{ form_errors(form.marca) }}
+                    {{ form_widget(form.marca,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-3">
+                    <label>Modelo</label>
+                    {{ form_errors(form.modelo) }}
+                    {{ form_widget(form.modelo,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-2">
+                    <label>Color</label>
+                    {{ form_errors(form.color) }}
+                    {{ form_widget(form.color,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label>Nro Serie/Licencia</label>
+                    {{ form_errors(form.nroSerie) }}
+                    {{ form_widget(form.nroSerie,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-3">
+                    <label>Nro Imei</label>
+                    {{ form_errors(form.nroImei) }}
+                    {{ form_widget(form.nroImei,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label>Nro Sari</label>
+                    {{ form_errors(form.nroSari) }}
+                    {{ form_widget(form.nroSari,{'attr': {'class': 'form-control'}})  }}
+                </div>
+                <div class="form-group col-md-5">
+                    <label>Descripción Complementaria / Condición</label>
+                    {{ form_errors(form.descripcionObservacion) }}
+                    {{ form_widget(form.descripcionObservacion,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
+   
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    <label>Observaciones</label>
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
+                </div>
+            </div>
+           
+            <br>
+            <div class="form-row">
+        
+                <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                    <input type="submit" class="btn btn-outline-primary" value="Editar">{# al guardar llevar a imprimir #}
+                    <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ form_widget(form) }}
+   
 
-    {{ include('bien/_delete_form.html.twig') }}
+    {{ form_end(form) }}
+
+</div>
+
+    <script>
+        //select dependiente de tipo y rama
+
+        $('#bien_ramaIdRama').empty(); //vacia las opciones de rama para que no pueda seleccionar antes de elegir el tipo
+
+        $('#bien_tipo').change(function () { //cuando cambia la seleccion del boton de tipo
+
+            //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+            let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
+            var url = 'ramas/tipo/' + tipo; //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+
+            fetch(url, {
+                method: 'GET',
+                params: JSON.stringify(tipo), // data can be `string` or {object}! el dato que le paso al php
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                    .then(response => response.json())
+                    .catch(error => console.error('Error:', error))
+                    .then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
+
+        });
+        function actualizarRama(ramas) {
+            $('#bien_ramaIdRama').empty(); //la vacia
+            $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
+            //console.log(temas);
+            if (typeof ramas !== "undefined") { //verifica que no este indefinido
+                ramas.forEach((rama) => { //por cada rama
+                    //console.log(rama.rama); los nombres de cada rama
+                    $('#bien_ramaIdRama').append($('<option value="' + rama.idRama + '" >' + rama.rama + '</option>')); //agrega cada opcion al select
+
+                });
+            }
+
+
+        }
+        //proveedor factura relacion
+        $('#bien_proveedorIdProveedor').change(function () {
+            var proveedorSelector = $(this);
+            var url_path = 'bien_list_facturas/' + proveedorSelector.val();
+            $.ajax({
+                url: url_path,
+                type: "GET",
+                dataType: "JSON",
+                data: {
+                    proveedorid: proveedorSelector.val()
+                },
+                success: function (facturas) {
+
+                    var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
+
+                    /*  if(facturas.length == 0){ //si no tiene facturas
+                     alert("El proveedor no posee facturas, debe dar de alta");
+                     $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
+                     }
+                     else{*/
+
+                    // Eliminar opciones actuales
+                    //facturaSelect.html('');
+                    if (typeof facturas !== "undefined") {
+                        facturaSelect.html('');
+                        // Valor vacío...
+                        facturaSelect.append('<option value> Seleccione factura de ' + proveedorSelector.find("option:selected").text() + ' ...</option>');
+                        $.each(facturas, function (key, factura) {
+                            //  console.log(factura);
+                            if (factura.esOrganismoPublico == '1') { //si es organismo publico
+
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", true); //desabilito la funcion de seleccionar factura
+                            } else {
+                                $("#bien_cabeceraFacturaIdCabeceraFactura").attr("disabled", false);
+                                facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
+                            }
+                        });
+                    } 
+
+
+                },
+                error: function (err) {
+                    alert("Hay un error");
+                }
+            });
+        });
+
+
+        //tipo de adquisicion
+        $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
+
+            //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+            let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
+            var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
+
+
+
+            fetch(url2, {
+                method: 'GET',
+                params: JSON.stringify(adquisicion), // data can be `string` or {object}! el dato que le paso al php
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                    .then(response => response.json())
+                    .catch(error => console.error('Error:', error))
+                    .then(response => actualizarVistaTipoAdq(response.tipoAdquisicion)); // esto me devuelve el cambio de tipo
+
+
+        });
+        function actualizarVistaTipoAdq(tipo) {
+
+            switch (tipo) {
+                case "Compra por Licitación":
+                    $('#div_licitacion').show();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').show();
+                    break;
+                case "Compra por Gestión Directa":
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').show();
+                    $('#divProvFac').show();
+                    break;
+                case "Compra por Habilitación":
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').show();
+                    break;
+                case "Préstamo":
+                case "Heredado":
+                case "Donación":
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
+                    break;
+                default:
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
+                    break;
+            }
+
+        }
+
+    </script>
 {% endblock %}
