@@ -9,8 +9,45 @@
     <h1>Editar Factura</h1>
 
     {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <br><br>
+    <div class="card-body">
+          
+
+            <div class="form-row" >
+                <div class="form-group col-md-3">
+                    {{ form_label(form.nroFactura) }}
+                    {{ form_errors(form.nroFactura) }}
+                    {{ form_widget(form.nroFactura,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-3">
+                    {{ form_label(form.fechaFactura) }}
+                    {{ form_errors(form.fechaFactura) }}
+                    {{ form_widget(form.fechaFactura,{'attr': {'class': 'form-control'}})}}
+                </div>                
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.proveedorIdProveedor) }}
+                    {{ form_errors(form.proveedorIdProveedor) }}
+                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})}}
+                </div>
+
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-3">
+                    {{ form_label(form.importeTotal) }}
+                    {{ form_errors(form.importeTotal) }}
+                    {{ form_widget(form.importeTotal,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+                       <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+        </div>
+        {{ form_widget(form) }}
     <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
 		
              <input type="submit" class="btn btn-outline-primary" value="Guardar">
