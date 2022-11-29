@@ -29,3 +29,11 @@ CERRAR RAMA
 BORRAR RAMA
 
 git branch -d feature/<nombre>
+
+
+   /**
+     * @var int
+     *
+     * @ORM\Column(name="ultimo_id_movimiento", type="integer", nullable=false)
+     */
+    private $ultimoIdMovimiento;

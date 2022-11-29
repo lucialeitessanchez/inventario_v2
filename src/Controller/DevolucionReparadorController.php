@@ -114,7 +114,7 @@ class DevolucionReparadorController extends AbstractController {
             $entityManager->flush();
 
             //actualizo ultimo movimiento en Bien
-            $bien->setUltimoIdMovimiento($idMovimiento);
+            $bien->setUltimoIdMovimiento($movimiento);
 
             $entityManager->flush();
             //  }
@@ -350,7 +350,7 @@ class DevolucionReparadorController extends AbstractController {
         $pdf->MultiCell(180, 7, "                 Reparador: " . $arr_datos_bien['reparador'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         //  $pdf->MultiCell(180, 7, "   Contacto Reparador: " . $arr_datos_bien['contactoreparador'] . "    -  Teléfono: " . $arr_datos_bien['telefono'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(180, 7, "   Condición: " . $arr_datos_bien['condicion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "                  Condición: " . $arr_datos_bien['condicion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);

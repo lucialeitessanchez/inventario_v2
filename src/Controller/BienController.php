@@ -159,7 +159,7 @@ class BienController extends AbstractController {
             $bien->setFechaAlta($fechaAlta);
             $codigo = ($tipo . "-" . $rama . "-" . 0);
             $bien->setCodigo($codigo);
-            $bien->setUltimoIdMovimiento(0);
+           // $bien->setUltimoIdMovimiento(0);
 
             $user = $entityManager->getRepository(User::class)->find(1);
 
@@ -206,7 +206,8 @@ class BienController extends AbstractController {
             $bien_up = $entityManager->getRepository(Bien::class)->find($idB);
             $codigo = $tipo . "-" . $rama . "-" . $idB;
 
-            $bien_up->setUltimoIdMovimiento($idMovimiento);
+            //$bien_up->setUltimoIdMovimiento($idMovimiento);
+            $bien_up->setUltimoIdMovimiento($movimiento);
             $bien_up->setCodigo($codigo);
             $entityManager->persist($bien_up);
             $entityManager->flush();

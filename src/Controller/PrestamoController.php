@@ -96,7 +96,7 @@ class PrestamoController extends AbstractController {
             }
 
             //actualizo ultimo movimiento en Bien
-            $bien->setUltimoIdMovimiento($idMovimiento);
+            $bien->setUltimoIdMovimiento($movimiento);
 
             $entityManager->flush();
             //  }
@@ -262,7 +262,7 @@ class PrestamoController extends AbstractController {
         $pdf->MultiCell(90, 10, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], "RLT", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->MultiCell(90, 10, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], "RT", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         $pdf->MultiCell(90, 10, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
-        $pdf->MultiCell(90, 10, "FECHA DEVOLUCIÓN: ...." . $arr_datos_bien['fechaEstimadaDevolucion'] . "....", "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 10, "FECHA Estimada DEVOLUCIÓN: " . $arr_datos_bien['fechaEstimadaDevolucion'], "RB", 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
 
         $pdf->Ln(10);
 

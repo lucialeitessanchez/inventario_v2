@@ -88,7 +88,7 @@ class BiDaniadoController extends AbstractController {
             $entityManager->flush();
 
             //actualizo ultimo movimiento en Bien
-            $bien->setUltimoIdMovimiento($idMovimiento);
+            $bien->setUltimoIdMovimiento($movimiento);
 
             $entityManager->flush();
             //  }

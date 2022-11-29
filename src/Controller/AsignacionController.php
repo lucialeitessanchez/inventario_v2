@@ -95,7 +95,7 @@ class AsignacionController extends AbstractController {
             }
 
             //actualizo ultimo movimiento en Bien
-            $bien->setUltimoIdMovimiento($idMovimiento);
+            $bien->setUltimoIdMovimiento($movimiento);
 
             $entityManager->flush();
 

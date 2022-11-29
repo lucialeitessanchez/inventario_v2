@@ -111,7 +111,7 @@ class DevolucionController extends AbstractController {
             //$entityManager->persist($prestamo);
             //$prestamo->flush();
             //actualizo ultimo movimiento en Bien
-            $bien->setUltimoIdMovimiento($idMovimiento);
+            $bien->setUltimoIdMovimiento($movimiento);
 
             $entityManager->flush();
             //  }

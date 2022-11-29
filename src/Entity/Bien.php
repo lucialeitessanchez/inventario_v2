@@ -11,8 +11,8 @@ use Doctrine\ORM\Mapping as ORM;
  * @ORM\Table(name="bien", indexes={@ORM\Index(name="fk_bien_user2_idx", columns={"id_user"}), @ORM\Index(name="fk_bien_tipo_adquisicion1_idx", columns={"tipo_adquisicion_idtipo_adquisicion"}), @ORM\Index(name="fk_bien_rama1_idx", columns={"rama_id_rama"}), @ORM\Index(name="fk_bien_proveedor1_idx", columns={"proveedor_id_proveedor"}), @ORM\Index(name="fk_bien_cabecera_factura1_idx", columns={"cabecera_factura_id_cabecera_factura"})})
  * @ORM\Entity
  */
-class Bien
-{
+class Bien {
+
     /**
      * @var int
      *
@@ -177,9 +177,12 @@ class Bien
     private $fechaBaja;
 
     /**
-     * @var int
+     * @var \Movimiento
      *
-     * @ORM\Column(name="ultimo_id_movimiento", type="integer", nullable=false)
+     * @ORM\ManyToOne(targetEntity="Movimiento")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="ultimo_id_movimiento", referencedColumnName="id_movimiento")
+     * })
      */
     private $ultimoIdMovimiento;
 
@@ -240,358 +243,298 @@ class Bien
      */
     private $idUser;
 
-    public function getIdBien(): ?int
-    {
+    public function getIdBien(): ?int {
         return $this->idBien;
     }
 
-    public function getFechaAdquisicion(): ?\DateTimeInterface
-    {
+    public function getFechaAdquisicion(): ?\DateTimeInterface {
         return $this->fechaAdquisicion;
     }
 
-    public function setFechaAdquisicion(\DateTimeInterface $fechaAdquisicion): self
-    {
+    public function setFechaAdquisicion(\DateTimeInterface $fechaAdquisicion): self {
         $this->fechaAdquisicion = $fechaAdquisicion;
 
         return $this;
     }
 
-    public function getCodigo(): ?string
-    {
+    public function getCodigo(): ?string {
         return $this->codigo;
     }
 
-    public function setCodigo(string $codigo): self
-    {
+    public function setCodigo(string $codigo): self {
         $this->codigo = $codigo;
 
         return $this;
     }
 
-    public function getNroSerie(): ?string
-    {
+    public function getNroSerie(): ?string {
         return $this->nroSerie;
     }
 
-    public function setNroSerie(?string $nroSerie): self
-    {
+    public function setNroSerie(?string $nroSerie): self {
         $this->nroSerie = $nroSerie;
 
         return $this;
     }
 
-    public function getNroSari(): ?string
-    {
+    public function getNroSari(): ?string {
         return $this->nroSari;
     }
 
-    public function setNroSari(?string $nroSari): self
-    {
+    public function setNroSari(?string $nroSari): self {
         $this->nroSari = $nroSari;
 
         return $this;
     }
 
-    public function getNroImei(): ?string
-    {
+    public function getNroImei(): ?string {
         return $this->nroImei;
     }
 
-    public function setNroImei(?string $nroImei): self
-    {
+    public function setNroImei(?string $nroImei): self {
         $this->nroImei = $nroImei;
 
         return $this;
     }
 
-    public function getMarca(): ?string
-    {
+    public function getMarca(): ?string {
         return $this->marca;
     }
 
-    public function setMarca(?string $marca): self
-    {
+    public function setMarca(?string $marca): self {
         $this->marca = $marca;
 
         return $this;
     }
 
-    public function getModelo(): ?string
-    {
+    public function getModelo(): ?string {
         return $this->modelo;
     }
 
-    public function setModelo(?string $modelo): self
-    {
+    public function setModelo(?string $modelo): self {
         $this->modelo = $modelo;
 
         return $this;
     }
 
-    public function getEstado(): ?string
-    {
+    public function getEstado(): ?string {
         return $this->estado;
     }
 
-    public function setEstado(?string $estado): self
-    {
+    public function setEstado(?string $estado): self {
         $this->estado = $estado;
 
         return $this;
     }
 
-    public function getColor(): ?string
-    {
+    public function getColor(): ?string {
         return $this->color;
     }
 
-    public function setColor(?string $color): self
-    {
+    public function setColor(?string $color): self {
         $this->color = $color;
 
         return $this;
     }
 
-    public function getDescripcionObservacion(): ?string
-    {
+    public function getDescripcionObservacion(): ?string {
         return $this->descripcionObservacion;
     }
 
-    public function setDescripcionObservacion(?string $descripcionObservacion): self
-    {
+    public function setDescripcionObservacion(?string $descripcionObservacion): self {
         $this->descripcionObservacion = $descripcionObservacion;
 
         return $this;
     }
 
-    public function getNroLicitacion(): ?string
-    {
+    public function getNroLicitacion(): ?string {
         return $this->nroLicitacion;
     }
 
-    public function setNroLicitacion(?string $nroLicitacion): self
-    {
+    public function setNroLicitacion(?string $nroLicitacion): self {
         $this->nroLicitacion = $nroLicitacion;
 
         return $this;
     }
 
-    public function getExpteLicitacion(): ?string
-    {
+    public function getExpteLicitacion(): ?string {
         return $this->expteLicitacion;
     }
 
-    public function setExpteLicitacion(?string $expteLicitacion): self
-    {
+    public function setExpteLicitacion(?string $expteLicitacion): self {
         $this->expteLicitacion = $expteLicitacion;
 
         return $this;
     }
 
-    public function getFechaLicitacion(): ?\DateTimeInterface
-    {
+    public function getFechaLicitacion(): ?\DateTimeInterface {
         return $this->fechaLicitacion;
     }
 
-    public function setFechaLicitacion(?\DateTimeInterface $fechaLicitacion): self
-    {
+    public function setFechaLicitacion(?\DateTimeInterface $fechaLicitacion): self {
         $this->fechaLicitacion = $fechaLicitacion;
 
         return $this;
     }
 
-    public function getNroResolucionComlicitacion(): ?string
-    {
+    public function getNroResolucionComlicitacion(): ?string {
         return $this->nroResolucionComlicitacion;
     }
 
-    public function setNroResolucionComlicitacion(?string $nroResolucionComlicitacion): self
-    {
+    public function setNroResolucionComlicitacion(?string $nroResolucionComlicitacion): self {
         $this->nroResolucionComlicitacion = $nroResolucionComlicitacion;
 
         return $this;
     }
 
-    public function getNroGestionDirecta(): ?string
-    {
+    public function getNroGestionDirecta(): ?string {
         return $this->nroGestionDirecta;
     }
 
-    public function setNroGestionDirecta(?string $nroGestionDirecta): self
-    {
+    public function setNroGestionDirecta(?string $nroGestionDirecta): self {
         $this->nroGestionDirecta = $nroGestionDirecta;
 
         return $this;
     }
 
-    public function getFechaGestionDirecta(): ?\DateTimeInterface
-    {
+    public function getFechaGestionDirecta(): ?\DateTimeInterface {
         return $this->fechaGestionDirecta;
     }
 
-    public function setFechaGestionDirecta(?\DateTimeInterface $fechaGestionDirecta): self
-    {
+    public function setFechaGestionDirecta(?\DateTimeInterface $fechaGestionDirecta): self {
         $this->fechaGestionDirecta = $fechaGestionDirecta;
 
         return $this;
     }
 
-    public function getExpteGestionDirecta(): ?string
-    {
+    public function getExpteGestionDirecta(): ?string {
         return $this->expteGestionDirecta;
     }
 
-    public function setExpteGestionDirecta(?string $expteGestionDirecta): self
-    {
+    public function setExpteGestionDirecta(?string $expteGestionDirecta): self {
         $this->expteGestionDirecta = $expteGestionDirecta;
 
         return $this;
     }
 
-    public function getNroResolucionCompdirecta(): ?string
-    {
+    public function getNroResolucionCompdirecta(): ?string {
         return $this->nroResolucionCompdirecta;
     }
 
-    public function setNroResolucionCompdirecta(?string $nroResolucionCompdirecta): self
-    {
+    public function setNroResolucionCompdirecta(?string $nroResolucionCompdirecta): self {
         $this->nroResolucionCompdirecta = $nroResolucionCompdirecta;
 
         return $this;
     }
 
-    public function getIniciador(): ?string
-    {
+    public function getIniciador(): ?string {
         return $this->iniciador;
     }
 
-    public function setIniciador(?string $iniciador): self
-    {
+    public function setIniciador(?string $iniciador): self {
         $this->iniciador = $iniciador;
 
         return $this;
     }
 
-    public function getObservacion(): ?string
-    {
+    public function getObservacion(): ?string {
         return $this->observacion;
     }
 
-    public function setObservacion(?string $observacion): self
-    {
+    public function setObservacion(?string $observacion): self {
         $this->observacion = $observacion;
 
         return $this;
     }
 
-    public function getFechaAlta(): ?\DateTimeInterface
-    {
+    public function getFechaAlta(): ?\DateTimeInterface {
         return $this->fechaAlta;
     }
 
-    public function setFechaAlta(\DateTimeInterface $fechaAlta): self
-    {
+    public function setFechaAlta(\DateTimeInterface $fechaAlta): self {
         $this->fechaAlta = $fechaAlta;
 
         return $this;
     }
 
-    public function getFechaBaja(): ?\DateTimeInterface
-    {
+    public function getFechaBaja(): ?\DateTimeInterface {
         return $this->fechaBaja;
     }
 
-    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
-    {
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self {
         $this->fechaBaja = $fechaBaja;
 
         return $this;
     }
 
-    public function getUltimoIdMovimiento(): ?int
-    {
+    public function getUltimoIdMovimiento(): ?Movimiento {
         return $this->ultimoIdMovimiento;
     }
 
-    public function setUltimoIdMovimiento(int $ultimoIdMovimiento): self
-    {
+    public function setUltimoIdMovimiento(?Movimiento $ultimoIdMovimiento): self {
         $this->ultimoIdMovimiento = $ultimoIdMovimiento;
 
         return $this;
     }
 
-    public function getCantidad(): ?float
-    {
+    public function getCantidad(): ?float {
         return $this->cantidad;
     }
 
-    public function setCantidad(?float $cantidad): self
-    {
+    public function setCantidad(?float $cantidad): self {
         $this->cantidad = $cantidad;
 
         return $this;
     }
 
-    public function getCabeceraFacturaIdCabeceraFactura(): ?CabeceraFactura
-    {
+    public function getCabeceraFacturaIdCabeceraFactura(): ?CabeceraFactura {
         return $this->cabeceraFacturaIdCabeceraFactura;
     }
 
-    public function setCabeceraFacturaIdCabeceraFactura(?CabeceraFactura $cabeceraFacturaIdCabeceraFactura): self
-    {
+    public function setCabeceraFacturaIdCabeceraFactura(?CabeceraFactura $cabeceraFacturaIdCabeceraFactura): self {
         $this->cabeceraFacturaIdCabeceraFactura = $cabeceraFacturaIdCabeceraFactura;
 
         return $this;
     }
 
-    public function getProveedorIdProveedor(): ?Proveedor
-    {
+    public function getProveedorIdProveedor(): ?Proveedor {
         return $this->proveedorIdProveedor;
     }
 
-    public function setProveedorIdProveedor(?Proveedor $proveedorIdProveedor): self
-    {
+    public function setProveedorIdProveedor(?Proveedor $proveedorIdProveedor): self {
         $this->proveedorIdProveedor = $proveedorIdProveedor;
 
         return $this;
     }
 
-    public function getRamaIdRama(): ?Rama
-    {
+    public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;
     }
 
-    public function setRamaIdRama(?Rama $ramaIdRama): self
-    {
+    public function setRamaIdRama(?Rama $ramaIdRama): self {
         $this->ramaIdRama = $ramaIdRama;
 
         return $this;
     }
 
-    public function getTipoAdquisicionIdtipoAdquisicion(): ?TipoAdquisicion
-    {
+    public function getTipoAdquisicionIdtipoAdquisicion(): ?TipoAdquisicion {
         return $this->tipoAdquisicionIdtipoAdquisicion;
     }
 
-    public function setTipoAdquisicionIdtipoAdquisicion(?TipoAdquisicion $tipoAdquisicionIdtipoAdquisicion): self
-    {
+    public function setTipoAdquisicionIdtipoAdquisicion(?TipoAdquisicion $tipoAdquisicionIdtipoAdquisicion): self {
         $this->tipoAdquisicionIdtipoAdquisicion = $tipoAdquisicionIdtipoAdquisicion;
 
         return $this;
     }
 
-    public function getIdUser(): ?User
-    {
+    public function getIdUser(): ?User {
         return $this->idUser;
     }
 
-    public function setIdUser(?User $idUser): self
-    {
+    public function setIdUser(?User $idUser): self {
         $this->idUser = $idUser;
 
         return $this;
     }
-
 
 }
