@@ -38,7 +38,8 @@ class DetalleFacturaController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $detalleFactura->setCabeceraFacturaIdCabeceraFactura($id);
+            $objCabecera=$entityManager->getRepository(CabeceraFactura::class)->find($id);
+            $detalleFactura->setCabeceraFacturaIdCabeceraFactura($objCabecera);
             $entityManager->persist($detalleFactura);
             $entityManager->flush();
 
