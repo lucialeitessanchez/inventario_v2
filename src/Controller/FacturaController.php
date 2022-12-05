@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\CabeceraFactura;
+use App\Entity\DetalleFactura;
 use App\Form\CabeceraFacturaType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -56,10 +57,17 @@ class FacturaController extends AbstractController
     }
 
     #[Route('/{idCabeceraFactura}', name: 'app_factura_show', methods: ['GET'])]
-    public function show(CabeceraFactura $cabeceraFactura): Response
+    public function show(CabeceraFactura $cabeceraFactura,EntityManagerInterface $entityManager,$idCabeceraFactura): Response
     {
+        $idCabecera= $idCabeceraFactura;
+        //cabeceraFacturaIdCabeceraFactura
+        $detalleFactura = $entityManager
+        ->getRepository(DetalleFactura::class)
+        ->findBy(['cabeceraFacturaIdCabeceraFactura' => $idCabecera]);
+
         return $this->render('factura/show.html.twig', [
             'cabecera_factura' => $cabeceraFactura,
+            'detalles_factura' => $detalleFactura
         ]);
     }
 

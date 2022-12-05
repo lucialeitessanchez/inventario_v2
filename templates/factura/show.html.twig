@@ -45,7 +45,26 @@
                 <td>{{ cabecera_factura.fechaBaja ? cabecera_factura.fechaBaja|date('d/m/Y') : '' }}</td>
             </tr>
             {% endif %}
+           
         </tbody>
+    </table>
+
+    <h1>Renglones factura</h1>
+    <table>
+     {% for detalle_factura in detalles_factura %}    
+             <tr>
+                <th>Descripción</th>
+                <td>{{ detalle_factura.descripcion }}</td>
+            </tr>
+            <tr>
+                <th>Importe Unitario</th>
+                <td>{{ detalle_factura.importeUnitario }}</td>
+            </tr>
+            <tr>
+                <th>Cantidad</th>
+                <td>{{ detalle_factura.cantidad }}</td>
+            </tr>
+            {% endfor %}
     </table>
 
   <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
