@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Bien{% endblock %}
+{% block title %}Edicion Bien{% endblock %}
 
 {% block body %}
   <div class="container">  
@@ -168,10 +168,6 @@
             </div>
         </div>
     </div>
-    {{ form_widget(form) }}
-   
-
-    {{ form_end(form) }}
 
 </div>
 
@@ -320,4 +316,9 @@
         }
 
     </script>
+        {{ form_widget(form) }}
+   
+
+    {{ form_end(form) }}
+
 {% endblock %}

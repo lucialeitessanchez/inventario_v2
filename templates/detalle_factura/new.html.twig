@@ -4,14 +4,67 @@
 
 {% block body %}
 <br><br>
-    <h1>Detalle Factura</h1>
-    <br>  <div class="form-group col-md-2">
-                          <div>
+ <div class="container">
+        <br><br>
+        <h1>Detalle factura - Nuevo renglón</h1>
+
+        {{ form_start(form) }}
+
+   
+        <div class="card-body">
+          
+
+            <div class="form-row" >
+             <div>
                             <label>Nro Factura</label>
                             <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true" value= {{ nroFactura }} > 
                             </div>
-                        </div>  
-    {{ include('detalle_factura/_form.html.twig') }}
+                        
+
+
+                <div class="form-group col-md-3">
+                    {{ form_label(form.descripcion) }}
+                    {{ form_errors(form.descripcion) }}
+                    {{ form_widget(form.descripcion,{'attr': {'class': 'form-control'}})}}
+                </div>                
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-4">
+                    {{ form_label(form.importeUnitario) }}
+                    {% if form_errors(form.importeUnitario) %}
+               <div class="alert alert-warning" role="alert">
+                Debe ingresar solo números
+                </div>
+                            
+                   {% endif %}
+                    {{ form_widget(form.importeUnitario,{'attr': {'class': 'form-control'}})}}
+                </div>
+
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-3">
+                    {{ form_label(form.cantidad) }}
+                    {{ form_errors(form.cantidad) }}
+                    {{ form_widget(form.cantidad,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+                       <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+        </div>
+        {{ form_widget(form) }}
+
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+            <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
+
+        
+        </div>
+    </div>
+    {{ form_end(form) }}
 
 
 {% endblock %}
