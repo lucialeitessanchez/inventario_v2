@@ -247,8 +247,6 @@ class BienController extends AbstractController {
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
-        $fecha = $bien->getFechaAdquisicion();
-   
 
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
@@ -261,7 +259,6 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
-                    'fechaAdq' => $fecha,
                     'form' => $form,
         ]);
     }
