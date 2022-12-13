@@ -27,8 +27,7 @@ class BienType extends AbstractType {
                 ->add('fechaAdquisicion', DateType::class, [
                     'label' => 'Fecha de Adquisición',
                     'widget' => 'single_text',
-                    'html5' => true,
-                    'mapped' => false
+                    'html5' => true
                 ])
                 ->add('nroSerie')
                 ->add('nroSari')
@@ -41,8 +40,7 @@ class BienType extends AbstractType {
                     'label' => 'Fecha de Licitación',
                     'widget' => 'single_text',
                     'html5' => true,
-                    'required' => false,
-                    'mapped' => false
+                    'required' => false
                 ])
                 ->add('nroLicitacion')
                 ->add('expteLicitacion')
@@ -51,21 +49,12 @@ class BienType extends AbstractType {
                     'label' => 'Fecha de Gestión',
                     'widget' => 'single_text',
                     'html5' => true,
-                    'required' => false,
-                    'mapped' => false
+                    'required' => false
                 ])
                 ->add('nroGestionDirecta')
                 ->add('expteGestionDirecta')
                 ->add('nroResolucionCompdirecta') //nro resolucion
                 ->add('observacion')
-                //     ->add('user')
-                /*  ->add('fechaAlta',DateType::class, [
-                  'label' => 'Fecha de Alta',
-                  'widget' => 'single_text',
-                  'html5' => true
-                  ]) */
-                //  ->add('ultimoIdMovimiento')
-                //->add('cabeceraFacturaIdCabeceraFactura')
                 ->add('cabeceraFacturaIdCabeceraFactura', EntityType::class, array(
                     'class' => CabeceraFactura::class,
                     'choice_label' => 'nroFactura',

@@ -23,6 +23,7 @@ use App\Entity\TipoAdquisicion;
 use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
+use DateTime;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -246,9 +247,11 @@ class BienController extends AbstractController {
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
+        $fecha = $bien->getFechaAdquisicion();
+   
+
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
-
         $data = $request->request->get('form');
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
@@ -258,6 +261,7 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
+                    'fechaAdq' => $fecha,
                     'form' => $form,
         ]);
     }
