@@ -201,6 +201,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // $this->plainPassword = null;
     }
 
+  **_ al vencerse la sesion que redirija al login _**
+
+
+   access_control:     **_( en el security.yml)_** 
+        - { path: ^/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/denegado, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/, roles: IS_AUTHENTICATED }
+
   **_  y todo lo que faltes arreglarlo con el de getters y setters ja _**
 
  **_ crear un UserRepository _**
