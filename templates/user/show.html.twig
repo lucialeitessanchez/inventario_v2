@@ -3,7 +3,8 @@
 {% block title %}User{% endblock %}
 
 {% block body %}
-    <h1>User</h1>
+<br><br>
+    <h1>Perfil de usuario</h1>
 
     <table class="table">
         <tbody>
@@ -29,10 +30,18 @@
             </tr>
         </tbody>
     </table>
-
-    <a href="{{ path('app_user_index') }}">back to list</a>
-
-    <a href="{{ path('app_user_edit', {'id': user.id}) }}">edit</a>
-
-    {{ include('user/_delete_form.html.twig') }}
+ <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+            <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-outline-primary">
+               Editar
+            </a>
+             <a href="#" class="btn btn-outline-primary">
+                Volver al menú principal
+            </a>
+            {% if user.oficinaIdOficina == "Informatica" %}
+            <a href="{{ path('app_user_index') }}" class="btn btn-outline-primary">
+                Volver al listado de usuario
+            </a>
+            {% endif %}
+        </div>
+ 
 {% endblock %}

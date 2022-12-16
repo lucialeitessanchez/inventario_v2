@@ -242,7 +242,9 @@ class BienController extends AbstractController {
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
-
+    
+    //$usuariocarga = $this->getUser()->getUsername();
+  //  $userId=$this->getUser()->getId();
     // -------------------------------------------------------------------
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
