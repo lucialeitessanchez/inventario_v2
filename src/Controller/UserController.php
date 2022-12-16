@@ -12,6 +12,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 use BienesBundle\Entity\Rol;
+use Doctrine\ORM\EntityManager;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\Security\Core\Encoder\EncoderFactoryInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
@@ -87,6 +88,15 @@ class UserController extends AbstractController
     public function show(User $user): Response
     {
         return $this->render('user/show.html.twig', [
+            'user' => $user,
+        ]);
+    }
+
+   
+    #[Route('{id}/perfil', name: 'app_user_perfil', methods: ['GET'])]
+    public function perfil(User $user): Response
+    {
+        return $this->render('user/perfil.html.twig', [
             'user' => $user,
         ]);
     }
