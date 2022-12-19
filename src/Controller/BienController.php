@@ -107,7 +107,6 @@ class BienController extends AbstractController {
     #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
     public function ramasTipo(Request $request, $idTipo, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
         $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
-
         return $this->json($ramas);
     }
 

@@ -171,10 +171,12 @@
 
 </div>
 
+
     <script>
         //select dependiente de tipo y rama
-
-        $('#bien_ramaIdRama').empty(); //vacia las opciones de rama para que no pueda seleccionar antes de elegir el tipo
+     
+         actualizarVistaTipoAdq($('#bien_tipo').val());
+        actualizarRama($('#bien_ramaIdRama').val());    
 
         $('#bien_tipo').change(function () { //cuando cambia la seleccion del boton de tipo
 
@@ -197,8 +199,9 @@
                     .then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
 
         });
+        
         function actualizarRama(ramas) {
-            $('#bien_ramaIdRama').empty(); //la vacia
+            //$('#bien_ramaIdRama').empty(); //la vacia
             $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
             //console.log(temas);
             if (typeof ramas !== "undefined") { //verifica que no este indefinido
@@ -226,14 +229,7 @@
 
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
 
-                    /*  if(facturas.length == 0){ //si no tiene facturas
-                     alert("El proveedor no posee facturas, debe dar de alta");
-                     $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
-                     }
-                     else{*/
 
-                    // Eliminar opciones actuales
-                    //facturaSelect.html('');
                     if (typeof facturas !== "undefined") {
                         facturaSelect.html('');
                         // Valor vacío...
