@@ -6,7 +6,7 @@
 <br><br>
     <h1>Editar Usuario</h1>
 
-
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZEu8Z9gtekyG1fHGuJidolsHv38kcTcS20HqZ0Ju-YKLfUWMyuz8GATQ_obgtrvIr2j8&usqp=CAU" alt="Perfil" />
     {{ form_start(form) }}
     <div class="card-body">
           
@@ -36,7 +36,7 @@
                 </div>
             </div> 
         </div>
-      {% for rol in user.roles %}
+      {% for rol in app.user.roles %}
          {% if rol == "ROLE_ADMIN" %}
           <div class="form-group col-md-6">
                     {{ form_label(form.roles, 'Seleccionar Rol') }}
@@ -56,10 +56,13 @@
 		
              <input type="submit" class="btn btn-outline-primary" value="Guardar">
             {{ form_end(form) }}
-          
-            <a href="#" class="btn btn-outline-primary">
-				Volver al listado de facturas
+             {% for rol in app.user.roles %}
+           {% if rol == "ROLE_ADMIN" %}
+            <a href="{{ path('app_user_index') }}" class="btn btn-outline-primary">
+				Volver al listado de usuarios
 			</a>
+            {% endif %}
+            {% endfor %}
 			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
 				Volver al menú principal
 			</a>
