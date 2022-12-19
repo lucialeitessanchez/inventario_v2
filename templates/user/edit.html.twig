@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Editar Usuario{% endblock %}
+{% block title %}Editar {{ app.user.username }}{% endblock %}
 
 {% block body %}
 <br><br>
@@ -29,22 +29,38 @@
                     {{ form_errors(form.email) }}
                     {{ form_widget(form.email,{'attr': {'class': 'form-control'}})}}
                 </div>
+                <div class="form-group col-md-3">
+                    {{ form_label(form.oficinaIdOficina, ' Oficina') }}
+                    {{ form_errors(form.oficinaIdOficina) }}
+                    {{ form_widget(form.oficinaIdOficina,{'attr': {'class': 'form-control'}})}}
+                </div>
             </div> 
         </div>
-       
+      {% for rol in user.roles %}
+         {% if rol == "ROLE_ADMIN" %}
+          <div class="form-group col-md-6">
+                    {{ form_label(form.roles, 'Seleccionar Rol') }}
+                    {{ form_errors(form.roles) }}
+                    {{ form_widget(form.roles,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-1">
+                    {{ form_label(form.isActive, 'Activo?') }}
+                    {{ form_errors(form.isActive) }}
+                    {{ form_widget(form.isActive,{'attr': {'class': 'form-control'}})}}
+                </div>
+         {% endif %}
+     {% endfor %}
         {{ form_widget(form) }}
  
     <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
 		
              <input type="submit" class="btn btn-outline-primary" value="Guardar">
             {{ form_end(form) }}
-             <a href="#" class="btn btn-outline-primary">
-				Agregar detalle
-			</a>
+          
             <a href="#" class="btn btn-outline-primary">
 				Volver al listado de facturas
 			</a>
-			<a href="#" class="btn btn-outline-primary">
+			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
 				Volver al menú principal
 			</a>
 		</div>

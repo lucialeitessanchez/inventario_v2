@@ -34,7 +34,7 @@
             <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-outline-primary">
                Editar
             </a>
-             <a href="#" class="btn btn-outline-primary">
+             <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
                 Volver al menú principal
             </a>
             {% if user.oficinaIdOficina == "Informatica" %}

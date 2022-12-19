@@ -45,5 +45,7 @@ class Rol
         return $this;
     }
 
+    public function __toString() {
+        return strval($this->getIdRol()); }
 
 }
