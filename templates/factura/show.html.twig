@@ -1,43 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Cabecera Factura{% endblock %}
+{% block title %}Factura {{ cabecera_factura.nroFactura }}{% endblock %}
 
 {% block body %}
 <br>
+
+   
       <div class="container">
 
      <div class="card-body">
-          <h1>Factura</h1>
+          
+
 <div class="table-responsive">
-    <table class="table-sm table-striped mb-4">
+    <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
         <tbody>
             <tr>
-                <th>Id de Factura</th>
-                <td>{{ cabecera_factura.idCabeceraFactura }}</td>
+                <th>Id de Factura</th>  <th>N° Factura</th>  <th>Fecha de Factura</th>    
+                <th>Observacion</th>  <th>Usuario de alta</th>    <th>Fecha Alta</th>
+     
             </tr>
             <tr>
-                <th>N° Factura</th>
-                <td>{{ cabecera_factura.nroFactura }}</td>
+               
+                       <td>{{ cabecera_factura.idCabeceraFactura }}</td>    
+                       <td>{{ cabecera_factura.nroFactura }}</td>  
+                       <td>{{ cabecera_factura.fechaFactura ? cabecera_factura.fechaFactura|date('d/m/Y') : '' }}</td>
+                        <td>{{ cabecera_factura.observacion }}</td>
+                          <td>{{ cabecera_factura.usuarioAlta }}</td>
+                           <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('d/m/Y') : '' }}</td>
             </tr>
-            <tr>
-                <th>Fecha de Factura</th>
-                <td>{{ cabecera_factura.fechaFactura ? cabecera_factura.fechaFactura|date('d/m/Y') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Importe Total</th>
-                <td>$ {{ cabecera_factura.importeTotal }}</td>
-            </tr>
-            <tr>
-                <th>Observacion</th>
-                <td>{{ cabecera_factura.observacion }}</td>
-            </tr>
-            <tr>
-                <th>Usuario de alta</th>
-                <td>{{ cabecera_factura.usuarioAlta }}</td>
-            </tr>
-            <tr>
-                <th>Fecha Alta</th>
-                <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('d/m/Y') : '' }}</td>
+        
+               
             </tr>
             {% if cabecera_factura.fechaBaja is not null %}
             <tr>
@@ -47,25 +39,38 @@
             {% endif %}
            
         </tbody>
-    </table>
-
-    <h1>Renglones factura</h1>
-    <table>
-     {% for detalle_factura in detalles_factura %}    
-             <tr>
+   
+  <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
+        <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
+            <tr>
                 <th>Descripción</th>
-                <td>{{ detalle_factura.descripcion }}</td>
-            </tr>
-            <tr>
                 <th>Importe Unitario</th>
-                <td>{{ detalle_factura.importeUnitario }}</td>
-            </tr>
-            <tr>
                 <th>Cantidad</th>
-                <td>{{ detalle_factura.cantidad }}</td>
+               
             </tr>
-            {% endfor %}
+        </thead>
+        <tbody>
+        {% for detalle_factura in detalles_factura %}  
+            <tr>
+                <td>{{ detalle_factura.descripcion }}</td>
+                <td>{{ detalle_factura.importeUnitario }}</td>
+                <td>{{ detalle_factura.cantidad }}</td>
+    
+            </tr>
+        {% endfor %}
+        
+        </tbody>
+        
     </table>
+    <div class="card border-light mb-3" align="right">
+        <div class="card-header">
+      <b>Importe Total</b>  
+            $ {{ cabecera_factura.importeTotal }}
+           </div>
+            </div>
+  
+  
+       <br>       
 
   <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
      <a href="{{ path('app_factura_edit', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}" class="btn btn-outline-primary">Editar</a>

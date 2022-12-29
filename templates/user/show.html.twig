@@ -5,7 +5,7 @@
 {% block body %}
 <br><br>
     <h1>Perfil de usuario</h1>
-
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZEu8Z9gtekyG1fHGuJidolsHv38kcTcS20HqZ0Ju-YKLfUWMyuz8GATQ_obgtrvIr2j8&usqp=CAU" alt="Perfil" />
     <table class="table">
         <tbody>
             <tr>
@@ -34,7 +34,7 @@
             <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-outline-primary">
                Editar
             </a>
-             <a href="#" class="btn btn-outline-primary">
+             <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
                 Volver al menú principal
             </a>
             {% if user.oficinaIdOficina == "Informatica" %}

@@ -133,7 +133,11 @@ class UserBase
 
     public function __construct()
     {
-        //$this->roles =  new \Doctrine\Common\Collections\ArrayCollection();
+        
+            $this->isActive = true;
+            $this->salt = md5(uniqid(null, true));
+            $this->roles = new ArrayCollection();
+        
     }
 
     public function getOficinaIdOficina(): ?Oficina
@@ -150,7 +154,6 @@ class UserBase
 
     /**
      * @see UserInterface
-     
      */
     public function getRoles(): array
     {
