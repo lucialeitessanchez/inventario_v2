@@ -257,9 +257,9 @@ class BienController extends AbstractController {
 
             return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
         }
-      
+
         return $this->renderForm('bien/edit.html.twig', [
-                    'bien' => $bien,                    
+                    'bien' => $bien,
                     'form' => $form,
         ]);
     }
