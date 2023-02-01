@@ -161,16 +161,7 @@
                     {{ form_widget(form.descripcionObservacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-            {# <div class="form-row">
-                <div class="form-group col-md-2">
-                    <label>Cantidad</label>
-                    <input class="form-control" type="text" id="" name="" >
-                </div>
-                <div class="form-group col-md-2">
-                    <label>Unidad de Medida</label>
-                    <input class="form-control" type="text" id="" name="" placeholder="Kg" disabled="true">
-                </div>
-            </div>#}
+            
             <div class="form-row">
                 <div class="form-group col-md-8">
                     <label>Observaciones</label>
@@ -178,17 +169,6 @@
                     {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-            {# <div class="form-row">
-                <div class="col-md-8"  align="right">
-                   
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <a href="#" class="btn btn-outline-primary"> Imprimir Comprobante </a>
-                    </div>
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                        <a href="#" class="btn btn-outline-primary"> Imprimir Etiqueta </a>
-                    </div>
-                </div>
-            </div> #}
             <br>
             <div class="form-row">
         
@@ -233,6 +213,7 @@
                     .then(response => actualizarRama(response)); // esto me devuelve el cambio de tipo
 
         });
+        
         function actualizarRama(ramas) {
             $('#bien_ramaIdRama').empty(); //la vacia
             $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));

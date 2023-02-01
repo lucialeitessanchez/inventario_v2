@@ -96,9 +96,9 @@
 
             <div class="form-row">
                 <div class="form-group col-md-4">
-                    <label>Tipo de Bien</label>
-                    {{ form_errors(form.tipo) }}
+                    <label>Tipo de Bien</label>{{ form_errors(form.tipo) }}
                     {{ form_widget(form.tipo,{'attr': {'class': 'form-control'}})  }}
+                    
                 </div>
                 <div class="form-group col-md-4">
                     <label>Rama Bien</label>
@@ -174,15 +174,23 @@
 
     <script>
         //select dependiente de tipo y rama
-     
-         actualizarVistaTipoAdq($('#bien_tipo').val());
-        actualizarRama($('#bien_ramaIdRama').val());    
+
+        alert(datos.tipo)
+
+        $(document).ready(function () {
+
+        $('#bien_tipo').val(datos.tipo); 
+        
+        });
+
+
+
 
         $('#bien_tipo').change(function () { //cuando cambia la seleccion del boton de tipo
 
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
-            var url = 'ramas/tipo/' + tipo; //que llame a la url con el id que tiene guardado de la seleccion
+            var url = 'rama/tipo/' + tipo; //que llame a la url con el id que tiene guardado de la seleccion
 
 
 

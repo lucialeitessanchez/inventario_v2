@@ -110,6 +110,15 @@ class BienController extends AbstractController {
         return $this->json($ramas);
     }
 
+    #[Route('rama/tipo/{idRama}', name: 'app_tipo_rama', methods: ['GET'], requirements: ['idRama' => '\d+'])]
+    public function tipoRama(Request $request, $idRama, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        
+        $rama = $entityManager->getRepository(Rama::class)->find($idRama);
+        $idT = $rama->getTipo();
+        $tipo = $entityManager->getRepository(Tipo::class)->find($idT);
+        return $this->json($tipo);
+    }
+
     /**
      * devuelve las ramas asociadas al tipo
      * 
@@ -252,6 +261,9 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
         $data = $request->request->get('form');
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($bien,0);
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
@@ -260,6 +272,7 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
+                    'datos' => $datosBien,
                     'form' => $form,
         ]);
     }

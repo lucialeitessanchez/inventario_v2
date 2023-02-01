@@ -109,6 +109,109 @@ class AsignacionController extends AbstractController {
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
     }
 
+    #[Route('/cese', name: 'app_asignacion_cese', methods: ['GET', 'POST'])]
+    public function cese(Request $request, EntityManagerInterface $entityManager): Response {
+
+        $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
+        
+        $asignacion = new Asignacion();
+        $form = $this->createForm(AsignacionType::class, $asignacion);
+        $form->handleRequest($request);
+
+        // los que son del formulario 
+        // $asignacion
+        // los que no son del formulario es decir estan sueltos
+        // POST -> $request->request->get('campo');
+        // GET -> $request->query->get('campo');
+        // POST|GET -> $request->get('campo');
+
+        $data = $request->request->all();
+
+        $usuario_lista = $request->get('lista_usuario');
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
+
+            $tipoMovimiento = $entityManager->getRepository(TipoMovimiento::class)->find(2);
+            $idBien = preg_split("/[-]/", $request->request->get('codigoBien'));
+            $bien = $entityManager->getRepository(Bien::class)->find($idBien[2]);
+            $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
+            $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
+            //agrego movimiento
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+            $movimiento->setEstadoBien('ACTIVO');
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+            $movimiento->setFechaMovimiento($fechaMovimiento);
+            $movimiento->setUsuarioAlta($usuariocarga);
+            $movimiento->setFechaAlta(new \DateTime());
+            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            $movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setObservacion($data['asignacion']['observacion']);
+
+        
+
+            //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
+            $mov=$bien->getUltimoIdMovimiento();
+            $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); //como no se guardo en la BD el nuevo movimiento tengo el anterior guardado
+
+            $responsableLastP = $movimientoLast->getResponsableIdResponsablePlanta();
+            $responsableLastF = $movimientoLast->getResponsableIdResponsableFunc();
+            
+            if($responsableLastF == $respoFunc && $responsableLastP != $respoPlanta){ //si el responsable anterior funcionario es igual al que cargo en la asignacion el cese es del resp
+                $respCese = $respoPlanta;
+            }
+            else if ($responsableLastP == $respoPlanta && $responsableLastF != $respoFunc){ //si el de planta es el mismo al que ya estaba, entonces el cese es de parte del funcionario
+                $respCese = $respoFunc;
+            } 
+            
+            //me falta mandarlo al pdf al $respCese y obtener ahi la oficina y toda la bola y que cree los dos pdf o abra o linkee o que se yo
+
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
+
+            //tomo el ultimo movimiento
+            $idMovimiento = $movimiento->getIdMovimiento();
+
+            //agrego asignacion
+            $asignacion->setMovimientoIdMovimiento($movimiento);
+            $entityManager->persist($asignacion);
+            $entityManager->flush();
+
+            //guardo usuarios asignados
+            if ($request->request->get('lista_usuario')) {
+                $arr_usuarios = preg_split("/[,]/", $request->request->get('lista_usuario'));
+                for ($i = 0; $i < count($arr_usuarios); $i++) {
+                    $objUsuario = new Usuario();
+                    $objUsuario->setApenomUsuario($arr_usuarios[$i]);
+                    $objUsuario->setMovimientoIdMovimiento($movimiento);
+                    $entityManager->persist($objUsuario);
+                    $entityManager->flush();
+                    unset($objUsuario);
+                }
+            }
+
+            //actualizo ultimo movimiento en Bien
+            $bien->setUltimoIdMovimiento($movimiento);
+
+            $entityManager->flush();
+
+            $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdfCese/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
+            $session->getFlashBag()->add('aviso', $mensaje_txt);
+
+            return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
+            //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
+            // return $this->pdfAsignacion($request,$idBien[2]);
+        }
+        return $this->render('asignacion/cese.html.twig', array('form' => $form->createView()));
+    }
+
 // -------------------------------------------------------------------
 
     /**
@@ -317,6 +420,110 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+
+        $filename = "asignacion_B" . $idBien."-C".$idMovimiento;
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($file);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+    }
+
+    #[Route('/pdfCese/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion_cese', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacionCese(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
+        //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+        //obterner datos del bien
+        //  $bien=getDatosBien($idBien);
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
+
+        //obtener ultimo movimiento del bien y datos del movimiento
+        $pdf = new Reportes('P');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+
+        // limpiar el buffer de datos
+        //   $filename = 'alta.pdf';
+        // $cache_dir = $this->getParameter('kernel.cache_dir');
+        //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
+        //$file = tempnam($cache_dir, 'reporte_bien');
+        $pdf->SetFont('helvetica', 'B', 12);
+        $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION-CESE] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->Ln(4);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+
+//para alinear middle 
+//$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->Ln(10);
+
+        $pdf->MultiCell(180, 6, "CESE BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Responsable Superior: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['codigo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['descripcion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $textoDetalle = "                  Nro Serie: " . $arr_datos_bien['nroserie'] . "   Nro Imei: " . $arr_datos_bien['nroimei'] . " Nro Sari: " . $arr_datos_bien['nrosari'];
+        $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "          Observaciones: nueva asignación por cese", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
+        $pdf->Ln(5);
+
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
+        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Responsable anterior", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "asignacion_B" . $idBien."-C".$idMovimiento;
