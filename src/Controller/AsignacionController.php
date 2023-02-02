@@ -109,6 +109,7 @@ class AsignacionController extends AbstractController {
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
     }
 
+    //----------------------------- cese -------------------------------------------------------
     #[Route('/cese', name: 'app_asignacion_cese', methods: ['GET', 'POST'])]
     public function cese(Request $request, EntityManagerInterface $entityManager): Response {
 
@@ -164,14 +165,14 @@ class AsignacionController extends AbstractController {
             $responsableLastP = $movimientoLast->getResponsableIdResponsablePlanta();
             $responsableLastF = $movimientoLast->getResponsableIdResponsableFunc();
             
+            //por ahora solo se contempla que cambie uno, no los dos OJO
             if($responsableLastF == $respoFunc && $responsableLastP != $respoPlanta){ //si el responsable anterior funcionario es igual al que cargo en la asignacion el cese es del resp
-                $respCese = $respoPlanta;
+                $respCese = $responsableLastP;
             }
             else if ($responsableLastP == $respoPlanta && $responsableLastF != $respoFunc){ //si el de planta es el mismo al que ya estaba, entonces el cese es de parte del funcionario
-                $respCese = $respoFunc;
+                $respCese = $responsableLastF;
             } 
             
-            //me falta mandarlo al pdf al $respCese y obtener ahi la oficina y toda la bola y que cree los dos pdf o abra o linkee o que se yo
 
             $entityManager->persist($movimiento);
             $entityManager->flush();
@@ -202,9 +203,10 @@ class AsignacionController extends AbstractController {
 
             $entityManager->flush();
 
-            $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdfCese/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
-            $session->getFlashBag()->add('aviso', $mensaje_txt);
-
+            $mensaje1 = "<a href='pdfCese/{$idBien[2]}/{$idMovimiento}/{$respCese}' target='_blank'>Imprimir Cese</a> "; //link del cese
+            $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b><a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante</a> ";
+            $session->getFlashBag()->add('aviso', $mensaje1.$mensaje_txt);
+          
             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
             //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
@@ -437,8 +439,8 @@ class AsignacionController extends AbstractController {
         return $response;
     }
 
-    #[Route('/pdfCese/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion_cese', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacionCese(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
+    #[Route('/pdfCese/{idBien}/{idMovimiento}/{respCese}', name: 'app_pdfAsignacion_cese', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacionCese(Request $request, $idBien, $idMovimiento, $respCese, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
@@ -479,10 +481,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['responsableplanta'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-        $pdf->MultiCell(40, 7, "Responsable Superior: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $respCese, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
@@ -518,13 +517,13 @@ class AsignacionController extends AbstractController {
         $pdf->Ln(5);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Quien entrega", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
         $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Responsable anterior", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Responsable entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion Cesante", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "asignacion_B" . $idBien."-C".$idMovimiento;
         ob_end_clean();

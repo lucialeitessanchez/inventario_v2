@@ -117,7 +117,7 @@ class ObtenerDatosBien{
                     $arr_bien['datos_compra4'] = "";
                     break;
             }
-//usuarios asignados
+            //usuarios asignados
             $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
             $arr_bien['idBien'] = $bien->getIdBien();
             $arr_bien['nro_comp'] = $idMovimiento;
@@ -138,7 +138,7 @@ class ObtenerDatosBien{
             $rama = $this->entityManager->getRepository(Rama::class)->find($bien->getRamaIdRama());
             $arr_bien['codigo'] = $rama->getTipoIdTipo()->getIdTipo() . "-" . $rama->getIdRama() . "-" . $bien->getIdBien();
 
-//descripcion del bien
+            //descripcion del bien
             $tipo = $rama->getTipoIdTipo();
             $tipoDesc = $rama->getTipoIdTipo()->getNombreTipo();
             $ramaDesc = $rama->getRama();
