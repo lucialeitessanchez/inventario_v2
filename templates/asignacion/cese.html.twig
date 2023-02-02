@@ -1,0 +1,208 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Asignación - Cese {% endblock %}
+
+{% block body %}
+     <div class="container"> 
+           <br>
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
+
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
+
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+        {{ form_start(form) }}
+     
+        
+        <div class="card-body">
+            <div align="left"> <h1>Cese de Bien</h1> </div>
+            <div class="form-row" >
+                <div class="form-group col-md-2">
+                    <label>Código Identificación</label>
+                    <input class="form-control" type="text" id="codigoBien" name="codigoBien" size="15" placeholder="00-00-0000" >
+                </div>
+
+                <div class="form-group col-md-1">
+                    <label> &nbsp; </label>
+                    {{ form_widget(form.buscar, {'attr': {'class': 'btn btn-dark'}})  }}
+                </div>
+                <div class="form-group col-md-1"></div>
+                <!--<div class="form-group col-md-4">
+                    <label>Nro Comprobante</label>
+                    <input class="form-control" type="text" id="idAsignacion" name="idAsignacion" size="15" disabled="true">
+                </div>-->
+            </div><!--cierro div row-->
+
+            <div class="form-row" >
+                <div class="form-group col-md-7">
+                    <div class="card-block" style="border-radius: 12px; padding: 8px;">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Tipo de Bien</label>
+                                <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Rama Bien</label>
+                                <input class="form-control" type="text" id="rama" name="rama" size="15" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Marca</label>
+                                <input class="form-control" type="text" id="marca" name="marca" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Modelo</label>
+                                <input class="form-control" type="text" id="modelo" name="modelo" disabled="true" >
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Color</label>
+                                <input class="form-control" type="text" id="color" name="color" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label>Nro Serie/Licencia</label>
+                                <input class="form-control" type="text" id="nro_serie" name="nro_serie" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Nro Imei</label>
+                                <input class="form-control" type="text" id="nro_imei" name="nro_imei" disabled="true">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label>Nro Sari</label>
+                                <input class="form-control" type="text" id="nro_sari" name="nro_sari" disabled="true">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-10">
+                                <label>Descripción Complementaria / Condición</label>
+                                <input class="form-control" type="text" id="descripcion_observacion" name="descripcion_observacion" disabled="true">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="card-block" style="height: 330px;;overflow-y: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+                                Historico movimientos
+                                <table id="tabla_componente" class="table table-responsive table-sm" whith="100%" style="font-size:12px;" cellspacing="0" cellpadding="0" >
+                                </table>
+                            </div>
+                        </div>    
+                    </div>    
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    {{ form_label(form.fechaAsignacion) }}
+                    {{ form_errors(form.fechaAsignacion) }}
+                    {{ form_widget(form.fechaAsignacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    {{ form_label(form.idResponsable) }}
+                    {{ form_errors(form.idResponsable) }}
+                    {{ form_widget(form.idResponsable,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-3">
+                    <label>Dni</label>
+                    <input class="form-control" type="text" id="dni_responsable" name="dni_responsable" disabled="true" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    {{ form_label(form.idOficina) }}
+                    {{ form_errors(form.idOficina) }}
+                    {{ form_widget(form.idOficina,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-3">
+                    <label>Ubicación</label>
+                    <input class="form-control" type="text" id="ubicacion" name="ubicacion" disabled="true" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-9">
+                    {{ form_label(form.idResponsableFunc) }}
+                    {{ form_errors(form.idResponsableFunc) }}
+                    {{ form_widget(form.idResponsableFunc,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label>Apellido y nombre Usuario/s</label>
+                    <input class="form-control" type="text" id="usuario" name="usuario" >
+                    <input class="form-control" type="hidden" id="lista_usuario" name="lista_usuario" value="">
+                </div>
+                <div class="form-group col-md-1">
+                    <label> </label>
+                    {{ form_widget(form.agregar, {'attr': {'class': 'btn btn-dark'}})  }}
+                </div>
+                <div class="form-group col-md-6">
+                    <div  >
+                        <div class="form-group col-md-6">
+                            <label >Usuario/s asignados</label>
+
+                            <div class="card-block" style="background-color: #F5F5F5; border-radius: 12px; padding: 8px;">
+
+                                <div class="inner" id="divscrol" >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-9" style="display: none">
+                    
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+                   <div class="form-group col-md-9">
+                   {{ form_label(form.observacion) }}
+                   <input class="form-control" type="text" id="tipo" name="tipo" size="15" disabled="true" placeholder="Cese"> {# aca va lo del cese que no deje escribir#}
+                    </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-5">
+                    {{ form_label(form.apenomQuienEntrego) }}
+                    {{ form_errors(form.apenomQuienEntrego) }}
+                    {{ form_widget(form.apenomQuienEntrego,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-4">
+                    {{ form_label(form.apenomReceptorFirmante) }}
+                    {{ form_errors(form.apenomReceptorFirmante) }}
+                    {{ form_widget(form.apenomReceptorFirmante,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            
+            <br>
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+                 <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
+                <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+            </div>
+        </div>
+    </div>
+    {{ form_widget(form) }}
+
+
+    {{ form_end(form) }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    {% block javascript %}
+        <script src="{{ asset('js/asignacion_new.js') }}"></script>
+    {% endblock %}
+{% endblock %}
