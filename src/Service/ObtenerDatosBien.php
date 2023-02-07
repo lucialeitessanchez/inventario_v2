@@ -143,7 +143,7 @@ class ObtenerDatosBien{
             $tipoDesc = $rama->getTipoIdTipo()->getNombreTipo();
             $ramaDesc = $rama->getRama();
             
-            $arr_bien['tipo'] = $tipo;
+            $arr_bien['tipo'] = $tipoDesc;
             $arr_bien['descripcion'] = $tipoDesc . " " . $ramaDesc;
             $arr_bien['marca'] = $bien->getMarca();
             $arr_bien['modelo'] = $bien->getModelo();

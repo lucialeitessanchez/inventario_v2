@@ -104,7 +104,14 @@ class BienController extends AbstractController {
      * 
      * @return Response Objeto JsonResponse
      */
-    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
+    #[Route('/ramas/tipo/idTipo', name: 'app_ramas_de_tipo_get', methods: ['GET'])]
+    public function getRamasTipo(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $idTipo = $request->get('idTipo');
+        $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
+        return $this->json($ramas);
+    }
+
+     #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
     public function ramasTipo(Request $request, $idTipo, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
         $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
         return $this->json($ramas);
@@ -272,7 +279,7 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
-                    'datos' => $datosBien,
+                    'datos' => $arr_datos_bien,
                     'form' => $form,
         ]);
     }

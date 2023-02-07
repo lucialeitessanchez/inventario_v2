@@ -340,6 +340,8 @@ class AsignacionController extends AbstractController {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
+
+       
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
@@ -444,6 +446,8 @@ class AsignacionController extends AbstractController {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
+        $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);

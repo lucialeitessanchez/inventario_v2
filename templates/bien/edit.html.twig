@@ -96,8 +96,9 @@
 
             <div class="form-row">
                 <div class="form-group col-md-4">
-                    <label>Tipo de Bien</label>{{ form_errors(form.tipo) }}
-                    {{ form_widget(form.tipo,{'attr': {'class': 'form-control'}})  }}
+                    <label>Tipo de Bien - {{ datos.tipo }}</label>
+                    {{ form_errors(form.tipo) }}
+                    {{ form_widget(form.tipo,{'attr': {'class': 'form-control', 'data-url': path('app_ramas_de_tipo_get') }}) }}
                     
                 </div>
                 <div class="form-group col-md-4">
@@ -156,7 +157,7 @@
                     {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-           
+           <div id="tip" data-value={{datos.tipo}}> {{ datos.tipo }} </div>
             <br>
             <div class="form-row">
         
@@ -175,29 +176,28 @@
     <script>
         //select dependiente de tipo y rama
 
-        alert(datos.tipo)
-
-        $(document).ready(function () {
-
-        $('#bien_tipo').val(datos.tipo); 
         
+        $(document).ready(function () {
+          var valor = $('#tip').attr('data-value');
+
+            alert(valor);
+       $('#bien_tipo').val(valor); 
+    
         });
 
 
 
 
-        $('#bien_tipo').change(function () { //cuando cambia la seleccion del boton de tipo
+         $('#bien_tipo').change(function () { //cuando cambia la seleccion del boton de tipo
 
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let tipo = $('#bien_tipo').val(); //guardo el valor de la seleccion en una variable
-            var url = 'rama/tipo/' + tipo; //que llame a la url con el id que tiene guardado de la seleccion
+            var url = $(this).data('url');
+            var params = new URLSearchParams();
+            params.set('idTipo',tipo); //que llame a la url con el id que tiene guardado de la seleccion
 
-
-
-
-            fetch(url, {
+            fetch(url+'?'+params, {
                 method: 'GET',
-                params: JSON.stringify(tipo), // data can be `string` or {object}! el dato que le paso al php
                 headers: {
                     'Content-Type': 'application/json'
                 }
@@ -209,7 +209,7 @@
         });
         
         function actualizarRama(ramas) {
-            //$('#bien_ramaIdRama').empty(); //la vacia
+            $('#bien_ramaIdRama').empty(); //la vacia
             $('#bien_ramaIdRama').append($('<option value="">Seleccione rama</option>'));
             //console.log(temas);
             if (typeof ramas !== "undefined") { //verifica que no este indefinido
