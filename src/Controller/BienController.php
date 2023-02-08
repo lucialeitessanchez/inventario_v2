@@ -82,6 +82,47 @@ class BienController extends AbstractController {
 //return new JsonResponse($proveedor->getOrganismoPublico());
     }
 
+    /**
+     * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
+    //CAMBIO QUE PASE EL idProveedor seleccionado como parametro 17-10-22
+    #[Route('/getbien_list_facturas/{idProveedor}', name: 'bien_list_facturas_get', methods: ['GET', 'POST'], requirements: ['idProveedor' => '\d+'])]
+    public function getListFacturasOfProveedorAction(Request $request, $idProveedor): Response {
+        // Obtener administrador de entidades y repositorio
+        $em = $this->getDoctrine()->getManager();
+
+
+        $proveedor = $em->getRepository(Proveedor::class)->find($idProveedor);
+
+        $responseArray = array();
+        //if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
+        if ($proveedor->getOrganismoPublico() == '1') { //si el proveedor es organismo publico, devuelve que es organismo publico
+            $responseArray[] = array(
+                "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
+            );
+        } else { // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
+            // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
+            $facturas = $em->getRepository(CabeceraFactura::class)->findBy(array('proveedorIdProveedor' => $idProveedor));
+            
+            foreach ($facturas as $factura) {
+                // $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
+
+                $responseArray[] = array(
+                    //"esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
+                    "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
+                    "id" => $factura->getIdCabeceraFactura(),
+                    "name" => $factura->getNroFactura(),
+                );
+            }
+        }
+        // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
+        return new JsonResponse($responseArray);
+
+    }
+
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
 
