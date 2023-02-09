@@ -83,9 +83,9 @@
             </div>
             <div class="form-row" id="divProvFac">
                 <div class="form-group col-md-4">
-                    <label>Proveedor / Abastecedor</label>
+                    <label>Proveedor / Abastecedor</label>                                   
                     {{ form_errors(form.proveedorIdProveedor) }}
-                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control', 'data-url2': path('bien_list_facturas_get')}})  }}
+                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control', 'data-url2': path('bien_list_facturas_get', {'idProveedor': 0 }) }})  }}
                 </div>
                 <div class="form-group col-md-4">
                     <label>Nro Factura</label>
