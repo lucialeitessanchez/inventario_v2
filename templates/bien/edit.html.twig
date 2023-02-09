@@ -157,7 +157,7 @@
                     {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-           <div id="tip" data-value={{datos.tipo}}> {{ datos.tipo }} </div>
+           <div id="tip" data-value={{datos.tipo}} style="display:none;"> {{ datos.tipo }} </div>
             <br>
             <div class="form-row">
         
@@ -178,25 +178,34 @@
 
         
         $(document).ready(function () {
-          var valor = $('#tip').attr('data-value');
-          var tipos = $('#bien_tipo');
-          console.log(tipos);  
-           
-       //$('#bien_tipo').val(valor); 
-    actualizarTipo();
+        var valor = $('#tip').attr('data-value');
+        var urlt = 'dameTipo'; //que llame a la url con el id que tiene guardado de la seleccion
+            fetch(urlt, {
+                method: 'GET',
+                params: JSON.stringify(), // data can be `string` or {object}! el dato que le paso al php
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                    .then(response => response.json())
+                    .catch(error => console.error('Error:', error))
+                    .then(response => actualizarTipo(response)); // esto me devuelve el cambio de tipo
 
-        function actualizarTipo() {
+         //actualizarTipo();
+
+        function actualizarTipo(tipos) {
             $('#bien_tipo').empty(); //la vacia
             $('#bien_tipo').append($('<option value="' + valor + '" >' + valor + '</option>'));
-            //console.log(temas);
-      
-        /* if (typeof tipos !== "undefined") { //verifica que no este indefinido
-                ramas.forEach((tipo) => { //por cada rama
+
+         
+            if (typeof tipos !== "undefined") { //verifica que no este indefinido
+                tipos.forEach((tipo) => { //por cada rama
                     //console.log(rama.rama); los nombres de cada rama
                     $('#bien_tipo').append($('<option value="' + tipo.idTipo + '" >' + tipo.nombreTipo + '</option>')); //agrega cada opcion al select
 
                 });
-            }*/
+            }
+
 
 
         }
@@ -296,7 +305,7 @@
         //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
 
-            //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
+            // $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
 

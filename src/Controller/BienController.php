@@ -24,6 +24,7 @@ use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
 use DateTime;
+use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -299,9 +300,13 @@ class BienController extends AbstractController {
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
     
-    //$usuariocarga = $this->getUser()->getUsername();
-  //  $userId=$this->getUser()->getId();
+   
     // -------------------------------------------------------------------
+    #[Route('/{idBien}/dameTipo', name: 'app_getTipos', methods: ['GET'])]
+    public function dameTipos(EntityManagerInterface $entityManager){
+        $tipos = $entityManager->getRepository(Tipo::class);
+        return $this->json($tipos);
+    }
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
@@ -310,6 +315,7 @@ class BienController extends AbstractController {
         $form->handleRequest($request);
         $data = $request->request->get('form');
         $datosBien = new ObtenerDatosBien($entityManager);
+       
 
         $arr_datos_bien = $datosBien->getDatosBien($bien,0);
         if ($form->isSubmitted() && $form->isValid()) {
