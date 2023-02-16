@@ -83,6 +83,7 @@ class BienType extends AbstractType {
                 ])
                 ->add('ramaIdRama', EntityType::class, array(
                     'required' => true,
+                    'mapped'=>true,
                     'placeholder' => 'Seleccionar Tipo primero',
                     'class' => Rama::class,
                     'query_builder' => function (EntityRepository $er) {
