@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Rama{% endblock %}
+
+{% block body %}
+    <h1>Create new Rama</h1>
+
+    {{ include('rama/_form.html.twig') }}
+
+    <a href="{{ path('app_rama_index') }}">back to list</a>
+{% endblock %}

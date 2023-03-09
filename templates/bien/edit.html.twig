@@ -18,7 +18,7 @@
                 <div class="form-group col-md-6">
                     <label>Tipo adquisición</label>
                     {{ form_errors(form.tipoAdquisicionIdtipoAdquisicion) }}
-                    {{ form_widget(form.tipoAdquisicionIdtipoAdquisicion,{'attr': {'class': 'form-control'}})  }}
+                    {{ form_widget(form.tipoAdquisicionIdtipoAdquisicion,{'attr': {'class': 'form-control', 'data-url': path('app_tipoAdq_get') }})  }}
                 </div>
             </div>
             <div id="div_licitacion">
@@ -98,7 +98,7 @@
                 <div class="form-group col-md-4">
                     <label>Tipo de Bien </label>
                     {{ form_errors(form.tipo) }}
-   <div id="tipos"> {{ form_widget(form.tipo,{'attr': {'class': 'form-control', 'data-url': path('app_ramas_de_tipo_get') }}) }} </div>
+   <div id="tipos"> {{ form_widget(form.tipo,{'attr': {'class': 'form-control' }} )|default( {{tipo.nombreTipo}} )  }} </div>
                     
                 </div>
                 <div class="form-group col-md-4">
@@ -157,7 +157,7 @@
                     {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-           <div id="tip" data-value={{datos.tipo}} style="display:none;"> {{ datos.tipo }} </div>
+        
             <br>
             <div class="form-row">
         
@@ -178,37 +178,14 @@
 
         
         $(document).ready(function () {
+        
         var valor = $('#tip').attr('data-value');
-        var urlt = 'dameTipo'; //que llame a la url con el id que tiene guardado de la seleccion
-            fetch(urlt, {
-                method: 'GET',
-                params: JSON.stringify(), // data can be `string` or {object}! el dato que le paso al php
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-                    .then(response => response.json())
-                    .catch(error => console.error('Error:', error))
-                    .then(response => actualizarTipo(response)); // esto me devuelve el cambio de tipo
-
-         //actualizarTipo();
-
-        function actualizarTipo(tipos) {
-            $('#bien_tipo').empty(); //la vacia
-            $('#bien_tipo').append($('<option value="' + valor + '" >' + valor + '</option>'));
-
-         
-            if (typeof tipos !== "undefined") { //verifica que no este indefinido
-                tipos.forEach((tipo) => { //por cada rama
-                    //console.log(rama.rama); los nombres de cada rama
-                    $('#bien_tipo').append($('<option value="' + tipo.idTipo + '" >' + tipo.nombreTipo + '</option>')); //agrega cada opcion al select
-
-                });
-            }
+       
 
 
 
-        }
+
+        
 
         });
 
@@ -270,12 +247,6 @@
 
                     var facturaSelect = $("#bien_cabeceraFacturaIdCabeceraFactura");
 
-                    /*  if(facturas.length == 0){ //si no tiene facturas
-                     alert("El proveedor no posee facturas, debe dar de alta");
-                     $("#btnGuardar").attr("disabled", true);    //desabilitar boton de guardado
-                     }
-                     else{*/
-
                     // Eliminar opciones actuales
                     //facturaSelect.html('');
                     if (typeof facturas !== "undefined") {
@@ -302,7 +273,7 @@
             });
         });
 
-        //tipo de adquisicion
+           //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
 
             // $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
@@ -355,6 +326,8 @@
                     $('#divProvFac').hide();
                     break;
             }
+
+
 
         }
 

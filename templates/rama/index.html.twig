@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rama index{% endblock %}
+
+{% block body %}
+    <h1>Rama index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>IdRama</th>
+                <th>Rama</th>
+                <th>UnidadMedida</th>
+                <th>SubClasificacion</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for rama in ramas %}
+            <tr>
+                <td>{{ rama.idRama }}</td>
+                <td>{{ rama.rama }}</td>
+                <td>{{ rama.unidadMedida }}</td>
+                <td>{{ rama.subClasificacion }}</td>
+                <td>
+                    <a href="{{ path('app_rama_show', {'idRama': rama.idRama}) }}">show</a>
+                    <a href="{{ path('app_rama_edit', {'idRama': rama.idRama}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_rama_new') }}">Create new</a>
+{% endblock %}

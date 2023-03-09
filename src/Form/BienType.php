@@ -73,7 +73,6 @@ class BienType extends AbstractType {
                 ->add('tipo', EntityType::class, [
                     'class' => Tipo::class,
                     'label' => 'Tipo',
-                    'placeholder' => 'Seleccionar Tipo',
                     'choice_label' => 'nombreTipo',
                     'mapped' => false,
                     'query_builder' => function (EntityRepository $er) {

@@ -137,6 +137,7 @@ class BienController extends AbstractController {
         ]);
     }
 
+
     /**
      * devuelve las ramas asociadas al tipo
      * 
@@ -183,6 +184,26 @@ class BienController extends AbstractController {
         return $this->json($tipo);
     }
 
+
+
+    //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  
+
+    /**
+     * devuelve las ramas asociadas al tipo
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/tipoAdq2/idTipoAdquisicion', name: 'app_tipoAdq_get', methods: ['GET'])]
+    public function tipoAquisicion2(Request $request, $idTipoAdquisicion, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $idTipo = $request->get('idTipoAquisicion');
+        $tipo = $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);
+        return $this->json($tipo);
+    }
 //----------------------------------------------------------------
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
@@ -301,12 +322,7 @@ class BienController extends AbstractController {
     }
     
    
-    // -------------------------------------------------------------------
-    #[Route('/{idBien}/dameTipo', name: 'app_getTipos', methods: ['GET'])]
-    public function dameTipos(EntityManagerInterface $entityManager){
-        $tipos = $entityManager->getRepository(Tipo::class);
-        return $this->json($tipos);
-    }
+
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
@@ -314,10 +330,10 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
         $data = $request->request->get('form');
-        $datosBien = new ObtenerDatosBien($entityManager);
-       
-
-        $arr_datos_bien = $datosBien->getDatosBien($bien,0);
+        
+        $rama = $bien->getRamaIdRama();
+        $tipo = $rama->getTipoIdTipo();
+        
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
@@ -326,7 +342,7 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
-                    'datos' => $arr_datos_bien,
+                    'tipo' => $tipo,
                     'form' => $form,
         ]);
     }

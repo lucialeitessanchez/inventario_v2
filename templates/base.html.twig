@@ -17,8 +17,9 @@
         <script src="https://www.santafe.gob.ar/assets/jquery/jquery-v3.2.1/jquery.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/popper/popper-v1.12.9/popper.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/bootstrap/bootstrap-v4.0.0/js/bootstrap.min.js"></script>
-        
+      
 
+    
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
 
@@ -133,7 +134,7 @@
                                             Utilidades
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                            <a  class="dropdown-item"  href="#">ABM Tipo</a>
+                                            <a  class="dropdown-item"  href="{{ path('app_tipo_index') }}">ABM Tipo</a>
                                             <a  class="dropdown-item"  href="#">ABM Bien</a>
                                         </div>
                                     </li>
