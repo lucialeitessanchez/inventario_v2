@@ -240,7 +240,7 @@ class BienController extends AbstractController {
             $bien->setCodigo($codigo);
            // $bien->setUltimoIdMovimiento(0);
 
-            $user = $entityManager->getRepository(User::class)->find(1);
+            $user = $entityManager->getRepository(User::class)->find($userId);
 
             $bien->setIdUser($user);
             $entityManager->persist($bien);
