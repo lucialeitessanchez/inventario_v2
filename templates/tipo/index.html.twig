@@ -16,7 +16,8 @@
 <div class="collapse" id="collapseExample">
   <div class="card card-body">
     <a href="{{ path('app_tipo_new') }}"> Nuevo tipo</a>
-    <a href="#collapseExample">Rama bka</a>
+    <a href="{{ path('app_rama_index') }}">Rama menú</a>
+    <a href="{{ path('app_rama_new') }}">Nueva rama</a>
   </div>
 </div>
 
@@ -49,6 +50,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_tipo_new') }}">Create new</a>
     </div>
 {% endblock %}
