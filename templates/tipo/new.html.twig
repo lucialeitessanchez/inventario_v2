@@ -5,7 +5,7 @@
 {% block body %}
 <br><br>
    
-<div class="card" style="width: 18rem;">
+<div class="card" style="margin: 1em; width: 34rem; " col="">
   <div class="card-body">
 
     <h1 class="card-title"> Crear nuevo Tipo</h1>
@@ -38,8 +38,8 @@
        </div class="form-row">
       
           <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
-                    <input type="submit" class="btn btn-outline-primary" value="Guardar"/>{# al guardar llevar a imprimir #}
-                    <a href="{{ path('app_tipo_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <input type="submit" class="btn btn-outline-primary" value="Guardar"/>
+                    <a href="{{ path('app_tipo_index') }}" class="btn btn-outline-primary"> Volver al listado </a>
                     <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
                 </div>
 {% endblock %}
