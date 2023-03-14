@@ -87,7 +87,7 @@ $('#prestamo_buscar').click(function () {
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
         
        // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        // alert(url);
+  //      alert(url);
 
         fetch(url, {
             method: 'GET',
@@ -106,9 +106,9 @@ $('#prestamo_buscar').click(function () {
 function setDatosBien(bien) {
 //tipo de movimientos no validos para ser prestado
 var tiposNoValidos=[3,5,6,9,10];
-var oficinaValida=[18,19];//informatica
+//var oficinaValida=[18,19];//informatica
 //alert(bien.ult_mov.idoficina);
-    if (typeof bien !== "undefined" && (!tiposNoValidos.includes(bien.ult_mov.idtipomovimiento)&& oficinaValida.includes(bien.ult_mov.idoficina))) {
+    if (typeof bien !== "undefined" && (!tiposNoValidos.includes(bien.ult_mov.idtipomovimiento))) {
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
