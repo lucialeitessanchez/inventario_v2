@@ -77,6 +77,8 @@ class Responsable
      */
     private $oficinaIdOficina;
 
+    
+
     public function getIdResponsable(): ?int
     {
         return $this->idResponsable;
