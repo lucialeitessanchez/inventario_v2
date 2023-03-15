@@ -215,6 +215,17 @@ class BienController extends AbstractController {
  
         $usuariocarga = $this->getUser()->getUsername();
         $userId=$this->getUser()->getId();
+        $respoPlanta = $entityManager->getRepository(Responsable::class)->findBy(array('user_id'=>$userId));
+        
+        if (!$respoPlanta){
+            $mensaje_txt = "No puede ejecutar la acción porque no figura en la lista de responsables, comuniquese con el administrador del sistema";
+            $session->getFlashBag()->add('error', $mensaje_txt);
+
+         //   return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
+            return $this->render('/index.html.twig', [
+            
+          ]);
+        }
         //$userOficinaId=$this->getUser()->getOficinaIdOficina();//oficina del usuario que esta cargando y que va a quedar como responsable del bien
         
         $data = $request->request->all(); //me traigo todo lo que esta en el form
@@ -241,8 +252,8 @@ class BienController extends AbstractController {
            // $bien->setUltimoIdMovimiento(0);
 
             $user = $entityManager->getRepository(User::class)->find($userId);
-
             $bien->setIdUser($user);
+
             $entityManager->persist($bien);
             $entityManager->flush();
 
@@ -253,7 +264,11 @@ class BienController extends AbstractController {
 
             $fechaMovimiento = new \DateTime($data['bien']['fechaAdquisicion']);
             //$respoPlanta = $entityManager->getRepository(Responsable::class)->find(2); //idUser de la sesion
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->find($userId); //idUser de la sesion
+           // $respoPlanta = $entityManager->getRepository(Responsable::class)->find($userId); //idUser de la sesion
+            
+            /*busco en responsable el id de usuario que tenga asignado->o sea que todo usuario debe estar como responsable */
+            $respoPlanta = $entityManager->getRepository(Responsable::class)->findBy(array('user_id'=>$userId));
+            
             $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
             $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
             $idArea = $respoPlanta->getAreaIdArea()->getIdArea();

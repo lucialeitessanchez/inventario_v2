@@ -77,6 +77,15 @@ class Responsable
      */
     private $oficinaIdOficina;
 
+        /**
+     * @var \User
+     *
+     * @ORM\ManyToOne(targetEntity="User")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="user_id", referencedColumnName="id")
+     * })
+     */
+    private $user_id;
     
 
     public function getIdResponsable(): ?int
@@ -164,6 +173,18 @@ class Responsable
     public function setOficinaIdOficina(?Oficina $oficinaIdOficina): self
     {
         $this->oficinaIdOficina = $oficinaIdOficina;
+
+        return $this;
+    }
+    
+      public function getUserId(): ?User
+    {
+        return $this->user_id;
+    }
+
+    public function setUserId(?User $user_id): self
+    {
+        $this->user_id = $user_id;
 
         return $this;
     }
