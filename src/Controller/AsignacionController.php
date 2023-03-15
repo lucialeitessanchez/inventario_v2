@@ -25,6 +25,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 #[Route('/asignacion')]
 class AsignacionController extends AbstractController {
 
+    /*
     #[Route('/new', name: 'app_asignacion_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
@@ -109,9 +110,10 @@ class AsignacionController extends AbstractController {
         return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
     }
 
-    //----------------------------- cese -------------------------------------------------------
-    #[Route('/cese', name: 'app_asignacion_cese', methods: ['GET', 'POST'])]
-    public function cese(Request $request, EntityManagerInterface $entityManager): Response {
+    //----------------------------- cese -------------------------------------------------------*/
+    
+    #[Route('/new', name: 'app_asignacion_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
         $usuariocarga = $this->getUser()->getUsername();
@@ -211,7 +213,7 @@ class AsignacionController extends AbstractController {
             //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
-        return $this->render('asignacion/cese.html.twig', array('form' => $form->createView()));
+        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
     }
 
 // -------------------------------------------------------------------
@@ -340,6 +342,8 @@ class AsignacionController extends AbstractController {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
+
+       
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
@@ -444,6 +448,8 @@ class AsignacionController extends AbstractController {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
+        $bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
+        
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);

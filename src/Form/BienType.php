@@ -73,7 +73,6 @@ class BienType extends AbstractType {
                 ->add('tipo', EntityType::class, [
                     'class' => Tipo::class,
                     'label' => 'Tipo',
-                    'placeholder' => 'Seleccionar Tipo',
                     'choice_label' => 'nombreTipo',
                     'mapped' => false,
                     'query_builder' => function (EntityRepository $er) {
@@ -137,24 +136,6 @@ class BienType extends AbstractType {
             'choices' => $facturas
         ));
     }
-    
-    
-    /*  function onPreSubmit(FormEvent $event) {
-      $form = $event->getForm();
-      $data = $event->getData();
 
-      $prov = $this->em->getRepository(Proveedor::class)->find($data['proveedor']);
-
-      $this->addElements($form, $prov);
-      }
-     */
-    /* function onPreSetData(FormEvent $event) {
-      $bien = $event->getData();
-      $form = $event->getForm();
-
-      // Cuando creas una nueva persona, la ciudad siempre está vacía
-
-      $proveedor = $bien->getProveedorIdProveedor() ? $bien->getProveedorIdProveedor() : null;
-      $this->addElements($form, $proveedor);
-      } */
+  
 }

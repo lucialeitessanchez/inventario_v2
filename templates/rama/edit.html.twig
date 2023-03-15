@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Rama{% endblock %}
+
+{% block body %}
+    <h1>Edit Rama</h1>
+
+    {{ include('rama/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_rama_index') }}">back to list</a>
+
+    {{ include('rama/_delete_form.html.twig') }}
+{% endblock %}

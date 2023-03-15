@@ -1,0 +1,54 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Menú Tipo{% endblock %}
+
+{% block body %}
+
+    <div class="container">   
+<br><br>
+
+<p>
+  <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Tipo
+  </a>
+</p>
+<div class="collapse" id="collapseExample">
+  <div class="card card-body">
+    <a href="{{ path('app_tipo_new') }}"> Nuevo tipo</a>
+    <a href="{{ path('app_rama_index') }}">Rama menú</a>
+    <a href="{{ path('app_rama_new') }}">Nueva rama</a>
+  </div>
+</div>
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id de Tipo</th>
+                <th>Nombre Tipo</th>
+                <th>Clasificacion</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for tipo in tipos %}
+            <tr>
+                <td>{{ tipo.idTipo }}</td>
+                <td>{{ tipo.nombreTipo }}</td>
+                <td>{{ tipo.clasificacion }}</td>
+                <td>
+                    <a href="{{ path('app_tipo_show', {'idTipo': tipo.idTipo}) }}">ver</a>
+                    <a href="{{ path('app_tipo_edit', {'idTipo': tipo.idTipo}) }}">editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    </div>
+{% endblock %}

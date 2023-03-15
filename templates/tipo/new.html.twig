@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nuevo Tipo{% endblock %}
+
+{% block body %}
+<br><br>
+   
+<div class="card" style="margin: 1em; width: 34rem; " col="">
+  <div class="card-body">
+
+    <h1 class="card-title"> Crear nuevo Tipo</h1>
+   {{ form_start(form) }}
+
+   <div class="form-row">
+    <div class="form-group col-md-8">
+                    {{ form_label(form.nombreTipo) }}
+                    {{ form_errors(form.nombreTipo) }}
+                    {{ form_widget(form.nombreTipo,{'attr': {'class': 'form-control'}})  }}
+    </div>
+
+
+    <div class="form-row">
+    <div class="form-group col-md-8">
+                    {{ form_label(form.clasificacion) }}
+                    {{ form_errors(form.clasificacion) }}
+                    {{ form_widget(form.clasificacion,{'attr': {'class': 'form-control'}})  }}
+    </div>
+     <div>
+
+    {{ form_widget(form) }}
+        <br><br>
+ 
+
+
+        
+      <div>
+
+       </div class="form-row">
+      
+          <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                    <input type="submit" class="btn btn-outline-primary" value="Guardar"/>
+                    <a href="{{ path('app_tipo_index') }}" class="btn btn-outline-primary"> Volver al listado </a>
+                    <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
+{% endblock %}
+
+ 

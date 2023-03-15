@@ -24,6 +24,7 @@ use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
 use DateTime;
+use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -82,6 +83,47 @@ class BienController extends AbstractController {
 //return new JsonResponse($proveedor->getOrganismoPublico());
     }
 
+    /**
+     * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
+    //CAMBIO QUE PASE EL idProveedor seleccionado como parametro 17-10-22
+    #[Route('/getbien_list_facturas/{idProveedor}', name: 'bien_list_facturas_get', methods: ['GET', 'POST'], requirements: ['idProveedor' => '\d+'])]
+    public function getListFacturasOfProveedorAction(Request $request, $idProveedor): Response {
+        // Obtener administrador de entidades y repositorio
+        $em = $this->getDoctrine()->getManager();
+
+
+        $proveedor = $em->getRepository(Proveedor::class)->find($idProveedor);
+
+        $responseArray = array();
+        //if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
+        if ($proveedor->getOrganismoPublico() == '1') { //si el proveedor es organismo publico, devuelve que es organismo publico
+            $responseArray[] = array(
+                "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
+            );
+        } else { // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
+            // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
+            $facturas = $em->getRepository(CabeceraFactura::class)->findBy(array('proveedorIdProveedor' => $idProveedor));
+            
+            foreach ($facturas as $factura) {
+                // $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
+
+                $responseArray[] = array(
+                    //"esOrganismoPublico" => $proveedor->isOrganismoPublico(), 
+                    "esOrganismoPublico" => $proveedor->getOrganismoPublico(),
+                    "id" => $factura->getIdCabeceraFactura(),
+                    "name" => $factura->getNroFactura(),
+                );
+            }
+        }
+        // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
+        return new JsonResponse($responseArray);
+
+    }
+
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
 
@@ -95,6 +137,7 @@ class BienController extends AbstractController {
         ]);
     }
 
+
     /**
      * devuelve las ramas asociadas al tipo
      * 
@@ -104,7 +147,14 @@ class BienController extends AbstractController {
      * 
      * @return Response Objeto JsonResponse
      */
-    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
+    #[Route('/ramas/tipo/idTipo', name: 'app_ramas_de_tipo_get', methods: ['GET'])]
+    public function getRamasTipo(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $idTipo = $request->get('idTipo');
+        $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
+        return $this->json($ramas);
+    }
+
+     #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
     public function ramasTipo(Request $request, $idTipo, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
         $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
         return $this->json($ramas);
@@ -134,6 +184,26 @@ class BienController extends AbstractController {
         return $this->json($tipo);
     }
 
+
+
+    //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  
+
+    /**
+     * devuelve las ramas asociadas al tipo
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @param ManagerRegistry $doctrine 
+     * 
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/tipoAdq2/idTipoAdquisicion', name: 'app_tipoAdq_get', methods: ['GET'])]
+    public function tipoAquisicion2(Request $request, $idTipoAdquisicion, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        $idTipo = $request->get('idTipoAquisicion');
+        $tipo = $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);
+        return $this->json($tipo);
+    }
 //----------------------------------------------------------------
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
@@ -170,7 +240,7 @@ class BienController extends AbstractController {
             $bien->setCodigo($codigo);
            // $bien->setUltimoIdMovimiento(0);
 
-            $user = $entityManager->getRepository(User::class)->find(1);
+            $user = $entityManager->getRepository(User::class)->find($userId);
 
             $bien->setIdUser($user);
             $entityManager->persist($bien);
@@ -251,9 +321,8 @@ class BienController extends AbstractController {
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
     
-    //$usuariocarga = $this->getUser()->getUsername();
-  //  $userId=$this->getUser()->getId();
-    // -------------------------------------------------------------------
+   
+
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
@@ -261,9 +330,10 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
         $data = $request->request->get('form');
-        $datosBien = new ObtenerDatosBien($entityManager);
-
-        $arr_datos_bien = $datosBien->getDatosBien($bien,0);
+        
+        $rama = $bien->getRamaIdRama();
+        $tipo = $rama->getTipoIdTipo();
+        
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
@@ -272,7 +342,7 @@ class BienController extends AbstractController {
 
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
-                    'datos' => $datosBien,
+                    'tipo' => $tipo,
                     'form' => $form,
         ]);
     }
