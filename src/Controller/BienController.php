@@ -95,7 +95,6 @@ class BienController extends AbstractController {
         // Obtener administrador de entidades y repositorio
         $em = $this->getDoctrine()->getManager();
 
-
         $proveedor = $em->getRepository(Proveedor::class)->find($idProveedor);
 
         $responseArray = array();
@@ -107,7 +106,7 @@ class BienController extends AbstractController {
         } else { // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
             // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
             $facturas = $em->getRepository(CabeceraFactura::class)->findBy(array('proveedorIdProveedor' => $idProveedor));
-            
+
             foreach ($facturas as $factura) {
                 // $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
 
@@ -121,7 +120,6 @@ class BienController extends AbstractController {
         }
         // Matriz de retorno con estructura de las facturas de la identificación de proveedor proporcionada
         return new JsonResponse($responseArray);
-
     }
 
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
@@ -131,12 +129,10 @@ class BienController extends AbstractController {
                 ->getRepository(Bien::class)
                 ->findAll();
 
-        
         return $this->render('bien/index.html.twig', [
                     'biens' => $biens,
         ]);
     }
-
 
     /**
      * devuelve las ramas asociadas al tipo
@@ -154,7 +150,7 @@ class BienController extends AbstractController {
         return $this->json($ramas);
     }
 
-     #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
+    #[Route('/ramas/tipo/{idTipo}', name: 'app_ramas_de_tipo', methods: ['GET'], requirements: ['idTipo' => '\d+'])]
     public function ramasTipo(Request $request, $idTipo, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
         $ramas = $entityManager->getRepository(Rama::class)->findBy(['tipoIdTipo' => $idTipo]);
         return $this->json($ramas);
@@ -162,7 +158,7 @@ class BienController extends AbstractController {
 
     #[Route('rama/tipo/{idRama}', name: 'app_tipo_rama', methods: ['GET'], requirements: ['idRama' => '\d+'])]
     public function tipoRama(Request $request, $idRama, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
-        
+
         $rama = $entityManager->getRepository(Rama::class)->find($idRama);
         $idT = $rama->getTipo();
         $tipo = $entityManager->getRepository(Tipo::class)->find($idT);
@@ -184,10 +180,7 @@ class BienController extends AbstractController {
         return $this->json($tipo);
     }
 
-
-
     //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-  
 
     /**
      * devuelve las ramas asociadas al tipo
@@ -204,6 +197,7 @@ class BienController extends AbstractController {
         $tipo = $entityManager->getRepository(TipoAdquisicion::class)->find($idTipoAdquisicion);
         return $this->json($tipo);
     }
+
 //----------------------------------------------------------------
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
@@ -212,22 +206,22 @@ class BienController extends AbstractController {
         $bien = new Bien();
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
- 
+
         $usuariocarga = $this->getUser()->getUsername();
-        $userId=$this->getUser()->getId();
-        $respoPlanta = $entityManager->getRepository(Responsable::class)->findBy(array('user_id'=>$userId));
-        
-        if (!$respoPlanta){
+        $userId = $this->getUser()->getId();
+        //verifica que el usuario este como responsable
+        $respoP = $entityManager->getRepository(Responsable::class)->findBy(array('user_id' => $userId));
+
+        if (!$respoP) {
             $mensaje_txt = "No puede ejecutar la acción porque no figura en la lista de responsables, comuniquese con el administrador del sistema";
             $session->getFlashBag()->add('error', $mensaje_txt);
 
-         //   return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
+            //   return $this->redirectToRoute('app_bien_new', [], Response::HTTP_SEE_OTHER);
             return $this->render('/index.html.twig', [
-            
-          ]);
+            ]);
         }
         //$userOficinaId=$this->getUser()->getOficinaIdOficina();//oficina del usuario que esta cargando y que va a quedar como responsable del bien
-        
+
         $data = $request->request->all(); //me traigo todo lo que esta en el form
 
         if ($form->isSubmitted() && $form->isValid()) { //si todo esta bien que vaya a imprimir
@@ -249,7 +243,7 @@ class BienController extends AbstractController {
             $bien->setFechaAlta($fechaAlta);
             $codigo = ($tipo . "-" . $rama . "-" . 0);
             $bien->setCodigo($codigo);
-           // $bien->setUltimoIdMovimiento(0);
+            // $bien->setUltimoIdMovimiento(0);
 
             $user = $entityManager->getRepository(User::class)->find($userId);
             $bien->setIdUser($user);
@@ -264,11 +258,13 @@ class BienController extends AbstractController {
 
             $fechaMovimiento = new \DateTime($data['bien']['fechaAdquisicion']);
             //$respoPlanta = $entityManager->getRepository(Responsable::class)->find(2); //idUser de la sesion
-           // $respoPlanta = $entityManager->getRepository(Responsable::class)->find($userId); //idUser de la sesion
-            
-            /*busco en responsable el id de usuario que tenga asignado->o sea que todo usuario debe estar como responsable */
-            $respoPlanta = $entityManager->getRepository(Responsable::class)->findBy(array('user_id'=>$userId));
-            
+            // $respoPlanta = $entityManager->getRepository(Responsable::class)->find($userId); //idUser de la sesion
+
+            /* busco en responsable el id de usuario que tenga asignado->o sea que todo usuario debe estar como responsable */
+            //$respoPlanta = $entityManager->getRepository(Responsable::class)->findBy(array('user_id'=>$userId));
+            foreach ($respoP as $value) {
+                $respoPlanta = $entityManager->getRepository(Responsable::class)->find($value->getIdResponsable());
+            }
             $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
             $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
             $idArea = $respoPlanta->getAreaIdArea()->getIdArea();
@@ -329,15 +325,12 @@ class BienController extends AbstractController {
 
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien,0);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, 0);
         //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
         //die();
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
-    
-   
-
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
@@ -345,10 +338,10 @@ class BienController extends AbstractController {
         $form = $this->createForm(BienType::class, $bien);
         $form->handleRequest($request);
         $data = $request->request->get('form');
-        
+
         $rama = $bien->getRamaIdRama();
         $tipo = $rama->getTipoIdTipo();
-        
+
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
@@ -375,13 +368,13 @@ class BienController extends AbstractController {
 
 // -------------------------------------------------------------------
     #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAdquisicion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAdquisicion(Request $request, $idBien,$idMovimiento, EntityManagerInterface $entityManager): Response {
+    public function pdfAdquisicion(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien,$idMovimiento);
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
@@ -401,8 +394,8 @@ class BienController extends AbstractController {
 
 //para alinear middle 
 //$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
-        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'] , 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
-        $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'] , 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->Ln(10);
 
         $pdf->MultiCell(180, 6, "CARGO BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
@@ -471,7 +464,7 @@ class BienController extends AbstractController {
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $filename = "ingreso_B" . $idBien."-C".$idMovimiento;
+        $filename = "ingreso_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 
