@@ -20,15 +20,15 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 
-/**
-    * @IsGranted("ROLE_ADMIN")
-    */
+
 #[Route('/user')]
 class UserController extends AbstractController
 {
 
     private $passwordEncoder;
-
+    /**
+    * @IsGranted("ROLE_ADMIN")
+    */
     #[Route('/', name: 'app_user_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response
     {
@@ -47,6 +47,9 @@ class UserController extends AbstractController
 		$this->passwordEncoder = $passwordEncoder;
 	}
 
+    /**
+    * @IsGranted("ROLE_ADMIN")
+    */
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordHasher): Response
     {
@@ -134,7 +137,9 @@ class UserController extends AbstractController
             'form' => $form,
         ]);
     }
-
+    /**
+    * @IsGranted("ROLE_ADMIN")
+    */
     #[Route('/{id}', name: 'app_user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {

@@ -36,8 +36,8 @@
                 </div>
             </div> 
         </div>
-      {% for rol in app.user.roles %}
-         {% if rol == "ROLE_ADMIN" %}
+        
+      
           <div class="form-group col-md-6">
                     {{ form_label(form.roles, 'Seleccionar Rol') }}
                     {{ form_errors(form.roles) }}
@@ -48,14 +48,13 @@
                     {{ form_errors(form.isActive) }}
                     {{ form_widget(form.isActive,{'attr': {'class': 'form-control'}})}}
                 </div>
-         {% endif %}
-     {% endfor %}
-        {{ form_widget(form) }}
+        
+       
+            
  
     <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
 		
              <input type="submit" class="btn btn-outline-primary" value="Guardar">
-            {{ form_end(form) }}
              {% for rol in app.user.roles %}
            {% if rol == "ROLE_ADMIN" %}
             <a href="{{ path('app_user_index') }}" class="btn btn-outline-primary">
