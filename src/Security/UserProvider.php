@@ -59,7 +59,7 @@ class UserProvider implements UserProviderInterface,PasswordUpgraderInterface {
         if (!$user instanceof UserSecurity) {
             throw new UnsupportedUserException(sprintf('Invalid user class "%s".', get_class($user)));
         }
-//echo 'hola';
+
         return $user;
     }
 
