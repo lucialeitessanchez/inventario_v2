@@ -10,7 +10,7 @@
                     <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar referido a movimiento" />   
                 </div>
                 <div class="card-block" style="height:500px;width: 1630px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
-                    <table id="tabla" class="table table-striped " width="100%" style=" height:400px;
+                    <table id="tabla" class="table table-striped " width="100%" style=" height:auto;
                            overflow:scroll;" >
                         <thead class="table-tr-bg" style="position: sticky;
                                top: 0;
@@ -89,13 +89,17 @@
                                             <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                     </td>
-                                    <td>{% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsablePlanta) %}
+                                    <td>
+                                        {#
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsablePlanta) %}
                                         <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsablePlanta.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
-                                        {% endif %}
+                                        {% endif %}#}
                                         </td>
-                                    <td>{% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsableFunc) %}
+                                    <td>
+                                        {#
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsableFunc) %}
                                         <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsableFunc.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
-                                        {% endif %}
+                                        {% endif %}#}
                                         </td>    
                                     </tr>
                                     {% else %}
