@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+{% block title %}Bien {% endblock %}
+
+{% block body %}
+    <div class="container">   
+        <br><br>
+ <div class="box" style=" display: flex;
+  align-items: safe center;" > 
+  <div class="container-fluid">
+<div class="row">
+   <div> <h1>Bienes adquiridos</h1></div>
+           <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+ 
+                                        </a>
+<div class="col-md-4">
+   <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
+</div>
+<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+    <table id="tabla" class="table table-striped " width="100%" style="
+            overflow:scroll;" >
+        <thead class="table-tr-bg" style="position: sticky;
+            top: 0;       
+            z-index: 10;
+            background-color: #ffffff;"  >
+            <tr>
+         
+                <th>F.Adquisición</th>
+                <th>Codigo</th>
+                <th>Descripcion</th>
+                <th>Nro Serie</th>
+                <th>Nro Sari</th>
+                <th>Nro Imei</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Estado</th>
+                <th>Color</th>
+                <th>Descripción Observación</th>
+                <th>Observación</th>
+                <th>Usuario Alta</th>
+                <th>F.Alta</th>
+                <th>Acciones</th>
+            </tr>
+
+        </thead>
+        <tbody>
+        {% for bien in biens %}
+            <tr>
+              <!--  <td>{{ bien.idBien }}</td>-->
+                
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
+                <td>{{ bien.codigo }}</td>
+                <td>
+                    {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
+                    {{ bien.ramaIdRama }}
+                  </td>
+                <td>{{ bien.nroSerie }}</td>
+                <td>{{ bien.nroSari }}</td>
+                <td>{{ bien.nroImei }}</td>
+                <td>{{ bien.marca }}</td>
+                <td>{{ bien.modelo }}</td>
+                <td>{{ bien.estado }}</td>
+                <td>{{ bien.color }}</td>
+                <td>{{ bien.descripcionObservacion }}</td>
+                <td>{{ bien.observacion }}</td>
+              <td>usuario alta</td>
+                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
+                    {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento ==1 %}
+                    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="23">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+</div>
+        <br><br>
+
+<script>
+var busqueda = document.getElementById('buscar');
+    var table = document.getElementById("tabla").tBodies[0];
+
+    buscaTabla = function(){
+      texto = busqueda.value.toLowerCase();
+      var r=0;
+      while(row = table.rows[r++])
+      {
+        if ( row.innerText.toLowerCase().indexOf(texto) !== -1 )
+          row.style.display = null;
+        else
+          row.style.display = 'none';
+      }
+    }
+
+    busqueda.addEventListener('keyup', buscaTabla);
+</script>
+{% endblock %}

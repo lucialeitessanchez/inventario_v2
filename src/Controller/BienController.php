@@ -124,6 +124,7 @@ class BienController extends AbstractController {
 
     }
 
+ //-------------------------------------------------------------------------------------------------------------------------------   
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
 
@@ -137,7 +138,29 @@ class BienController extends AbstractController {
         ]);
     }
 
+//------------------------------------------------------------------------------------------------------------------------------
 
+#[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET'])]
+public function variosAsignacion(EntityManagerInterface $entityManager): Response {
+
+//acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
+   $biens= $entityManager->createQueryBuilder()
+    ->select('b')
+    ->from('App\Entity\Bien', 'b')
+    ->join('b.ultimoIdMovimiento', 'm')
+    ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
+    ->setParameter('tipo', 2)
+    ->getQuery()
+    ->getResult();
+    
+    return $this->render('bien/index.html.twig', [
+                'biens' => $biens,
+    ]);
+}
+
+
+
+//------------------------------------------------------------------------------------------------------------------------------------
     /**
      * devuelve las ramas asociadas al tipo
      * 
