@@ -12,18 +12,52 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-use BienesBundle\Entity\Rol;
+
 use Doctrine\ORM\EntityManager;
+use PHPUnit\Util\Json;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\Security\Core\Encoder\EncoderFactoryInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
-
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route('/user')]
 class UserController extends AbstractController
 {
+
+     /**
+     * cambia el estado de los users seleccionados
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/script', name: 'app_scrip_user', methods: ['POST'])]
+    public function script(Request $request, EntityManagerInterface $entityManager): JsonResponse
+    {
+    // Obtener los datos enviados en el cuerpo de la solicitud POST
+    $data = json_decode($request->getContent(), true);
+
+    // Obtener los IDs de usuario seleccionados
+    $userIds = $data['user_ids'];
+
+    // Realizar alguna operación con los IDs de usuario seleccionados, por ejemplo:
+    $users = $entityManager->getRepository(User::class)->findBy(['id' => $userIds]);
+
+    foreach ($users as $user) {
+        // Cambia el estado de el user:
+        $user->setIsActive(false);
+    }
+
+    $entityManager->flush();
+
+    // Devolver una respuesta JSON al cliente
+    return new JsonResponse([
+        'message' => 'El estado de los usuarios seleccionados ha sido cambiado',
+        'user_ids' => $userIds,
+    ]);
+}
 
     private $passwordEncoder;
     /**

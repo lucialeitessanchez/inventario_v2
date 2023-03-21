@@ -5,9 +5,10 @@
 {% block body %}<br><br>
     <h1>User index</h1>
 
-    <table class="table">
+    <table class="table" id="tablita">
         <thead>
             <tr>
+                <th></th>
                 <th>Id</th>
                 <th>Username</th>
                 <th>Password</th>
@@ -19,7 +20,8 @@
         <tbody>
         {% for user in users %}
             <tr>
-                <td>{{ user.id }}</td>
+                <td><input type="checkbox" name="selected_users[]" value=""></td>
+                <td id="userid">{{ user.id }}</td>
                 <td>{{ user.username }}</td>
                 <td>{{ user.password }}</td>
                 <td>{{ user.email }}</td>
@@ -36,6 +38,71 @@
         {% endfor %}
         </tbody>
     </table>
+      <input type="submit" class="btn btn-outline-primary" value="Cambiar estado" id="enviarCB">
+    <a href="{{ path('app_user_new') }}" class="btn btn-outline-primary">Crear nuevo</a> 
 
-    <a href="{{ path('app_user_new') }}">Create new</a>
+<script>
+// Crear una variable para almacenar los elementos seleccionados
+    var selectedUsers = [];
+
+$(document).ready(function () {
+
+    // Obtener todos los elementos checkbox en la tabla
+    var checkboxes = document.querySelectorAll('#tablita tbody input[type="checkbox"]');
+
+    
+
+    // Agregar un evento change a cada checkbox
+    checkboxes.forEach(function(checkbox) {
+      var userId = checkbox.parentNode.parentNode.querySelector('#userid').textContent.trim();
+      checkbox.addEventListener('change', function() {
+        // Si el checkbox está seleccionado, agregar el ID del usuario a la lista de seleccionados
+        if (this.checked) {
+          selectedUsers.push(userId);
+      //    console.log(selectedUsers);
+        } else {
+          // Si el checkbox no está seleccionado, eliminar el ID del usuario de la lista de seleccionados
+          var index = selectedUsers.indexOf(userId);
+          if (index !== -1) {
+            selectedUsers.splice(index, 1);
+          }
+        }
+        
+      });
+    });
+
+// Agregar evento click al botón "Enviar"
+$('#enviarCB').on('click', function(e) {
+  e.preventDefault();
+
+  // Crear objeto con los datos a enviar al controlador Symfony
+  var data = {
+    'user_ids': selectedUsers
+  };
+
+  // Crear una solicitud POST para enviar los datos seleccionados al controlador en Symfony
+  fetch('script', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  })
+  .then(function(response) {
+    // Manejar la respuesta del controlador aquí
+    console.log(response);
+  })
+  .catch(function(error) {
+    console.error('Error:', error);
+  });
+
+});
+
+});
+
+
+
+</script>
+
+
 {% endblock %}
