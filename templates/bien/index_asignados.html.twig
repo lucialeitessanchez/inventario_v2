@@ -24,10 +24,14 @@
             background-color: #ffffff;"  >
             <tr>
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <th></th>
 =======
          
 >>>>>>> d944ddf (armado de lista de bienes que fueron asignados, plantilla twig y back hecho)
+=======
+                <th></th>
+>>>>>>> 045e21c (agrego checkbox a lista de bienes ya asignados)
                 <th>F.Adquisición</th>
                 <th>Codigo</th>
                 <th>Descripcion</th>
@@ -50,9 +54,13 @@
         {% for bien in biens %}
             <tr>
 <<<<<<< HEAD
+<<<<<<< HEAD
                    <td><input type="checkbox" name="selected_users[]" value=""></td>
 =======
 >>>>>>> d944ddf (armado de lista de bienes que fueron asignados, plantilla twig y back hecho)
+=======
+                   <td><input type="checkbox" name="selected_users[]" value=""></td>
+>>>>>>> 045e21c (agrego checkbox a lista de bienes ya asignados)
               <!--  <td>{{ bien.idBien }}</td>-->
                 
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
@@ -71,10 +79,14 @@
                 <td>{{ bien.descripcionObservacion }}</td>
                 <td>{{ bien.observacion }}</td>
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <td>usuario alta</td>
 =======
               <td>usuario alta</td>
 >>>>>>> d944ddf (armado de lista de bienes que fueron asignados, plantilla twig y back hecho)
+=======
+                <td>usuario alta</td>
+>>>>>>> 045e21c (agrego checkbox a lista de bienes ya asignados)
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                 <td>
                     <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
