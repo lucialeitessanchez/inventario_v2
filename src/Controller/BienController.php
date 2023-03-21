@@ -153,7 +153,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     ->getQuery()
     ->getResult();
     
-    return $this->render('bien/index.html.twig', [
+    return $this->render('bien/index_asignados.html.twig', [
                 'biens' => $biens,
     ]);
 }
