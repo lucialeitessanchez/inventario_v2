@@ -12,13 +12,18 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-use BienesBundle\Entity\Rol;
+
 use Doctrine\ORM\EntityManager;
+use PHPUnit\Util\Json;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\Security\Core\Encoder\EncoderFactoryInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+<<<<<<< HEAD
+=======
+use Symfony\Component\HttpFoundation\JsonResponse;
+>>>>>>> 5edb72e (lista de usuarios con checkbox para cambiar al estado inactivo)
 
 #[Route('/user')]
 class UserController extends AbstractController
