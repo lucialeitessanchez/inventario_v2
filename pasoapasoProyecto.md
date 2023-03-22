@@ -55,13 +55,6 @@ traigo el tipo
                 'mapped' => false
                 ])
 
-
-
-
-
-
-
-
 # -------------CREAR CRUD--------
 php bin/console make:crud
 

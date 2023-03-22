@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Security\User as UserSecurity;
 use App\Form\UserType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -47,7 +48,7 @@ class UserController extends AbstractController
 	}
 
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordEncoder): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,UserPasswordHasherInterface $passwordHasher): Response
     {
         $user = new User();
         
@@ -58,7 +59,12 @@ class UserController extends AbstractController
         
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager = $this->getDoctrine()->getManager();
-            $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+
+            $hashedPassword = $passwordHasher->hashPassword(
+                $this->getUser(),
+                $user->getPassword()
+            );
+            $user->setPassword($hashedPassword);
                 
         /*  // hash the password (based on the security.yaml config for the $user class)
         $hashedPassword = $passwordHasher->hashPassword(
@@ -67,10 +73,7 @@ class UserController extends AbstractController
         );
         $user->setPassword($hashedPassword);
         eso no se como ponerlo VERO
-        */
-        
-        
-        
+        */       
             $entityManager->persist($user);
             $entityManager->flush();
             $this->addFlash('exito','Se ha registrado exitosamente');

@@ -19,6 +19,7 @@ class UserType extends AbstractType
             ->add('password', PasswordType::class)
             ->add('email')
             ->add('isActive')
+            ->add('oficinaIdOficina')
             ->add('roles', EntityType::class, [
                 'class'     => Rol::class,
                 'choice_label'=>'idRol',
@@ -26,8 +27,8 @@ class UserType extends AbstractType
                 'multiple'  => true,
                 'required' => true
             ]
-            )
-            ->add('oficinaIdOficina')
+            );
+            
         ;
     }
 

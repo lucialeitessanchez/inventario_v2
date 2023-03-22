@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * Responsable
@@ -88,6 +90,8 @@ class Responsable
     private $user_id;
     
 
+
+    
     public function getIdResponsable(): ?int
     {
         return $this->idResponsable;
@@ -188,6 +192,8 @@ class Responsable
 
         return $this;
     }
+
+
 
 public function __toString() {
         return strval($this->getNombre()); }
