@@ -20,10 +20,7 @@ use Symfony\Component\Security\Core\Encoder\EncoderFactoryInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
-<<<<<<< HEAD
-=======
 use Symfony\Component\HttpFoundation\JsonResponse;
->>>>>>> 5edb72e (lista de usuarios con checkbox para cambiar al estado inactivo)
 
 #[Route('/user')]
 class UserController extends AbstractController

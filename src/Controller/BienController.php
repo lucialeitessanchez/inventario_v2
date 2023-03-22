@@ -153,15 +153,9 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     ->getQuery()
     ->getResult();
     
-<<<<<<< HEAD
-<<<<<<< HEAD
+
     return $this->render('bien/index_asignados.html.twig', [
-=======
-    return $this->render('bien/index.html.twig', [
->>>>>>> d944ddf (armado de lista de bienes que fueron asignados, plantilla twig y back hecho)
-=======
-    return $this->render('bien/index_asignados.html.twig', [
->>>>>>> 045e21c (agrego checkbox a lista de bienes ya asignados)
+
                 'biens' => $biens,
     ]);
 }
@@ -217,8 +211,6 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
 
 
 
-    //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-  
 
     /**
      * devuelve las ramas asociadas al tipo
