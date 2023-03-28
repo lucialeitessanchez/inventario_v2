@@ -136,7 +136,7 @@ class BienController extends AbstractController {
     }
 
 //------------------------------------------------------------------------------------------------------------------------------
-
+//listado de bienes que ya estan asignados 
 #[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET'])]
 public function variosAsignacion(EntityManagerInterface $entityManager): Response {
 
@@ -156,7 +156,39 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     ]);
 }
 
+// --------------------------------------multiple asignacion
+    /**
+     * cambia el estado de los users seleccionados
+     * 
+     * @param Request $request Solicitud
+     * @param EntityManagerInterface $entityManager Entity Manager
+     * @return Response Objeto JsonResponse
+     */
+    #[Route('/multipleAsignacion', name: 'app_bien_multipleAsignacion', methods: ['POST','GET'])]
+    public function multipleAsignacion(Request $request, EntityManagerInterface $entityManager): JsonResponse
+    {
+    // Obtener los datos enviados en el cuerpo de la solicitud POST
+    $data = json_decode($request->getContent(), true);
 
+    // Obtener los IDs de los bienes seleccionados
+    $bienIds = $data['bien_ids'];
+
+    // Realizar alguna operación con los IDs de usuario seleccionados, por ejemplo:
+    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
+
+    /*foreach ($bienes as $bien) {
+        // Cambia el estado de el user:
+        $user->setIsActive(false);
+    }
+
+    $entityManager->flush();
+*/
+    // Devolver una respuesta JSON al cliente
+    return new JsonResponse([
+        'message' => 'El estado de los usuarios seleccionados ha sido cambiado',
+        'bien_ids' => $bienes,
+    ]);
+}
 
 
     /**

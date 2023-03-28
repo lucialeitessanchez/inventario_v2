@@ -45,8 +45,8 @@
         <tbody>
         {% for bien in biens %}
         <tr>
-                <td><input type="checkbox" name="selected_users[]" value=""></td>
-              <!--  <td>{{ bien.idBien }}</td>-->
+                <td><input type="checkbox" name="selected_biens[]" value=""></td>
+                <td hidden id="bienid">{{ bien.idBien }}</td>
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
                 <td>
@@ -78,6 +78,7 @@
         {% endfor %}
         </tbody>
     </table>
+    <input type="submit" class="btn btn-outline-primary btn-sm" value="Nueva Asignacion" id="newAsigbtn">
 </div>
 </div>
 </div>
@@ -100,5 +101,68 @@ var busqueda = document.getElementById('buscar');
     }
 
     busqueda.addEventListener('keyup', buscaTabla);
+
+//-----------------------------------------script de los seleccionados--------------------------------
+    // Crear una variable para almacenar los elementos seleccionados
+    var selectedBienes = [];
+
+$(document).ready(function () {
+
+    // Obtener todos los elementos checkbox en la tabla
+    var checkboxes = document.querySelectorAll('#tabla tbody input[type="checkbox"]');
+
+    
+
+    // Agregar un evento change a cada checkbox
+    checkboxes.forEach(function(checkbox) {
+      var bienId = checkbox.parentNode.parentNode.querySelector('#bienid').textContent.trim();
+      checkbox.addEventListener('change', function() {
+        // Si el checkbox está seleccionado, agregar el ID del bien a la lista de seleccionados
+        if (this.checked) {
+          selectedBienes.push(bienId);
+      //    console.log(selectedUsers);
+        } else {
+          // Si el checkbox no está seleccionado, eliminar el ID la lista de seleccionados
+          var index = selectedBienes.indexOf(bienId);
+          if (index !== -1) {
+           selectedBienes.splice(index, 1);
+          }
+        }
+        
+      });
+    });
+
+// Agregar evento click al botón "Enviar"
+$('#newAsigbtn').on('click', function(e) {
+  e.preventDefault();
+
+  // Crear objeto con los datos a enviar al controlador Symfony
+  var data = {
+    'bien_ids': selectedBienes
+  };
+
+  // Crear una solicitud POST para enviar los datos seleccionados al controlador en Symfony
+  fetch('multipleAsignacion', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  })
+  .then(function(response) {
+    // Manejar la respuesta del controlador aquí
+    //aca llamar a la funcion de la nueva plantilla
+    console.log(response);
+      // redireccionar a la nueva plantilla con la respuesta como parámetro
+    window.location.href = 'variasAsignaciones.html.twig?respuesta=' + encodeURIComponent(response);
+  })
+  .catch(function(error) {
+    console.error('Error:', error);
+  });
+  
+});
+
+});
+
 </script>
 {% endblock %}
