@@ -32,10 +32,23 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
+    //------------------------------- la plantilla que recibe los bienes seleccionados,y debe seleccionar el new responsable
 
     #[Route('/variasAsignaciones', name: 'bien_variasAsignaciones', methods: ['GET'])]
     public function variasAsignaciones(Request $request): Response {
-        return $this->render('bien/variasAsignaciones.html.twig');
+        $em = $this->getDoctrine()->getManager();
+    $responsables = $em->getRepository(Responsable::class)->findAll();
+
+    // Get the bien IDs from the query parameters
+    $bienIds = $request->query->get('respuesta');
+
+    // Perform some operation with the bien IDs, for example:
+    $bienes = $em->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
+
+    return $this->render('bien/variasAsignaciones.html.twig', [
+        'bienes' => $bienes,
+        'responsables' => $responsables,
+    ]);
     }
 
 
