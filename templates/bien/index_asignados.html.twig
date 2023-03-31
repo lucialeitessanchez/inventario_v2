@@ -37,6 +37,8 @@
                 <th>Descripción Observación</th>
                 <th>Observación</th>
                 <th>Usuario Alta</th>
+                <th>Responsable</th>
+                <th>Responsable Superior</th>
                 <th>F.Alta</th>
                 <th>Acciones</th>
             </tr>
@@ -63,6 +65,8 @@
                 <td>{{ bien.descripcionObservacion }}</td>
                 <td>{{ bien.observacion }}</td>
                <td>usuario alta</td>
+               <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
+               <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>                      
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                 <td>
                     <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
@@ -154,7 +158,7 @@ $('#newAsigbtn').on('click', function(e) {
     //aca llamar a la funcion de la nueva plantilla
     console.log(response);
       // redireccionar a la nueva plantilla con la respuesta como parámetro
-    window.location.href = 'variasAsignaciones.html.twig?respuesta=' + encodeURIComponent(response);
+   window.location.assign('variasAsignaciones?respuesta=' + encodeURIComponent(response));
   })
   .catch(function(error) {
     console.error('Error:', error);

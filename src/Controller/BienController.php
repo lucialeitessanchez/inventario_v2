@@ -32,6 +32,14 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
+
+    #[Route('/variasAsignaciones', name: 'bien_variasAsignaciones', methods: ['GET'])]
+    public function variasAsignaciones(Request $request): Response {
+        return $this->render('bien/variasAsignaciones.html.twig');
+    }
+
+
+
     /**
      * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
      * 
