@@ -13,13 +13,13 @@
 
         {% block stylesheets %}
         {% endblock %}
-        
+
         <script src="https://www.santafe.gob.ar/assets/jquery/jquery-v3.2.1/jquery.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/popper/popper-v1.12.9/popper.min.js" ></script>
         <script src="https://www.santafe.gob.ar/assets/bootstrap/bootstrap-v4.0.0/js/bootstrap.min.js"></script>
-      
 
-    
+
+
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
 
@@ -38,25 +38,27 @@
                         <div class="col-lg-12">
                             <nav aria-label="breadcrumb" role="navigation">
                                 <ul class="breadcrumb" style="padding:  0.25px; background-color: #e3e1e2">
-                                    
-                                     <!--   <li class="breadcrumb-item"  href="#" id="dropdownMenuLinkHome" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                           
-                                            <a href="{{ path('app_index') }}"  id="dropdownMenuLinkPerson" data-toggle="dropdown"
-                                                title="Inicio"><i class="material-icons">home</i>Inicio</a>
-                                        
-                                        </li>-->
-                                    
+
+                                    <!--   <li class="breadcrumb-item"  href="#" id="dropdownMenuLinkHome" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                          
+                                           <a href="{{ path('app_index') }}"  id="dropdownMenuLinkPerson" data-toggle="dropdown"
+                                               title="Inicio"><i class="material-icons">home</i>Inicio</a>
+                                       
+                                       </li>-->
+
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Factura
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                            <a  class="dropdown-item"  href="{{ path('app_factura_new') }}">Alta Factura</a>
-                                             <a  class="dropdown-item"  href="{{ path('app_factura_index') }}">Listado de Facturas</a>
+                                            {% if is_granted('ROLE_ALTA') %}
+                                                <a  class="dropdown-item"  href="{{ path('app_factura_new') }}">Alta Factura</a>
+                                            {% endif %}
+                                            <a  class="dropdown-item"  href="{{ path('app_factura_index') }}">Listado de Facturas</a>
                                         </div>
-                                        
-                                           
-                                      
+
+
+
                                     </li>
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -64,10 +66,12 @@
                                         </a>                                      
 
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                            <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
-                                            <div class="dropdown-divider"></div>
+                                            {% if is_granted('ROLE_ALTA') %}
+                                                <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
+                                                <div class="dropdown-divider"></div>
+                                            {% endif %}
                                             <a class="dropdown-item"   href="{{ path('app_bien_index') }}">Listar bienes adquiridos </a>
-                                            
+
                                         </div>                                     
 
                                     </li>
@@ -76,71 +80,75 @@
                                             Movimientos
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                            <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
-                                            <a href="{{ path('app_completarasignacion_completar') }}" class="dropdown-item">Completar Asignación</a>
-                                            <!-- app_asignacion_cese
-                                                    <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
-                                                    <a href="#" class="dropdown-item">Completar Asignación</a>
-                                            -->
-                                            <div class="dropdown-divider alert-dark"></div>
-                                            <a class="dropdown-item"   href="{{ path('app_prestamo_new') }}">Préstamo </a>  
-                                            <a href="{{ path('app_completarprestamo_completar') }}" class="dropdown-item">Completar Préstamo</a>
+                                            {% if is_granted('ROLE_ALTA') %}
+                                                <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
+                                                <a href="{{ path('app_completarasignacion_completar') }}" class="dropdown-item">Completar Asignación</a>
+                                                <!-- app_asignacion_cese
+                                                        <a href="{{ path('app_asignacion_new') }}" class="dropdown-item">Nueva Asignación</a>
+                                                        <a href="#" class="dropdown-item">Completar Asignación</a>
+                                                -->
+                                                <div class="dropdown-divider alert-dark"></div>
+                                                <a class="dropdown-item"   href="{{ path('app_prestamo_new') }}">Préstamo </a>  
+                                                <a href="{{ path('app_completarprestamo_completar') }}" class="dropdown-item">Completar Préstamo</a>
 
-                                            <a class="dropdown-item"   href="{{ path('app_devolucion_new') }}">Devolución </a>
-                                            <!--<a href="#" class="dropdown-item">Completar Devolución</a>-->
-                                            <div class="dropdown-divider alert-dark"></div>
-                                            <a class="dropdown-item"  href="{{ path('app_bidaniado_new') }}">BI Dañado </a> 
+                                                <a class="dropdown-item"   href="{{ path('app_devolucion_new') }}">Devolución </a>
+                                                <!--<a href="#" class="dropdown-item">Completar Devolución</a>-->
+                                                <div class="dropdown-divider alert-dark"></div>
+                                                <a class="dropdown-item"  href="{{ path('app_bidaniado_new') }}">BI Dañado </a> 
 
-                                            <a class="dropdown-item"   href="{{ path('app_envio_reparacion_new') }}">Envio a Reparación </a>
+                                                <a class="dropdown-item"   href="{{ path('app_envio_reparacion_new') }}">Envio a Reparación </a>
 
-                                            <a class="dropdown-item"   href="{{ path('app_devolucion_reparador_new') }}">Devolución Reparador</a>
+                                                <a class="dropdown-item"   href="{{ path('app_devolucion_reparador_new') }}">Devolución Reparador</a>
 
-                                            <a class="dropdown-item"   href="{{ path('app_retorno_bi_reparado_new') }}">Retorno BI Reparado al usuario </a>
+                                                <a class="dropdown-item"   href="{{ path('app_retorno_bi_reparado_new') }}">Retorno BI Reparado al usuario </a>
 
-                                            <div class="dropdown-divider alert-dark"></div>
+                                                <div class="dropdown-divider alert-dark"></div>
+                                            {% endif %}
                                             <a class="dropdown-item"   href="{{ path('app_index_movimiento') }}">Listado de Movimientos</a>
                                         </div>
                                     </li>
 
-                                    <li class="nav-item dropdown active">
+                                    {#<li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Reportes
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                             <a  class="dropdown-item"  href="{{ path('app_ejemplo_reporte') }}">Seguimiento de Bienes</a>
                                         </div>
-                                    </li>
-                                    <li class="nav-item dropdown">
+                                    </li>#}
+                                    {#<li class="nav-item dropdown">
                                         <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Stock
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                             <a  class="dropdown-item"  href="#">Egresos</a>
                                         </div>
-                                    </li>
-                                    <li class="nav-item dropdown">
-                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Administración
-                                        </a>
-                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                            <a  class="dropdown-item"  href="#">Edición de Bien</a>
-                                           <div class="dropdown-divider"></div>
-                                            <a class="dropdown-item"   href="{{ path('app_proveedor_index') }}">Listar proveedores disponibles </a>
-                                        </div>
-                                    </li>
-                                    <li class="nav-item dropdown">
-                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Utilidades
-                                        </a>
-                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    </li>#}
+                                    {% if is_granted('ROLE_JERARQUICO') %}
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Administración
+                                            </a>
+                                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                                {#  <a  class="dropdown-item"  href="#">Edición de Bien</a>
+                                                 <div class="dropdown-divider"></div>#}
+                                                <a class="dropdown-item"   href="{{ path('app_proveedor_index') }}">Listar proveedores disponibles </a>
+                                            </div>
+                                        </li>
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Utilidades
+                                            </a>
+                                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
-                                            <a class="dropdown-item" href="{{ path('app_tipo_index') }}">ABM Tipo</a>
-                                            <a class="dropdown-item" href="#">ABM Bien</a>
-                                            <a class="dropdown-item" href="{{ path('app_user_index') }}">ABM Usuario</a>
-                                            <a class="dropdown-item" href="{{ path('app_bien_asignacionVarios') }}">Multiple asignacion</a>
+                                                <a class="dropdown-item" href="{{ path('app_tipo_index') }}">ABM Tipo</a>
+                                                <a class="dropdown-item" href="#">ABM Bien</a>
+                                                <a class="dropdown-item" href="{{ path('app_user_index') }}">ABM Usuario</a>
+                                                <a class="dropdown-item" href="{{ path('app_bien_asignacionVarios') }}">Multiple asignacion</a>
 
-                                        </div>
-                                    </li>
+                                            </div>
+                                        </li>
+                                    {% endif %}
                                     <li class="nav-item dropdown">
                                         <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
