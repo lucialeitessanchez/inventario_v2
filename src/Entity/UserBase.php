@@ -247,4 +247,7 @@ class UserBase
     {
         return true;
     }
+
+    public function __toString() {
+        return strval($this->getUsername()); }
 }

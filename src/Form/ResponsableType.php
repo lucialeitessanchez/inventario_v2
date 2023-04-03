@@ -16,7 +16,6 @@ class ResponsableType extends AbstractType
             ->add('dni')
             ->add('funcionario')
             ->add('cargo')
-            ->add('fechaBaja')
             ->add('areaIdArea')
             ->add('oficinaIdOficina')
             ->add('user_id')
