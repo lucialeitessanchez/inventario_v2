@@ -77,6 +77,7 @@ npm run watch **_(va actualizando constantemente)_**
 # ------------- Ejemplo funcion de comunicacion entre js y php
 
 **_ esto en el twig o front o donde vaya el script _**
+
 $('#bien_tipo').change(function(){ //  cuando cambia la seleccion del boton de tipo 
   
    //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
