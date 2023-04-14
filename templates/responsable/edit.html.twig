@@ -1,13 +1,79 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Responsable{% endblock %}
+{% block title %}Nuevo Responsable{% endblock %}
 
 {% block body %}
-    <h1>Edit Responsable</h1>
 
-    {{ include('responsable/_form.html.twig', {'button_label': 'Update'}) }}
+    <div class="container">
+        <br><br>
+        <h1>Editar Responsable </h1>
 
-    <a href="{{ path('app_responsable_index') }}">back to list</a>
+        {{ form_start(form) }}
 
-    {{ include('responsable/_delete_form.html.twig') }}
+
+        <div class="card-body">
+            <div class="form-row" >
+                <div class="form-group col-md-3">
+                    {{ form_label(form.nombre) }}
+                    {{ form_errors(form.nombre) }}
+                    {{ form_widget(form.nombre,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-3">
+                    {{ form_label(form.dni) }}
+                    {{ form_errors(form.dni) }}
+                    {{ form_widget(form.dni,{'attr': {'class': 'form-control'}})}}
+                </div>                
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.funcionario) }}
+                    {{ form_errors(form.funcionario) }}
+                    {{ form_widget(form.funcionario,{'attr': {'class': 'form-control'}})}}
+                </div>
+
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-3">
+                    {{ form_label(form.cargo) }}
+                    {{ form_errors(form.cargo) }}
+                    {{ form_widget(form.cargo,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.areaIdArea) }}
+                    {{ form_errors(form.areaIdArea) }}
+                    {{ form_widget(form.areaIdArea,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+             <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.oficinaIdOficina) }}
+                    {{ form_errors(form.oficinaIdOficina) }}
+                    {{ form_widget(form.oficinaIdOficina,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+             <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.user_id) }}
+                    {{ form_errors(form.user_id) }}
+                    {{ form_widget(form.user_id,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+        </div>
+        {{ form_widget(form) }}
+
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+            <input type="submit" class="btn btn-outline-primary" value="Editar">{# al guardar llevar a imprimir #}
+
+        
+            <a href="{{ path('app_responsable_index') }}" class="btn btn-outline-primary">
+                Volver al listado de responsables
+            </a>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                Volver al menú principal
+            </a>
+        </div>
+    </div>
+    {{ form_end(form) }}
 {% endblock %}

@@ -414,12 +414,15 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
 
-        $form = $this->createForm(BienType::class, $bien);
+        $rama = $bien->getRamaIdRama();
+        $tipo = $rama->getTipoIdTipo();
+        $idTipo = $tipo->getIdTipo();
+
+        $form = $this->createForm(BienType::class, $bien,['tipo' => $tipo]); //le especifico al formulario el tipo que tiene que lo toma de la rama lo anterior definido en entity
         $form->handleRequest($request);
         $data = $request->request->get('form');
 
-        $rama = $bien->getRamaIdRama();
-        $tipo = $rama->getTipoIdTipo();
+        
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
@@ -430,6 +433,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
         return $this->renderForm('bien/edit.html.twig', [
                     'bien' => $bien,
                     'tipo' => $tipo,
+                    'idTipo' => $idTipo,
                     'form' => $form,
         ]);
     }

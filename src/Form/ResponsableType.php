@@ -14,11 +14,11 @@ class ResponsableType extends AbstractType
         $builder
             ->add('nombre')
             ->add('dni')
-            ->add('funcionario')
+            ->add('funcionario',null,['label' => '¿Es funcionario?'])
             ->add('cargo')
-            ->add('areaIdArea')
-            ->add('oficinaIdOficina')
-            ->add('user_id')
+            ->add('areaIdArea',null,['label' => 'Area'])
+            ->add('oficinaIdOficina',null,['label' => 'Oficina'])
+            ->add('user_id',null,['label' => 'Usuario asociado'])
         ;
     }
 
