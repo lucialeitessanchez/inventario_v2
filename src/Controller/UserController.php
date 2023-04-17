@@ -141,36 +141,38 @@ class UserController extends AbstractController
         ]);
     }
 
+  
+     /**
+     * Displays a form to edit an existing user entity.
+     */
     #[Route('/{id}/edit', name: 'app_user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager,EncoderFactoryInterface $encoderFactory): Response
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
     {
         $originalPassword = $user->getPassword();
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
-       
-        if ($form->isSubmitted() && $form->isValid()) {
-            
-            if ($user->getPassword()) {
-                $encoder = $encoderFactory->getEncoder(User::class);
-                $passwordEncode = $encoder->encodePassword($user->getPassword(),'');
-                $user->setPassword($passwordEncode);
-            } else $user->setPassword($originalPassword);
-
-            $this->getDoctrine()->getManager()->flush();
-
-            
+        if ($form->isSubmitted() ) {
+            if ($request->get('newPassword')){
+                
+                $hashedPassword = $passwordHasher->hashPassword(
+                $this->getUser(),
+                $request->get('newPassword')
+            );
+            $user->setPassword($hashedPassword);
             $entityManager->persist($user);
             $entityManager->flush();
-
-            return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
+            }
+            return $this->redirectToRoute('app_logout', [], Response::HTTP_SEE_OTHER);
+        
         }
-
         return $this->renderForm('user/edit.html.twig', [
             'user' => $user,
             'form' => $form,
         ]);
     }
+
+
     /**
     * @IsGranted("ROLE_ADMIN")
     */
