@@ -36,6 +36,7 @@ class FacturaController extends AbstractController
         $form = $this->createForm(CabeceraFacturaType::class, $cabeceraFactura);
         $form->handleRequest($request);
 
+        
         if ($form->isSubmitted() && $form->isValid()) {
              
             $user=$this->getUser(); //obtengo el usuario de la sesion
@@ -46,12 +47,14 @@ class FacturaController extends AbstractController
             $entityManager->persist($cabeceraFactura);
             $entityManager->flush();
             $id=$cabeceraFactura->getIdCabeceraFactura();  
+            $fechaFactura=$cabeceraFactura->getFechaFactura()->format("d-m-Y");
     
-            return $this->redirectToRoute('app_detalle_factura_new', array('idFactura' => $id), Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_detalle_factura_new', array('idFactura' => $id,'fechaFactura'=>$fechaFactura), Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('factura/new.html.twig', [
             'cabecera_factura' => $cabeceraFactura,
+            
             'form' => $form,
         ]);
     }

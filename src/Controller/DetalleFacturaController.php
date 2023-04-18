@@ -12,59 +12,62 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 #[Route('/detalle/factura')]
-class DetalleFacturaController extends AbstractController
-{
+class DetalleFacturaController extends AbstractController {
+
     #[Route('/', name: 'app_detalle_factura_index', methods: ['GET'])]
-    public function index(EntityManagerInterface $entityManager): Response
-    {
+    public function index(EntityManagerInterface $entityManager): Response {
         $detalleFacturas = $entityManager
-            ->getRepository(DetalleFactura::class)
-            ->findAll();
+                ->getRepository(DetalleFactura::class)
+                ->findAll();
 
         return $this->render('detalle_factura/index.html.twig', [
-            'detalle_facturas' => $detalleFacturas,
+                    'detalle_facturas' => $detalleFacturas,
         ]);
     }
 
     #[Route('/new', name: 'app_detalle_factura_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {   
-         
-        $id=$request->get('idFactura'); //aca esta lo que me da el controller de la factura (gracias GUS!)
-        $f=$entityManager->getRepository(CabeceraFactura::class)->find($id);
-        $nroF=$f->getNroFactura();
+    public function new(Request $request, EntityManagerInterface $entityManager): Response {
+
+        $id = $request->get('idFactura'); //aca esta lo que me da el controller de la factura (gracias GUS!)
+
+        $f = $entityManager->getRepository(CabeceraFactura::class)->find($id);
+        $fechaFacura = $f->getFechaFactura()->format("d-m-Y");
+        $nroF = $f->getNroFactura();
         $detalleFactura = new DetalleFactura();
         $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
         $form->handleRequest($request);
 
+        $all_renglones = $entityManager->getRepository(DetalleFactura::class)->findBy(array('cabeceraFacturaIdCabeceraFactura' => $id));
+
         if ($form->isSubmitted() && $form->isValid()) {
-            $objCabecera=$entityManager->getRepository(CabeceraFactura::class)->find($id);
+            $objCabecera = $entityManager->getRepository(CabeceraFactura::class)->find($id);
             $detalleFactura->setCabeceraFacturaIdCabeceraFactura($objCabecera);
             $entityManager->persist($detalleFactura);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_factura_index', [], Response::HTTP_SEE_OTHER);
+            //return $this->redirectToRoute('app_factura_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_detalle_factura_new', ['idFactura' => $id], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('detalle_factura/new.html.twig', [
-            'detalle_factura' => $detalleFactura,
-            'idFactura' => $id,
-            'nroFactura' => $nroF,
-            'form' => $form,
+                    'detalle_factura' => $detalleFactura,
+                    'idFactura' => $id,
+                    'nroFactura' => $nroF,
+                    'fechaFactura' => $fechaFacura,
+                    'all_renglones' => $all_renglones,
+                    'form' => $form,
         ]);
     }
 
     #[Route('/{idDetalleFactura}', name: 'app_detalle_factura_show', methods: ['GET'])]
-    public function show(DetalleFactura $detalleFactura): Response
-    {
+    public function show(DetalleFactura $detalleFactura): Response {
         return $this->render('detalle_factura/show.html.twig', [
-            'detalle_factura' => $detalleFactura,
+                    'detalle_factura' => $detalleFactura,
         ]);
     }
 
     #[Route('/{idDetalleFactura}/edit', name: 'app_detalle_factura_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response
-    {
+    public function edit(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response {
         $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
         $form->handleRequest($request);
 
@@ -75,19 +78,34 @@ class DetalleFacturaController extends AbstractController
         }
 
         return $this->renderForm('detalle_factura/edit.html.twig', [
-            'detalle_factura' => $detalleFactura,
-            'form' => $form,
+                    'detalle_factura' => $detalleFactura,
+                    'form' => $form,
         ]);
     }
 
     #[Route('/{idDetalleFactura}', name: 'app_detalle_factura_delete', methods: ['POST'])]
-    public function delete(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response
-    {
-        if ($this->isCsrfTokenValid('delete'.$detalleFactura->getIdDetalleFactura(), $request->request->get('_token'))) {
+    public function delete(Request $request, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response {
+        if ($this->isCsrfTokenValid('delete' . $detalleFactura->getIdDetalleFactura(), $request->request->get('_token'))) {
             $entityManager->remove($detalleFactura);
             $entityManager->flush();
         }
 
         return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    //--------------------------------------------------------------------------
+
+    #[Route('/eliminarRenglon/{idDetalleFactura}', name: 'app_renglon_eliminar', methods: ['GET', 'POST'])]
+    public function eliminarRenglon(Request $request, $idDetalleFactura, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response {
+
+        //$id = $request->get('idFactura');
+       // $programa->setFechaBaja(new \datetime());
+        $id=$detalleFactura->getCabeceraFacturaIdCabeceraFactura();
+        $entityManager->remove($detalleFactura);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_factura_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+//-------------------------------------------------------------------------- 
 }
