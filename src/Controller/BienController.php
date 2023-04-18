@@ -32,27 +32,6 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
-    //------------------------------- la plantilla que recibe los bienes seleccionados,y debe seleccionar el new responsable
-
-    #[Route('/variasAsignaciones', name: 'bien_variasAsignaciones', methods: ['GET'])]
-    public function variasAsignaciones(Request $request): Response {
-        $em = $this->getDoctrine()->getManager();
-    $responsables = $em->getRepository(Responsable::class)->findAll();
-
-    // Get the bien IDs from the query parameters
-    $bienIds = $request->query->get('respuesta');
-
-    // Perform some operation with the bien IDs, for example:
-    $bienes = $em->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
-
-    return $this->render('bien/variasAsignaciones.html.twig', [
-        'bienes' => $bienes,
-        'responsables' => $responsables,
-    ]);
-    }
-
-
-
     /**
      * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
      * 
@@ -156,6 +135,7 @@ class BienController extends AbstractController {
         ]);
     }
 
+
 //------------------------------------------------------------------------------------------------------------------------------
 //listado de bienes que ya estan asignados 
 #[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET'])]
@@ -177,6 +157,32 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     ]);
 }
 
+
+//------------------------------- la plantilla que recibe los bienes seleccionados,y debe seleccionar el new responsable
+
+#[Route('/variasAsignaciones', name: 'bien_variasAsignaciones', methods: ['GET'])]
+public function variasAsignaciones(Request $request): Response {
+
+$em = $this->getDoctrine()->getManager();
+$responsables = $em->getRepository(Responsable::class)->findAll();
+
+  // Obtener los datos enviados en el cuerpo de la solicitud POST
+$data = json_decode($request->getContent(), true);
+
+ // Obtener los IDs de usuario seleccionados
+ $bienIds = $data['bien_ids'];
+
+// Perform some operation with the bien IDs, for example:
+$bienes = $em->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
+
+return $this->render('bien/variasAsignaciones.html.twig', [
+    'bienes' => $bienes,
+    'responsables' => $responsables,
+]);
+}
+
+
+
 // --------------------------------------multiple asignacion
     /**
      * cambia el estado de los users seleccionados
@@ -197,6 +203,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     // Realizar alguna operación con los IDs de usuario seleccionados, por ejemplo:
     $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
 
+    $em = $this->getDoctrine()->getManager();
+$responsables = $em->getRepository(Responsable::class)->findAll();
     /*foreach ($bienes as $bien) {
         // Cambia el estado de el user:
         $user->setIsActive(false);
@@ -205,10 +213,10 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     $entityManager->flush();
 */
     // Devolver una respuesta JSON al cliente
-    return new JsonResponse([
-        'message' => 'El estado de los usuarios seleccionados ha sido cambiado',
-        'bien_ids' => $bienes,
-    ]);
+    return $this->render('bien/variasAsignaciones.html.twig', [
+        'biens' => $bienes,
+        'responsable' => $responsables
+]);
 }
 
 

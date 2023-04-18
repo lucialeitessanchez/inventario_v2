@@ -20,7 +20,7 @@
             z-index: 10;
             background-color: #ffffff;"  >
  <tr>
-                <th></th>
+               
                 <th>F.Adquisición</th>
                 <th>Codigo</th>
                 <th>Descripcion</th>
@@ -44,7 +44,7 @@
         <tbody>
         {% for bien in bienes %}
         <tr>
-                <td><input type="checkbox" name="selected_biens[]" value=""></td>
+              
                 <td hidden id="bienid">{{ bien.idBien }}</td>
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
@@ -81,15 +81,6 @@
     </table>
     </div>
     <script>
-        // Obtener el objeto bienes enviado desde el controlador
-var bienes = {{ bienes|json_encode|raw }};
 
-// Recorrer el objeto bienes y mostrar la información en la consola
-for (var i = 0; i < bienes.length; i++) {
-  console.log(bienes[i].idBien);
-  console.log(bienes[i].codigo);
-  console.log(bienes[i].descripcion);
-  // ... y así sucesivamente para cada propiedad que quieras mostrar
-}
     </script>
 {% endblock %}

@@ -82,7 +82,8 @@
         {% endfor %}
         </tbody>
     </table>
-    <input type="submit" class="btn btn-outline-primary btn-sm" value="Nueva Asignacion" id="newAsigbtn">
+<!-- Agrega un botón o enlace con un id para activar la función de envío -->
+<input type="submit" class="btn btn-outline-primary btn-sm" value="Nueva Asignacion" id="newAsigbtn" onclick="enviarSeleccionados()">
 </div>
 </div>
 </div>
@@ -107,66 +108,33 @@ var busqueda = document.getElementById('buscar');
     busqueda.addEventListener('keyup', buscaTabla);
 
 //-----------------------------------------script de los seleccionados--------------------------------
-    // Crear una variable para almacenar los elementos seleccionados
-    var selectedBienes = [];
-
-$(document).ready(function () {
-
-    // Obtener todos los elementos checkbox en la tabla
-    var checkboxes = document.querySelectorAll('#tabla tbody input[type="checkbox"]');
-
-    
-
-    // Agregar un evento change a cada checkbox
+  function enviarSeleccionados() {
+    // Obtén todos los checkboxes seleccionados en la tabla
+    var checkboxes = document.querySelectorAll('#tabla input[type="checkbox"]:checked');
+    var bienesSeleccionados = [];
     checkboxes.forEach(function(checkbox) {
-      var bienId = checkbox.parentNode.parentNode.querySelector('#bienid').textContent.trim();
-      checkbox.addEventListener('change', function() {
-        // Si el checkbox está seleccionado, agregar el ID del bien a la lista de seleccionados
-        if (this.checked) {
-          selectedBienes.push(bienId);
-      //    console.log(selectedUsers);
-        } else {
-          // Si el checkbox no está seleccionado, eliminar el ID la lista de seleccionados
-          var index = selectedBienes.indexOf(bienId);
-          if (index !== -1) {
-           selectedBienes.splice(index, 1);
-          }
-        }
-        
-      });
+        // Obtén el id del bien seleccionado
+        var bienId = checkbox.closest('tr').querySelector('#bienid').innerText;
+        bienesSeleccionados.push(bienId);
     });
 
-// Agregar evento click al botón "Enviar"
-$('#newAsigbtn').on('click', function(e) {
-  e.preventDefault();
-
-  // Crear objeto con los datos a enviar al controlador Symfony
-  var data = {
-    'bien_ids': selectedBienes
-  };
-
-  // Crear una solicitud POST para enviar los datos seleccionados al controlador en Symfony
-  fetch('multipleAsignacion', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(data)
-  })
-  .then(function(response) {
-    // Manejar la respuesta del controlador aquí
-    //aca llamar a la funcion de la nueva plantilla
-    console.log(response);
-      // redireccionar a la nueva plantilla con la respuesta como parámetro
-   window.location.assign('variasAsignaciones?respuesta=' + encodeURIComponent(response));
-  })
-  .catch(function(error) {
-    console.error('Error:', error);
-  });
-  
-});
-
-});
+    // Realiza una petición HTTP a través de AJAX para enviar los bienes seleccionados
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+            if (xhr.status === 200) {
+                // Maneja la respuesta exitosa de la función variasAsignaciones
+                console.log(xhr.responseText);
+            } else {
+                // Maneja errores en la petición
+                console.error(xhr.statusText);
+            }
+        }
+    };
+    xhr.open('POST', '/variasAsignaciones'); // Reemplaza con la ruta correcta a tu función variasAsignaciones
+    xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+    xhr.send(JSON.stringify({ bienes: bienesSeleccionados }));
+}
 
 </script>
 {% endblock %}
