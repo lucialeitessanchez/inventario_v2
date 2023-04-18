@@ -81,10 +81,15 @@
     </table>
     </div>
     <script>
-        // Obtener el valor del parámetro "respuesta"
-        var respuesta = '{{ app.request.query.get("respuesta") }}';
+        // Obtener el objeto bienes enviado desde el controlador
+var bienes = {{ bienes|json_encode|raw }};
 
-        // Utilizar la respuesta como sea necesario
-        console.log(respuesta);
+// Recorrer el objeto bienes y mostrar la información en la consola
+for (var i = 0; i < bienes.length; i++) {
+  console.log(bienes[i].idBien);
+  console.log(bienes[i].codigo);
+  console.log(bienes[i].descripcion);
+  // ... y así sucesivamente para cada propiedad que quieras mostrar
+}
     </script>
 {% endblock %}

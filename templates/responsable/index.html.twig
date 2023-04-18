@@ -1,14 +1,33 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Responsable index{% endblock %}
+{% block title %}Responsable menu{% endblock %}
 
 {% block body %}
-    <h1>Responsable index</h1>
+<br>
+       <div class="container">   
+<br>
+  <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+     Responsables
+  </a>
 
-    <table class="table">
-        <thead>
+<br><br>
+<div class="collapse" id="collapseExample">
+  <div class="card card-body">
+    <a href="{{ path('app_responsable_new') }}"> Nuevo responsable</a>
+    <a href="{{ path('app_rama_index') }}">Rama menú</a>
+    <a href="{{ path('app_rama_new') }}">Nueva rama</a>
+  </div>
+</div>
+
+<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+    <table class="table table-striped " width="100%" style=" height:400px;
+            overflow:scroll;" >
+        <thead class="table-tr-bg" style="position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #ffffff;"  >
             <tr>
-                <th>IdResponsable</th>
+                <th>Id</th>
                 <th>Nombre</th>
                 <th>Dni</th>
                 <th>Funcionario</th>
@@ -23,7 +42,7 @@
                 <td>{{ responsable.idResponsable }}</td>
                 <td>{{ responsable.nombre }}</td>
                 <td>{{ responsable.dni }}</td>
-                <td>{{ responsable.funcionario ? 'Yes' : 'No' }}</td>
+                <td>{{ responsable.funcionario ? 'Si' : 'No' }}</td>
                 <td>{{ responsable.cargo }}</td>
                 <td>{{ responsable.fechaBaja ? responsable.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
                 <td>
@@ -39,5 +58,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_responsable_new') }}">Create new</a>
+  
 {% endblock %}

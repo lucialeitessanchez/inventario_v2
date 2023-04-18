@@ -78,7 +78,8 @@ class BienType extends AbstractType {
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('u')
                         ->orderBy('u.nombreTipo', 'ASC');
-                    }
+                    },
+                    'data' => $options['tipo'] //valor por defecto que tiene
                 ])
                 ->add('ramaIdRama', EntityType::class, array(
                     'required' => true,
@@ -99,6 +100,7 @@ class BienType extends AbstractType {
     public function configureOptions(OptionsResolver $resolver): void {
         $resolver->setDefaults([
             'data_class' => Bien::class,
+            'tipo' => null
         ]);
     }
 
