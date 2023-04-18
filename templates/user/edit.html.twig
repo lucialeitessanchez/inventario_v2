@@ -52,8 +52,19 @@
                     {{ form_errors(form.isActive) }}
                     {{ form_widget(form.isActive,{'attr': {'class': 'form-control'}})}}
                 </div>
+       
+             {% else %}
+          <div class="form-group col-md-6" style="display:none">
+                    {{ form_label(form.roles, 'Seleccionar Rol') }}
+                    {{ form_errors(form.roles) }}
+                    {{ form_widget(form.roles,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-1" style="display:none">
+                    {{ form_label(form.isActive, 'Activo?') }}
+                    {{ form_errors(form.isActive) }}
+                    {{ form_widget(form.isActive,{'attr': {'class': 'form-control'}})}}
+                </div>
         {% endif %}
-            
  
     <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
 		
