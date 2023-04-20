@@ -15,6 +15,7 @@
 <div class="col-md-4">
    <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
 </div>
+<form>
 <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table id="tabla" class="table table-striped " width="100%" style="
             overflow:scroll;" >
@@ -24,8 +25,8 @@
             background-color: #ffffff;"  >
             <tr>
                 <th></th>
-                <th>F.Adquisición</th>
                 <th>Codigo</th>
+                <th>F.Adquisición</th>
                 <th>Descripcion</th>
                 <th>Nro Serie</th>
                 <th>Nro Sari</th>
@@ -47,10 +48,9 @@
         <tbody>
         {% for bien in biens %}
         <tr>
-                <td><input type="checkbox" name="selected_biens[]" value=""></td>
-                <td hidden id="bienid">{{ bien.idBien }}</td>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
+                <td><input type="checkbox" name="selected_biens[]" value="{{ bien.idBien }}"></td> {# que vaya añediendo el id del bien selecionnado al arreglo selected_bienes #}
                 <td>{{ bien.codigo }}</td>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>
                     {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
                     {{ bien.ramaIdRama }}
@@ -82,8 +82,8 @@
         {% endfor %}
         </tbody>
     </table>
-<!-- Agrega un botón o enlace con un id para activar la función de envío -->
-<input type="submit" class="btn btn-outline-primary btn-sm" value="Nueva Asignacion" id="newAsigbtn" onclick="enviarSeleccionados()">
+    </form>
+ <input type="submit" class="btn btn-outline-primary" value="Cambiar responsable" id="enviarCB">
 </div>
 </div>
 </div>
@@ -107,34 +107,7 @@ var busqueda = document.getElementById('buscar');
 
     busqueda.addEventListener('keyup', buscaTabla);
 
-//-----------------------------------------script de los seleccionados--------------------------------
-  function enviarSeleccionados() {
-    // Obtén todos los checkboxes seleccionados en la tabla
-    var checkboxes = document.querySelectorAll('#tabla input[type="checkbox"]:checked');
-    var bienesSeleccionados = [];
-    checkboxes.forEach(function(checkbox) {
-        // Obtén el id del bien seleccionado
-        var bienId = checkbox.closest('tr').querySelector('#bienid').innerText;
-        bienesSeleccionados.push(bienId);
-    });
 
-    // Realiza una petición HTTP a través de AJAX para enviar los bienes seleccionados
-    var xhr = new XMLHttpRequest();
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState === XMLHttpRequest.DONE) {
-            if (xhr.status === 200) {
-                // Maneja la respuesta exitosa de la función variasAsignaciones
-                console.log(xhr.responseText);
-            } else {
-                // Maneja errores en la petición
-                console.error(xhr.statusText);
-            }
-        }
-    };
-    xhr.open('POST', '/variasAsignaciones'); // Reemplaza con la ruta correcta a tu función variasAsignaciones
-    xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
-    xhr.send(JSON.stringify({ bienes: bienesSeleccionados }));
-}
 
 </script>
 {% endblock %}
