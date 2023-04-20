@@ -12,7 +12,7 @@
     {% endfor %}
 </select>
 <br>
-<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+<div class="card-block" style="height:400px;width: 1290px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table id="tabla" class="table table-striped " width="100%" style="
             overflow:scroll;" >
         <thead class="table-tr-bg" style="position: sticky;
@@ -20,9 +20,8 @@
             z-index: 10;
             background-color: #ffffff;"  >
  <tr>
-               
-                <th>F.Adquisición</th>
                 <th>Codigo</th>
+                <th>F.Adquisición</th>
                 <th>Descripcion</th>
                 <th>Nro Serie</th>
                 <th>Nro Sari</th>
@@ -44,14 +43,13 @@
         <tbody>
         {% for bien in bienes %}
         <tr>
-              
                 <td hidden id="bienid">{{ bien.idBien }}</td>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>{{ bien.codigo }}</td>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>
                     {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
                     {{ bien.ramaIdRama }}
-                  </td>
+                </td>
                 <td>{{ bien.nroSerie }}</td>
                 <td>{{ bien.nroSari }}</td>
                 <td>{{ bien.nroImei }}</td>
@@ -67,7 +65,7 @@
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                 <td>
                     <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
-                    {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento ==1 %}
+                    {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento == 1 %}
                     <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
                     {% endif %}
                 </td>
@@ -79,6 +77,7 @@
         {% endfor %}
         </tbody>
     </table>
+       <button type="button">BOTON</button>
     </div>
     <script>
 

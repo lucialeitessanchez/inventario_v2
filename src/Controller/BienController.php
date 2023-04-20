@@ -154,8 +154,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
    
         
         $bienesId = $request->query->get('selected_biens');
+        $responsable = $request->query->get('responsable');
         if ($bienesId) {
-           // Realizar alguna operación con los IDs de usuario seleccionados, por ejemplo:
           $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesId]);
           return $this->render('bien/variasAsignaciones.html.twig', [
             'bienes' => $bienes,
@@ -179,39 +179,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
 public function multipleAsignacion(Request $request, EntityManagerInterface $entityManager): Response
 {
 
-    $responsables = $entityManager->getRepository(Responsable::class)->findAll();
-
-    if ($request->isMethod('POST')) {
-        $bienesId = $request->get('selected_biens');
-        // Realizar alguna operación con los IDs de bienes seleccionados, por ejemplo:
-        $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesId]);
-        return $this->render('bien/variasAsignaciones.html.twig', [
-            'bienes' => $bienes,
-            'responsables' => $responsables
-        ]);
-    }
-
-    // Obtener los datos enviados en el cuerpo de la solicitud POST
-    $data = json_decode($request->getContent(), true);
-
-    // Obtener los IDs de bienes seleccionados
-    $bienIds = $data['bien_ids'];
-    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
-
-    // Realizar alguna operación con los bienes seleccionados, por ejemplo:
-    /*
-    foreach ($bienes as $bien) {
-        // Cambiar el estado del bien:
-        $bien->setIsActive(false);
-    }
-    $entityManager->flush();
-    */
-
-    // Devolver una respuesta
-    return $this->render('bien/variasAsignaciones.html.twig', [
-        'bienes' => $bienes,
-        'responsables' => $responsables
-    ]);
+   
 }
 
 
