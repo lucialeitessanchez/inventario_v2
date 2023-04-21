@@ -5,12 +5,16 @@
 {% block body %}
     <div class="container" style="max-width: 1676px;">
         <br><br>
+        <form>
+        <div class="dropdown">
         Elija el nuevo responsable:
-        <select name="responsable">
+        
+        <select name="responsable" >
     {% for responsable in responsables %}
         <option>{{ responsable.nombre }}</option>
     {% endfor %}
 </select>
+</div>
 <br>
 <div class="card-block" style="height:400px;width: 1290px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table id="tabla" class="table table-striped " width="100%" style="
@@ -77,7 +81,12 @@
         {% endfor %}
         </tbody>
     </table>
-       <button type="button">BOTON</button>
+    </form>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                    <input type="submit" class="btn btn-outline-primary" value="Guardar">{#  #}
+                    <a href="{{ path('app_bien_asignacionVarios') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
     </div>
     <script>
 
