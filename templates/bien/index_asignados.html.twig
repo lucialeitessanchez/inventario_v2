@@ -82,7 +82,15 @@
         {% endfor %}
         </tbody>
     </table>
-    </form>
+  
+     Elija el nuevo responsable:
+        
+        <select name="responsable" >
+    {% for responsable in responsables %}
+        <option>{{ responsable.nombre }}</option>
+    {% endfor %}
+</select>
+  </form>
  <input type="submit" class="btn btn-outline-primary" value="Cambiar responsable" id="enviarCB">
 </div>
 </div>
