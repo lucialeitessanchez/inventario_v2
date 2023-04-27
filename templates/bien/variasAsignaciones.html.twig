@@ -5,14 +5,14 @@
 {% block body %}
     <div class="container" style="max-width: 1676px;">
         <br><br>
-        Elija el nuevo responsable:
-        <select name="responsable">
-    {% for responsable in responsables %}
-        <option>{{ responsable.nombre }}</option>
-    {% endfor %}
-</select>
+        <form>
+        <div class="dropdown">
+        El nuevo responsable:
+        
+      {{ responsable.nombre }}
+</div>
 <br>
-<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+<div class="card-block" style="height:400px;width: 1290px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table id="tabla" class="table table-striped " width="100%" style="
             overflow:scroll;" >
         <thead class="table-tr-bg" style="position: sticky;
@@ -20,9 +20,8 @@
             z-index: 10;
             background-color: #ffffff;"  >
  <tr>
-                <th></th>
-                <th>F.Adquisición</th>
                 <th>Codigo</th>
+                <th>F.Adquisición</th>
                 <th>Descripcion</th>
                 <th>Nro Serie</th>
                 <th>Nro Sari</th>
@@ -37,21 +36,19 @@
                 <th>Responsable</th>
                 <th>Responsable Superior</th>
                 <th>F.Alta</th>
-                <th>Acciones</th>
             </tr>
 
         </thead>
         <tbody>
         {% for bien in bienes %}
         <tr>
-                <td><input type="checkbox" name="selected_biens[]" value=""></td>
-                <td hidden id="bienid">{{ bien.idBien }}</td>
+            
+                <td name="selected_bienes[]" value="{{ bien.idBien }}"> {{ bien.codigo }}</td>
                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
-                <td>{{ bien.codigo }}</td>
                 <td>
                     {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
                     {{ bien.ramaIdRama }}
-                  </td>
+                </td>
                 <td>{{ bien.nroSerie }}</td>
                 <td>{{ bien.nroSari }}</td>
                 <td>{{ bien.nroImei }}</td>
@@ -65,12 +62,7 @@
                <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
                <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>                      
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
-                    {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento ==1 %}
-                    <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
-                    {% endif %}
-                </td>
+            
             </tr>
         {% else %}
             <tr>
@@ -79,17 +71,14 @@
         {% endfor %}
         </tbody>
     </table>
+    </form>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                    <input type="submit" class="btn btn-outline-primary" value="Guardar">{#  #}
+                    <a href="{{ path('app_bien_asignacionVarios') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
+                    <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+                </div>
     </div>
     <script>
-        // Obtener el objeto bienes enviado desde el controlador
-var bienes = {{ bienes|json_encode|raw }};
 
-// Recorrer el objeto bienes y mostrar la información en la consola
-for (var i = 0; i < bienes.length; i++) {
-  console.log(bienes[i].idBien);
-  console.log(bienes[i].codigo);
-  console.log(bienes[i].descripcion);
-  // ... y así sucesivamente para cada propiedad que quieras mostrar
-}
     </script>
 {% endblock %}

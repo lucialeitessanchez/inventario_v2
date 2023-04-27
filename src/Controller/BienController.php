@@ -28,30 +28,11 @@ use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use TCPDF;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 #[Route('/bien')]
 class BienController extends AbstractController {
-
-    //------------------------------- la plantilla que recibe los bienes seleccionados,y debe seleccionar el new responsable
-
-    #[Route('/variasAsignaciones', name: 'bien_variasAsignaciones', methods: ['GET'])]
-    public function variasAsignaciones(Request $request): Response {
-        $em = $this->getDoctrine()->getManager();
-    $responsables = $em->getRepository(Responsable::class)->findAll();
-
-    // Get the bien IDs from the query parameters
-    $bienIds = $request->query->get('respuesta');
-
-    // Perform some operation with the bien IDs, for example:
-    $bienes = $em->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
-
-    return $this->render('bien/variasAsignaciones.html.twig', [
-        'bienes' => $bienes,
-        'responsables' => $responsables,
-    ]);
-    }
-
-
 
     /**
      * Devuelve una cadena JSON con las ramas de los tipos con la identificación proporcionada.
@@ -156,10 +137,58 @@ class BienController extends AbstractController {
         ]);
     }
 
+
 //------------------------------------------------------------------------------------------------------------------------------
+
+function multipleAsignacion($responsable, $bienes)
+{
+   // $entityManager = $this->getDoctrine()->getManager();
+ //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
+ // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
+        
+     print_r($bienes);
+        die();
+        // Generar un PDF con los datos actualizados
+        $pdf = new TCPDF();
+        $pdf->SetMargins(15, 15, 15);
+        $pdf->AddPage();
+
+        $pdf = new Reportes('P');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+
+        $pdf->SetFont('helvetica', 'B', 12);
+        $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->Ln(4);
+
+        $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
+        $pdf->Ln(4);
+        // Agregar los datos de los bienes al PDF
+
+        foreach ($bienes as $bien) {
+          //  $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
+          $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+          $pdf->Ln(4);
+          //$pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
+            $pdf->Write(10, 'Responsable: ' . $responsable->getNombre() . PHP_EOL);
+            $pdf->Write(10, '-------------' . PHP_EOL);
+        }
+
+        // Generar el contenido del PDF
+        $content = $pdf->Output('', 'S');
+
+
+        $nombreArchivo = 'bienes_asignados.pdf';
+        ob_end_clean();
+        $pdf->Output("$nombreArchivo.pdf", 'I');
+        // Devolver el nombre del archivo generado
+        return $pdf;
+}
+
+
 //listado de bienes que ya estan asignados 
-#[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET'])]
-public function variosAsignacion(EntityManagerInterface $entityManager): Response {
+#[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET','POST'])]
+public function variosAsignacion(EntityManagerInterface $entityManager,Request $request,RequestStack $requestStack): Response {
 
 //acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
    $biens= $entityManager->createQueryBuilder()
@@ -171,45 +200,31 @@ public function variosAsignacion(EntityManagerInterface $entityManager): Respons
     ->getQuery()
     ->getResult();
     
+        
+        $bienesId = $request->query->get('selected_biens');
+        $responsable = $request->query->get('responsable');
+
+        if ($bienesId) {
+          $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesId]);
+        
+            $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsable]);
+         
+          return $this->render('bien/variasAsignaciones.html.twig', [
+            'bienes' => $bienes,
+            'responsable'=>$responsable,
+    ]);
+        }
+        
 
     return $this->render('bien/index_asignados.html.twig', [
                 'biens' => $biens,
+                'responsables'=>$entityManager->getRepository(Responsable::class)->findAll()
     ]);
+    
 }
 
-// --------------------------------------multiple asignacion
-    /**
-     * cambia el estado de los users seleccionados
-     * 
-     * @param Request $request Solicitud
-     * @param EntityManagerInterface $entityManager Entity Manager
-     * @return Response Objeto JsonResponse
-     */
-    #[Route('/multipleAsignacion', name: 'app_bien_multipleAsignacion', methods: ['POST','GET'])]
-    public function multipleAsignacion(Request $request, EntityManagerInterface $entityManager): JsonResponse
-    {
-    // Obtener los datos enviados en el cuerpo de la solicitud POST
-    $data = json_decode($request->getContent(), true);
 
-    // Obtener los IDs de los bienes seleccionados
-    $bienIds = $data['bien_ids'];
 
-    // Realizar alguna operación con los IDs de usuario seleccionados, por ejemplo:
-    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienIds]);
-
-    /*foreach ($bienes as $bien) {
-        // Cambia el estado de el user:
-        $user->setIsActive(false);
-    }
-
-    $entityManager->flush();
-*/
-    // Devolver una respuesta JSON al cliente
-    return new JsonResponse([
-        'message' => 'El estado de los usuarios seleccionados ha sido cambiado',
-        'bien_ids' => $bienes,
-    ]);
-}
 
 
     /**

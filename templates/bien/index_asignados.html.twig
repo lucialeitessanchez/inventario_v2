@@ -15,6 +15,7 @@
 <div class="col-md-4">
    <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
 </div>
+<form>
 <div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
     <table id="tabla" class="table table-striped " width="100%" style="
             overflow:scroll;" >
@@ -24,8 +25,8 @@
             background-color: #ffffff;"  >
             <tr>
                 <th></th>
-                <th>F.Adquisición</th>
                 <th>Codigo</th>
+                <th>F.Adquisición</th>
                 <th>Descripcion</th>
                 <th>Nro Serie</th>
                 <th>Nro Sari</th>
@@ -47,10 +48,9 @@
         <tbody>
         {% for bien in biens %}
         <tr>
-                <td><input type="checkbox" name="selected_biens[]" value=""></td>
-                <td hidden id="bienid">{{ bien.idBien }}</td>
-                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
+                <td><input type="checkbox" name="selected_biens[]" value="{{ bien.idBien }}"></td> {# que vaya añediendo el id del bien selecionnado al arreglo selected_bienes #}
                 <td>{{ bien.codigo }}</td>
+                <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
                 <td>
                     {{ bien.ramaIdRama.tipoIdTipo.nombreTipo }}-
                     {{ bien.ramaIdRama }}
@@ -82,7 +82,16 @@
         {% endfor %}
         </tbody>
     </table>
-    <input type="submit" class="btn btn-outline-primary btn-sm" value="Nueva Asignacion" id="newAsigbtn">
+  
+     Elija el nuevo responsable:
+        
+        <select name="responsable" >
+    {% for responsable in responsables %}
+        <option>{{ responsable.nombre }}</option>
+    {% endfor %}
+</select>
+  </form>
+ <input type="submit" class="btn btn-outline-primary" value="Cambiar responsable" id="enviarCB">
 </div>
 </div>
 </div>
@@ -106,67 +115,7 @@ var busqueda = document.getElementById('buscar');
 
     busqueda.addEventListener('keyup', buscaTabla);
 
-//-----------------------------------------script de los seleccionados--------------------------------
-    // Crear una variable para almacenar los elementos seleccionados
-    var selectedBienes = [];
 
-$(document).ready(function () {
-
-    // Obtener todos los elementos checkbox en la tabla
-    var checkboxes = document.querySelectorAll('#tabla tbody input[type="checkbox"]');
-
-    
-
-    // Agregar un evento change a cada checkbox
-    checkboxes.forEach(function(checkbox) {
-      var bienId = checkbox.parentNode.parentNode.querySelector('#bienid').textContent.trim();
-      checkbox.addEventListener('change', function() {
-        // Si el checkbox está seleccionado, agregar el ID del bien a la lista de seleccionados
-        if (this.checked) {
-          selectedBienes.push(bienId);
-      //    console.log(selectedUsers);
-        } else {
-          // Si el checkbox no está seleccionado, eliminar el ID la lista de seleccionados
-          var index = selectedBienes.indexOf(bienId);
-          if (index !== -1) {
-           selectedBienes.splice(index, 1);
-          }
-        }
-        
-      });
-    });
-
-// Agregar evento click al botón "Enviar"
-$('#newAsigbtn').on('click', function(e) {
-  e.preventDefault();
-
-  // Crear objeto con los datos a enviar al controlador Symfony
-  var data = {
-    'bien_ids': selectedBienes
-  };
-
-  // Crear una solicitud POST para enviar los datos seleccionados al controlador en Symfony
-  fetch('multipleAsignacion', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(data)
-  })
-  .then(function(response) {
-    // Manejar la respuesta del controlador aquí
-    //aca llamar a la funcion de la nueva plantilla
-    console.log(response);
-      // redireccionar a la nueva plantilla con la respuesta como parámetro
-   window.location.assign('variasAsignaciones?respuesta=' + encodeURIComponent(response));
-  })
-  .catch(function(error) {
-    console.error('Error:', error);
-  });
-  
-});
-
-});
 
 </script>
 {% endblock %}
