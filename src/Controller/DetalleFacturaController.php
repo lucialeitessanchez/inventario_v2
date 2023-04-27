@@ -31,14 +31,19 @@ class DetalleFacturaController extends AbstractController {
         $id = $request->get('idFactura'); //aca esta lo que me da el controller de la factura (gracias GUS!)
 
         $f = $entityManager->getRepository(CabeceraFactura::class)->find($id);
-        $fechaFacura = $f->getFechaFactura()->format("d-m-Y");
+        $fechaFactura = $f->getFechaFactura()->format("d-m-Y");
         $nroF = $f->getNroFactura();
+        $totalFactura=$f->getImporteTotal();
         $detalleFactura = new DetalleFactura();
         $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
         $form->handleRequest($request);
 
+        $total = 0;
         $all_renglones = $entityManager->getRepository(DetalleFactura::class)->findBy(array('cabeceraFacturaIdCabeceraFactura' => $id));
-
+        foreach ($all_renglones as $renglon) {
+            $subtotal = $renglon->getCantidad() * $renglon->getImporteUnitario();
+            $total += $subtotal;
+        }
         if ($form->isSubmitted() && $form->isValid()) {
             $objCabecera = $entityManager->getRepository(CabeceraFactura::class)->find($id);
             $detalleFactura->setCabeceraFacturaIdCabeceraFactura($objCabecera);
@@ -53,8 +58,10 @@ class DetalleFacturaController extends AbstractController {
                     'detalle_factura' => $detalleFactura,
                     'idFactura' => $id,
                     'nroFactura' => $nroF,
-                    'fechaFactura' => $fechaFacura,
+                    'fechaFactura' => $fechaFactura,
+                    'totalFactura' => $totalFactura,
                     'all_renglones' => $all_renglones,
+                    'total' => $total,
                     'form' => $form,
         ]);
     }
@@ -99,8 +106,8 @@ class DetalleFacturaController extends AbstractController {
     public function eliminarRenglon(Request $request, $idDetalleFactura, DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response {
 
         //$id = $request->get('idFactura');
-       // $programa->setFechaBaja(new \datetime());
-        $id=$detalleFactura->getCabeceraFacturaIdCabeceraFactura();
+        // $programa->setFechaBaja(new \datetime());
+        $id = $detalleFactura->getCabeceraFacturaIdCabeceraFactura();
         $entityManager->remove($detalleFactura);
         $entityManager->flush();
 

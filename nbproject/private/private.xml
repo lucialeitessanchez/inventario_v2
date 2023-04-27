@@ -5,7 +5,7 @@
         <group>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/factura/new.html.twig</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/detalle_factura/new.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/FacturaController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/js/detalle_factura.js</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/DetalleFacturaController.php</file>
         </group>
     </open-files>
