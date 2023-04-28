@@ -65,7 +65,7 @@ class DetalleFacturaController extends AbstractController {
                     'form' => $form,
         ]);
     }
-
+//------------------------------------------------------------------------------------
     #[Route('/{idDetalleFactura}', name: 'app_detalle_factura_show', methods: ['GET'])]
     public function show(DetalleFactura $detalleFactura): Response {
         return $this->render('detalle_factura/show.html.twig', [
@@ -77,8 +77,9 @@ class DetalleFacturaController extends AbstractController {
     public function edit(Request $request,  DetalleFactura $detalleFactura, EntityManagerInterface $entityManager): Response {
         $form = $this->createForm(DetalleFacturaType::class, $detalleFactura);
         $form->handleRequest($request);
-        $idFactura=$detalleFactura->getCabeceraFacturaIdCabeceraFactura()();
-        $f = $entityManager->getRepository(CabeceraFactura::class)->find($idFactura);
+      
+        $idFactura=$detalleFactura->getCabeceraFacturaIdCabeceraFactura()->getIdCabeceraFactura();
+       /* $f = $entityManager->getRepository(CabeceraFactura::class)->find($idFactura);
         $fechaFactura = $f->getFechaFactura()->format("d-m-Y");
         $nroF = $f->getNroFactura();
         $totalFactura = $f->getImporteTotal();
@@ -88,19 +89,19 @@ class DetalleFacturaController extends AbstractController {
             $subtotal = $renglon->getCantidad() * $renglon->getImporteUnitario();
             $total += $subtotal;
         }
-
+*/
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
             return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        /*  return $this->renderForm('detalle_factura/edit.html.twig', [
+          return $this->renderForm('detalle_factura/edit.html.twig', [
           'detalle_factura' => $detalleFactura,
           'form' => $form,
           ]);
-         */
-        return $this->renderForm('detalle_factura/edit.html.twig', [
+         
+      /*  return $this->renderForm('detalle_factura/edit.html.twig', [
                     'detalle_factura' => $detalleFactura,
                     'idFactura' => $id,
                     'nroFactura' => $nroF,
@@ -109,7 +110,7 @@ class DetalleFacturaController extends AbstractController {
                     'all_renglones' => $all_renglones,
                     'total' => $total,
                     'form' => $form,
-        ]);
+        ]);*/
     }
 
 //-----------------------------------------------------------------------------
