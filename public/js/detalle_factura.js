@@ -14,7 +14,7 @@ function eliminarRenglon(e)
     //alert(idFactura);
 
 //alert(url);
-    let baja = confirm("¿Va a elimianr el renglón de la Factura?");
+    let baja = confirm("¿Va a eliminar el renglón de la Factura?");
 
     if (baja) {
 
@@ -33,15 +33,16 @@ function calcular() {
     // $('#subtotal').val(subtotal);
     var totalNuevo = Number.parseFloat(totalRenglones) + Number.parseFloat(subtotal);
 
-    alert(subtotal);
-    alert(totalRenglones);
-    alert(totalNuevo);
-    alert(totFactura);
+ //   alert(subtotal);
+ //   alert(totalRenglones);
+ //   alert(totalNuevo);
+ //   alert(totFactura);
     if (totalNuevo > totFactura) {
         alert("ATENCION! Supera total de la factura. Verifique");
         $('#guardar').attr('disabled', true);
         return;
     } else {
+   //     alert('habilitar guardar');
         $('#subtotal').val(subtotal);
         $('#guardar').attr('disabled', false);
     }

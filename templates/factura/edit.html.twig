@@ -3,65 +3,111 @@
 {% block title %}Editar Factura{% endblock %}
 
 {% block body %}
-<ul>
-<br>
-<div class="container">
-    <h1>Editar Factura</h1>
+    <ul>
+        <br>
+        <div class="container">
+            <h1>Editar Factura</h1>
 
-    {{ form_start(form) }}
-    <div class="card-body">
-          
+            {{ form_start(form) }}
+            <div class="card-body">
 
-            <div class="form-row" >
-                <div class="form-group col-md-3">
-                    {{ form_label(form.nroFactura) }}
-                    {{ form_errors(form.nroFactura) }}
-                    {{ form_widget(form.nroFactura,{'attr': {'class': 'form-control'}})}}
+
+                <div class="form-row" >
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.nroFactura) }}
+                        {{ form_errors(form.nroFactura) }}
+                        {{ form_widget(form.nroFactura,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.fechaFactura) }}
+                        {{ form_errors(form.fechaFactura) }}
+                        {{ form_widget(form.fechaFactura,{'attr': {'class': 'form-control'}})}}
+                    </div>                
                 </div>
-                <div class="form-group col-md-3">
-                    {{ form_label(form.fechaFactura) }}
-                    {{ form_errors(form.fechaFactura) }}
-                    {{ form_widget(form.fechaFactura,{'attr': {'class': 'form-control'}})}}
-                </div>                
-            </div>
-            <div class="form-row" >
-                <div class="form-group col-md-6">
-                    {{ form_label(form.proveedorIdProveedor) }}
-                    {{ form_errors(form.proveedorIdProveedor) }}
-                    {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})}}
+                <div class="form-row" >
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.proveedorIdProveedor) }}
+                        {{ form_errors(form.proveedorIdProveedor) }}
+                        {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})}}
+                    </div>
+
                 </div>
+                <div class="form-row" >
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.importeTotal) }}
+                        {{ form_errors(form.importeTotal) }}
+                        {{ form_widget(form.importeTotal,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                </div>
+                <div class="form-row" >
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.observacion) }}
+                        {{ form_errors(form.observacion) }}
+                        {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-10">
+                        <table class="table">
+
+                            <tr><th colspan="4"><h3>Detalle factura</h3></th></tr>
+                            <tr>
+                                <th>Renglón</th>
+                                <th>Descripcion</th>
+                                <th>Cantidad</th>
+                                <th>Importe Unitario</th>
+                                <th>Accion</th>
+                            </tr>
+
+                            <tr>
+                                {% for renglon in all_renglones %}
+                                <tbody>
+                                    <tr>
+                                        <td>{{ renglon.idDetalleFactura }}</td>
+                                        <td>{{ renglon.descripcion }}</td>
+                                        <td>{{ renglon.cantidad }}</td>
+                                        <td align="rigth">$ {{ renglon.importeUnitario|number_format(2, ',', '.') }}</td>
+
+                                        <td>
+
+                                            <a href="#" class="eliminarRenglon" data-id="{{ renglon.idDetalleFactura }}" data-url="{{ path('app_renglon_eliminar', {'idDetalleFactura': renglon.idDetalleFactura})}}">Eliminar</a>
+
+                                        </td>
+                                    </tr> 
+
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="3" align="right">Total</td>
+                                    <td align="rigth">$ {{ total |number_format(2, ',', '.')}}
+                                        <input type="number" id="totalRenglones" name="totalRenglones" value="{{ total }}" style="display: none">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div> 
+
 
             </div>
-            <div class="form-row" >
-                <div class="form-group col-md-3">
-                    {{ form_label(form.importeTotal) }}
-                    {{ form_errors(form.importeTotal) }}
-                    {{ form_widget(form.importeTotal,{'attr': {'class': 'form-control'}})}}
-                </div>
-            </div>
-                       <div class="form-row" >
-                <div class="form-group col-md-6">
-                    {{ form_label(form.observacion) }}
-                    {{ form_errors(form.observacion) }}
-                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
-                </div>
+            {{ form_widget(form) }}
+            <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                {{ form_end(form) }}
+                <a href="{{ path('app_detalle_factura_new', {'idFactura': cabecera_factura.idCabeceraFactura}) }}" class="btn btn-outline-primary">
+                    Agregar detalle
+                </a>
+                <a href="{{ path('app_factura_index') }}" class="btn btn-outline-primary">
+                    Volver al listado de facturas
+                </a>
+                <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                    Volver al menú principal
+                </a>
             </div>
         </div>
-        {{ form_widget(form) }}
-    <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
-		
-             <input type="submit" class="btn btn-outline-primary" value="Guardar">
-            {{ form_end(form) }}
-             <a href="{{ path('app_detalle_factura_new', {'idFactura': cabecera_factura.idCabeceraFactura}) }}" class="btn btn-outline-primary">
-				Editar/Agregar detalle
-			</a>
-            <a href="{{ path('app_factura_index') }}" class="btn btn-outline-primary">
-				Volver al listado de facturas
-			</a>
-			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
-				Volver al menú principal
-			</a>
-		</div>
-</ul>
-   </div>
+    </ul>
+    {% block javascript %}
+        <script src="{{ asset('js/detalle_factura.js') }}"></script>
+    {% endblock %}
 {% endblock %}

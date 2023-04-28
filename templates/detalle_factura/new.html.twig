@@ -80,7 +80,7 @@
                             <th>Descripcion</th>
                             <th>Cantidad</th>
                             <th>Importe Unitario</th>
-                            <th>Accion</th>
+                            
                         </tr>
                         {% for renglon in all_renglones %}
                             <tbody>
@@ -89,9 +89,11 @@
                                     <td>{{ renglon.descripcion }}</td>
                                     <td>{{ renglon.cantidad }}</td>
                                     <td align="rigth">$ {{ renglon.importeUnitario|number_format(2, ',', '.') }}</td>
-                                    <td>
+                                   {# <td>
+                                        
                                         <a href="#" class="eliminarRenglon" data-id="{{ renglon.idDetalleFactura }}" data-url="{{ path('app_renglon_eliminar', {'idDetalleFactura': renglon.idDetalleFactura})}}">Eliminar</a>
-                                    </td>
+                                        
+                                    </td>#}
                                 </tr> 
 
                             {% endfor %}

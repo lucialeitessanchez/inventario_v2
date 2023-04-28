@@ -73,13 +73,26 @@ class FacturaController extends AbstractController
             'detalles_factura' => $detalleFactura
         ]);
     }
-
+//-------------------------------------------------------------------------------
     #[Route('/{idCabeceraFactura}/edit', name: 'app_factura_edit', methods: ['GET', 'POST'])]
+    
     public function edit(Request $request, CabeceraFactura $cabeceraFactura, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(CabeceraFacturaType::class, $cabeceraFactura);
         $form->handleRequest($request);
 
+        $idFactura=$cabeceraFactura->getIdCabeceraFactura();
+       // $f = $entityManager->getRepository(CabeceraFactura::class)->find($idFactura);
+       // $fechaFactura = $f->getFechaFactura()->format("d-m-Y");
+      //  $nroF = $f->getNroFactura();
+       // $totalFactura = $f->getImporteTotal();
+        $total = 0;
+        $all_renglones = $entityManager->getRepository(DetalleFactura::class)->findBy(array('cabeceraFacturaIdCabeceraFactura' => $idFactura));
+        foreach ($all_renglones as $renglon) {
+            $subtotal = $renglon->getCantidad() * $renglon->getImporteUnitario();
+            $total += $subtotal;
+        }
+        
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
@@ -88,10 +101,14 @@ class FacturaController extends AbstractController
 
         return $this->renderForm('factura/edit.html.twig', [
             'cabecera_factura' => $cabeceraFactura,
+            'all_renglones'=>$all_renglones,
+            'total'=>$total,
             'form' => $form,
         ]);
     }
-
+    
+//-------------------------------------------------------------------------------
+    
     #[Route('/{idCabeceraFactura}', name: 'app_factura_delete', methods: ['POST'])]
     public function delete(Request $request, CabeceraFactura $cabeceraFactura, EntityManagerInterface $entityManager): Response
     {
