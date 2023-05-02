@@ -1,13 +1,64 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit DetalleFactura{% endblock %}
+{% block title %}Edit Detalle Factura{% endblock %}
 
 {% block body %}
-    <h1>Edit DetalleFactura</h1>
+    <ul>
+        <br>
+        <div class="container">
+            <br>
+            <h1>Edit DetalleFactura</h1>
+            {{ form_start(form) }}
+            <div class="card-body">
 
-    {{ include('detalle_factura/_form.html.twig', {'button_label': 'Update'}) }}
+                <div class="form-row" >
+                    <div class="form-group col-md-10">
+                        {{ form_label(form.descripcion) }}
+                        {{ form_errors(form.descripcion) }}
+                        {{ form_widget(form.descripcion,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                </div>
+                <div class="form-row" >
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.importeUnitario) }}
+                        {{ form_errors(form.importeUnitario) }}
+                        {{ form_widget(form.importeUnitario,{'attr': {'class': 'form-control'}})}}
+                    </div>  
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.cantidad) }}
+                        {{ form_errors(form.cantidad) }}
+                        {{ form_widget(form.cantidad,{'attr': {'class': 'form-control'}})}}
+                    </div>  
+                </div>
+                <div class="form-row" >
+                    <div class="form-group col-md-10">
+                        {{ form_label(form.observacion) }}
+                        {{ form_errors(form.observacion) }}
+                        {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                    </div>  
 
-    <a href="{{ path('app_detalle_factura_index') }}">back to list</a>
+                </div>
+            </div>
 
-    {{ include('detalle_factura/_delete_form.html.twig') }}
+
+            <div class="row">
+                <div col="col-md-4">
+                    <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+                        {#    {{ include('detalle_factura/_form.html.twig', {'button_label': 'Guardar'}) }}#}
+
+                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
+
+                        <a href="{{ path('app_factura_index') }}" class="btn  btn-outline-primary">Volver al listado de Facturas</a>
+                        {#  <a href={{ include('detalle_factura/_delete_form.html.twig') }}</a>#}
+                    </div>
+                </div>
+                <br><div class="row">
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+            </div> 
+            {{ form_end(form) }}
+        </div>
+    </ul>
 {% endblock %}

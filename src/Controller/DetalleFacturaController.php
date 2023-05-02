@@ -93,7 +93,9 @@ class DetalleFacturaController extends AbstractController {
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
+            //return $this->redirectToRoute('app_detalle_factura_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_factura_edit', ['idCabeceraFactura'=>$idFactura], Response::HTTP_SEE_OTHER);
+            
         }
 
           return $this->renderForm('detalle_factura/edit.html.twig', [
