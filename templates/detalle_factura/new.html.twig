@@ -112,9 +112,12 @@
 
         <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
             <input type="submit" id="guardar" name="guardar" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
-            <a href="{{ path('app_factura_index') }}" class="btn btn-outline-primary">
-                Volver al listado de facturas
+            <a href="{{ path('app_factura_edit',{'idCabeceraFactura':idFactura}) }}" class="btn btn-outline-primary">
+                Volver a la factura
             </a>
+         {#   <a href="{{ path('app_factura_index') }}" class="btn btn-outline-primary">
+                Volver al listado de facturas
+            </a>#}
             <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
                 Volver al menú principal
             </a>

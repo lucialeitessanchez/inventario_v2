@@ -10,7 +10,7 @@
             <h1>Edit DetalleFactura</h1>
             {{ form_start(form) }}
             <div class="card-body">
-
+<input type="text" id="idFactura" name="idFactura" value="{{ idFactura }}">
                 <div class="form-row" >
                     <div class="form-group col-md-10">
                         {{ form_label(form.descripcion) }}
@@ -47,7 +47,9 @@
                         {#    {{ include('detalle_factura/_form.html.twig', {'button_label': 'Guardar'}) }}#}
 
                         <input type="submit" class="btn btn-outline-primary" value="Guardar">
-
+                        <a href="{{ path('app_factura_edit',{'idCabeceraFactura':idFactura}) }}" class="btn btn-outline-primary">
+                            Volver a la factura
+                        </a>
                         <a href="{{ path('app_factura_index') }}" class="btn  btn-outline-primary">Volver al listado de Facturas</a>
                         {#  <a href={{ include('detalle_factura/_delete_form.html.twig') }}</a>#}
                     </div>

@@ -4,8 +4,9 @@
 
 {% block body %}
     <ul>
-        <br>
+        
         <div class="container">
+            <br><br>
             <h1>Editar Factura</h1>
 
             {{ form_start(form) }}
@@ -70,7 +71,7 @@
                                         <td align="rigth">$ {{ renglon.importeUnitario|number_format(2, ',', '.') }}</td>
 
                                         <td>
-                                            <a href="{{ path('app_detalle_factura_edit', {'idDetalleFactura': renglon.idDetalleFactura})}}" data-id="{{ renglon.idDetalleFactura }}" data-url="{{ path('app_detalle_factura_edit', {'idDetalleFactura': renglon.idDetalleFactura})}}">Editar</a>
+                                            <a href="{{ path('app_detalle_factura_edit', {'idDetalleFactura': renglon.idDetalleFactura})}}" data-id="{{ renglon.idDetalleFactura }}" data-url="{{ path('app_detalle_factura_edit', {'idDetalleFactura': renglon.idDetalleFactura})}}">Editar |</a>
                                             <a href="#" class="eliminarRenglon" data-id="{{ renglon.idDetalleFactura }}" data-url="{{ path('app_renglon_eliminar', {'idDetalleFactura': renglon.idDetalleFactura})}}">Eliminar</a>
 
                                         </td>

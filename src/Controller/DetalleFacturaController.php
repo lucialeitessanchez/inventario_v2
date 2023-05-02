@@ -100,6 +100,7 @@ class DetalleFacturaController extends AbstractController {
 
           return $this->renderForm('detalle_factura/edit.html.twig', [
           'detalle_factura' => $detalleFactura,
+          'idFactura'=>$idFactura,    
           'form' => $form,
           ]);
          

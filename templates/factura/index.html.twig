@@ -39,7 +39,7 @@
                 <td>{{ cabecera_factura.usuarioAlta }}</td>
                 <td>{{ cabecera_factura.fechaAlta ? cabecera_factura.fechaAlta|date('d/m/Y') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_factura_show', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Ver</a>
+                    <a href="{{ path('app_factura_show', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Ver | </a>
                     <a href="{{ path('app_factura_edit', {'idCabeceraFactura': cabecera_factura.idCabeceraFactura}) }}">Editar</a>
                 </td>
             </tr>

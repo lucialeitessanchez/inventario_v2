@@ -16,7 +16,7 @@ class DetalleFacturaType extends AbstractType
             ->add('importeUnitario')
             ->add('cantidad')
             ->add('observacion')
-      //    ->add('cabeceraFacturaIdCabeceraFactura')
+         //->add('cabeceraFacturaIdCabeceraFactura')
         ;
     }
 
