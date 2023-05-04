@@ -146,8 +146,7 @@ function multipleAsignacion($responsable, $bienes)
  //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
  // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
         
-     print_r($bienes);
-        die();
+    
         // Generar un PDF con los datos actualizados
         $pdf = new TCPDF();
         $pdf->SetMargins(15, 15, 15);
@@ -167,10 +166,9 @@ function multipleAsignacion($responsable, $bienes)
 
         foreach ($bienes as $bien) {
           //  $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
-          $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
-          $pdf->Ln(4);
-          //$pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
-            $pdf->Write(10, 'Responsable: ' . $responsable->getNombre() . PHP_EOL);
+        
+             $pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
+             $pdf->Write(10, 'Descripcion: ' . $bien->getDescripcionObservacion() . PHP_EOL);
             $pdf->Write(10, '-------------' . PHP_EOL);
         }
 
@@ -209,10 +207,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
         
             $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsable]);
          
-          return $this->render('bien/variasAsignaciones.html.twig', [
-            'bienes' => $bienes,
-            'responsable'=>$responsable,
-    ]);
+            $this->multipleAsignacion($responsable,$bienes);
+       
         }
         
 
