@@ -127,10 +127,20 @@ class BienController extends AbstractController {
  //-------------------------------------------------------------------------------------------------------------------------------   
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
+        $user = $this->getUser();
+        $oficina = $user->getOficinaIdOficina();
 
-        $biens = $entityManager
-                ->getRepository(Bien::class)
-                ->findAll();
+        if($oficina != 18 || $oficina != 19){ // si es de informatica que nos muestre todo
+            $biens = $entityManager
+            ->getRepository(Bien::class)
+            ->findAll();
+        }
+        else{
+        $tipo = $entityManager->getRepository(Tipo::class)->findAll();
+            
+        }
+       
+
 
         return $this->render('bien/index.html.twig', [
                     'biens' => $biens,
