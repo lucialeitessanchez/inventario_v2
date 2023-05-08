@@ -129,28 +129,28 @@ class BienController extends AbstractController {
     public function index(EntityManagerInterface $entityManager): Response {
         $user = $this->getUser();
         $oficina = $user->getOficina();
-        
 
         $biens = $entityManager
         ->getRepository(Bien::class)
         ->findAll();
 
-        if($oficina != "18" || $oficina != "19"){ // si es de informatica que nos muestre todo
+        if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
             return $this->render('bien/index.html.twig', [
                 'biens' => $biens,
-    ]);
+             ]);
         }
         else{
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
-            foreach ($tipos as $tipo) {
-                if ($tipo->getClasificacion() == "BU") {
-                    foreach ($biens as $bien) {
-                        if ($bien->getRama()->getIdTipo() == $tipo->getId()) {
+
+            foreach ($biens as $bien) { 
+                $tipoBien = $bien->getRamaIdRama();
+            foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
+                if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
                             $bienesVarios[] = $bien;
                         }
                     }
                 }
-            }
+            
             return $this->render('bien/index.html.twig', [
                 'biens' => $bienesVarios,
     ]);
