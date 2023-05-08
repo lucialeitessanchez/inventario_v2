@@ -5,7 +5,7 @@ namespace App\Security;
 use Exception;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-class User implements UserInterface, PasswordAuthenticatedUserInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface, \Serializable
 {
     private $id;
 
@@ -31,7 +31,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         
     }
 
-    public function getId(): ?string
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -39,11 +39,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserIdentifier(): ?string
     {
         return $this->getId();
-    }
-    
-    public function getUid(): ?string
-    {
-        return $this->uid;
     }
     
     public function getPassword(): ?string
@@ -56,26 +51,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
-    public function getCuil(): ?string
-    {
-        return $this->cuil;
-    }
-
     public function getOficina(): ?string
     {
         return $this->oficina;
     }
 
-
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
+    }
     public function setUsername(string $username): self
     {
         $this->username = $username;
-        return $this;
-    }
-    
-    public function setNombre(string $nombre): self
-    {
-        $this->nombre = $nombre;
         return $this;
     }
 
@@ -136,4 +124,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __toString() {
         return strval($this->getUsername()); }
+
+    public function serialize()
+    {
+        return serialize([
+            'id' => $this->getId(),
+            'email' => $this->getEmail(),
+            'username' => $this->getUsername(),
+            'roles' => $this->getRoles(),
+            'oficina' => $this->getOficina(),
+        ]);
+    }
+    
+    public function unserialize($data)
+    {
+        $unserialized = unserialize($data);
+    
+        $this
+            ->setId($unserialized['id'])
+            ->setEmail($unserialized['email'])
+            ->setUsername($unserialized['username'])
+            ->setRoles($unserialized['roles'])
+            ->setOficina($unserialized['oficina']);
+    }
 }

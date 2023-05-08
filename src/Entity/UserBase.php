@@ -216,7 +216,6 @@ class UserBase
             $this->id,
             $this->username,
             $this->password,
-
             $this->isActive
         ));
     }
