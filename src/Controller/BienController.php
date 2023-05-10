@@ -127,14 +127,38 @@ class BienController extends AbstractController {
  //-------------------------------------------------------------------------------------------------------------------------------   
     #[Route('/', name: 'app_bien_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
+        $user = $this->getUser();
+        $oficina = $user->getOficina();
 
         $biens = $entityManager
-                ->getRepository(Bien::class)
-                ->findAll();
+        ->getRepository(Bien::class)
+        ->findAll();
 
-        return $this->render('bien/index.html.twig', [
-                    'biens' => $biens,
-        ]);
+        if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
+            return $this->render('bien/index.html.twig', [
+                'biens' => $biens,
+             ]);
+        }
+        else{
+            $tipos = $entityManager->getRepository(Tipo::class)->findAll();
+
+            foreach ($biens as $bien) { 
+                $tipoBien = $bien->getRamaIdRama();
+            foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
+                if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
+                            $bienesVarios[] = $bien;
+                        }
+                    }
+                }
+            
+            return $this->render('bien/index.html.twig', [
+                'biens' => $bienesVarios,
+    ]);
+        }
+       
+
+
+        
     }
 
 
@@ -146,8 +170,7 @@ function multipleAsignacion($responsable, $bienes)
  //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
  // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
         
-     print_r($bienes);
-        die();
+    
         // Generar un PDF con los datos actualizados
         $pdf = new TCPDF();
         $pdf->SetMargins(15, 15, 15);
@@ -167,10 +190,9 @@ function multipleAsignacion($responsable, $bienes)
 
         foreach ($bienes as $bien) {
           //  $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
-          $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
-          $pdf->Ln(4);
-          //$pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
-            $pdf->Write(10, 'Responsable: ' . $responsable->getNombre() . PHP_EOL);
+        
+             $pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
+             $pdf->Write(10, 'Descripcion: ' . $bien->getDescripcionObservacion() . PHP_EOL);
             $pdf->Write(10, '-------------' . PHP_EOL);
         }
 
@@ -209,10 +231,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
         
             $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsable]);
          
-          return $this->render('bien/variasAsignaciones.html.twig', [
-            'bienes' => $bienes,
-            'responsable'=>$responsable,
-    ]);
+            $this->multipleAsignacion($responsable,$bienes);
+       
         }
         
 
