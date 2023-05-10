@@ -3,12 +3,8 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/detalle_factura/new.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/factura/edit.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Entity/CabeceraFactura.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/js/detalle_factura.js</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/FacturaController.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/DetalleFacturaController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/DefaultController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/SecurityController.php</file>
         </group>
     </open-files>
 </project-private>
