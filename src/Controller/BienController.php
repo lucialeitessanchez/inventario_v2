@@ -30,6 +30,8 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use TCPDF;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 
 #[Route('/bien')]
 class BienController extends AbstractController {
@@ -50,10 +52,6 @@ class BienController extends AbstractController {
 
         $proveedor = $em->getRepository(Proveedor::class)->find($idProveedor);
 
-        // $pr = $request->get('proveedorid'); //lo que tiene el ajax en data se lo pido
-        //$pr = $request->get('bien_proveedorIdProveedor'); //lo que tiene el ajax en data se lo pido
-        // $provedorEs = $facturasProveedor->find(5); //busca ese id de proveedor en la base de datos
-
         $responseArray = array();
         //if($provedorEs->getOrganismoPublico()){ //si el proveedor es organismo publico, devuelve que es organismo publico
         if ($proveedor->getOrganismoPublico() == '1') { //si el proveedor es organismo publico, devuelve que es organismo publico
@@ -63,12 +61,7 @@ class BienController extends AbstractController {
         } else { // si no es organismo publico, busca las facturas relacionadas, no importa que no tenga eso lo resuelve el js del front  
             // Busque las facturas que pertenecen al proveedor con el ID dado como parámetro GET "proveedorid"
             $facturas = $em->getRepository(CabeceraFactura::class)->findBy(array('proveedorIdProveedor' => $idProveedor));
-            /*  $facturas = $facturasRepository->createQueryBuilder("q")
-              ->where("q.proveedorIdProveedor = :idproveedor")
-              ->setParameter("idproveedor", $request->query->get("proveedorIdProveedor"))
-              ->getQuery()
-              ->getResult();
-             */
+        
             foreach ($facturas as $factura) {
                 // $proveedor=$facturasProveedor->find($factura->getProveedorIdProveedor()); //buscos dentro de los objetos proveedor el que me coincide con el proveedor que tiene la factura
 
@@ -166,7 +159,7 @@ class BienController extends AbstractController {
 
 function multipleAsignacion($responsable, $bienes)
 {
-   // $entityManager = $this->getDoctrine()->getManager();
+    $entityManager = $this->getDoctrine()->getManager();
  //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
  // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
         
@@ -184,16 +177,62 @@ function multipleAsignacion($responsable, $bienes)
         $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
-        $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
-        $pdf->Ln(4);
-        // Agregar los datos de los bienes al PDF
+        $pdf->MultiCell(90, 15, "NRO COMPROBANTE: " . "123123", 1, '', 0, 0, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->MultiCell(90, 15, "FECHA: " . date("d/m/Y"), 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
+        $pdf->Ln(10);
 
-        foreach ($bienes as $bien) {
-          //  $pdf->MultiCell(180, 6, "BI ".$responsable->getNombre(), 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "ASIGNACIONES BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 6, $responsable->getOficinaIdOficina(), "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, "sdf", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(140, 7, $responsable->getNombre(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+
+
+        /*
+        if ($arr_datos_bien['nrofactura']) {
+            $pdf->MultiCell(40, 7, "Nro Factura: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(140, 7, $arr_datos_bien['nrofactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(40, 7, "Importe: $", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(140, 7, $arr_datos_bien['importeFactura'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        } */
+
+      
+
+      
+      
+        // Agregar los datos de los bienes al PDF
         
-             $pdf->Write(10, 'Bien: ' . $bien->getCodigo() . PHP_EOL);
-             $pdf->Write(10, 'Descripcion: ' . $bien->getDescripcionObservacion() . PHP_EOL);
-            $pdf->Write(10, '-------------' . PHP_EOL);
+        foreach ($bienes as $bien) {
+            $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());    
+        
+            $pdf->SetFont('helvetica', 'B', 12);
+             $pdf->MultiCell(180, 6, "Datos del ".$tipo->getClasificacion().": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+     
+             $pdf->SetFont('helvetica', '', 11);
+             $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $bien->getCodigo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+     
+             $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $tipo->getNombreTipo()." ".$bien->getRamaIdRama(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+     
+             $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $bien->getMarca()." ".$bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+          if ($bien->getNroImei()){
+             $textoDetalle = "Nro Serie: " .$bien->getNroSerie(). "   Nro Imei: " . $bien->getNroImei() . " Nro Sari: " . "sdf";
+             $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                                }
+                                else{
+                                    $textoDetalle = "Nro Serie: " .$bien->getNroSerie() . " Nro Sari: " . "sdf";
+                                    $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                                }
         }
 
         // Generar el contenido del PDF
@@ -210,37 +249,43 @@ function multipleAsignacion($responsable, $bienes)
 
 //listado de bienes que ya estan asignados 
 #[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET','POST'])]
-public function variosAsignacion(EntityManagerInterface $entityManager,Request $request,RequestStack $requestStack): Response {
+public function variosAsignacion(EntityManagerInterface $entityManager, Request $request, RequestStack $requestStack, SessionInterface $session): Response {
 
-//acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
-   $biens= $entityManager->createQueryBuilder()
-    ->select('b')
-    ->from('App\Entity\Bien', 'b')
-    ->join('b.ultimoIdMovimiento', 'm')
-    ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
-    ->setParameter('tipo', 2)
-    ->getQuery()
-    ->getResult();
+    // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
+    $biens= $entityManager->createQueryBuilder()
+        ->select('b')
+        ->from('App\Entity\Bien', 'b')
+        ->join('b.ultimoIdMovimiento', 'm')
+        ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
+        ->setParameter('tipo', 2)
+        ->getQuery()
+        ->getResult();
     
+    $bienesIds = $request->query->get('selected_biens');
+    $responsableNombre = $request->query->get('responsable');
+    
+    if ($bienesIds && $responsableNombre) {
+        $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
+        $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsableNombre]);
         
-        $bienesId = $request->query->get('selected_biens');
-        $responsable = $request->query->get('responsable');
-
-        if ($bienesId) {
-          $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesId]);
-        
-            $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsable]);
-         
-            $this->multipleAsignacion($responsable,$bienes);
-       
+        foreach ($bienes as $bien) {
+            $ultimoMovimiento = $bien->getUltimoIdMovimiento();
+            $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
+            
+            foreach ($responsablesActuales as $resp) {
+                    var_dump($resp,$responsable);
+                    $this->multipleAsignacion($responsable,$bienes);
+                    die();
+                
+            }
         }
-        
+    }
 
     return $this->render('bien/index_asignados.html.twig', [
-                'biens' => $biens,
-                'responsables'=>$entityManager->getRepository(Responsable::class)->findAll()
+        'biens' => $biens,
+        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+        'mensaje_txt' => $mensaje_txt ?? null,
     ]);
-    
 }
 
 
@@ -488,7 +533,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
     #[Route('/pdf/{idBien}/{idMovimiento}', name: 'app_pdfAdquisicion', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function pdfAdquisicion(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
-        //obterner datos del bien
+        //obterner datos del bien  
         //  $bien=getDatosBien($idBien);
         $datosBien = new ObtenerDatosBien($entityManager);
 
@@ -500,10 +545,6 @@ public function variosAsignacion(EntityManagerInterface $entityManager,Request $
         $pdf->Ln(6);
 
         // limpiar el buffer de datos
-        //   $filename = 'alta.pdf';
-        // $cache_dir = $this->getParameter('kernel.cache_dir');
-        //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
-        //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
         $pdf->MultiCell(180, 6, "BI-01 [INGRESO] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);

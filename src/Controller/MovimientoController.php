@@ -21,15 +21,38 @@ class MovimientoController extends AbstractController {
 
     #[Route('/', name: 'app_index_movimiento', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response {
-        $movimientos = $entityManager
-                ->getRepository(Movimiento::class)
-                //->findAll();
-                ->findBy(array(), array('bienIdBien' => 'DESC'));
 
+        $user = $this->getUser();
+        $oficina = $user->getOficina();
+        
+        $movimientos = $entityManager
+        ->getRepository(Movimiento::class)
+        ->findBy(array(), array('bienIdBien' => 'DESC'));
+
+        if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
+       
         return $this->render('movimiento/index.html.twig', [
                     'movimientos' => $movimientos,
         ]);
+        }
+        else{
+            $tipos = $entityManager->getRepository(Tipo::class)->findAll();
+            foreach($movimientos as $movimiento){
+            $bien= $entityManager->getRepository(Bien::class)->find($movimiento->getBienIdBien());
+            
+            $tipoBien = $bien->getRamaIdRama();
+            foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
+                if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
+                            $movimientosVarios[] = $movimiento;
+                        }
+                                    }
+                
+        }
+        return $this->render('movimiento/index.html.twig', [
+            'movimientos' => $movimientosVarios,
+]);
     }
+}
 /*
 //-------------------------------------------------------------
     #[Route('/reimprimir/{idMovimiento}', name: 'app_reimprimir_comprobante', methods: ['GET'], requirements: ['idMovimiento' => '\d+'])]
