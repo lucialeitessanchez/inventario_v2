@@ -8,7 +8,6 @@ use App\Entity\Rama;
 use App\Entity\Tipo;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
-
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
 use Doctrine\ORM\EntityManagerInterface;
@@ -24,52 +23,55 @@ class MovimientoController extends AbstractController {
 
         $user = $this->getUser();
         $oficina = $user->getOficina();
-        
-        $movimientos = $entityManager
-        ->getRepository(Movimiento::class)
-        ->findBy(array(), array('bienIdBien' => 'DESC'));
 
-        if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
-       
-        return $this->render('movimiento/index.html.twig', [
-                    'movimientos' => $movimientos,
-        ]);
-        }
-        else{
+        $movimientos = $entityManager
+                ->getRepository(Movimiento::class)
+                ->findBy(array(), array('bienIdBien' => 'DESC'));
+       // $idUbicacion=$movimientos->getUbicacionIdUbicacion();
+        
+        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+        if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
+            return $this->render('movimiento/index.html.twig', [
+                        'movimientos' => $movimientos,
+                        'ubicaciones' => $ubicaciones,
+            ]);
+        } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
-            foreach($movimientos as $movimiento){
-            $bien= $entityManager->getRepository(Bien::class)->find($movimiento->getBienIdBien());
-            
-            $tipoBien = $bien->getRamaIdRama();
-            foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
-                if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
-                            $movimientosVarios[] = $movimiento;
-                        }
-                                    }
-                
+            foreach ($movimientos as $movimiento) {
+                $bien = $entityManager->getRepository(Bien::class)->find($movimiento->getBienIdBien());
+
+                $tipoBien = $bien->getRamaIdRama();
+                foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
+                    if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
+                        $movimientosVarios[] = $movimiento;
+                    }
+                }
+            }
+            return $this->render('movimiento/index.html.twig', [
+                        'movimientos' => $movimientosVarios,
+                        'ubicaciones' => $ubicaciones,
+            ]);
         }
-        return $this->render('movimiento/index.html.twig', [
-            'movimientos' => $movimientosVarios,
-]);
     }
-}
-/*
-//-------------------------------------------------------------
-    #[Route('/reimprimir/{idMovimiento}', name: 'app_reimprimir_comprobante', methods: ['GET'], requirements: ['idMovimiento' => '\d+'])]
-    public function reimprimir(Request $request, $idMovimiento, EntityManagerInterface $entityManager): Response {
-        
-    
-        
-    }
-*/
+
+    /*
+      //-------------------------------------------------------------
+      #[Route('/reimprimir/{idMovimiento}', name: 'app_reimprimir_comprobante', methods: ['GET'], requirements: ['idMovimiento' => '\d+'])]
+      public function reimprimir(Request $request, $idMovimiento, EntityManagerInterface $entityManager): Response {
+
+
+
+      }
+     */
+
 // -------------------------------------------------------------------    
     #[Route('/buscabien_all', name: 'app_busca_bien_all', methods: ['GET'])]
     public function buscaBienAll(Request $request, EntityManagerInterface $entityManager): Response {
 
         //$bienDatos = $entityManager->getRepository(Bien::class)->find($idBien);
-        $bienDatos=$entityManager->getRepository(Bien::class)->findAll();
+        $bienDatos = $entityManager->getRepository(Bien::class)->findAll();
         if (isset($bienDatos)) {
-          $n=0;
+            $n = 0;
             foreach ($bienDatos as $value) {
                 $dato[$n] = $value->getCodigo();
                 $n++;
@@ -77,8 +79,8 @@ class MovimientoController extends AbstractController {
         }
         return new JsonResponse($dato);
     }
-    
- // -------------------------------------------------------------------    
+
+    // -------------------------------------------------------------------    
     #[Route('/buscabien/{idBien}', name: 'app_busca_bien_movimientos', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function buscaBien(Request $request, $idBien, EntityManagerInterface $entityManager): Response {
 
@@ -164,4 +166,4 @@ class MovimientoController extends AbstractController {
     }
 
 // -------------------------------------------------------------------   
-    }
+}

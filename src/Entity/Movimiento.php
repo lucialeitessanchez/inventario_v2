@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
  * Movimiento
  *
  * @ORM\Table(name="movimiento", indexes={@ORM\Index(name="fk_movimiento_tipo_movimiento1_idx", columns={"tipo_movimiento_idtipo_movimiento"}), @ORM\Index(name="fk_movimiento_responsable2_idx", columns={"responsable_id_responsable_planta"}), @ORM\Index(name="fk_movimiento_responsable1_idx", columns={"responsable_id_responsable_func"}), @ORM\Index(name="fk_movimiento_bien1_idx", columns={"bien_id_bien"})})
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="App\Repository\movimientoRepository")
  */
 class Movimiento
 {

@@ -30,6 +30,7 @@
                                 <th>Modelo</th>
                                 <th>Estado</th>
                                 <th>Color</th>
+                                <th>Ubicación</th>
                                 <th>Responsable</th>
                                 <th>Superior Responsable</th>
                                 <th>Descripción Observación</th>
@@ -41,6 +42,7 @@
                         </thead>
                         <tbody>
                             {% for movimiento in movimientos %}
+
                                 <tr>
                                     <td><b>{{ movimiento.bienIdBien.codigo }}</b></td>
                                     <td>{{ movimiento.fechaMovimiento ? movimiento.fechaMovimiento|date('d-m-Y') : '' }}</td>
@@ -57,6 +59,13 @@
                                     <td>{{ movimiento.bienIdBien.modelo }}</td>
                                     <td>{{ movimiento.bienIdBien.estado }}</td>
                                     <td>{{ movimiento.bienIdBien.color }}</td>
+                                    <td>
+                                        {% for ubicacion in ubicaciones %}
+                                            {% if movimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                                                {{ ubicacion.calle }} {{ ubicacion.nro }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </td>
                                     <td>{{ movimiento.responsableIdResponsablePlanta }}</td>
                                     <td>{{ movimiento.responsableIdResponsableFunc }}</td>
                                     <td>{{ movimiento.bienIdBien.descripcionObservacion }}</td>
@@ -94,46 +103,47 @@
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsablePlanta) %}
                                         <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsablePlanta.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
                                         {% endif %}#}
-                                        </td>
+                                    </td>
                                     <td>
                                         {#
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsableFunc) %}
                                         <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsableFunc.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
                                         {% endif %}#}
-                                        </td>    
-                                    </tr>
-                                    {% else %}
-                                        <tr>
-                                            <td colspan="23">no records found</td>
-                                        </tr>
-                                        {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <br><br>
-                            </div>
-                        </div>
-                    </div>
-                        <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
-                    <script>
-                        var busqueda = document.getElementById('buscar');
-                        var table = document.getElementById("tabla").tBodies[0];
+                                    </td>    
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="23">no records found</td>
+                                </tr>
 
-                        buscaTabla = function () {
-                            texto = busqueda.value.toLowerCase();
-                            var r = 0;
-                            while (row = table.rows[r++])
-                            {
-                                if (row.innerText.toLowerCase().indexOf(texto) !== -1)
-                                    row.style.display = null;
-                                else
-                                    row.style.display = 'none';
-                            }
-                        }
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <br><br>
+            </div>
+        </div>
+    </div>
+        <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+    <script>
+        var busqueda = document.getElementById('buscar');
+        var table = document.getElementById("tabla").tBodies[0];
 
-                        busqueda.addEventListener('keyup', buscaTabla);
-                    </script>
-                    {% block javascript %}
-                        <script src="{{ asset('js/movimientos.js') }}"></script>
-                    {% endblock %}             
-                    {% endblock %}
+        buscaTabla = function () {
+            texto = busqueda.value.toLowerCase();
+            var r = 0;
+            while (row = table.rows[r++])
+            {
+                if (row.innerText.toLowerCase().indexOf(texto) !== -1)
+                    row.style.display = null;
+                else
+                    row.style.display = 'none';
+            }
+        }
+
+        busqueda.addEventListener('keyup', buscaTabla);
+    </script>
+    {% block javascript %}
+        <script src="{{ asset('js/movimientos.js') }}"></script>
+    {% endblock %}             
+{% endblock %}

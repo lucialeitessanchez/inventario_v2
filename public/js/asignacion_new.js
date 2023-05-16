@@ -133,7 +133,7 @@ $('#asignacion_buscar').click(function () {
 function setDatosBien(bien) {
     
 //tipo de movimientos no validos para ser asignado
-var tiposNoValidos=[3,5,6,9,10];
+var tiposNoValidos=[3,5,6,9,10,12];
     if (typeof bien !== "undefined" && (!tiposNoValidos.includes(bien.ult_mov.idtipomovimiento))) {
         
         $('#tipo').val(bien.tipo);

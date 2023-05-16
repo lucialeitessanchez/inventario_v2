@@ -103,6 +103,11 @@
                                                 <a class="dropdown-item"   href="{{ path('app_retorno_bi_reparado_new') }}">Retorno BI Reparado al usuario </a>
 
                                                 <div class="dropdown-divider alert-dark"></div>
+                                                {% if is_granted('ROLE_ADMIN') %}
+                                                    <a href="{{ path('app_bibaja_new') }}" class="dropdown-item">Baja</a>
+                                                    <div class="dropdown-divider alert-dark"></div>
+                                                {% endif %}
+
                                             {% endif %}
                                             <a class="dropdown-item"   href="{{ path('app_index_movimiento') }}">Listado de Movimientos</a>
                                         </div>
@@ -135,9 +140,9 @@
                                                 <a class="dropdown-item"   href="{{ path('app_proveedor_index') }}">Listar proveedores disponibles </a>
                                             </div>
                                         </li>
-                                        
-                                        {% endif %}
-                                        {% if is_granted('ROLE_ADMIN') %}
+
+                                    {% endif %}
+                                    {% if is_granted('ROLE_ADMIN') %}
                                         <li class="nav-item dropdown">
                                             <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 Utilidades
