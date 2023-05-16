@@ -311,10 +311,10 @@ class BiDaniadoController extends AbstractController {
         $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
-        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+        $pdf->MultiCell(90, 7, "", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Retira", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Resp Entrega: ".$arr_datos_bien['quienentrega'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Retira: ".$arr_datos_bien['quienretira'], "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "daniado_B" . $idBien."-C".$idMovimiento;
         ob_end_clean();

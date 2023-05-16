@@ -160,6 +160,8 @@ class ObtenerDatosBien {
                     $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($asignacion as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
+                        $arr_bien['quien_entrego'] = $value->getApenomQuienEntrego();
+                        $arr_bien['quien_recibe'] = $value->getApenomReceptorFirmante();
                     }
 
                     break;
@@ -169,6 +171,8 @@ class ObtenerDatosBien {
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['condicionBiPrestado'] = $value->getCondicionBiPrestado();
                         $arr_bien['fechaEstimadaDevolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
+                        $arr_bien['quien_entrego'] = $value->getApenomQuienEntrego();
+                        $arr_bien['quien_recibe'] = $value->getApenomReceptorFirmante();
                     }
                     break;
                 case 4:
@@ -221,6 +225,7 @@ class ObtenerDatosBien {
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['condicion'] = $value->getCondicion();
                         $arr_bien['fechaDevolucion'] = $value->getFechaDevolucion()->format("d-m-Y");
+                        $arr_bien['quien_recibe'] = $value->getApenomReceptor();
                         //$arr_bien['contactoreparador'] = $value->getContactoReparador();
                         //$arr_bien['telefono'] = $value->getTelefono();                        
                     }
@@ -239,7 +244,9 @@ class ObtenerDatosBien {
 //                        $arr_bien['condicion'] = $value->getCondicion();
                         $arr_bien['fechaRetorno'] = $value->getFechaRetorno()->format("d-m-Y");
                         //$arr_bien['contactoreparador'] = $value->getContactoReparador();
-                        //$arr_bien['telefono'] = $value->getTelefono();                        
+                        //$arr_bien['telefono'] = $value->getTelefono();   
+                        $arr_bien['quien_entrego'] = $value->getApenomResponsableEntrega();
+                        $arr_bien['quien_recibe'] = $value->getApenomReceptorFirmante();
                     }
                     break;
 
