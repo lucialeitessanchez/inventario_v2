@@ -11,7 +11,6 @@ use App\Entity\TipoMovimiento;
 use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
-
 use App\Service\ObtenerDatosBien;
 use App\Report\Reportes;
 use App\Form\BiBajaType;
@@ -45,7 +44,7 @@ class BiBajaController extends AbstractController {
 
         $data = $request->request->all();
 
-     //   $usuario_lista = $request->get('lista_usuario');
+        //   $usuario_lista = $request->get('lista_usuario');
 
         if ($form->isSubmitted() && $form->isValid()) {
 
@@ -80,10 +79,10 @@ class BiBajaController extends AbstractController {
             //agrego la baja
             $bibaja->setMovimientoIdMovimiento($movimiento);
             $bibaja->setFechaBaja($fechaMovimiento);
-            
+
             $bibaja->setObservacion($data['bi_baja']['observacion']);
             $bibaja->setResponsableIndicaBaja($data['bi_baja']['idResponsable']);
-            
+
             $entityManager->persist($bibaja);
             $entityManager->flush();
 
@@ -244,7 +243,7 @@ class BiBajaController extends AbstractController {
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-05 [BI BAJA] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "BI-12 [BI BAJA] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
@@ -258,8 +257,8 @@ class BiBajaController extends AbstractController {
 
         $pdf->Ln(5);
 
-        $pdf->MultiCell(180, 6, "BI DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
-        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(180, 6, "BI DADO DE BAJA", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, "Último Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
         $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
@@ -278,6 +277,12 @@ class BiBajaController extends AbstractController {
         $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "Motivo de baja: ", "RL", 'l', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(30, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(150, 7, $arr_datos_bien['motivo'] . " - " . $arr_datos_bien['observaciones_baja'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->SetFont('helvetica', 'B', 11);
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
@@ -294,7 +299,7 @@ class BiBajaController extends AbstractController {
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(180, 7, "          Daño Detectado: " . $arr_datos_bien['daniodetectado'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        // $pdf->MultiCell(180, 7, "          Daño Detectado: " . $arr_datos_bien['daniodetectado'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
@@ -306,17 +311,12 @@ class BiBajaController extends AbstractController {
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'LR', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 10, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->Ln(5);
+        $pdf->MultiCell(180, 7, "", "LTR", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
-        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(80, 30, "Autorizante: " . $arr_datos_bien['responsable_indica_baja'], "LB", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(100, 7, "Firma autorizante", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
-        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
-
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Retira", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-
-        $filename = "daniado_B" . $idBien."-C".$idMovimiento;
+        $filename = "baja_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
 //        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));

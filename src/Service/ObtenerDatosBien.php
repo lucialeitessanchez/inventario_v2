@@ -12,12 +12,14 @@ use App\Entity\BiDaniado;
 use App\Entity\EnvioReparacion;
 use App\Entity\DevolucionReparador;
 use App\Entity\RetornoBiReparado;
+use App\Entity\BiBaja;
 use App\Entity\CabeceraFactura;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
 use App\Entity\Oficina;
 use App\Entity\TipoAdquisicion;
 use App\Entity\Ubicacion;
+use App\Entity\Responsable;
 use App\Entity\Usuario;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -27,7 +29,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  * and open the template in the editor.
  */
 
-class ObtenerDatosBien{
+class ObtenerDatosBien {
 
     private $entityManager;
 
@@ -142,7 +144,7 @@ class ObtenerDatosBien{
             $tipo = $rama->getTipoIdTipo();
             $tipoDesc = $rama->getTipoIdTipo()->getNombreTipo();
             $ramaDesc = $rama->getRama();
-            
+
             $arr_bien['tipo'] = $tipoDesc;
             $arr_bien['descripcion'] = $tipoDesc . " " . $ramaDesc;
             $arr_bien['marca'] = $bien->getMarca();
@@ -180,7 +182,7 @@ class ObtenerDatosBien{
                         $arr_bien['quienRecibe'] = $value->getApenomReceptorFirmante();
                     }
                     break;
-                    case 5:
+                case 5:
                     $bidaniado = $this->entityManager->getRepository(BiDaniado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($bidaniado as $value) {
                         $arr_bien['comp_bidaniado'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
@@ -191,7 +193,7 @@ class ObtenerDatosBien{
                         $arr_bien['quienretira'] = $value->getApenomResponsableRetiro();
                     }
                     break;
-                     case 6:
+                case 6:
                     $envioReparacion = $this->entityManager->getRepository(EnvioReparacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($envioReparacion as $value) {
                         $arr_bien['comp_envio'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
@@ -204,15 +206,14 @@ class ObtenerDatosBien{
                         $arr_bien['fechaEstimadaDevolucion'] = $value->getFechaEstimadaDevolucion()->format("d-m-Y");
                         $arr_bien['contactoreparador'] = $value->getContactoReparador();
                         $arr_bien['telefono'] = $value->getTelefono();
-                        
                     }
                     break;
                 case 7:
-                   $devolucionReparador = $this->entityManager->getRepository(DevolucionReparador::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    $devolucionReparador = $this->entityManager->getRepository(DevolucionReparador::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($devolucionReparador as $value) {
                         $arr_bien['comp_devolucion'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
                         //$arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
-                      //  $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
+                        //  $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
                         //$arr_bien['reparador'] = $value->getReparadorIdReparador()->getReparador();
                         $arr_bien['reparador'] = $value->getEnvioReparacionIdEnvioReparacion()->getReparadorIdReparador()->getReparador();
                         $arr_bien['comp_envio'] = $value->getEnvioReparacionIdEnvioReparacion()->getMovimientoIdMovimiento()->getIdMovimiento();
@@ -224,14 +225,14 @@ class ObtenerDatosBien{
                         //$arr_bien['telefono'] = $value->getTelefono();                        
                     }
                     break;
-                    case 8:
-                   $retornoBi = $this->entityManager->getRepository(RetornoBiReparado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                case 8:
+                    $retornoBi = $this->entityManager->getRepository(RetornoBiReparado::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($retornoBi as $value) {
                         $arr_bien['comp_retorno'] = $value->getMovimientoIdMovimiento()->getIdMovimiento();
                         //$arr_bien['comp_bidaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
-                      //  $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
+                        //  $arr_bien['tiporeparacion'] = $value->getTipoReparacion();
                         //$arr_bien['reparador'] = $value->getReparadorIdReparador()->getReparador();
-                       // $arr_bien['reparador'] = $value->getEnvioReparacionIdEnvioReparacion()->getReparadorIdReparador()->getReparador();
+                        // $arr_bien['reparador'] = $value->getEnvioReparacionIdEnvioReparacion()->getReparadorIdReparador()->getReparador();
                         $arr_bien['comp_biDaniado'] = $value->getBiDaniadoIdBiDaniado()->getMovimientoIdMovimiento()->getIdMovimiento();
 //   $arr_bien['daniodetectado'] = $value->getBiDaniadoIdBiDaniado()->getDanioDetectado();
                         $arr_bien['observacion'] = $value->getObservacion();
@@ -241,6 +242,15 @@ class ObtenerDatosBien{
                         //$arr_bien['telefono'] = $value->getTelefono();                        
                     }
                     break;
+
+                case 12:
+                    $bajaBi = $this->entityManager->getRepository(BiBaja::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($bajaBi as $value) {
+                        $arr_bien['motivo'] = $value->getMotivo();
+                        $responsable = $this->entityManager->getRepository(Responsable::class)->find($value->getResponsableIndicaBaja());
+                        $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
+                        $arr_bien['observaciones_baja'] = $value->getObservacion();
+                    }
             }
         }
         return $arr_bien;
