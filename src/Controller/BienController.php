@@ -194,7 +194,7 @@ function multipleAsignacion($responsable, $bienes)
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $responsable->getNombre(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-
+        
 
         /*
         if ($arr_datos_bien['nrofactura']) {
@@ -273,9 +273,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
             $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
             
             foreach ($responsablesActuales as $resp) {
-                    var_dump($resp,$responsable);
                     $this->multipleAsignacion($responsable,$bienes);
-                    die();
+                    
                 
             }
         }

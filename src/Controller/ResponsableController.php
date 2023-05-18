@@ -9,10 +9,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+ /**
+    * @IsGranted("ROLE_ADMIN")
+    */
 #[Route('/responsable')]
 class ResponsableController extends AbstractController
 {
+   
     #[Route('/', name: 'app_responsable_index', methods: ['GET'])]
     public function index(EntityManagerInterface $entityManager): Response
     {
