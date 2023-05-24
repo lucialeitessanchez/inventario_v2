@@ -3,15 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/baja/new.html.twig</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/movimiento/index.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/BiBajaController.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/base.html.twig</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/AsignacionController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/MovimientoController.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Repository/UserRepository.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Repository/movimientoRepository.php</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/public/js/bibaja_new.js</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Form/BiBajaType.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Entity/CeseMovimiento.php</file>
         </group>
     </open-files>
 </project-private>

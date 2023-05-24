@@ -161,7 +161,7 @@ class PrestamoController extends AbstractController {
                 $tipo_desc = $tipo->getNombreTipo();
             }
             //historicos movimientos del bien
-            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()), array('fechaMovimiento' => 'desc'));
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()), array('idMovimiento' => 'desc'));
             if ($movimiento_hist) {
                 $n = 0;
                 foreach ($movimiento_hist as $un_mov) {

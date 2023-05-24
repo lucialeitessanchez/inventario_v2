@@ -6,6 +6,7 @@ use App\Entity\Bien;
 use App\Entity\Tipo;
 use App\Entity\Rama;
 use App\Entity\Asignacion;
+use App\Entity\CeseMovimiento;
 use App\Entity\Responsable;
 use App\Entity\TipoMovimiento;
 use App\Entity\Movimiento;
@@ -25,7 +26,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 #[Route('/asignacion')]
 class AsignacionController extends AbstractController {
 
-      //----------------------------- cese ------------------------------------------------------- */
+    //----------------------------- cese ------------------------------------------------------- */
 
     #[Route('/new', name: 'app_asignacion_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
@@ -48,7 +49,8 @@ class AsignacionController extends AbstractController {
         $data = $request->request->all();
 
         $usuario_lista = $request->get('lista_usuario');
-
+        $respCesePlanta = '';
+        $respCeseFunc = '';
         if ($form->isSubmitted() && $form->isValid()) {
 
             $fechaMovimiento = new \DateTime($data['asignacion']['fechaAsignacion']);
@@ -59,24 +61,14 @@ class AsignacionController extends AbstractController {
             $oficina = $entityManager->getRepository(Oficina::class)->find($data['asignacion']['idOficina']);
             $respoPlanta = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsable']);
             $respoFunc = $entityManager->getRepository(Responsable::class)->find($data['asignacion']['idResponsableFunc']);
-            //agrego movimiento
-            $movimiento = new Movimiento();
-            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
-            $movimiento->setEstadoBien('ACTIVO');
-            $movimiento->setBienIdBien($bien);
-            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
-            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
-            $movimiento->setFechaMovimiento($fechaMovimiento);
-            $movimiento->setUsuarioAlta($usuariocarga);
-            $movimiento->setFechaAlta(new \DateTime());
-            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
-            $movimiento->setResponsableIdResponsableFunc($respoFunc);
-            $movimiento->setObservacion($data['asignacion']['observacion']);
 
             //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
             $mov = $bien->getUltimoIdMovimiento();
             $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); //como no se guardo en la BD el nuevo movimiento tengo el anterior guardado
-
+            echo "id movimientoLast " . $movimientoLast->getIdMovimiento() . "<br>";
+            $idMovimientoLast = $movimientoLast->getIdMovimiento(); //ultimo movimiento antes del cese
+            $idOficinaLast = $movimientoLast->getOficinaIdOficina();
+            $ubicacionLast = $movimientoLast->getUbicacionIdUbicacion();
             $responsableLastP = $movimientoLast->getResponsableIdResponsablePlanta();
             $responsableLastF = $movimientoLast->getResponsableIdResponsableFunc();
             $respCese = 1;
@@ -94,10 +86,13 @@ class AsignacionController extends AbstractController {
 
             if ($responsableLastF == $respoFunc && $responsableLastP != $respoPlanta) { //si el responsable anterior funcionario es igual al que cargo en la asignacion el cese es del resp
                 $respCesePlanta = $responsableLastP;
+                $respCeseFunc = $respoFunc;
+                // $respoFunc = $respoFunc;
                 $cambiaPlanta = 1;
             }
             if ($responsableLastF != $respoFunc && $responsableLastP == $respoPlanta) {
                 $respCeseFunc = $responsableLastF;
+                //$respCesePlanta = $respoPlanta;
                 $cambiaFuncionario = 1;
             }
             if ($responsableLastF != $respoFunc && $responsableLastP != $respoPlanta) {
@@ -106,11 +101,52 @@ class AsignacionController extends AbstractController {
                 $cambianLos2 = 1;
             }
 
+            //agrego movimiento de cese
+            $movimientoCese = new Movimiento();
+            $tipoMovimientoCese = $entityManager->getRepository(TipoMovimiento::class)->find(13);
+            $movimientoCese->setTipoMovimientoIdtipoMovimiento($tipoMovimientoCese); //tipo cese
+            $movimientoCese->setEstadoBien('ACTIVO');
+            $movimientoCese->setBienIdBien($bien);
+            $movimientoCese->setOficinaIdOficina($idOficinaLast);
+            $movimientoCese->setUbicacionIdUbicacion($ubicacionLast);
+            $movimientoCese->setFechaMovimiento($fechaMovimiento);
+            $movimientoCese->setUsuarioAlta($usuariocarga);
+            $movimientoCese->setFechaAlta(new \DateTime());
+            $movimientoCese->setResponsableIdResponsablePlanta($respCesePlanta);
+            $movimientoCese->setResponsableIdResponsableFunc($respCeseFunc);
+            $movimientoCese->setObservacion('CESE MOVIMIENTO');
+
+            $entityManager->persist($movimientoCese);
+            $entityManager->flush();
+            $idMovimientoCese = $movimientoCese->getIdMovimiento();
+
+            //agrego movimiento de asignacion
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($tipoMovimiento);
+            $movimiento->setEstadoBien('ACTIVO');
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($data['asignacion']['idOficina']);
+            $movimiento->setUbicacionIdUbicacion($oficina->getUbicacionIdUbicacion()->getIdUbicacion());
+            $movimiento->setFechaMovimiento($fechaMovimiento);
+            $movimiento->setUsuarioAlta($usuariocarga);
+            $movimiento->setFechaAlta(new \DateTime());
+            $movimiento->setResponsableIdResponsablePlanta($respoPlanta);
+            $movimiento->setResponsableIdResponsableFunc($respoFunc);
+            $movimiento->setObservacion($data['asignacion']['observacion']);
+
             $entityManager->persist($movimiento);
             $entityManager->flush();
-
-            //tomo el ultimo movimiento
             $idMovimiento = $movimiento->getIdMovimiento();
+
+            //agrego movimiento de cese y datos del cese (no actualiza nada en BIEN)
+            $cese = new CeseMovimiento();
+            $cese->setFechaCese($fechaMovimiento);
+            $cese->setObservacion("CESE MOVIMIENTO");
+            $cese->setMovimientoIdMovimiento($movimientoCese); // movimiento del cese del bien
+            $cese->setMovimientoIdMovimientoCese($movimientoLast); //movimiento que cesa (el anterior)
+            $cese->setMovimientoIdMovimientoNew($movimiento); //movimiento de la nueva asignacion
+            $entityManager->persist($cese);
+            $entityManager->flush();
 
             //agrego asignacion
             $asignacion->setMovimientoIdMovimiento($movimiento);
@@ -129,10 +165,9 @@ class AsignacionController extends AbstractController {
                     unset($objUsuario);
                 }
             }
-
-            //actualizo ultimo movimiento en Bien
+//die();
+            //actualizo ultimo movimiento en Bien correspondiente a la ASIGNACION
             $bien->setUltimoIdMovimiento($movimiento);
-
             $entityManager->flush();
 
             $mensaje1 = "";
@@ -140,15 +175,15 @@ class AsignacionController extends AbstractController {
             $mensaje3 = "";
 
             if ($cambiaPlanta == 1) {
-                $mensaje1 = "<a href='pdfCese/{$idBien[2]}/{$idMovimiento}/{$respCesePlanta}' target='_blank'>Imprimir Cese Resp.Planta</a> "; //link del cese
+                $mensaje1 = "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}' target='_blank'>Imprimir Cese Resp.Planta</a> "; //link del cese
             }
             if ($cambiaFuncionario == 1) {
-                $mensaje2 = " / " . "<a href='pdfCese/{$idBien[2]}/{$idMovimiento}/{$respCeseFunc}' target='_blank'>Imprimir Cese Resp.Func.</a> "; //link del cese
+                $mensaje2 = " / " . "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCeseFunc}' target='_blank'>Imprimir Cese Resp.Func.</a> "; //link del cese
             }
-            if($cambianLos2 == 1) {
-                $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimiento}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Ceses</a> ";
+            if ($cambianLos2 == 1) {
+                $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s Cese:{$movimientoCese->getIdMovimiento()},ultimoMov:{$movimientoLast->getIdMovimiento()},movNuevo:{$movimiento->getIdMovimiento()}</a> ";
             }
-            
+
             $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b> \n" . "<a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante Asignación</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt . " / " . $mensaje1 . $mensaje2 . $mensaje3);
 
@@ -209,7 +244,7 @@ class AsignacionController extends AbstractController {
                 $tipo_desc = $tipo->getNombreTipo();
             }
             //historicos movimientos del bien
-            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()));
+            $movimiento_hist = $entityManager->getRepository(Movimiento::class)->findBy(array('bienIdBien' => $bienDatos->getIdBien()), array('idMovimiento' => 'desc'));
             if ($movimiento_hist) {
                 $n = 0;
                 foreach ($movimiento_hist as $un_mov) {
@@ -368,8 +403,8 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma Resp Entrega: ".$arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma Receptor: ".$arr_datos_bien['quien_recibe'], "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Resp Entrega: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "asignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
@@ -386,6 +421,7 @@ class AsignacionController extends AbstractController {
         return $response;
     }
 
+//-----------------------------------------------------------------------------------------------------
     #[Route('/pdfCese/{idBien}/{idMovimiento}/{respCese}', name: 'app_pdfAsignacion_cese', methods: ['GET'], requirements: ['idBien' => '\d+'])]
     public function pdfAsignacionCese(Request $request, $idBien, $idMovimiento, $respCese, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
@@ -396,7 +432,9 @@ class AsignacionController extends AbstractController {
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
-
+        /* echo "<pre>";
+          print_r($arr_datos_bien);
+          echo "</pre>"; */
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -489,8 +527,9 @@ class AsignacionController extends AbstractController {
         return $response;
     }
 
+//----------------------------------------------------------------------------------------------------------
     #[Route('/pdfCeseVar/{idBien}/{idMovimiento}/{respCese}/{resp2}', name: 'app_pdfAsignacion_var', methods: ['GET'], requirements: ['idBien' => '\d+'])]
-    public function pdfAsignacionVar(Request $request, $idBien, $idMovimiento, $respCese,$resp2, EntityManagerInterface $entityManager): Response {
+    public function pdfAsignacionVar(Request $request, $idBien, $idMovimiento, $respCese, $resp2, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
         //  $bien=getDatosBien($idBien);
@@ -564,15 +603,10 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: Cese de asignación", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-   
-
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
-        
 
-     
-
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - ".$respCese, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - ".$resp2, "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $respCese, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $resp2, "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
@@ -588,4 +622,5 @@ class AsignacionController extends AbstractController {
 
         return $response;
     }
+
 }

@@ -97,11 +97,14 @@
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
                                             <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==13) %}
+                                            <a href="{{ path('app_pdf_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
                                     </td>
                                     <td>
                                         {#
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsablePlanta) %}
-                                        <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsablePlanta.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
+                                        <a href="{{ path('app_pdf_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
                                         {% endif %}#}
                                     </td>
                                     <td>
