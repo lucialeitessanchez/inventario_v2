@@ -6,16 +6,14 @@
 <br>
        <div class="container">   
 <br>
-  <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
-     Responsables
-  </a>
+  
+<h1>Lista de Responsables</h1>
 
-<br><br>
 <div class="collapse" id="collapseExample">
   <div class="card card-body">
-    <a href="{{ path('app_responsable_new') }}"> Nuevo responsable</a>
-    <a href="{{ path('app_rama_index') }}">Rama menú</a>
-    <a href="{{ path('app_rama_new') }}">Nueva rama</a>
+   {# <a href="{{ path('app_responsable_new') }}"> Nuevo responsable</a>#}
+{#    <a href="{{ path('app_rama_index') }}">Rama menú</a>#}
+    {#<a href="{{ path('app_rama_new') }}">Nueva rama</a>#}
   </div>
 </div>
 
@@ -46,8 +44,8 @@
                 <td>{{ responsable.cargo }}</td>
                 <td>{{ responsable.fechaBaja ? responsable.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_responsable_show', {'idResponsable': responsable.idResponsable}) }}">show</a>
-                    <a href="{{ path('app_responsable_edit', {'idResponsable': responsable.idResponsable}) }}">edit</a>
+                    <a href="{{ path('app_responsable_show', {'idResponsable': responsable.idResponsable}) }}">Ver</a>
+                    <a href="{{ path('app_responsable_edit', {'idResponsable': responsable.idResponsable}) }}">Editar</a>
                 </td>
             </tr>
         {% else %}
@@ -58,5 +56,14 @@
         </tbody>
     </table>
 
-  
+</div>
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+			<a href="{{ path('app_responsable_new') }}" class="btn btn-outline-primary">
+				Alta nuevo Responsable
+			</a>
+			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+				Volver al menú principal
+			</a>
+		</div>
+       </div>
 {% endblock %}

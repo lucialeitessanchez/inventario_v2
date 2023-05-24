@@ -15,27 +15,29 @@
           
 
             <div class="form-row" >
-                <div class="form-group col-md-3">
+                <div class="form-group col-md-6">
                     {{ form_label(form.nombre) }}
                     {{ form_errors(form.nombre) }}
                     {{ form_widget(form.nombre,{'attr': {'class': 'form-control'}})}}
                 </div>
-                <div class="form-group col-md-3">
+                <div class="form-group col-md-2">
                     {{ form_label(form.dni) }}
                     {{ form_errors(form.dni) }}
                     {{ form_widget(form.dni,{'attr': {'class': 'form-control'}})}}
-                </div>                
-            </div>
-            <div class="form-row" >
-                <div class="form-group col-md-6">
+                </div>        
+                <div class="form-group col-md-2">
+                    
                     {{ form_label(form.funcionario) }}
                     {{ form_errors(form.funcionario) }}
                     {{ form_widget(form.funcionario,{'attr': {'class': 'form-control'}})}}
                 </div>
+            </div>
+            <div class="form-row" >
+                
 
             </div>
             <div class="form-row" >
-                <div class="form-group col-md-3">
+                <div class="form-group col-md-6">
                     {{ form_label(form.cargo) }}
                     {{ form_errors(form.cargo) }}
                     {{ form_widget(form.cargo,{'attr': {'class': 'form-control'}})}}

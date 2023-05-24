@@ -12,7 +12,7 @@ class ResponsableType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nombre')
+            ->add('nombre',null,['label' => 'Apellido y Nombre'])
             ->add('dni')
             ->add('funcionario',null,['label' => '¿Es funcionario?'])
             ->add('cargo')

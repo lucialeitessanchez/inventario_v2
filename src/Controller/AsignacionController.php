@@ -181,7 +181,7 @@ class AsignacionController extends AbstractController {
                 $mensaje2 = " / " . "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCeseFunc}' target='_blank'>Imprimir Cese Resp.Func.</a> "; //link del cese
             }
             if ($cambianLos2 == 1) {
-                $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s Cese:{$movimientoCese->getIdMovimiento()},ultimoMov:{$movimientoLast->getIdMovimiento()},movNuevo:{$movimiento->getIdMovimiento()}</a> ";
+                $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s</a> ";
             }
 
             $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b> \n" . "<a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante Asignación</a> ";
