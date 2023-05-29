@@ -637,35 +637,44 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
 #[Route('/pdfFiltro', name: 'app_pdf_filtro', methods: ['GET', 'POST'])]
 public function pdfFiltro(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
 {
-    $tableData = $request->request->get('tableData');
-    $biens = json_decode($tableData, true); // Decodificar los datos JSON en un array asociativo
-
+    //arma el arreglo con los ids que tiene por parametro en el link
+    $ids=explode(',',$request->query->get('ids'));
+   
+    // Crear instancia de TCPDF o tu clase personalizada para generar PDF
     $pdf = new Reportes('P');
     $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
     $pdf->Ln(6);
+    
+    // Realizar alguna operación con los IDs de bien seleccionados:
+    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
 
-    foreach ($biens as $bien) {
-        // Acceder a los elementos individuales del array
-        $idBien = $bien[0];
-        $codigo = $bien[1];
+    foreach ($bienes as $bien) {
         
         $pdf->SetFont('helvetica', '', 11);
-        $pdf->MultiCell(40, 7, $idBien, "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Codigo bien: ".$bien->getCodigo(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Descripcion: ".$bien->getDescripcionObservacion(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Estado: ".$bien->getEstado(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Observacion: ".$bien->getObservacion(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Usuario Alta: ".$bien->getIdUser(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+
+
     }
+    $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+    $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
-    $filename = "tabla_B";
-    ob_end_clean();
-    $pdf->Output("$filename.pdf", 'I');
+    $filename = "bienes";
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
 
-    // Generar una respuesta para la descarga del archivo
-    $response = new BinaryFileResponse($filename);
-    $response->setContentDisposition(
-        ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-        $filename
-    );
-    $response->deleteFileAfterSend(true);
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($filename);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
 
-    return $response;
+        return $response;
 }
 
 }
