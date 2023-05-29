@@ -159,11 +159,7 @@ class BienController extends AbstractController {
 
 function multipleAsignacion($responsable, $bienes)
 {
-    $entityManager = $this->getDoctrine()->getManager();
- //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
- // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
-        
-    
+        $entityManager = $this->getDoctrine()->getManager();
         // Generar un PDF con los datos actualizados
         $pdf = new TCPDF();
         $pdf->SetMargins(15, 15, 15);
@@ -638,4 +634,38 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
     }
 
 // -------------------------------------------------------------------
+#[Route('/pdfFiltro', name: 'app_pdf_filtro', methods: ['GET', 'POST'])]
+public function pdfFiltro(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
+{
+    $tableData = $request->request->get('tableData');
+    $biens = json_decode($tableData, true); // Decodificar los datos JSON en un array asociativo
+
+    $pdf = new Reportes('P');
+    $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+    $pdf->Ln(6);
+
+    foreach ($biens as $bien) {
+        // Acceder a los elementos individuales del array
+        $idBien = $bien[0];
+        $codigo = $bien[1];
+        
+        $pdf->SetFont('helvetica', '', 11);
+        $pdf->MultiCell(40, 7, $idBien, "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+    }
+
+    $filename = "tabla_B";
+    ob_end_clean();
+    $pdf->Output("$filename.pdf", 'I');
+
+    // Generar una respuesta para la descarga del archivo
+    $response = new BinaryFileResponse($filename);
+    $response->setContentDisposition(
+        ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+        $filename
+    );
+    $response->deleteFileAfterSend(true);
+
+    return $response;
+}
+
 }
