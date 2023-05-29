@@ -65,7 +65,7 @@ class AsignacionController extends AbstractController {
             //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
             $mov = $bien->getUltimoIdMovimiento();
             $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); //como no se guardo en la BD el nuevo movimiento tengo el anterior guardado
-            echo "id movimientoLast " . $movimientoLast->getIdMovimiento() . "<br>";
+           
             $idMovimientoLast = $movimientoLast->getIdMovimiento(); //ultimo movimiento antes del cese
             $idOficinaLast = $movimientoLast->getOficinaIdOficina();
             $ubicacionLast = $movimientoLast->getUbicacionIdUbicacion();
