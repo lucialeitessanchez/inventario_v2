@@ -159,11 +159,7 @@ class BienController extends AbstractController {
 
 function multipleAsignacion($responsable, $bienes)
 {
-    $entityManager = $this->getDoctrine()->getManager();
- //   $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienes]);
- // Asignar el responsable a cada bien fijarse de buscar el movimiento y eso
-        
-    
+        $entityManager = $this->getDoctrine()->getManager();
         // Generar un PDF con los datos actualizados
         $pdf = new TCPDF();
         $pdf->SetMargins(15, 15, 15);
@@ -194,7 +190,7 @@ function multipleAsignacion($responsable, $bienes)
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $responsable->getNombre(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-
+        
 
         /*
         if ($arr_datos_bien['nrofactura']) {
@@ -273,9 +269,8 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
             $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
             
             foreach ($responsablesActuales as $resp) {
-                    var_dump($resp,$responsable);
                     $this->multipleAsignacion($responsable,$bienes);
-                    die();
+                    
                 
             }
         }
@@ -639,4 +634,62 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
     }
 
 // -------------------------------------------------------------------
+#[Route('/pdfFiltro', name: 'app_pdf_filtro', methods: ['GET', 'POST'])]
+public function pdfFiltro(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
+{
+    //arma el arreglo con los ids que tiene por parametro en el link
+    $ids=explode(',',$request->query->get('ids'));
+   
+     // Crear instancia de TCPDF o tu clase personalizada para generar PDF
+     $pdf = new Reportes('P');
+     $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+     $pdf->Ln(6);
+     
+     // Realizar alguna operación con los IDs de bien seleccionados:
+     $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
+    
+     $pdf->MultiCell(30, 7, "Codigo bien ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Descripcion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->Ln(); // salto de línea
+     $pdf->SetFont('helvetica', '', 11);   
+     
+     foreach ($bienes as $bien) {
+         $pdf->MultiCell(30, 7, $bien->getCodigo(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getDescripcionObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getEstado(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getIdUser(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->Ln(); // salto de línea
+     
+         // Verificar si se necesita agregar una nueva página
+         if ($pdf->GetY() > 250) { // Ajusta el valor 250 según tus necesidades
+             $pdf->AddPage();
+             // Vuelve a imprimir las celdas de encabezado
+             $pdf->MultiCell(30, 7, "Codigo bien ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Descripcion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->Ln(); // salto de línea
+         }
+     }
+   
+    $filename = "bienes";
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($filename);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+}
+
 }
