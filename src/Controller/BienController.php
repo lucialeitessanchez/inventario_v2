@@ -640,28 +640,43 @@ public function pdfFiltro(Request $request, EntityManagerInterface $entityManage
     //arma el arreglo con los ids que tiene por parametro en el link
     $ids=explode(',',$request->query->get('ids'));
    
-    // Crear instancia de TCPDF o tu clase personalizada para generar PDF
-    $pdf = new Reportes('P');
-    $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
-    $pdf->Ln(6);
+     // Crear instancia de TCPDF o tu clase personalizada para generar PDF
+     $pdf = new Reportes('P');
+     $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+     $pdf->Ln(6);
+     
+     // Realizar alguna operación con los IDs de bien seleccionados:
+     $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
     
-    // Realizar alguna operación con los IDs de bien seleccionados:
-    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
-
-    foreach ($bienes as $bien) {
-        
-        $pdf->SetFont('helvetica', '', 11);
-        $pdf->MultiCell(40, 7, "Codigo bien: ".$bien->getCodigo(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(40, 7, "Descripcion: ".$bien->getDescripcionObservacion(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(40, 7, "Estado: ".$bien->getEstado(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(40, 7, "Observacion: ".$bien->getObservacion(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(40, 7, "Usuario Alta: ".$bien->getIdUser(), "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-
-
-    }
-    $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-    $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-
+     $pdf->MultiCell(30, 7, "Codigo bien ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Descripcion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+     $pdf->Ln(); // salto de línea
+     $pdf->SetFont('helvetica', '', 11);   
+     
+     foreach ($bienes as $bien) {
+         $pdf->MultiCell(30, 7, $bien->getCodigo(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getDescripcionObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getEstado(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->MultiCell(30, 7, $bien->getIdUser(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+         $pdf->Ln(); // salto de línea
+     
+         // Verificar si se necesita agregar una nueva página
+         if ($pdf->GetY() > 250) { // Ajusta el valor 250 según tus necesidades
+             $pdf->AddPage();
+             // Vuelve a imprimir las celdas de encabezado
+             $pdf->MultiCell(30, 7, "Codigo bien ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Descripcion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->Ln(); // salto de línea
+         }
+     }
+   
     $filename = "bienes";
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
