@@ -70,22 +70,12 @@ class BienType extends AbstractType {
                         ->orderBy('u.nombre', 'ASC');
                     }
                 ))
-                ->add('tipo', EntityType::class, [
-                    'class' => Tipo::class,
-                    'label' => 'Tipo',
-                    'choice_label' => 'nombreTipo',
-                    'mapped' => false,
-                    'query_builder' => function (EntityRepository $er) {
-                        return $er->createQueryBuilder('u')
-                        ->orderBy('u.nombreTipo', 'ASC');
-                    },
-                    'data' => $options['tipo'] //valor por defecto que tiene
-                ])
+                
                 ->add('ramaIdRama', EntityType::class, array(
                     'required' => true,
                     'mapped'=>true,
-                    'placeholder' => 'Seleccionar Tipo primero',
                     'class' => Rama::class,
+                    'placeholder' => 'Seleccione una rama',
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('u')
                         ->orderBy('u.rama', 'ASC');

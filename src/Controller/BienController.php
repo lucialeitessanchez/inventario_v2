@@ -309,11 +309,12 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
         return $this->json($ramas);
     }
 
-    #[Route('rama/tipo/{idRama}', name: 'app_tipo_rama', methods: ['GET'], requirements: ['idRama' => '\d+'])]
+    //me devuelve el tipo segun la rama
+    #[Route('/rama/tipo/{idRama}', name: 'app_tipo_rama', methods: ['GET'], requirements: ['idRama' => '\d+'])]
     public function tipoRama(Request $request, $idRama, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
 
         $rama = $entityManager->getRepository(Rama::class)->find($idRama);
-        $idT = $rama->getTipo();
+        $idT = $rama->getTipoIdTipo();
         $tipo = $entityManager->getRepository(Tipo::class)->find($idT);
         return $this->json($tipo);
     }
