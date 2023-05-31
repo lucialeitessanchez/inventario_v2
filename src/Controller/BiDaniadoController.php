@@ -21,7 +21,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
-
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+    /**
+    * @IsGranted("ROLE_JERARQUICO")
+    */
 #[Route('/bidaniado')]
 class BiDaniadoController extends AbstractController {
 
@@ -232,6 +235,8 @@ class BiDaniadoController extends AbstractController {
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
+        $bien=$entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());    
 
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
@@ -244,7 +249,7 @@ class BiDaniadoController extends AbstractController {
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-05 [BI DAÑADO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion()."-05 [".$tipo->getClasificacion()." DAÑADO] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
@@ -258,7 +263,7 @@ class BiDaniadoController extends AbstractController {
 
         $pdf->Ln(5);
 
-        $pdf->MultiCell(180, 6, "BI DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion()." DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
