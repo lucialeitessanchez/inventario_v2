@@ -160,6 +160,17 @@ class BienController extends AbstractController {
 function multipleAsignacion($responsable, $bienes)
 {
         $entityManager = $this->getDoctrine()->getManager();
+        $ceseM = $entityManager->getRepository(TipoMovimiento::class)->find(13);
+        $asignacionM = $entityManager->getRepository(TipoMovimiento::class)->find(2);
+        $oficina = $entityManager->getRepository(Oficina::class)->find($responsable->getOficinaIdOficina());
+
+        //las entidades de ubicacion y la obtencion de su atributo id   
+        $ubi = $entityManager->getRepository(Oficina::class)->find($responsable->getOficinaIdOficina());
+        $ubicacionNueva = $ubi->getUbicacionIdUbicacion();
+        $uNew=$ubicacionNueva->getIdUbicacion();
+        
+        $user = $this->getUser();
+
         // Generar un PDF con los datos actualizados
         $pdf = new TCPDF();
         $pdf->SetMargins(15, 15, 15);
@@ -185,45 +196,56 @@ function multipleAsignacion($responsable, $bienes)
         $pdf->MultiCell(140, 6, $responsable->getOficinaIdOficina(), "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, "sdf", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $ubicacionNueva->getCalle()." ".$ubicacionNueva->getNro() , "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $responsable->getNombre(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        // Agregar los datos de los bienes al PDF
-        $user = $this->getUser();
+     
         foreach ($bienes as $bien) {
-      
-            $ubi = $entityManager->getRepository(Oficina::class)->find($responsable->getOficinaIdOficina());
+   
             $uvieja = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
             $ubicacionVieja = $uvieja->getUbicacionIdUbicacion();
-            if($uvieja->getResponsable() != $responsable){ //si el responsable actual es diferente al que lo quiere cambiar
+
+            if($uvieja->getResponsableIdResponsablePlanta() !=  $responsable){ //si el responsable actual es diferente al que lo quiere cambiar
             $fechaActual = new \DateTime();
-            $fecha = $fechaActual->format('Y-m-d');
+            
+  
             //primero hago el cese
             $movimiento = new Movimiento();
-            $movimiento->setTipoMovimientoIdtipoMovimiento(13);
-            $movimiento->setFechaMovimiento($fecha);
-            $movimiento->setBienIdBien($bien->getIdBien());
-            $movimiento->setOficinaIdOficina($responsable->getOficinaIdOficina());
-            $movimiento->setEstadoBien($bien->getEstadoBien());
+            $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
+            $movimiento->setFechaMovimiento($fechaActual);
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+            if($bien->getEstado()){
+            $movimiento->setEstadoBien($bien->getEstado());
+            }
+            else{
+                $movimiento->setEstadoBien("");   
+            }
             $movimiento->setObservacion("Cese por nueva asignacion");
             $movimiento->setUsuarioAlta($user->getUsername());
             $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
            
            //la asignacion
            $movimiento = new Movimiento();
-           $movimiento->setTipoMovimientoIdtipoMovimiento(2);
-           $movimiento->setFechaMovimiento($fecha);
-           $movimiento->setBienIdBien($bien->getIdBien());
-           $movimiento->setOficinaIdOficina($responsable->getOficinaIdOficina());
-           $movimiento->setEstadoBien($bien->getEstadoBien());
+           $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
+           $movimiento->setFechaMovimiento($fechaActual);
+           $movimiento->setBienIdBien($bien);
+           $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+           if($bien->getEstado()){
+            $movimiento->setEstadoBien($bien->getEstado());
+            }
+            else{
+                $movimiento->setEstadoBien("");   
+            }
            $movimiento->setObservacion("Asignacion multiple");
            $movimiento->setUsuarioAlta($user->getUsername());
-           $movimiento->setUbicacionIdUbicacion($ubi->getUbicacionIdUbicacion());
+           $movimiento->setUbicacionIdUbicacion($uNew);
 
-            $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());    
-        
+            $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());  
+              
+             // Agregar los datos de los bienes al PDF     
              $pdf->SetFont('helvetica', 'B', 12);
              $pdf->MultiCell(180, 6, "Datos del ".$tipo->getClasificacion().": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
      
