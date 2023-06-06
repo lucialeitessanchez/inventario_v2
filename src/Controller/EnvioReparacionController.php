@@ -13,7 +13,6 @@ use App\Entity\Movimiento;
 use App\Entity\Oficina;
 use App\Entity\Ubicacion;
 use App\Entity\Reparador;
-//use App\Entity\Usuario;
 use App\Service\ObtenerDatosBien;
 use App\Service\ObtenerDatosMovimiento;
 use App\Report\Reportes;
@@ -24,7 +23,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
-
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+    /**
+    * @IsGranted("ROLE_JERARQUICO")
+    */
 #[Route('/envioreparacion')]
 class EnvioReparacionController extends AbstractController {
 

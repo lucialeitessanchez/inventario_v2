@@ -21,7 +21,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
-
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+    /**
+    * @IsGranted("ROLE_JERARQUICO")
+    */
 #[Route('/bibaja')]
 class BiBajaController extends AbstractController {
 
@@ -276,8 +279,11 @@ class BiBajaController extends AbstractController {
         // $cache_dir = $this->getParameter('kernel.cache_dir');
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
+        $bien=$entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());    
+        
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-12 [BI BAJA] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion()."-12 [".$tipo->getClasificacion()." BAJA] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
@@ -291,7 +297,7 @@ class BiBajaController extends AbstractController {
 
         $pdf->Ln(5);
 
-        $pdf->MultiCell(180, 6, "BI DADO DE BAJA", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion()." DADO DE BAJA", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
         $pdf->MultiCell(180, 6, "Último Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
@@ -317,7 +323,7 @@ class BiBajaController extends AbstractController {
         $pdf->MultiCell(150, 7, $arr_datos_bien['motivo'] . " - " . $arr_datos_bien['observaciones_baja'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
-        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(180, 6, "Datos del ".$tipo->getClasificacion().":", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
         $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
@@ -398,6 +404,8 @@ class BiBajaController extends AbstractController {
          */
 
         $datosBien = new ObtenerDatosBien($entityManager);
+        $bien=$entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());    
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
@@ -407,7 +415,7 @@ class BiBajaController extends AbstractController {
         $pdf->Ln(6);
 
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-02 [CESE-ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion()."-02 [CESE-ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
@@ -418,7 +426,7 @@ class BiBajaController extends AbstractController {
         $pdf->MultiCell(90, 15, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 15, 'M', true);
         $pdf->Ln(10);
 
-        $pdf->MultiCell(180, 6, "CESE ASIGNACION BIEN DE USO/INFORMATICO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "CESE ASIGNACION ".$tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
         //if ($cambiaPlanta == 1 || $cambianLos2 == 1) {
             $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
