@@ -244,7 +244,7 @@ class BiDaniadoController extends AbstractController {
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
         $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->MultiCell(180, 6, "BI-05 [BI DAÑADO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "BI-05 [Bien DAÑADO] ", 0, 'R', 0, 1, '', '', true);
         $pdf->Ln(4);
 
         $pdf->SetFont('helvetica', 'B', 11);
@@ -258,7 +258,7 @@ class BiDaniadoController extends AbstractController {
 
         $pdf->Ln(5);
 
-        $pdf->MultiCell(180, 6, "BI DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, "Bien DAÑADO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
@@ -278,7 +278,7 @@ class BiDaniadoController extends AbstractController {
         $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', 'B', 11);
-        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(180, 6, "Datos del BI/BU: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->SetFont('helvetica', '', 11);
         $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);

@@ -5,7 +5,9 @@
         <group>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/BiBajaController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/base.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/MovimientoController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/BiDaniadoController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/retorno_bi_reparado/new.html.twig</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/bidaniado/new.html.twig</file>
         </group>
     </open-files>
 </project-private>
