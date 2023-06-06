@@ -235,12 +235,9 @@ function multipleAsignacion($responsable, $bienes)
            $movimiento->setFechaMovimiento($fechaActual);
            $movimiento->setBienIdBien($bien);
            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
-           if($bien->getEstado()){
-            $movimiento->setEstadoBien($bien->getEstado());
-            }
-            else{
-                $movimiento->setEstadoBien("");   
-            }
+           $movimiento->setEstadoBien("ACTIVO");
+           $movimiento->setFechaAlta($bien->getFechaAlta());   
+            
            $movimiento->setObservacion("Asignacion multiple");
            $movimiento->setUsuarioAlta($user->getUsername());
            $movimiento->setUbicacionIdUbicacion($uNew);
