@@ -341,6 +341,8 @@ function multipleAsignacion($responsable, $bienes, $responsableEntrega)
 //listado de bienes que ya estan asignados 
 #[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET','POST'])]
 public function variosAsignacion(EntityManagerInterface $entityManager, Request $request, RequestStack $requestStack, SessionInterface $session): Response {
+    $user = $this->getUser();
+    $oficina = $user->getOficina();
 
     // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
     $biens= $entityManager->createQueryBuilder()
@@ -351,7 +353,33 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
         ->setParameter('tipo', 2)
         ->getQuery()
         ->getResult();
-    
+
+
+        if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
+            return $this->render('bien/index_asignados.html.twig', [
+                'biens' => $biens,
+                'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+                'mensaje_txt' => $mensaje_txt ?? null,
+            ]);
+        }
+        else{
+            $tipos = $entityManager->getRepository(Tipo::class)->findAll();
+
+            foreach ($biens as $bien) { 
+                $tipoBien = $bien->getRamaIdRama();
+            foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
+                if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
+                            $bienesVarios[] = $bien;
+                        }
+                    }
+                }
+            
+                return $this->render('bien/index_asignados.html.twig', [
+                    'biens' => $bienesVarios,
+                    'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+                    'mensaje_txt' => $mensaje_txt ?? null,
+                ]);
+        }
     $bienesIds = $request->query->get('selected_biens');
     $responsableNombre = $request->query->get('responsable');
     $responsableEntrega = $request->query->get('respEntrega');
@@ -372,11 +400,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
         }
     }
 
-    return $this->render('bien/index_asignados.html.twig', [
-        'biens' => $biens,
-        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
-        'mensaje_txt' => $mensaje_txt ?? null,
-    ]);
+    
 }
 
 
