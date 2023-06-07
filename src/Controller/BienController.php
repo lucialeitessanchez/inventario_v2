@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Controller;
-
+use App\Entity\Asignacion;
+use App\Entity\CeseMovimiento;
 use App\Entity\Bien;
 use App\Entity\Rama;
 use App\Entity\Tipo;
@@ -157,7 +158,7 @@ class BienController extends AbstractController {
 
 //------------------------------------------------------------------------------------------------------------------------------
 
-function multipleAsignacion($responsable, $bienes)
+function multipleAsignacion($responsable, $bienes, $responsableEntrega)
 {
         $entityManager = $this->getDoctrine()->getManager();
         $ceseM = $entityManager->getRepository(TipoMovimiento::class)->find(13);
@@ -209,40 +210,56 @@ function multipleAsignacion($responsable, $bienes)
 
             if($uvieja->getResponsableIdResponsablePlanta() !=  $responsable){ //si el responsable actual es diferente al que lo quiere cambiar
             $fechaActual = new \DateTime();
-            
-  
+                
+             //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
+             $mov = $bien->getUltimoIdMovimiento();
+             $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); 
+                
             //primero hago el cese
             $movimiento = new Movimiento();
             $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
             $movimiento->setFechaMovimiento($fechaActual);
             $movimiento->setBienIdBien($bien);
             $movimiento->setOficinaIdOficina($oficina->getIdOficina());
-            if($bien->getEstado()){
-            $movimiento->setEstadoBien($bien->getEstado());
-            }
-            else{
-                $movimiento->setEstadoBien("");   
-            }
+            $movimiento->setEstadoBien("ACTIVO");
+            $movimiento->setFechaAlta($bien->getFechaAlta());   
             $movimiento->setObservacion("Cese por nueva asignacion");
             $movimiento->setUsuarioAlta($user->getUsername());
             $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
-           // $entityManager->persist($movimiento);
-           // $entityManager->flush();
+         
 
-           //la asignacion
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
+            $movimientoC = $movimiento;  
+
+           //el movimiento de asignacion
            $movimiento = new Movimiento();
            $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
            $movimiento->setFechaMovimiento($fechaActual);
            $movimiento->setBienIdBien($bien);
            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
            $movimiento->setEstadoBien("ACTIVO");
-           $movimiento->setFechaAlta($bien->getFechaAlta());   
-            
+           $movimiento->setFechaAlta($bien->getFechaAlta());
+           if($responsable->isFuncionario()){
+            $movimiento->setResponsableIdResponsableFunc($responsable); 
+           }   
+           else{
+           $movimiento->setResponsableIdResponsablePlanta($responsable); 
+                }
            $movimiento->setObservacion("Asignacion multiple");
            $movimiento->setUsuarioAlta($user->getUsername());
            $movimiento->setUbicacionIdUbicacion($uNew);
            $entityManager->persist($movimiento);
            $entityManager->flush();
+           
+           //la asignacion en la entidad
+           $asignacion = new Asignacion();
+           $asignacion->setFechaAsignacion($fechaActual);
+           $asignacion->setMovimientoIdMovimiento($movimiento);
+           $asignacion->setApenomQuienEntrego($responsableEntrega);
+           $asignacion->setObservacion("Asignacion Multiple");
+           $entityManager->persist($asignacion);
+           $entityManager->flush();    
 
             $idMovimiento = $movimiento->getIdMovimiento(); 
             $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());  
@@ -285,7 +302,16 @@ function multipleAsignacion($responsable, $bienes)
             $pdf->Ln();
                                 }
         }
-            
+        
+          //agrego movimiento de cese y datos del cese 
+          $cese = new CeseMovimiento();
+          $cese->setFechaCese($fechaActual);
+          $cese->setObservacion("CESE MOVIMIENTO");
+          $cese->setMovimientoIdMovimiento($movimientoC); // movimiento del cese del bien
+          $cese->setMovimientoIdMovimientoCese($movimientoLast); //movimiento que cesa (el anterior)
+          $cese->setMovimientoIdMovimientoNew($movimiento); //movimiento de la nueva asignacion
+          $entityManager->persist($cese);
+          $entityManager->flush();
 
     } //fin del for
 
@@ -298,7 +324,7 @@ function multipleAsignacion($responsable, $bienes)
     $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
     $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-    $pdf->MultiCell(90, 7, "Firma y Aclaracion Resp Entrega", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+    $pdf->MultiCell(90, 7, "Firma y Aclaracion - ".$responsableEntrega, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
     $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         // Generar el contenido del PDF
         $content = $pdf->Output('', 'S');
@@ -328,8 +354,9 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
     
     $bienesIds = $request->query->get('selected_biens');
     $responsableNombre = $request->query->get('responsable');
-    
-    if ($bienesIds && $responsableNombre) {
+    $responsableEntrega = $request->query->get('respEntrega');
+
+    if ($bienesIds && $responsableNombre && $responsableEntrega) {
         $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
         $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsableNombre]);
         
@@ -338,7 +365,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
             $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
             
             foreach ($responsablesActuales as $resp) {
-                    $this->multipleAsignacion($responsable,$bienes);
+                    $this->multipleAsignacion($responsable,$bienes,$responsableEntrega);
                     
                 
             }
