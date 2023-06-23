@@ -462,7 +462,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
         $userId = $this->getUser()->getId();
         //verifica que el usuario este como responsable
         $respoP = $entityManager->getRepository(Responsable::class)->findBy(array('user_id' => $userId));
-
+        var_dump($userId);
         if (!$respoP) {
             $mensaje_txt = "No puede ejecutar la acción porque no figura en la lista de responsables, comuniquese con el administrador del sistema";
             $session->getFlashBag()->add('error', $mensaje_txt);
@@ -516,7 +516,10 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
             foreach ($respoP as $value) {
                 $respoPlanta = $entityManager->getRepository(Responsable::class)->find($value->getIdResponsable());
             }
+            var_dump($respoPlanta->getIdResponsable());
             $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
+            var_dump($idOficina);
+        //    die();
             $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
             $idArea = $respoPlanta->getAreaIdArea()->getIdArea();
 
