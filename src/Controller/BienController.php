@@ -33,6 +33,12 @@ use TCPDF;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use App\Entity\Ubicacion;
+
+use Endroid\QrCode\QrCode;
+
+use function Symfony\Component\String\b;
 
 #[Route('/bien')]
 class BienController extends AbstractController {
@@ -124,6 +130,8 @@ class BienController extends AbstractController {
         $user = $this->getUser();
         $oficina = $user->getOficina();
 
+        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+
         $biens = $entityManager
         ->getRepository(Bien::class)
         ->findAll();
@@ -131,6 +139,7 @@ class BienController extends AbstractController {
         if($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo"){ // si es de informatica que nos muestre todo
             return $this->render('bien/index.html.twig', [
                 'biens' => $biens,
+                'ubicaciones' => $ubicaciones
              ]);
         }
         else{
@@ -147,6 +156,7 @@ class BienController extends AbstractController {
             
             return $this->render('bien/index.html.twig', [
                 'biens' => $bienesVarios,
+                'ubicaciones' => $ubicaciones
     ]);
         }
        
@@ -588,24 +598,77 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
                     'form' => $form,
         ]);
     }
+//-----------------------------------------------------------------------------------------------------
+#[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
+public function show(Request $request, $idBien, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+    $session = $request->getSession();
+
+    $bien = new Bien();
+    $form = $this->createForm(BienShowType::class, $bien);
+    $form->handleRequest($request);
+
+    $datosBien = new ObtenerDatosBien($entityManager);
+
+    $arr_datos_bien = $datosBien->getDatosBien($idBien, 0);
+    //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
+    //die();
+    //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
+    return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
+}
+
+#[Route('/{idBien}/generateQR', name: 'app_bien_generateQR', methods: ['GET', 'POST'])]
+public function generateQR($idBien, UrlGeneratorInterface $urlGenerator, EntityManagerInterface $entityManager): Response
+{
+    $bien = $entityManager->getRepository(Bien::class)->find($idBien); // Obtengo la instancia del bien
+    $url = $urlGenerator->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL);
+
+    $qrCode = $this->get('endroid.qrcode.generator')->generate($url);
+    $qrPath = $this->getParameter('kernel.project_dir') . '/var/tmp/qr_code.png';
+    file_put_contents($qrPath, $qrCode->get());
+
+    $pdf = new TCPDF();
+    $pdf->SetCreator('Your Company');
+    $pdf->SetAuthor('Your Name');
+    $pdf->SetTitle('Etiqueta de Bien');
+    $pdf->SetMargins(10, 10, 10);
+
+    $pdf->AddPage();
+
+    $containerX = 50;
+    $containerY = 50;
+    $containerWidth = 100;
+    $containerHeight = 150;
+
+    $pdf->RoundedRect($containerX, $containerY, $containerWidth, $containerHeight, 5, '1111', 'D');
+
+    $pdf->Image($qrPath, $containerX + 10, $containerY + 10, 80, 80);
+
+    $pdf->Line($containerX + 90, $containerY + 10, $containerX + 90, $containerY + $containerHeight - 10);
+
+    $pdf->SetFont('helvetica', 'B', 12);
+    $pdf->SetXY($containerX + 95, $containerY + 10);
+    $pdf->MultiCell($containerWidth - 95 - 10, 5, $bien->getDescripcionObservacion(), 0, 'L');
+
+    $filename = "etiqueta.pdf";
+    $pdf->Output($qrPath, 'F');
+
+    $response = new BinaryFileResponse($qrPath);
+    $response->setContentDisposition(
+        ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+        $filename
+    );
+
+    return $response;
+}
+
+
+
+
+
+
 
 // -------------------------------------------------------------------
-    #[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
-    public function show(Request $request, $idBien, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
-        $session = $request->getSession();
-
-        $bien = new Bien();
-        $form = $this->createForm(BienShowType::class, $bien);
-        $form->handleRequest($request);
-
-        $datosBien = new ObtenerDatosBien($entityManager);
-
-        $arr_datos_bien = $datosBien->getDatosBien($idBien, 0);
-        //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
-        //die();
-        //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
-        return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
-    }
+  
 
     #[Route('/{idBien}/edit', name: 'app_bien_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {

@@ -49,6 +49,7 @@
                 <th>Usuario Alta</th>
                 <th>F.Alta</th>
                 <th>F.Baja</th>
+                <th>Ubicación </th>
                 <th>Acciones</th>
             </tr>
 
@@ -76,6 +77,11 @@
                 <td>{{ bien.idUser }}</td>
                 <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                 <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d ') : '' }}</td>
+                {% for ubicacion in ubicaciones %}
+                    {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                       <td> {{ ubicacion.calle }} {{ ubicacion.nro }} <td>
+                    {% endif %}
+                {% endfor %}
                 <td>
                     <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
                     {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento == 1 %}

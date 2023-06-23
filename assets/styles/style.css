@@ -1,4 +1,24 @@
 
+.etiqueta {
+    display: flex;
+    align-items: center;
+}
+
+.codigo {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.descripcion {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.qr {
+    width: 50px;
+    height: 50px;
+}
+
 body{
     width: 100%;
     min-height: 100vh;

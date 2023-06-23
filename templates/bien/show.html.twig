@@ -55,12 +55,10 @@
                     {% endif %}
                 </tbody>
             </table>
-
+            <a href="{{ path('app_bien_generateQR', {'idBien': bien.idBien}) }}" class="btn btn-outline-primary"> Imprimir etiqueta </a>
             <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
         </div>
 
     </div>
-
-
 
 {% endblock %}
