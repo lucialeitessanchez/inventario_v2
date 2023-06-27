@@ -3,23 +3,23 @@
 {% block title %}Adquisicion nuevo Bien{% endblock %}
 
 {% block body %}
-<div class="container">  
+    <div class="container">  
         <br>
-    {% for flashMessage in app.session.flashBag.get('aviso') %}
-        <div class="alert alert-success">                                
-            {{ flashMessage|raw|nl2br }}
-        </div>
-    {% endfor %}
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
 
-    {% for flashMessage in app.session.flashBag.get('error') %}
-        <div class="alert alert-danger">
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
 
-            {{ flashMessage|nl2br }}
-        </div>
-    {% endfor %}
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
 
-    {{ form_start(form) }}
-    
+        {{ form_start(form) }}
+
         <div class="card-body">
             <div align="left"> <h1>Adquisicion nuevo Bien</h1> </div>
             <div class="form-row">
@@ -108,7 +108,7 @@
             </div>
 
             <div class="form-row">
-             
+
                 <div class="form-group col-md-4">
                     <label>Rama Bien</label>
                     {{ form_errors(form.ramaIdRama) }}
@@ -157,7 +157,7 @@
                     {{ form_widget(form.descripcionObservacion,{'attr': {'class': 'form-control'}})  }}
                 </div>
             </div>
-            
+
             <div class="form-row">
                 <div class="form-group col-md-8">
                     <label>Observaciones</label>
@@ -167,7 +167,7 @@
             </div>
             <br>
             <div class="form-row">
-        
+
                 <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
                     <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
                     <a href="{{ path('app_bien_index') }}" class="btn btn-outline-primary"> Volver al listado de bienes adquiridos </a>
@@ -185,7 +185,7 @@
     <script>
         //select dependiente de tipo y rama
 
-      
+
 
         $('#bien_ramaIdRama').change(function () { //cuando cambia la seleccion del boton de rama
 
@@ -205,13 +205,13 @@
                     .then(response => actualizarVista(response)); // esto me devuelve el cambio de tipo
 
         });
-        
+
         function actualizarVista(tipo) {
             console.log(tipo.clasificacion);
             //console.log(temas);
             if (tipo.clasificacion == "BU") { //si es bu tiene que ocultar lo de sari y serie
-               $('#div_nroImei').hide();
-               $('#div_nroSari').hide();
+                $('#div_nroImei').hide();
+                $('#div_nroSari').hide();
             }
 
 
@@ -253,7 +253,7 @@
                                 facturaSelect.append('<option value="' + factura.id + '">' + factura.name + '</option>');
                             }
                         });
-                    } 
+                    }
 
 
                 },
@@ -270,7 +270,7 @@
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
-
+            alert(url2);
 
 
             fetch(url2, {
@@ -305,7 +305,15 @@
                     $('#divProvFac').show();
                     break;
                 case "Préstamo":
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
+                    break;
                 case "Heredado":
+                    $('#div_licitacion').hide();
+                    $('#div_gestionDirecta').hide();
+                    $('#divProvFac').hide();
+                    break;
                 case "Donación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
