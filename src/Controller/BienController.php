@@ -638,13 +638,15 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
     }
 
 // -------------------------------------------------------------------
+
     #[Route('/{idBien}/delete', name: 'app_bien_delete', methods: ['POST'])]
     public function delete(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
+        if($this->getUser()->getUsername() == 'jimena lovaisa'){
         if ($this->isCsrfTokenValid('delete' . $bien->getIdBien(), $request->request->get('_token'))) {
             $entityManager->remove($bien);
             $entityManager->flush();
         }
-
+    }
         return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
     }
 

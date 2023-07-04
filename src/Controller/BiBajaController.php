@@ -27,14 +27,19 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
     */
 #[Route('/bibaja')]
 class BiBajaController extends AbstractController {
-
+    /**
+    * @IsGranted("ROLE_JERARQUICO")
+    */
     #[Route('/new', name: 'app_bibaja_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {
 
         $session = $request->getSession();
         $usuariocarga = $this->getUser()->getUsername();
         $userId = $this->getUser()->getId();
+       
+        if($this->getUser()->getUsername() == 'jimena lovaisa'){
 
+        
         $bibaja = new BiBaja();
         $form = $this->createForm(BiBajaType::class, $bibaja);
         $form->handleRequest($request);
@@ -137,6 +142,8 @@ class BiBajaController extends AbstractController {
             // return $this->pdfAsignacion($request,$idBien[2]);
         }
         return $this->render('baja/new.html.twig', array('form' => $form->createView()));
+            }
+   return $this->render('login/denegado.html.twig');
     }
 
 // -------------------------------------------------------------------
