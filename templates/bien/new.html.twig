@@ -100,7 +100,7 @@
                     {{ form_errors(form.proveedorIdProveedor) }}
                     {{ form_widget(form.proveedorIdProveedor,{'attr': {'class': 'form-control'}})  }}
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-4" id="facturasProv">
                     <label>Nro Factura</label>
                     {{ form_errors(form.cabeceraFacturaIdCabeceraFactura) }}
                     {{ form_widget(form.cabeceraFacturaIdCabeceraFactura,{'attr': {'class': 'form-control'}})  }}
@@ -270,7 +270,6 @@
             //    $('#bien_tipo').val() aca tengo el id de la seleccion del tipo
             let adquisicion = $('#bien_tipoAdquisicionIdtipoAdquisicion').val(); //guardo el valor de la seleccion en una variable
             var url2 = 'tipoAdq/' + adquisicion; //que llame a la url con el id que tiene guardado de la seleccion
-            alert(url2);
 
 
             fetch(url2, {
@@ -297,32 +296,30 @@
                 case "Compra por Gestión Directa":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').show();
-                    $('#divProvFac').show();
                     break;
                 case "Compra por Habilitación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                    $('#divProvFac').show();
                     break;
                 case "Préstamo":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                    $('#divProvFac').hide();
                     break;
                 case "Heredado":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                    $('#divProvFac').hide();
+                    $('#facturasProv').hide();
                     break;
                 case "Donación":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                    $('#divProvFac').hide();
+                    $('#facturasProv').hide();
                     break;
                 default:
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
                     $('#divProvFac').hide();
+                    
                     break;
             }
 

@@ -60,9 +60,10 @@ class BienType extends AbstractType {
                     'choice_label' => 'nroFactura',
                     'placeholder' => 'SELECCIONE UN PROVEEDOR',
                     'label' => 'Nro Factura',
+                    'required' => false,
                 ))
                 ->add('proveedorIdProveedor', EntityType::class, array(
-                    'required' => true,
+                    'required' => false,
                     'placeholder' => 'Seleccionar Proveedor',
                     'class' => Proveedor::class,
                     'query_builder' => function (EntityRepository $er) {

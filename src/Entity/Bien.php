@@ -198,7 +198,7 @@ class Bien {
      *
      * @ORM\ManyToOne(targetEntity="CabeceraFactura")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="cabecera_factura_id_cabecera_factura", referencedColumnName="id_cabecera_factura")
+     *   @ORM\JoinColumn(name="cabecera_factura_id_cabecera_factura", referencedColumnName="id_cabecera_factura",nullable=true)
      * })
      */
     private $cabeceraFacturaIdCabeceraFactura;
@@ -208,7 +208,7 @@ class Bien {
      *
      * @ORM\ManyToOne(targetEntity="Proveedor")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="proveedor_id_proveedor", referencedColumnName="id_proveedor")
+     *   @ORM\JoinColumn(name="proveedor_id_proveedor", referencedColumnName="id_proveedor",nullable=true)
      * })
      */
     private $proveedorIdProveedor;
