@@ -35,9 +35,9 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use App\Entity\Ubicacion;
-
 use Endroid\QrCode\QrCode;
-
+use Endroid\QrCode\Builder\BuilderInterface;
+use Endroid\QrCodeBundle\Response\QrCodeResponse;
 use function Symfony\Component\String\b;
 
 #[Route('/bien')]
