@@ -31,7 +31,7 @@ class CompletarAsignacionType extends AbstractType {
               
               
                 ->add('apenomReceptorFirmante', TextType::class, [
-                    'label' => 'Apellido y Nombre quien recibe',
+                    'label' => 'Apellido y Nombre quien recepciona el bien',
                     'required' => false,
                 ])
                 

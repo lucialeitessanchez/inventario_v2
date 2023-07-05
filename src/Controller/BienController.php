@@ -496,7 +496,7 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
         $userId = $this->getUser()->getId();
         //verifica que el usuario este como responsable
         $respoP = $entityManager->getRepository(Responsable::class)->findBy(array('user_id' => $userId));
-
+       
         if (!$respoP) {
             $mensaje_txt = "No puede ejecutar la acción porque no figura en la lista de responsables, comuniquese con el administrador del sistema";
             $session->getFlashBag()->add('error', $mensaje_txt);
@@ -550,7 +550,10 @@ public function variosAsignacion(EntityManagerInterface $entityManager, Request 
             foreach ($respoP as $value) {
                 $respoPlanta = $entityManager->getRepository(Responsable::class)->find($value->getIdResponsable());
             }
+          
             $idOficina = $respoPlanta->getOficinaIdOficina()->getIdOficina();
+            var_dump($idOficina);
+        //    die();
             $oficina = $entityManager->getRepository(Oficina::class)->find($idOficina);
             $idArea = $respoPlanta->getAreaIdArea()->getIdArea();
 
@@ -698,13 +701,15 @@ public function generateQR($idBien, UrlGeneratorInterface $urlGenerator, EntityM
     }
 
 // -------------------------------------------------------------------
+
     #[Route('/{idBien}/delete', name: 'app_bien_delete', methods: ['POST'])]
     public function delete(Request $request, Bien $bien, EntityManagerInterface $entityManager): Response {
+        if($this->getUser()->getUsername() == 'jimena lovaisa'){
         if ($this->isCsrfTokenValid('delete' . $bien->getIdBien(), $request->request->get('_token'))) {
             $entityManager->remove($bien);
             $entityManager->flush();
         }
-
+    }
         return $this->redirectToRoute('app_bien_index', [], Response::HTTP_SEE_OTHER);
     }
 

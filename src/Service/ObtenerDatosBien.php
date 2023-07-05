@@ -154,9 +154,11 @@ class ObtenerDatosBien {
             $arr_bien['nrosari'] = $bien->getNroSari();
             $arr_bien['detalle'] = $bien->getDescripcionObservacion();
             $arr_bien['observacionMov'] = $bien->getObservacion();
+
             switch ($movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento()) {
 
                 case 2:
+                    
                     $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($asignacion as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();

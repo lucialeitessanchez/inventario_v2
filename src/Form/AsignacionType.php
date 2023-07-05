@@ -56,11 +56,11 @@ class AsignacionType extends AbstractType {
                     }
                 ))
                 ->add('apenomQuienEntrego', TextType::class, [
-                    'label' => 'Apellido y Nombre quien entrega',
+                    'label' => 'Apellido y Nombre quien otorga el bien',
                     'required' => true,
                 ])
                 ->add('apenomReceptorFirmante', TextType::class, [
-                    'label' => 'Apellido y Nombre quien recibe',
+                    'label' => 'Apellido y Nombre quien recepciona el bien',
                     'required' => false,
                 ])
                 ->add('observacion', TextType::class, [
