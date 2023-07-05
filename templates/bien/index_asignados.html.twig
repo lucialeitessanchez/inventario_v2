@@ -83,16 +83,18 @@
                                 </tbody>
                             </table>
                         </div>
-                                <br>
+                        <br>
                         <div class="btn-group">
-                          
+
+
                             <select name="responsable" class="btn btn-outline-primary " placeholder="Elija el nuevo responsable" style="font-size: 12px;">
+                                <option value="">Nuevo Responsable</option>
                                 {% for responsable in responsables %}
                                     <option>{{ responsable.nombre }}</option>
                                 {% endfor %}
-                            </select>
+                            </select><br>
                             <div class="input-group-prepend">
-                                <input type="text" id="respEntrega" name="respEntrega" class="form-control" placeholder="Nombre quien entrega" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;" >
+                                <input type="text" id="respEntrega" name="respEntrega" class="form-control" placeholder="Nombre quien asigna" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;" >
                                 <input type="submit" class="btn btn-outline-primary" value="Cambiar responsable" id="enviarCB" style="font-size: 12px;">
                             </div>
 

@@ -37,7 +37,7 @@ class BiBajaController extends AbstractController {
         $usuariocarga = $this->getUser()->getUsername();
         $userId = $this->getUser()->getId();
        
-        if($this->getUser()->getUsername() == 'jimena lovaisa'){
+        if($this->getUser()->getUsername() == 'jimena lovaisa' || $this->getUser()->getUsername() == 'veronica vazquez'){
 
         
         $bibaja = new BiBaja();
