@@ -36,11 +36,12 @@
                                         <th>Estado</th>
                                         <th>Color</th>
                                         <th>Ubicacion</th>
+                                        <th>Responsable</th>
+                                        <th>Responsable Superior</th>
                                         <th>Descripción Observación</th>
                                         <th>Observación</th>
                                         <th>Usuario Alta</th>
-                                        <th>Responsable</th>
-                                        <th>Responsable Superior</th>
+                                        
                                         <th>F.Alta</th>
                                         <th>Acciones</th>
                                     </tr>
@@ -63,16 +64,19 @@
                                             <td>{{ bien.modelo }}</td>
                                             <td>{{ bien.estado }}</td>
                                             <td>{{ bien.color }}</td>
-                                            {% for ubicacion in ubicaciones %}
-                                                {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
-                                                    <td> {{ ubicacion.calle }} {{ ubicacion.nro }} <td>
+                                            <td>
+                                                {% for ubicacion in ubicaciones %}
+                                                    {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                                                        {{ ubicacion.calle }} {{ ubicacion.nro }} 
                                                     {% endif %}
                                                 {% endfor %}
+                                            </td>                                            
+                                            <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
+                                            <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>  
                                             <td>{{ bien.descripcionObservacion }}</td>
                                             <td>{{ bien.observacion }}</td>
-                                            
-                                            <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
-                                            <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>                      
+                                            <td>{{ bien.idUser }}</td>
+
                                             <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                                             <td>
                                                 <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>

@@ -850,4 +850,74 @@ class BienController extends AbstractController {
         return $response;
     }
 
+    // ------------------------------------------------------------------
+    #[Route('/pdfFiltro_tabla', name: 'app_pdf_filtro_tabla', methods: ['GET', 'POST'])]
+    public function pdfFiltroTabla(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
+        //arma el arreglo con los ids que tiene por parametro en el link
+        $ids = explode(',', $request->query->get('ids'));
+        $filtro = $request->query->get('filtro');
+        $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
+
+// Crear instancia de TCPDF o tu clase personalizada para generar PDF
+        $pdf = new Reportes('L');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "BIENES INVENTARIADOS - Filtro aplicado: " . $filtro, 0, 'L', 0, 1, '', '', true);
+        $pdf->Ln(2);
+        // Realizar alguna operación con los IDs de bien seleccionados:
+        //$bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
+        $pdf->SetFont('helvetica', '', 10);
+        $pdf->MultiCell(30, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(60, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(100, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //$pdf->MultiCell(40, 7, "Ubicacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(50, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        //$pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->Ln(); // salto de línea
+        $pdf->SetFont('helvetica', '', 10);
+
+        foreach ($bienes as $bien) {
+            $pdf->MultiCell(30, 7, $bien->getCodigo(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(60, 7, $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(100, 7, $bien->getDescripcionObservacion(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            //$pdf->MultiCell(40, 7, $bien->getUbicacionIdUbicacion(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(40, 7, $bien->getEstado(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(50, 7, $bien->getObservacion(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            //$pdf->MultiCell(30, 7, $bien->getIdUser(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->Ln(); // salto de línea
+            // Verificar si se necesita agregar una nueva página
+            if ($pdf->GetY() > 180) { // Ajusta el valor 250 según tus necesidades
+                $pdf->AddPage();
+                // Vuelve a imprimir las celdas de encabezado y el titulo
+                $pdf->SetFont('helvetica', 'B', 11);
+                $pdf->MultiCell(180, 6, "BIENES INVENTARIADOS - Filtro aplicado: " . $filtro, 0, 'L', 0, 1, '', '', true);
+                $pdf->Ln(2);
+                $pdf->MultiCell(30, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(60, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(100, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(40, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(50, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                //     $pdf->MultiCell(30, 7, "Usuario Alta ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->Ln(); // salto de línea
+                $pdf->SetFont('helvetica', '', 10);
+            }
+        }
+
+        $filename = "bienes";
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($filename);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+    }
+
 }
