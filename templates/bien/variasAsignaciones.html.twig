@@ -30,6 +30,7 @@
                 <th>Modelo</th>
                 <th>Estado</th>
                 <th>Color</th>
+                <th>Ubicación </th>
                 <th>Descripción Observación</th>
                 <th>Observación</th>
                 <th>Usuario Alta</th>
@@ -56,6 +57,11 @@
                 <td>{{ bien.modelo }}</td>
                 <td>{{ bien.estado }}</td>
                 <td>{{ bien.color }}</td>
+                 {% for ubicacion in ubicaciones %}
+                    {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                       <td> {{ ubicacion.calle }} {{ ubicacion.nro }} <td>
+                    {% endif %}
+                {% endfor %}
                 <td>{{ bien.descripcionObservacion }}</td>
                 <td>{{ bien.observacion }}</td>
                <td>usuario alta</td>
