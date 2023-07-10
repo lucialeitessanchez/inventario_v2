@@ -16,6 +16,7 @@ class UserType extends AbstractType
     {
         $builder
             ->add('username')
+            ->add('password')
             ->add('email')
             ->add('isActive')
             ->add('oficinaIdOficina')
