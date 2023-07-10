@@ -150,25 +150,32 @@ class UserController extends AbstractController
     {
         $originalPassword = $user->getPassword();
         $form = $this->createForm(UserType::class, $user);
+    
         $form->handleRequest($request);
-
-        if ($form->isSubmitted() ) {
-            if ($request->get('newPassword')){
-                
+    
+        if ($form->isSubmitted() && $form->isValid()) {
+            $newPassword = $request->request->get('newPassword');
+    
+            if ($newPassword) {
                 $hashedPassword = $passwordHasher->hashPassword(
-                $this->getUser(),
-                $request->get('newPassword')
-            );
-            $user->setPassword($hashedPassword);
+                    $this->getUser(),
+                    $newPassword
+                );
+                $user->setPassword($hashedPassword);
+            } else {
+                // Si no se proporciona una nueva contraseña, se conserva la contraseña original
+                $user->setPassword($originalPassword);
+            }
+    
             $entityManager->persist($user);
             $entityManager->flush();
-            }
+    
             return $this->redirectToRoute('app_logout', [], Response::HTTP_SEE_OTHER);
-        
         }
-        return $this->renderForm('user/edit.html.twig', [
+    
+        return $this->render('user/edit.html.twig', [
             'user' => $user,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
 

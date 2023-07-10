@@ -16,7 +16,9 @@ class UserType extends AbstractType
     {
         $builder
             ->add('username')
-            ->add('password')
+            ->add('password', PasswordType::class, [
+                'required' => true, // Hacer el campo opcional
+            ])
             ->add('email')
             ->add('isActive')
             ->add('oficinaIdOficina')
