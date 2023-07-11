@@ -798,7 +798,7 @@ class BienController extends AbstractController {
     public function pdfFiltro(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
         //arma el arreglo con los ids que tiene por parametro en el link
         $ids = explode(',', $request->query->get('ids'));
-
+        
         // Crear instancia de TCPDF o tu clase personalizada para generar PDF
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -812,15 +812,20 @@ class BienController extends AbstractController {
         $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(30, 7, "Responsable ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->Ln(); // salto de línea
         $pdf->SetFont('helvetica', '', 11);
 
         foreach ($bienes as $bien) {
+            $movimiento =  $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
+            $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
+
             $pdf->MultiCell(30, 7, $bien->getCodigo(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(30, 7, $bien->getDescripcionObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(30, 7, $bien->getEstado(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(30, 7, $bien->getObservacion(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(30, 7, $bien->getIdUser(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(30, 7, $responsable->getNombre() , "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->Ln(); // salto de línea
             // Verificar si se necesita agregar una nueva página
             if ($pdf->GetY() > 250) { // Ajusta el valor 250 según tus necesidades
@@ -831,6 +836,7 @@ class BienController extends AbstractController {
                 $pdf->MultiCell(30, 7, "Estado ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(30, 7, "Observacion ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(30, 7, "Responsable ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->Ln(); // salto de línea
             }
         }
@@ -870,21 +876,26 @@ class BienController extends AbstractController {
         $pdf->SetFont('helvetica', '', 10);
         $pdf->MultiCell(30, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(60, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(100, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(60, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         //$pdf->MultiCell(40, 7, "Ubicacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(40, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(50, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(40, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         //$pdf->MultiCell(30, 7, "Usuario Alta ", "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->Ln(); // salto de línea
         $pdf->SetFont('helvetica', '', 10);
 
         foreach ($bienes as $bien) {
+            $movimiento =  $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
+            $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
+
             $pdf->MultiCell(30, 7, $bien->getCodigo(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(60, 7, $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-            $pdf->MultiCell(100, 7, $bien->getDescripcionObservacion(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(60, 7, $bien->getDescripcionObservacion(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             //$pdf->MultiCell(40, 7, $bien->getUbicacionIdUbicacion(), "LTB", 'L', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(40, 7, $bien->getEstado(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(50, 7, $bien->getObservacion(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(40, 7, $responsable->getNombre(), "LRB", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             //$pdf->MultiCell(30, 7, $bien->getIdUser(), "L", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->Ln(); // salto de línea
             // Verificar si se necesita agregar una nueva página
@@ -899,6 +910,7 @@ class BienController extends AbstractController {
                 $pdf->MultiCell(100, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(40, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(50, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(30, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 //     $pdf->MultiCell(30, 7, "Usuario Alta ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->Ln(); // salto de línea
                 $pdf->SetFont('helvetica', '', 10);
