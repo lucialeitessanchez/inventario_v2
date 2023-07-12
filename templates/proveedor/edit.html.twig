@@ -8,63 +8,75 @@
         <div class="card-body">
             <h1>Editar Proveedor</h1>
 
-{{ form_start(form) }}
-   <div class="card-body">
-          
+            {{ form_start(form) }}
+            <div class="card-body">
 
-            <div class="form-row" >
-                <div class="form-group col-md-3">
-                    {{ form_label(form.cuil) }}
-                    {{ form_errors(form.cuil) }}
-                    {{ form_widget(form.cuil,{'attr': {'class': 'form-control'}})}}
+
+                <div class="form-row" >
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.nombre) }}
+                        {{ form_errors(form.nombre) }}
+                        {{ form_widget(form.nombre,{'attr': {'class': 'form-control'}})}}
+                    </div>
+
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.cuil) }}
+                        {{ form_errors(form.cuil) }}
+                        {{ form_widget(form.cuil,{'attr': {'class': 'form-control'}})}}
+                    </div>
                 </div>
-                  <div class="form-group col-md-6">
-                    {{ form_label(form.email) }}
-                    {{ form_errors(form.email) }}
-                    {{ form_widget(form.email,{'attr': {'class': 'form-control'}})}}
+                <div class="form-row" >
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.direccion) }}
+                        {{ form_errors(form.direccion) }}
+                        {{ form_widget(form.direccion,{'attr': {'class': 'form-control'}})}}
+                    </div>     
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.localidad) }}
+                        {{ form_errors(form.localidad) }}
+                        {{ form_widget(form.localidad,{'attr': {'class': 'form-control'}})}}
+                    </div>
+
                 </div>
-                          
+                <div class="form-row" >
+                    <div class="form-group col-md-4">
+                        {{ form_label(form.telefono) }}
+                        {{ form_errors(form.telefono) }}
+                        {{ form_widget(form.telefono,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                    <div class="form-group col-md-5">
+                        {{ form_label(form.email) }}
+                        {{ form_errors(form.email) }}
+                        {{ form_widget(form.email,{'attr': {'class': 'form-control'}})}}
+                    </div>
+
+                </div>
+
+                <div class="form-row" >
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.organismo_publico) }}
+                        {{ form_errors(form.organismo_publico) }}
+                        {{ form_widget(form.organismo_publico,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.fechaBaja) }}
+                        {{ form_errors(form.fechaBaja) }}
+                        {{ form_widget(form.fechaBaja,{'attr': {'class': 'form-control'}})}}
+                    </div>
+                </div>
+
             </div>
-            <div class="form-row" >
-             <div class="form-group col-md-3">
-                    {{ form_label(form.direccion) }}
-                    {{ form_errors(form.direccion) }}
-                    {{ form_widget(form.direccion,{'attr': {'class': 'form-control'}})}}
-                </div>     
-                 <div class="form-group col-md-6">
-                    {{ form_label(form.localidad) }}
-                    {{ form_errors(form.localidad) }}
-                    {{ form_widget(form.localidad,{'attr': {'class': 'form-control'}})}}
-                </div>
-               
-              
-            </div>
-            <div class="form-row" >
-                <div class="form-group col-md-3">
-                    {{ form_label(form.organismo_publico) }}
-                    {{ form_errors(form.organismo_publico) }}
-                    {{ form_widget(form.organismo_publico,{'attr': {'class': 'form-control'}})}}
-                </div>
-            </div>
-                       <div class="form-row" >
-                <div class="form-group col-md-6">
-                    {{ form_label(form.telefono) }}
-                    {{ form_errors(form.telefono) }}
-                    {{ form_widget(form.telefono,{'attr': {'class': 'form-control'}})}}
-                </div>
-            </div>
-        </div>
-        {{ form_widget(form) }}
+            {{ form_widget(form) }}
             <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
-		
-             <input type="submit" class="btn btn-outline-primary" value="Guardar">
-            {{ form_end(form) }}
-            
-            <a href="{{ path('app_proveedor_index') }}" class="btn btn-outline-primary">
-				Volver al listado de proveedores
-			</a>
-			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
-				Volver al menú principal
-			</a>
-		</div>
-{% endblock %}
+
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                {{ form_end(form) }}
+
+                <a href="{{ path('app_proveedor_index') }}" class="btn btn-outline-primary">
+                    Volver al listado de proveedores
+                </a>
+                <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                    Volver al menú principal
+                </a>
+            </div>
+        {% endblock %}

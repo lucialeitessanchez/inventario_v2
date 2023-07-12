@@ -56,7 +56,11 @@
                     {{ form_errors(form.organismo_publico) }}
                     {{ form_widget(form.organismo_publico,{'attr': {'class': 'form-control'}})}}
                 </div>
-
+                <div class="form-group col-md-3">
+                    {{ form_label(form.fechaBaja) }}
+                    {{ form_errors(form.fechaBaja) }}
+                    {{ form_widget(form.fechaBaja,{'attr': {'class': 'form-control','disabled':'true'}})}}
+                </div>
             </div>   
 
             {{ form_widget(form) }}
