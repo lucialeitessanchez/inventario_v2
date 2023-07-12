@@ -12,7 +12,7 @@
 
 
         <div class="card-body">
-          
+
 
             <div class="form-row" >
                 <div class="form-group col-md-6">
@@ -24,16 +24,22 @@
                     {{ form_label(form.dni) }}
                     {{ form_errors(form.dni) }}
                     {{ form_widget(form.dni,{'attr': {'class': 'form-control'}})}}
-                </div>        
+                </div>    
                 <div class="form-group col-md-2">
-                    
+                    {{ form_label(form.fechaBaja) }}
+                    {{ form_errors(form.fechaBaja) }}
+                    {{ form_widget(form.fechaBaja,{'attr': {'class': 'form-control','disabled':'true'}})}}
+                </div>   
+
+
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-2">
+
                     {{ form_label(form.funcionario) }}
                     {{ form_errors(form.funcionario) }}
                     {{ form_widget(form.funcionario,{'attr': {'class': 'form-control'}})}}
                 </div>
-            </div>
-            <div class="form-row" >
-                
 
             </div>
             <div class="form-row" >
@@ -50,14 +56,14 @@
                     {{ form_widget(form.areaIdArea,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
-             <div class="form-row" >
+            <div class="form-row" >
                 <div class="form-group col-md-6">
                     {{ form_label(form.oficinaIdOficina) }}
                     {{ form_errors(form.oficinaIdOficina) }}
                     {{ form_widget(form.oficinaIdOficina,{'attr': {'class': 'form-control'}})}}
                 </div>
             </div>
-             <div class="form-row" >
+            <div class="form-row" >
                 <div class="form-group col-md-6">
                     {{ form_label(form.user_id) }}
                     {{ form_errors(form.user_id) }}
@@ -70,7 +76,7 @@
         <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
             <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
 
-        
+
             <a href="{{ path('app_responsable_index') }}" class="btn btn-outline-primary">
                 Volver al listado de responsables
             </a>

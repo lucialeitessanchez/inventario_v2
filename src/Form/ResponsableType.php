@@ -19,7 +19,8 @@ class ResponsableType extends AbstractType
                     'label' => 'Fecha Baja',
                     'widget' => 'single_text',
                     'html5' => true,
-                    'mapped' => true
+                    'mapped' => true,
+                   'required'=>false
                 ]) 
             ->add('funcionario',null,['label' => '¿Es funcionario?'])
             ->add('cargo')
