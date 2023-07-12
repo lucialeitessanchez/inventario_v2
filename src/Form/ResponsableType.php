@@ -6,6 +6,7 @@ use App\Entity\Responsable;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 
 class ResponsableType extends AbstractType
 {
@@ -14,6 +15,12 @@ class ResponsableType extends AbstractType
         $builder
             ->add('nombre',null,['label' => 'Apellido y Nombre'])
             ->add('dni')
+               ->add('fechaBaja', DateType::class, [
+                    'label' => 'Fecha Baja',
+                    'widget' => 'single_text',
+                    'html5' => true,
+                    'mapped' => true
+                ]) 
             ->add('funcionario',null,['label' => '¿Es funcionario?'])
             ->add('cargo')
             ->add('areaIdArea',null,['label' => 'Area'])
