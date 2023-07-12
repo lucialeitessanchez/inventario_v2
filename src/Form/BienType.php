@@ -68,6 +68,7 @@ class BienType extends AbstractType {
                     'class' => Proveedor::class,
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('u')
+                        ->where ('u.fechaBaja is null')
                         ->orderBy('u.nombre', 'ASC');
                     }
                 ))
