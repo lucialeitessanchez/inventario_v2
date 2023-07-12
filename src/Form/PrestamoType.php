@@ -33,7 +33,7 @@ class PrestamoType extends AbstractType {
                     'html5' => true,
                     'mapped' => true
                 ])
-                   ->add('fechaEstimadaDevolucion', DateType::class, [
+                ->add('fechaEstimadaDevolucion', DateType::class, [
                     'label' => 'Fecha de Devolucion',
                     'widget' => 'single_text',
                     'html5' => true,
@@ -45,10 +45,15 @@ class PrestamoType extends AbstractType {
                 ])
                 ->add('idResponsable', EntityType::class, array(
                     'required' => true,
-                     'label' => 'Responsable',
+                    'label' => 'Responsable',
                     'placeholder' => 'Seleccionar Responsable',
                     'class' => Responsable::class,
-                    'mapped' => false
+                    'mapped' => false,
+                    'query_builder' => function (EntityRepository $er) {
+                        return $er->createQueryBuilder('r')
+                        ->where('r.fechaBaja is null')
+                        ->orderBy('r.nombre', 'ASC');
+                    }
                 ))
                 ->add('idOficina', EntityType::class, array(
                     'required' => true,
@@ -75,19 +80,18 @@ class PrestamoType extends AbstractType {
                 ])
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
                 ->add('agregar', ButtonType::class, ['label' => 'Agregar'])
-
-         ->add('idResponsableFunc', EntityType::class, array(
-          'required' => true,
-          'label' => 'Superior Responsable',
-          'placeholder' => 'Seleccionar Responsable',
-          'mapped' => false,
-          'class' => Responsable::class,
-          'query_builder' => function (EntityRepository $er) {
-          return $er->createQueryBuilder('r')
-          ->where('r.areaIdArea!=0')
-          ->orderBy('r.nombre', 'ASC');
-          }
-          )) 
+                ->add('idResponsableFunc', EntityType::class, array(
+                    'required' => true,
+                    'label' => 'Superior Responsable',
+                    'placeholder' => 'Seleccionar Responsable',
+                    'mapped' => false,
+                    'class' => Responsable::class,
+                    'query_builder' => function (EntityRepository $er) {
+                        return $er->createQueryBuilder('r')
+                        ->where('r.areaIdArea!=0 and r.fechaBaja is null')
+                        ->orderBy('r.nombre', 'ASC');
+                    }
+                ))
         ;
     }
 
