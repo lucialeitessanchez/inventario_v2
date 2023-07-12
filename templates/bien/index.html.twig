@@ -51,6 +51,7 @@
                                             <th>Estado</th>
                                             <th>Color</th>
                                             <th>Descripción Observación</th>
+                                            <th>Responsable</th>
                                             <th>Ubicación </th>
                                             <th>Observación</th>
                                             <th>Usuario Alta</th>
@@ -81,6 +82,7 @@
                                                 <td>{{ bien.color }}</td>
 
                                                 <td>{{ bien.descripcionObservacion }}</td>
+                                                <td>  {{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta.nombre }} </td>
                                                 <td>
                                                     {% for ubicacion in ubicaciones %}
                                                         {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}

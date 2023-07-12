@@ -133,7 +133,6 @@ class BienController extends AbstractController {
     public function index(EntityManagerInterface $entityManager): Response {
         $user = $this->getUser();
         $oficina = $user->getOficina();
-
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
 
         $biens = $entityManager
@@ -143,7 +142,8 @@ class BienController extends AbstractController {
         if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
             return $this->render('bien/index.html.twig', [
                         'biens' => $biens,
-                        'ubicaciones' => $ubicaciones
+                        'ubicaciones' => $ubicaciones,
+                        
             ]);
         } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
@@ -159,7 +159,7 @@ class BienController extends AbstractController {
 
             return $this->render('bien/index.html.twig', [
                         'biens' => $bienesVarios,
-                        'ubicaciones' => $ubicaciones
+                        'ubicaciones' => $ubicaciones,
             ]);
         }
     }
