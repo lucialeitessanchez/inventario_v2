@@ -40,7 +40,7 @@
                 <td>{{ oficina.nombreOficina }}</td>
                 <td>{{ oficina.areaIdArea }}</td>
                 <td>{{ oficina.ubicacionIdUbicacion }}</td>
-                <td>{{ oficina.fechaBaja ? oficina.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ oficina.fechaBaja ? oficina.fechaBaja|date('Y-m-d') : '' }}</td>
                 <td>
                     <a href="{{ path('app_oficina_show', {'idOficina': oficina.idOficina}) }}">Ver</a>
                     <a href="{{ path('app_oficina_edit', {'idOficina': oficina.idOficina}) }}">Editar</a>
