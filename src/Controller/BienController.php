@@ -40,6 +40,9 @@ use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Builder\BuilderInterface;
 use Endroid\QrCodeBundle\Response\QrCodeResponse;
 use function Symfony\Component\String\b;
+use League\Csv\Writer;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
 
 #[Route('/bien')]
 class BienController extends AbstractController {
@@ -130,7 +133,6 @@ class BienController extends AbstractController {
     public function index(EntityManagerInterface $entityManager): Response {
         $user = $this->getUser();
         $oficina = $user->getOficina();
-
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
 
         $biens = $entityManager
@@ -140,7 +142,8 @@ class BienController extends AbstractController {
         if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
             return $this->render('bien/index.html.twig', [
                         'biens' => $biens,
-                        'ubicaciones' => $ubicaciones
+                        'ubicaciones' => $ubicaciones,
+                        
             ]);
         } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
@@ -156,7 +159,7 @@ class BienController extends AbstractController {
 
             return $this->render('bien/index.html.twig', [
                         'biens' => $bienesVarios,
-                        'ubicaciones' => $ubicaciones
+                        'ubicaciones' => $ubicaciones,
             ]);
         }
     }
@@ -931,5 +934,40 @@ class BienController extends AbstractController {
 
         return $response;
     }
+//
+
+#[Route('/returnCSV', name: 'app_csv_bienes', methods: ['GET', 'POST'])]
+public function returnCSV(Request $request, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response
+{
+    $ids = explode(',', $request->query->get('ids'));
+    $filtro = $request->query->get('filtro');
+    $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $ids]);
+
+    $csv = Writer::createFromString('');
+    $csv->insertOne(['Codigo de bien', 'Descripcion', 'Descripcion Obs', 'Estado', 'Fecha de alta', 'Responsable']);
+
+    foreach ($bienes as $bien) {
+        $movimiento = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
+        $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
+        $fecha = $bien->getFechaAlta()->format('d/m/Y');
+        $csv->insertOne([$bien->getCodigo(), $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), $bien->getDescripcionObservacion(), $bien->getEstado(), $fecha, $responsable->getNombre()]);
+    }
+
+    $filename = 'bienes.csv';
+
+    $response = new StreamedResponse(function () use ($csv) {
+        $outputStream = fopen('php://output', 'w');
+        fwrite($outputStream, $csv->getContent());
+        fclose($outputStream);
+    });
+
+    $response->headers->set('Content-Type', 'text/csv');
+    $response->headers->set('Content-Disposition', $response->headers->makeDisposition(
+        ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+        $filename
+    ));
+
+    return $response;
+}
 
 }
