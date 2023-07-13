@@ -283,5 +283,5 @@ var busqueda = document.getElementById('buscar');
     busqueda.addEventListener('keyup', buscaTabla);
 
   # ----------------------- si me sale error que falta algo del comoposer o no anda la instalacion etc
-  /var/www/html/inventario_bienesv2$ php8.1 /usr/local/bin/composer install
+  php8.1 /usr/local/bin/composer install
   

@@ -145,36 +145,24 @@ class UserController extends AbstractController
      /**
      * Displays a form to edit an existing user entity.
      */
-    #[Route('/{id}/edit', name: 'app_user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
+    #[Route('/user/{id}/edit',  name: 'app_user_edit')]
+    public function editar(Request $request, User $user): Response
     {
-        $originalPassword = $user->getPassword();
         $form = $this->createForm(UserType::class, $user);
-    
+
         $form->handleRequest($request);
-    
+
         if ($form->isSubmitted() && $form->isValid()) {
-            $newPassword = $request->request->get('newPassword');
-    
-            if ($newPassword) {
-                $hashedPassword = $passwordHasher->hashPassword(
-                    $this->getUser(),
-                    $newPassword
-                );
-                $user->setPassword($hashedPassword);
-            } else {
-                // Si no se proporciona una nueva contraseña, se conserva la contraseña original
-                $user->setPassword($originalPassword);
-            }
-    
+            // Guardar los cambios en la base de datos
+            $entityManager = $this->getDoctrine()->getManager();
             $entityManager->persist($user);
             $entityManager->flush();
-    
-            return $this->redirectToRoute('app_logout', [], Response::HTTP_SEE_OTHER);
+
+            // Redirigir a la página de éxito o mostrar un mensaje de confirmación
+            return $this->redirectToRoute('app_user_edit', ['id' => $user->getId()]);
         }
-    
+
         return $this->render('user/edit.html.twig', [
-            'user' => $user,
             'form' => $form->createView(),
         ]);
     }

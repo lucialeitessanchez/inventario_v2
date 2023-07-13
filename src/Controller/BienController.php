@@ -165,8 +165,8 @@ class BienController extends AbstractController {
     }
 
 //------------------------------------------------------------------------------------------------------------------------------
-
-    function multipleAsignacion($responsable, $bienes, $responsableEntrega) {
+function multipleAsignacion($responsable, $bienes, $responsableEntrega)
+{
         $entityManager = $this->getDoctrine()->getManager();
         $ceseM = $entityManager->getRepository(TipoMovimiento::class)->find(13);
         $asignacionM = $entityManager->getRepository(TipoMovimiento::class)->find(2);
@@ -175,8 +175,8 @@ class BienController extends AbstractController {
         //las entidades de ubicacion y la obtencion de su atributo id   
         $ubi = $entityManager->getRepository(Oficina::class)->find($responsable->getOficinaIdOficina());
         $ubicacionNueva = $ubi->getUbicacionIdUbicacion();
-        $uNew = $ubicacionNueva->getIdUbicacion();
-
+        $uNew=$ubicacionNueva->getIdUbicacion();
+        
         $user = $this->getUser();
 
         // Generar un PDF con los datos actualizados
@@ -204,203 +204,192 @@ class BienController extends AbstractController {
         $pdf->MultiCell(140, 6, $responsable->getOficinaIdOficina(), "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
         $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-        $pdf->MultiCell(140, 7, $ubicacionNueva->getCalle() . " " . $ubicacionNueva->getNro(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(140, 7, $ubicacionNueva->getCalle()." ".$ubicacionNueva->getNro() , "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
         $pdf->MultiCell(140, 7, $responsable->getNombre(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
+     
         foreach ($bienes as $bien) {
-
+   
             $uvieja = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
             $ubicacionVieja = $uvieja->getUbicacionIdUbicacion();
 
-            if ($uvieja->getResponsableIdResponsablePlanta() != $responsable) { //si el responsable actual es diferente al que lo quiere cambiar
-                $fechaActual = new \DateTime();
+            if($uvieja->getResponsableIdResponsablePlanta() !=  $responsable){ //si el responsable actual es diferente al que lo quiere cambiar
+            $fechaActual = new \DateTime();
+                
+             //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
+             $mov = $bien->getUltimoIdMovimiento();
+             $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); 
+                
+            //primero hago el cese
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
+            $movimiento->setFechaMovimiento($fechaActual);
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+            $movimiento->setEstadoBien("ACTIVO");
+            $movimiento->setFechaAlta($bien->getFechaAlta());   
+            $movimiento->setObservacion("Cese por nueva asignacion");
+            $movimiento->setUsuarioAlta($user->getUsername());
+            $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
+         
 
-                //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
-                $mov = $bien->getUltimoIdMovimiento();
-                $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov);
-
-                //primero hago el cese
-                $movimiento = new Movimiento();
-                $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
-                $movimiento->setFechaMovimiento($fechaActual);
-                $movimiento->setBienIdBien($bien);
-                $movimiento->setOficinaIdOficina($oficina->getIdOficina());
-                $movimiento->setEstadoBien("ACTIVO");
-                $movimiento->setFechaAlta($bien->getFechaAlta());
-                $movimiento->setObservacion("Cese por nueva asignacion");
-                $movimiento->setUsuarioAlta($user->getUsername());
-                $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
-
-
-                $entityManager->persist($movimiento);
-                $entityManager->flush();
-                $movimientoC = $movimiento;
-
-                //el movimiento de asignacion
-                $movimiento = new Movimiento();
-                $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
-                $movimiento->setFechaMovimiento($fechaActual);
-                $movimiento->setBienIdBien($bien);
-                $movimiento->setOficinaIdOficina($oficina->getIdOficina());
-                $movimiento->setEstadoBien("ACTIVO");
-                $movimiento->setFechaAlta($bien->getFechaAlta());
-                if ($responsable->isFuncionario()) {
-                    $movimiento->setResponsableIdResponsableFunc($responsable);
-                } else {
-                    $movimiento->setResponsableIdResponsablePlanta($responsable);
-                }
-                $movimiento->setObservacion("Asignacion multiple");
-                $movimiento->setUsuarioAlta($user->getUsername());
-                $movimiento->setUbicacionIdUbicacion($uNew);
-                $entityManager->persist($movimiento);
-                $entityManager->flush();
-
-                //la asignacion en la entidad
-                $asignacion = new Asignacion();
-                $asignacion->setFechaAsignacion($fechaActual);
-                $asignacion->setMovimientoIdMovimiento($movimiento);
-                $asignacion->setApenomQuienEntrego($responsableEntrega);
-                $asignacion->setObservacion("Asignacion Multiple");
-                $entityManager->persist($asignacion);
-                $entityManager->flush();
-
-                $idMovimiento = $movimiento->getIdMovimiento();
-                $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
-
-                // Agregar los datos de los bienes al PDF     
-                $pdf->SetFont('helvetica', 'B', 12);
-                $pdf->MultiCell(180, 6, "Datos del " . $tipo->getClasificacion() . ": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-                $pdf->SetFont('helvetica', '', 11);
-                $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(140, 7, $bien->getCodigo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-                $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(140, 7, $tipo->getNombreTipo() . " " . $bien->getRamaIdRama(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-                $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(140, 7, $bien->getMarca() . " " . $bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-                $pdf->MultiCell(40, 7, "Nro Comprobante: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(140, 7, $idMovimiento . " " . $bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-                if ($tipo->getClasificacion() == "BI") { //si es bi tiene todos estos datos o no 
-                    if ($bien->getNroSerie()) {
-                        $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                        $pdf->MultiCell(140, 7, $bien->getNroSerie(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-                    }
-                    if ($bien->getNroSari()) {
-                        $pdf->MultiCell(40, 7, "Nro Sari: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                        $pdf->MultiCell(140, 7, $bien->getNroSari(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-                    }
-                    if ($bien->getNroImei()) {
-                        $pdf->MultiCell(40, 7, "Nro Imei: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                        $pdf->MultiCell(140, 7, $bien->getNroImei(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-                    }
-                }
-
-                if ($pdf->GetY() > 250) { // Ajusta el valor 250 para que si se termina la pagina haga el salto y no se corte 
-                    $pdf->AddPage();
-                    $pdf->MultiCell(180, 6, "ASIGNACIONES BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
-                    $pdf->Ln();
-                }
-            }
-
-            //agrego movimiento de cese y datos del cese 
-            $cese = new CeseMovimiento();
-            $cese->setFechaCese($fechaActual);
-            $cese->setObservacion("CESE MOVIMIENTO");
-            $cese->setMovimientoIdMovimiento($movimientoC); // movimiento del cese del bien
-            $cese->setMovimientoIdMovimientoCese($movimientoLast); //movimiento que cesa (el anterior)
-            $cese->setMovimientoIdMovimientoNew($movimiento); //movimiento de la nueva asignacion
-            $entityManager->persist($cese);
+            $entityManager->persist($movimiento);
             $entityManager->flush();
-        } //fin del for
-        //firma y final del pdf
-        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
-        $pdf->Ln(5);
-        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+            $movimientoC = $movimiento;  
 
-        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
-        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+           //el movimiento de asignacion
+           $movimiento = new Movimiento();
+           $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
+           $movimiento->setFechaMovimiento($fechaActual);
+           $movimiento->setBienIdBien($bien);
+           $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+           $movimiento->setEstadoBien("ACTIVO");
+           $movimiento->setFechaAlta($bien->getFechaAlta());
+           if($responsable->isFuncionario()){
+            $movimiento->setResponsableIdResponsableFunc($responsable); 
+           }   
+           else{
+           $movimiento->setResponsableIdResponsablePlanta($responsable); 
+                }
+           $movimiento->setObservacion("Asignacion multiple");
+           $movimiento->setUsuarioAlta($user->getUsername());
+           $movimiento->setUbicacionIdUbicacion($uNew);
+           $entityManager->persist($movimiento);
+           $entityManager->flush();
+           
+           //la asignacion en la entidad
+           $asignacion = new Asignacion();
+           $asignacion->setFechaAsignacion($fechaActual);
+           $asignacion->setMovimientoIdMovimiento($movimiento);
+           $asignacion->setApenomQuienEntrego($responsableEntrega);
+           $asignacion->setObservacion("Asignacion Multiple");
+           $entityManager->persist($asignacion);
+           $entityManager->flush();    
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $responsableEntrega, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+            $idMovimiento = $movimiento->getIdMovimiento(); 
+            $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());  
+              
+             // Agregar los datos de los bienes al PDF     
+             $pdf->SetFont('helvetica', 'B', 12);
+             $pdf->MultiCell(180, 6, "Datos del ".$tipo->getClasificacion().": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+     
+             $pdf->SetFont('helvetica', '', 11);
+             $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $bien->getCodigo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+     
+             $pdf->MultiCell(40, 7, "Descripción: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $tipo->getNombreTipo()." ".$bien->getRamaIdRama(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+     
+             $pdf->MultiCell(40, 7, "Marca - Modelo: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $bien->getMarca()." ".$bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+             $pdf->MultiCell(40, 7, "Nro Comprobante: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+             $pdf->MultiCell(140, 7, $idMovimiento." ".$bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+          
+             if ( $tipo->getClasificacion() == "BI"){ //si es bi tiene todos estos datos o no 
+                if($bien->getNroSerie()){
+                $pdf->MultiCell(40, 7, "Nro Serie: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(140, 7, $bien->getNroSerie(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                                        }
+                if($bien->getNroSari()){
+                $pdf->MultiCell(40, 7, "Nro Sari: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(140, 7, $bien->getNroSari(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                                        }
+                if($bien->getNroImei()){
+                    $pdf->MultiCell(40, 7, "Nro Imei: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                    $pdf->MultiCell(140, 7, $bien->getNroImei(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                                            }                        
+                                                }
+                                
+        if ($pdf->GetY() > 250) { // Ajusta el valor 250 para que si se termina la pagina haga el salto y no se corte 
+            $pdf->AddPage();                    
+            $pdf->MultiCell(180, 6, "ASIGNACIONES BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
+            $pdf->Ln();
+                                }
+        }
+        
+          //agrego movimiento de cese y datos del cese 
+          $cese = new CeseMovimiento();
+          $cese->setFechaCese($fechaActual);
+          $cese->setObservacion("CESE MOVIMIENTO");
+          $cese->setMovimientoIdMovimiento($movimientoC); // movimiento del cese del bien
+          $cese->setMovimientoIdMovimientoCese($movimientoLast); //movimiento que cesa (el anterior)
+          $cese->setMovimientoIdMovimientoNew($movimiento); //movimiento de la nueva asignacion
+          $entityManager->persist($cese);
+          $entityManager->flush();
+
+    } //fin del for
+
+    //firma y final del pdf
+    $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
+    $pdf->Ln(5);
+    $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+    $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+    $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
+    $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
+
+    $pdf->MultiCell(90, 7, "Firma y Aclaracion - ".$responsableEntrega, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+    $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         // Generar el contenido del PDF
         $content = $pdf->Output('', 'S');
+
 
         $nombreArchivo = 'bienes_asignados.pdf';
         ob_end_clean();
         $pdf->Output("$nombreArchivo.pdf", 'I');
         // Devolver el nombre del archivo generado
         return $pdf;
-    }
+}
+
 
 //listado de bienes que ya estan asignados 
-    #[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET', 'POST'])]
-    public function variosAsignacion(EntityManagerInterface $entityManager, Request $request, RequestStack $requestStack, SessionInterface $session): Response {
-        $user = $this->getUser();
-        $oficina = $user->getOficina();
+#[Route('/variosAsignacion', name: 'app_bien_asignacionVarios', methods: ['GET','POST'])]
+public function variosAsignacion(EntityManagerInterface $entityManager, Request $request, RequestStack $requestStack, SessionInterface $session): Response {
 
-        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+    // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
+    $biens= $entityManager->createQueryBuilder()
+        ->select('b')
+        ->from('App\Entity\Bien', 'b')
+        ->join('b.ultimoIdMovimiento', 'm')
+        ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
+        ->setParameter('tipo', 2)
+        ->getQuery()
+        ->getResult();
+    
+    $bienesIds = $request->query->get('selected_biens');
+    $responsableNombre = $request->query->get('responsable');
+    $responsableEntrega = $request->query->get('respEntrega');
 
-// acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
-        $biens = $entityManager->createQueryBuilder()
-                ->select('b')
-                ->from('App\Entity\Bien', 'b')
-                ->join('b.ultimoIdMovimiento', 'm')
-                ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
-                ->setParameter('tipo', 2)
-                ->getQuery()
-                ->getResult();
-
-        if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
-            return $this->render('bien/index_asignados.html.twig', [
-                        'biens' => $biens,
-                        'ubicaciones' => $ubicaciones,
-                        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
-                        'mensaje_txt' => $mensaje_txt ?? null,
-            ]);
-        } else {
-            $tipos = $entityManager->getRepository(Tipo::class)->findAll();
-
-            foreach ($biens as $bien) {
-                $tipoBien = $bien->getRamaIdRama();
-                foreach ($tipos as $tipo) { //si el tipo de bien no es BI lo agrega al listado
-                    if (($tipoBien->getTipoIdTipo())->getIdTipo() == $tipo->getIdTipo() and ($tipo->getClasificacion() != "BI")) {
-                        $bienesVarios[] = $bien;
-                    }
-                }
-            }
-
-            return $this->render('bien/index_asignados.html.twig', [
-                        'biens' => $bienesVarios,
-                        'ubicaciones' => $ubicaciones,
-                        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
-                        'mensaje_txt' => $mensaje_txt ?? null,
-            ]);
-        }
-        $bienesIds = $request->query->get('selected_biens');
-        $responsableNombre = $request->query->get('responsable');
-        $responsableEntrega = $request->query->get('respEntrega');
-
-        if ($bienesIds && $responsableNombre && $responsableEntrega) {
-            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
-            $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsableNombre]);
-
-            foreach ($bienes as $bien) {
-                $ultimoMovimiento = $bien->getUltimoIdMovimiento();
-                $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
-
-                foreach ($responsablesActuales as $resp) {
-                    $this->multipleAsignacion($responsable, $bienes, $responsableEntrega);
-                }
+    if ($bienesIds && $responsableNombre && $responsableEntrega) {
+        $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
+        $responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsableNombre]);
+        
+        foreach ($bienes as $bien) {
+            $ultimoMovimiento = $bien->getUltimoIdMovimiento();
+            $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
+            
+            foreach ($responsablesActuales as $resp) {
+                    $this->multipleAsignacion($responsable,$bienes,$responsableEntrega);
+                    
+                
             }
         }
     }
+
+    return $this->render('bien/index_asignados.html.twig', [
+        'biens' => $biens,
+        'ubicaciones' => $entityManager->getRepository(Ubicacion::class)->findAll(),
+        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+        'mensaje_txt' => $mensaje_txt ?? null,
+    ]);
+}
+
+
+
+
 
     /**
      * devuelve las ramas asociadas al tipo
