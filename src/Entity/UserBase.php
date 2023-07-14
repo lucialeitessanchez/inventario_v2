@@ -64,7 +64,7 @@ class UserBase
     private $oficinaIdOficina;
 
     /**
-     * @ORM\ManyToMany(targetEntity="Rol", inversedBy="user", orphanRemoval=true)
+     * @ORM\ManyToMany(targetEntity="Rol")
      * @ORM\JoinTable(name="user_rol",
      *      joinColumns={@ORM\JoinColumn(name="user", referencedColumnName="id")},
      *      inverseJoinColumns={@ORM\JoinColumn(name="rol", referencedColumnName="idrol")}

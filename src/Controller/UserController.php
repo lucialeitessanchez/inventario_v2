@@ -159,7 +159,7 @@ class UserController extends AbstractController
             $entityManager->flush();
 
             // Redirigir a la página de éxito o mostrar un mensaje de confirmación
-            return $this->redirectToRoute('app_user_edit', ['id' => $user->getId()]);
+            return $this->redirectToRoute('app_user_show', ['id' => $user->getId()]);
         }
 
         return $this->render('user/edit.html.twig', [
