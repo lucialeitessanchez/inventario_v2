@@ -250,7 +250,7 @@ class MovimientoController extends AbstractController {
             $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-        if ($cambiaFuncionario == 1 || $cambianLos2 == 1) {
+    else if ($cambiaFuncionario == 1 || $cambianLos2 == 1) {
             $pdf->SetFont('helvetica', 'B', 11);
             $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
@@ -293,23 +293,13 @@ class MovimientoController extends AbstractController {
         
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
 
-        if ($cambiaPlanta == 1) {
-            $pdf->MultiCell(180, 7, "Firma y Aclaracion - " . $respCesePlanta, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        }
-
-
-        if ($cambiaFuncionario == 1) {
-            $pdf->MultiCell(180, 7, "Firma y Aclaracion - " . $respCeseFunc, "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        }
-
-        if ($cambianLos2 == 1) {
-            $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $respCesePlanta, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-            $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $respCeseFunc, "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        }
+     
+       $pdf->MultiCell(180, 7, "Firma y Aclaracion - Persona que recepciona" , "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+    
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
-//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+        //  return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
         // genero una respuesta para la descarga del archivo
         $response = new BinaryFileResponse($file);
         $response->setContentDisposition(
