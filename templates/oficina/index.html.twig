@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Oficina menu{% endblock %}
+
+{% block body %}
+<br>
+       <div class="container">   
+<br>
+  
+<h1>Lista de Oficinas</h1>
+
+<div class="collapse" id="collapseExample">
+  <div class="card card-body">
+   {# <a href="{{ path('app_responsable_new') }}"> Nuevo responsable</a>#}
+{#    <a href="{{ path('app_rama_index') }}">Rama menú</a>#}
+    {#<a href="{{ path('app_rama_new') }}">Nueva rama</a>#}
+  </div>
+</div>
+
+<div class="card-block" style="height:400px;width: 1110px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+    <table class="table table-striped " width="100%" style=" height:400px;
+            overflow:scroll;" >
+        <thead class="table-tr-bg" style="position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #ffffff;"  >
+            <tr>
+                <th>Id</th>
+                <th>Nombre Oficina</th>
+                <th>Area</th>
+                <th>Ubicación</th>
+                <th>FechaBaja</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for oficina in oficinas %}
+            <tr>
+                <td>{{ oficina.idOficina }}</td>
+                <td>{{ oficina.nombreOficina }}</td>
+                <td>{{ oficina.areaIdArea }}</td>
+                <td>{{ oficina.ubicacionIdUbicacion }}</td>
+                <td>{{ oficina.fechaBaja ? oficina.fechaBaja|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_oficina_show', {'idOficina': oficina.idOficina}) }}">Ver</a>
+                    <a href="{{ path('app_oficina_edit', {'idOficina': oficina.idOficina}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+			<a href="{{ path('app_oficina_new') }}" class="btn btn-outline-primary">
+				Alta nueva Oficina
+			</a>
+			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+				Volver al menú principal
+			</a>
+		</div>
+       </div>
+{% endblock %}

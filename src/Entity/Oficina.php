@@ -10,8 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
  * @ORM\Table(name="oficina", indexes={@ORM\Index(name="fk_oficina_ubicacion1_idx", columns={"ubicacion_id_ubicacion"}), @ORM\Index(name="fk_oficina_area1_idx", columns={"area_id_area"})})
  * @ORM\Entity
  */
-class Oficina
-{
+class Oficina {
+
     /**
      * @var int
      *
@@ -48,47 +48,59 @@ class Oficina
      */
     private $ubicacionIdUbicacion;
 
-    public function getIdOficina(): ?int
-    {
+    /**
+     * @var \DateTime|null
+     *
+     * @ORM\Column(name="fecha_baja", type="datetime", nullable=true)
+     */
+    private $fechaBaja;
+
+    public function getIdOficina(): ?int {
         return $this->idOficina;
     }
 
-    public function getNombreOficina(): ?string
-    {
+    public function getNombreOficina(): ?string {
         return $this->nombreOficina;
     }
 
-    public function setNombreOficina(string $nombreOficina): self
-    {
+    public function setNombreOficina(string $nombreOficina): self {
         $this->nombreOficina = $nombreOficina;
 
         return $this;
     }
 
-    public function getAreaIdArea(): ?Area
-    {
+    public function getAreaIdArea(): ?Area {
         return $this->areaIdArea;
     }
 
-    public function setAreaIdArea(?Area $areaIdArea): self
-    {
+    public function setAreaIdArea(?Area $areaIdArea): self {
         $this->areaIdArea = $areaIdArea;
 
         return $this;
     }
 
-    public function getUbicacionIdUbicacion(): ?Ubicacion
-    {
+    public function getUbicacionIdUbicacion(): ?Ubicacion {
         return $this->ubicacionIdUbicacion;
     }
 
-    public function setUbicacionIdUbicacion(?Ubicacion $ubicacionIdUbicacion): self
-    {
+    public function setUbicacionIdUbicacion(?Ubicacion $ubicacionIdUbicacion): self {
         $this->ubicacionIdUbicacion = $ubicacionIdUbicacion;
 
         return $this;
     }
 
-public function __toString() {
-        return strval($this->getNombreOficina()); }
+    public function getFechaBaja(): ?\DateTimeInterface {
+        return $this->fechaBaja;
+    }
+
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self {
+        $this->fechaBaja = $fechaBaja;
+
+        return $this;
+    }
+
+    public function __toString() {
+        return strval($this->getNombreOficina());
+    }
+
 }

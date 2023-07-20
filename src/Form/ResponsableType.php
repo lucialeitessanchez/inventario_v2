@@ -15,14 +15,14 @@ class ResponsableType extends AbstractType
         $builder
             ->add('nombre',null,['label' => 'Apellido y Nombre'])
             ->add('dni')
-               ->add('fechaBaja', DateType::class, [
+            ->add('fechaBaja', DateType::class, [
                     'label' => 'Fecha Baja',
                     'widget' => 'single_text',
                     'html5' => true,
                     'mapped' => true,
-                   'required'=>false
-                ]) 
-            ->add('funcionario',null,['label' => '¿Es funcionario?'])
+                    'required' => false
+                ])
+                ->add('funcionario',null,['label' => '¿Es funcionario?'])
             ->add('cargo')
             ->add('areaIdArea',null,['label' => 'Area'])
             ->add('oficinaIdOficina',null,['label' => 'Oficina'])

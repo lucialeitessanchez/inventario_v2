@@ -7,6 +7,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 
 class ProveedorType extends AbstractType {
 
@@ -25,6 +26,13 @@ class ProveedorType extends AbstractType {
                             ],
                         ])
                 ->add('localidad')
+                ->add('fechaBaja', DateType::class, [
+                    'label' => 'Fecha Baja',
+                    'widget' => 'single_text',
+                    'html5' => true,
+                    'mapped' => true,
+                   'required'=>false
+                ]) 
         ;
     }
 

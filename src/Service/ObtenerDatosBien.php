@@ -13,6 +13,7 @@ use App\Entity\EnvioReparacion;
 use App\Entity\DevolucionReparador;
 use App\Entity\RetornoBiReparado;
 use App\Entity\BiBaja;
+use App\Entity\CeseMovimiento;
 use App\Entity\CabeceraFactura;
 //use App\Entity\TipoMovimiento;
 use App\Entity\Rama;
@@ -260,6 +261,15 @@ class ObtenerDatosBien {
                         $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
                         $arr_bien['observaciones_baja'] = $value->getObservacion();
                     }
+                 case 13:
+                    $ceseMov = $this->entityManager->getRepository(CeseMovimiento::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    foreach ($ceseMov as $value) {
+                        $arr_bien['motivo'] = $value->getObservacion();
+                       // $responsable = $this->entityManager->getRepository(Responsable::class)->find($value->getResponsableIndicaBaja());
+                       // $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
+                       // $arr_bien['observaciones_baja'] = $value->getObservacion();
+                    }   
+                    
             }
         }
         return $arr_bien;

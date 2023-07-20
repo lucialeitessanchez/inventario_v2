@@ -141,7 +141,7 @@ class AsignacionController extends AbstractController {
             //agrego movimiento de cese y datos del cese (no actualiza nada en BIEN)
             $cese = new CeseMovimiento();
             $cese->setFechaCese($fechaMovimiento);
-            $cese->setObservacion("CESE MOVIMIENTO");
+            $cese->setObservacion($data['asignacion']['observacion']);
             $cese->setMovimientoIdMovimiento($movimientoCese); // movimiento del cese del bien
             $cese->setMovimientoIdMovimientoCese($movimientoLast); //movimiento que cesa (el anterior)
             $cese->setMovimientoIdMovimientoNew($movimiento); //movimiento de la nueva asignacion
@@ -381,7 +381,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -489,7 +489,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: Cese de asignación", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(40, 7, $arr_datos_bien['motivo'], "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
@@ -501,14 +501,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
         $pdf->Ln(5);
 
-        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Quien cesa asignación", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
-        $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
-
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Responsable cese", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion Cesante", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(180, 7, "Firma y Aclaracion - Persona que recepciona", "RBL", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
@@ -602,7 +595,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "          Observaciones: Cese de asignación", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(140, 7, $arr_datos_bien['motivo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
@@ -612,8 +605,8 @@ class AsignacionController extends AbstractController {
         
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $respCese, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $resp2, "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(180, 7, "Firma y Aclaracion - Persona que recepciona", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+  
 
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();

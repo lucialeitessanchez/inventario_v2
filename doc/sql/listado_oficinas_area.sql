@@ -7,12 +7,12 @@
  * Created: 23 jun. 2023
  */
 
-SELECT concat(calle,'',nro_) ubicacion,nombre_oficina,area
+SELECT concat(calle,'',nro_) ubicacion,area,nombre_oficina
 FROM `oficina` 
 inner join ubicacion on ubicacion_id_ubicacion=id_ubicacion 
 inner join area on area_id_area =id_area
 WHERE 1 
-order by concat(calle,'',nro_),nombre_oficina
+order by concat(calle,'',nro_),area,nombre_oficina
 
 /-----------------------------
 select id_responsable,nombre,dni,funcionario,oficina_id_oficina,nombre_oficina,

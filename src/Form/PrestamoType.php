@@ -63,6 +63,7 @@ class PrestamoType extends AbstractType {
                     'class' => Oficina::class,
                     'query_builder' => function (EntityRepository $er) {
                         return $er->createQueryBuilder('o')
+                        ->where('o.fechaBaja is null')
                         ->orderBy('o.nombreOficina', 'ASC');
                     }
                 ))

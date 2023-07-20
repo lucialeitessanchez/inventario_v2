@@ -105,5 +105,7 @@ class Ubicacion
         return $this;
     }
 
+  public function __toString() {
+        return strval($this->getCalle()." ".strval($this->getNro())); }
 
 }

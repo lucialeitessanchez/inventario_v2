@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Editar Usuario</h1>
+<<<<<<< HEAD
     <br>
      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZEu8Z9gtekyG1fHGuJidolsHv38kcTcS20HqZ0Ju-YKLfUWMyuz8GATQ_obgtrvIr2j8&usqp=CAU" alt="Perfil" />
 <div class="card-body">
@@ -30,6 +31,17 @@
         {% if app.user.roles[0] == "ROLE_ADMIN" %}
             {{ form_widget(form.roles) }}
                {{ form_label(form.isActive) }}
+=======
+
+    {{ form_start(form) }}
+        {{ form_widget(form.username) }}
+        {{ form_widget(form.password) }}
+        {{ form_widget(form.email) }}
+        {{ form_widget(form.oficinaIdOficina) }}
+
+        {% if app.user.roles[0] == "ROLE_ADMIN" %}
+            {{ form_widget(form.roles) }}
+>>>>>>> develop
             {{ form_widget(form.isActive) }}
         {% else %}
             <div style="display: none;">
@@ -39,7 +51,11 @@
         {% endif %}
 
 
+<<<<<<< HEAD
 </div>
+=======
+
+>>>>>>> develop
  
     <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
 		

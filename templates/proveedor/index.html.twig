@@ -6,72 +6,73 @@
 {% block body %}
 
 
- <div class="container">  
- <br> <br>
-<h1>Lista de Proveedores</h1>
+    <div class="container">  
+        <br> <br>
+        <h1>Lista de Proveedores</h1>
 
 
 
- <div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh;font-size: 11px;background-color: #FFF">
-    <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
-        <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
-          
-            <tr>
-                <th>Id</th>
-                <th>Nombre</th>
-                <th>Cuil</th>
-                <th>Dirección</th>
-                <th>Télefono</th>
-                <th>Email</th>
-                <th>Organismo publico</th>       
-                <th>Acciones</th>
-            </tr>
-        </thead>
-       
-        <tbody>
-        {% for proveedor in proveedors %}
-            <tr>
-                <td>{{ proveedor.idProveedor }}</td>
-                <td>{{ proveedor.nombre }}</td>
-                <td>{{ proveedor.cuil }}</td>
-                <td>{{ proveedor.direccion }}</td>
-                <td>{{ proveedor.telefono }}</td>
-                <td>{{ proveedor.email }}</td>
-                <td>{{ proveedor.organismoPublico ? 'Si' : 'No' }}</td>
-             
-                <td>
-                    <a href="{{ path('app_proveedor_show', {'idProveedor': proveedor.idProveedor}) }}">ver</a>
-                    <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">editar</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="9">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-  </div>
+        <div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh;font-size: 11px;background-color: #FFF">
+            <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
+                <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
+
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Cuil</th>
+                        <th>Dirección</th>
+                        <th>Télefono</th>
+                        <th>Email</th>
+                        <th>Organismo publico</th>     
+                        <th>Fecha Baja</th>     
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for proveedor in proveedors %}
+                        <tr>
+                            <td>{{ proveedor.idProveedor }}</td>
+                            <td>{{ proveedor.nombre }}</td>
+                            <td>{{ proveedor.cuil }}</td>
+                            <td>{{ proveedor.direccion }}</td>
+                            <td>{{ proveedor.telefono }}</td>
+                            <td>{{ proveedor.email }}</td>
+                            <td>{{ proveedor.organismoPublico ? 'Si' : 'No' }}</td>
+                            <td>{{ proveedor.fechaBaja ? proveedor.fechaBaja|date('d-m-Y') : '' }}</td>
+                            <td>
+                                <a href="{{ path('app_proveedor_show', {'idProveedor': proveedor.idProveedor}) }}">ver</a>
+                                <a href="{{ path('app_proveedor_edit', {'idProveedor': proveedor.idProveedor}) }}">editar</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9">no records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
 
-    <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
-			<a href="{{ path('app_proveedor_new') }}" class="btn btn-outline-primary">
-				Alta nuevo proveedor
-			</a>
-			<a href="{{ path('app_index') }}" class="btn btn-outline-primary">
-				Volver al menú principal
-			</a>
-		</div>
-  </div>
-  <style type="text/css"> 
-        thead tr th { 
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+            <a href="{{ path('app_proveedor_new') }}" class="btn btn-outline-primary">
+                Alta nuevo proveedor
+            </a>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                Volver al menú principal
+            </a>
+        </div>
+    </div>
+    <style type="text/css">
+        thead tr th {
             position: sticky;
             top: 0;
             z-index: 2;
             background-color: #cccccc;
         }
-    
-        .table-responsive { 
+
+        .table-responsive {
             overflow:scroll;
         }
     </style>
