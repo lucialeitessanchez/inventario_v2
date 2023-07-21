@@ -132,6 +132,7 @@ class ObtenerDatosBien {
             $arr_bien['responsableplanta'] = "";
             $arr_bien['responsablefunc'] = "";
             $arr_bien['area'] = "";
+            $arr_bien['observacion'] = "";
             if ($respoPlanta)
                 $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
             if ($respoFunc) {

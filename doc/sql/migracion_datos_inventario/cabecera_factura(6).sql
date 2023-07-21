@@ -147,6 +147,8 @@ INSERT INTO `cabecera_factura` (`nro_factura`, `fecha_factura`, `importe_total`,
 ('200000971', '2023-06-16 13:25:40', 0, 'MIGRADO', 1, 'vvazquez', '2023-06-16 13:25:40', NULL),
 ('1700000526', '2023-06-16 13:25:40', 0, 'MIGRADO', 1, 'vvazquez', '2023-06-16 13:25:40', NULL);
 
+
+
 --
 -- Disparadores `detalle_factura`
 --
