@@ -910,10 +910,10 @@ class BienController extends AbstractController {
                 $pdf->Ln(2);
                 $pdf->MultiCell(30, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(60, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(100, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(60, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(40, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(50, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(30, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(40, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 //     $pdf->MultiCell(30, 7, "Usuario Alta ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->Ln(); // salto de línea
                 $pdf->SetFont('helvetica', '', 10);
