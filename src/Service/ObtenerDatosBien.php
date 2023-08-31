@@ -85,9 +85,13 @@ class ObtenerDatosBien {
             }
 //proveedor
 //$proveedor = $factura->getProveedorIdProveedor();
-            $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
+        if($bien->getProveedorIdProveedor){   
+	 $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
             $arr_bien['proveedor'] = $proveedor->getNombre();
-
+		}
+	else{
+$arr_bien['proveedor']= "Sin datos de proveedor";
+}
             $tipoAdquisicion = $this->entityManager->getRepository(TipoAdquisicion::class)->find($bien->getTipoAdquisicionIdtipoAdquisicion()->getIdtipoAdquisicion());
             $arr_bien['tipoAdquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();
             $arr_bien['tipoAdquisicion_text'] = $tipoAdquisicion->getTipoAdquisicion();
