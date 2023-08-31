@@ -85,7 +85,7 @@ class ObtenerDatosBien {
             }
 //proveedor
 //$proveedor = $factura->getProveedorIdProveedor();
-        if($bien->getProveedorIdProveedor){   
+        if($bien->getProveedorIdProveedor()){   
 	 $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
             $arr_bien['proveedor'] = $proveedor->getNombre();
 		}
