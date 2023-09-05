@@ -21,7 +21,7 @@
 
 
         <div class="card-body">
-            <div align="left"> <h1>Agregar usuario en Asignación </h1> </div>
+            <div align="left"> <h1>Agregar usuario en Asignación Nro {{ idAsignacion }}</h1> </div>
 
 
 
@@ -40,6 +40,38 @@
                 </div>
 
             </div>
+            <div class="col-md-10">
+                <table class="table">
+
+                    <tr><th colspan="4"><h3>Usuarios ya ingresados</h3></th></tr>
+                    <tr>
+                        <th>Apellido y nombre</th>
+                        <th>Observación</th>
+                        
+                        <th>Accion</th>
+                    </tr>
+
+                    <tr>
+                        {% for usuario in usuarios_all %}
+                        <tbody>
+                            <tr>
+                                <td>{{ usuario.apenomUsuario }}</td>
+                                <td>{{ usuario.observacion }}</td>
+                                
+
+                                <td>
+                                    <a href="">Editar |</a>
+                                    <a href="{{ path('app_usuario_eliminar', {'idUsuario': usuario.idUsuario}) }}" class="eliminarUsuario" >Eliminar</a>
+
+                                </td>
+                            </tr> 
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
             <br>
             <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
 

@@ -77,7 +77,7 @@
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
                                             <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
-
+                                            <a href="{{ path('app_agregar_usuario', {'idAsignacion': movimiento.idMovimiento}) }}" target='_blank'>Agregar Usuario</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
                                             <a href="{{ path('app_pdfPrestamo', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>

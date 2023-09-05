@@ -16,7 +16,6 @@ use App\Entity\Usuario;
 use App\Service\ObtenerDatosBien;
 use App\Report\Reportes;
 use App\Form\AsignacionType;
-use App\Form\UsuarioType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
