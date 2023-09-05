@@ -78,6 +78,7 @@ $('#asignacion_agregar').click(function () {
 $('#completar_asignacion_buscar').click(function () {
 //alert("busca"+$('#idAsignacion').val());
     var idMovimiento = $('#idAsignacion').val();
+
     //saco solo el id
     //   var arrcodigo = codigo.split('-');
     //   console.log(arrcodigo[2]);
@@ -89,7 +90,8 @@ $('#completar_asignacion_buscar').click(function () {
 // var idBien=arrcodigo[2];   
 
         //  let idMovimiento = arrcodigo[2];
-
+      // $('#idmov').val(idMovimiento);
+       
         var url = 'buscacomprobante/' + idMovimiento; //que llame a la url con el id que tiene guardado de la seleccion
 
         fetch(url, {
@@ -109,6 +111,7 @@ $('#completar_asignacion_buscar').click(function () {
 function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
+       $('#idmov').val(bien.idmov);
         $('#tipo').val(bien.tipo);
         $('#rama').val(bien.rama);
         $('#marca').val(bien.marca);
@@ -119,6 +122,7 @@ function setDatosBien(bien) {
         $('#nro_sari').val(bien.nro_sari);
         $texto = bien.descripcion_observacion + " - " + bien.estado;
         $('#descripcion_observacion').val($texto);
+        
         if (typeof bien.historico !== "undefined") {
             $.each(bien.historico, function (index, unMov) {
 
@@ -136,8 +140,8 @@ function setDatosBien(bien) {
 
 function setDatosMovimiento(movimiento) {
 
-    if (typeof movimiento !== "undefined" && movimiento.tipo_mov==2 ) {
-       // alert(movimiento.tipo);
+    if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 2) {
+        // alert(movimiento.tipo);
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
         $('#marca').val(movimiento.marca);

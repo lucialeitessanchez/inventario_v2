@@ -245,5 +245,27 @@ class CompletarAsignacionController extends AbstractController {
 
         return $response;
     }
+//----------------------------------------------------------------------------------
+                #[Route('/agregarusuario/{idAsignacion}', name: 'app_agregar_usuario', methods: ['GET', 'POST'])]
+                public function agregarUsuario(Request $request, EntityManagerInterface $entityManager): Response {
 
+                    $session = $request->getSession();
+                    $usuariocarga = $this->getUser()->getUsername();
+                    $userId = $this->getUser()->getId();
+
+                    $usuario = new Usuario();
+                    $form = $this->createForm(UsuarioType::class, $usuario);
+                    $form->handleRequest($request);
+
+                    $data = $request->request->all();
+
+                    if ($form->isSubmitted() && $form->isValid()) {
+                        
+                    }
+                    
+                    return $this->renderForm('asignacion/new_usuario.html.twig', [
+                                'usuario' => $usuario,
+                                'form' => $form,
+                    ]);
+                }
 }

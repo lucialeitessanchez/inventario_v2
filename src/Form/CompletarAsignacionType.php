@@ -27,17 +27,14 @@ class CompletarAsignacionType extends AbstractType {
 
     public function buildForm(FormBuilderInterface $builder, array $options): void {
         $builder
-                 
-              
               
                 ->add('apenomReceptorFirmante', TextType::class, [
                     'label' => 'Apellido y Nombre quien recepciona el bien',
                     'required' => false,
                 ])
-                
                 ->add('buscar', ButtonType::class, ['label' => 'Buscar'])
-                
-     
+
+
         ;
     }
 
