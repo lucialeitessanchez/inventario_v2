@@ -172,9 +172,9 @@ class ObtenerDatosBien {
                         $arr_bien['quien_recibe'] = $value->getApenomReceptorFirmante();
                     }
                     $i = 0;
-                    if ($usuarios) {
+                   if ($usuarios) {
                         foreach ($usuarios as $value) {
-                            $arr_bien['usuarios'][$i] = $value;
+                            $arr_bien['usuarios'][$i] = $value->getApenomUsuario();
                             $i++;
                         }
                     }
@@ -283,7 +283,10 @@ class ObtenerDatosBien {
                     }
             }
         }
+        
         return $arr_bien;
+        
+       
     }
 
 }
