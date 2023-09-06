@@ -86,10 +86,10 @@ class ObtenerDatosBien {
 //proveedor
 //$proveedor = $factura->getProveedorIdProveedor();
             $proveedor = $bien->getProveedorIdProveedor(); //porque siempre tiene proveedor o abastecedor
-            If ($proveedor){
-            $arr_bien['proveedor'] = $proveedor->getNombre();
+            If ($proveedor) {
+                $arr_bien['proveedor'] = $proveedor->getNombre();
             } else {
-                $arr_bien['proveedor'] ="Sin dato";
+                $arr_bien['proveedor'] = "Sin dato";
             }
             $tipoAdquisicion = $this->entityManager->getRepository(TipoAdquisicion::class)->find($bien->getTipoAdquisicionIdtipoAdquisicion()->getIdtipoAdquisicion());
             $arr_bien['tipoAdquisicion'] = $tipoAdquisicion->getIdtipoAdquisicion();
@@ -123,8 +123,7 @@ class ObtenerDatosBien {
                     $arr_bien['datos_compra4'] = "";
                     break;
             }
-            //usuarios asignados
-            $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+
             $arr_bien['idBien'] = $bien->getIdBien();
             $arr_bien['nro_comp'] = $idMovimiento;
             $arr_bien['fecha_ultimo_mov'] = $movimiento->getFechaMovimiento()->format("d-m-Y");
@@ -163,12 +162,21 @@ class ObtenerDatosBien {
             switch ($movimiento->getTipoMovimientoIdtipoMovimiento()->getIdTipoMovimiento()) {
 
                 case 2:
-                    
+
                     $asignacion = $this->entityManager->getRepository(Asignacion::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
+                    //usuarios asignados
+                    $usuarios = $this->entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($asignacion as $value) {
                         $arr_bien['observacion'] = $value->getObservacion();
                         $arr_bien['quien_entrego'] = $value->getApenomQuienEntrego();
                         $arr_bien['quien_recibe'] = $value->getApenomReceptorFirmante();
+                    }
+                    $i = 0;
+                    if ($usuarios) {
+                        foreach ($usuarios as $value) {
+                            $arr_bien['usuarios'][$i] = $value;
+                            $i++;
+                        }
                     }
 
                     break;
@@ -265,15 +273,14 @@ class ObtenerDatosBien {
                         $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
                         $arr_bien['observaciones_baja'] = $value->getObservacion();
                     }
-                 case 13:
+                case 13:
                     $ceseMov = $this->entityManager->getRepository(CeseMovimiento::class)->findBy(array('movimientoIdMovimiento' => $idMovimiento));
                     foreach ($ceseMov as $value) {
                         $arr_bien['motivo'] = $value->getObservacion();
-                       // $responsable = $this->entityManager->getRepository(Responsable::class)->find($value->getResponsableIndicaBaja());
-                       // $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
-                       // $arr_bien['observaciones_baja'] = $value->getObservacion();
-                    }   
-                    
+                        // $responsable = $this->entityManager->getRepository(Responsable::class)->find($value->getResponsableIndicaBaja());
+                        // $arr_bien['responsable_indica_baja'] = $responsable->getNombre();
+                        // $arr_bien['observaciones_baja'] = $value->getObservacion();
+                    }
             }
         }
         return $arr_bien;

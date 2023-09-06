@@ -325,7 +325,7 @@ class AsignacionController extends AbstractController {
                     $datosBien = new ObtenerDatosBien($entityManager);
 
                     $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
-
+                    
                     //obtener ultimo movimiento del bien y datos del movimiento
                     $pdf = new Reportes('P');
                     $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);

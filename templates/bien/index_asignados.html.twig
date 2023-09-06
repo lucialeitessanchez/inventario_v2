@@ -80,7 +80,7 @@
                                             <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
                                             <td>
                                                 <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
-                                                {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento ==1 ||  bien.idBien=='1' %}
+                                                {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento ==1 %}
                                                     <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
                                                 {% endif %}
                                             </td>
