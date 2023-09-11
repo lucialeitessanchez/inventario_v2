@@ -3,10 +3,13 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/movimiento/index.html.twig</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Report/Reportes.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/AsignacionController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Service/ObtenerDatosMovimiento.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/CompletarAsignacionController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/doc/sql/CONTROL_ASIGNACION.sql</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/doc/sql/bienes_daniados.sql</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Repository/movimientoRepository.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Form/UsuarioType.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Service/ObtenerDatosBien.php</file>
         </group>
