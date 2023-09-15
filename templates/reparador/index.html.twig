@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Proveedores{% endblock %}
+
+
+{% block body %}
+
+
+    <div class="container">  
+        <br> <br>
+        <h1>Lista de Reparadores</h1>
+
+
+
+        <div class="table-responsive borderRad dataTable gg" id="full_table" style="max-height: 62vh;font-size: 11px;background-color: #FFF">
+            <table class="table bg-light table-sm table-striped table-bordered table-hover text-center text-dark">
+                <thead class="table-tr-bg" style="position: sticky; top: 0; z-index: 1">
+
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Dirección</th>
+                        <th>Contacto</th>
+                        <th>Télefono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for reparador in reparadores %}
+                        <tr>
+                            <td>{{ reparador.idReparador }}</td>
+                            <td>{{ reparador.Reparador }}</td>
+                            <td>{{ reparador.domicilioReparador }}</td>
+                            <td>{{ reparador.contactoReparador }}</td>
+                            <td>{{ reparador.telefonoReparador }}</td>
+                            <td>{{ reparador.emailReparador }}</td>
+
+                            <td>
+                                <a href="{{ path('app_reparador_show', {'idReparador': reparador.idReparador}) }}">ver</a>
+                                <a href="{{ path('app_reparador_edit', {'idReparador': reparador.idReparador}) }}">editar</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9">no records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="btn-group btn-group-sm m-3" role="group" aria-label="Basic outlined example">
+            <a href="{{ path('app_reparador_new') }}" class="btn btn-outline-primary">
+                Alta nuevo reparador
+            </a>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                Volver al menú principal
+            </a>
+        </div>
+    </div>
+    <style type="text/css">
+        thead tr th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: #cccccc;
+        }
+
+        .table-responsive {
+            overflow:scroll;
+        }
+    </style>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+<nav class="navbar navbar-expand-md navbar-light fixed-top">
+                <a class="navbar-brand" href="https://www.santafe.gob.ar"><img
+                        src="https://www.santafe.gob.ar/assets/standard/images/gob-santafe.png"></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="row" >
+                        <div class="col-lg-12">
+                            <nav aria-label="breadcrumb" role="navigation">
+                                <ul class="breadcrumb" style="padding: 0.25px; background-color: #e3e1e2">
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Factura
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Alta Factura</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Adquisición de Bien
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a class="dropdown-item"   href="{{ path('app_bien_new') }}">Alta adquisición bien </a>
+
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Movimientos
+                                        </a>
+                                       
+                                        <div class="btn-group dropright" aria-labelledby="navbarDropdownMenuLink">
+                                               <button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Asignacion
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item"   href="{{ path('app_asignacion_new') }}">Nueva Asignación </a>
+                                                <a class=""   href="">Completar Asignación </a>
+                                            </div></div>
+                                            <a class="dropdown-item"   href="#">Préstamo </a>
+
+                                            <a class="dropdown-item"   href="#">Devolución </a>
+                                            <a class="dropdown-item"   href="#">BI Dañado </a> 
+                                            <a class="dropdown-item"   href="#">Envio a Reparación </a>
+                                            <a class="dropdown-item"   href="#">Devolución Reparador </a>
+
+                                        </div>
+
+
+                                    </li>
+                                    <li class="nav-item dropdown active">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Reportes
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="{{ path('app_ejemplo_reporte') }}">Seguimiento de Bienes</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Stock
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Egresos</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Administración
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">Edición de Bien</a>
+                                            <a  class="dropdown-item"  href="{{ path('app_proveedor_index') }}">Proveedor</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Utilidades
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                            <a  class="dropdown-item"  href="#">ABM Tipo</a>
+                                            <a  class="dropdown-item"  href="#">ABM Bien</a>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                        </div>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                        </div>
+                                    </li><li class="nav-item dropdown">
+                                        <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+
+                                        </div>
+                                    </li>
+                                </ul>
+                            </nav>

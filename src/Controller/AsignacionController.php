@@ -65,7 +65,7 @@ class AsignacionController extends AbstractController {
             //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
             $mov = $bien->getUltimoIdMovimiento();
             $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov); //como no se guardo en la BD el nuevo movimiento tengo el anterior guardado
-           
+
             $idMovimientoLast = $movimientoLast->getIdMovimiento(); //ultimo movimiento antes del cese
             $idOficinaLast = $movimientoLast->getOficinaIdOficina();
             $ubicacionLast = $movimientoLast->getUbicacionIdUbicacion();
@@ -165,9 +165,10 @@ class AsignacionController extends AbstractController {
                     unset($objUsuario);
                 }
             }
-//die();
+
             //actualizo ultimo movimiento en Bien correspondiente a la ASIGNACION
             $bien->setUltimoIdMovimiento($movimiento);
+            $entityManager->persist($bien);
             $entityManager->flush();
 
             $mensaje1 = "";
@@ -276,6 +277,7 @@ class AsignacionController extends AbstractController {
             }
             //ultimo movimiento del bien
             if ($bienDatos->getUltimoIdMovimiento()) {
+                $idmov = $bienDatos->getUltimoIdMovimiento();
                 $movimiento = $entityManager->getRepository(Movimiento::class)->find($bienDatos->getUltimoIdMovimiento());
                 $respoPlanta = $movimiento->getResponsableIdResponsablePlanta();
                 $respoFunc = $movimiento->getResponsableIdResponsableFunc();
@@ -285,7 +287,7 @@ class AsignacionController extends AbstractController {
                 $ubicacion = $entityManager->getRepository(Ubicacion::class)->find($oficina->getUbicacionIdUbicacion());
                 $ubicacion_text = $ubicacion->getCalle() . " " . $ubicacion->getNro();
             }
-
+            $dato['idmov'] = $idmov;
             $dato['tipo'] = $tipo_desc;
             $dato['rama'] = $rama_desc;
             $dato['marca'] = $bienDatos->getMarca();
@@ -319,11 +321,22 @@ class AsignacionController extends AbstractController {
     public function pdfAsignacion(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
         //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
         //obterner datos del bien
-       
+
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
-
+        /*    echo "<pre>";
+          print_r($arr_datos_bien);
+          echo "</pre>";
+          die(); */
+        /* busco usuarios asignados para mostrar */
+        if (isset($arr_datos_bien['usuarios']) ) {
+            $listaUsuarios = "";
+            for ($i = 0; $i < count($arr_datos_bien['usuarios']); $i++) {
+                $listaUsuarios .= $arr_datos_bien['usuarios'][$i] . ", ";
+            }
+        }
+        //   echo $listaUsuarios;die();
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -383,8 +396,13 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "                    Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 7, "          Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        if (isset($listaUsuarios)) {
+            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        } else {
+            $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        }
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
@@ -602,11 +620,10 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(40, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(140, 7, "_______________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-        
+
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
 
         $pdf->MultiCell(180, 7, "Firma y Aclaracion - Persona que recepciona", "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
-  
 
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
