@@ -17,11 +17,8 @@
 .phpunit.result.cache
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
-<<<<<<< HEAD
+
 /nbproject/
 
-=======
-/nbproject/private/
->>>>>>> feature/menu_principal
 /templates/base_BP.html.twig
 /templates/base_old1.html.twig
