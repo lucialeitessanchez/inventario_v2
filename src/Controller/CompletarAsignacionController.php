@@ -15,6 +15,7 @@ use App\Entity\Usuario;
 use App\Service\ObtenerDatosMovimiento;
 use App\Report\Reportes;
 use App\Form\CompletarAsignacionType;
+use App\Form\UsuarioType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -129,7 +130,7 @@ class CompletarAsignacionController extends AbstractController {
 
             $dato = $arr_datos_movimiento;
         }
-       
+
         return new JsonResponse($dato);
     }
 
@@ -246,4 +247,55 @@ class CompletarAsignacionController extends AbstractController {
         return $response;
     }
 
+//----------------------------------------------------------------------------------
+    #[Route('/agregarusuario/{idAsignacion}', name: 'app_agregar_usuario', methods: ['GET', 'POST'])]
+    public function agregarUsuario(Request $request, $idAsignacion, EntityManagerInterface $entityManager): Response {
+
+        $session = $request->getSession();
+        $usuariocarga = $this->getUser()->getUsername();
+        $userId = $this->getUser()->getId();
+
+        $usuario = new Usuario();
+        $form = $this->createForm(UsuarioType::class, $usuario);
+        $form->handleRequest($request);
+
+        $data = $request->request->all();
+
+        $usuarios_all = $entityManager->getRepository(Usuario::class)->findBy(array('movimientoIdMovimiento' => $idAsignacion, 'fechaBaja' => null));
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $movimiento = $entityManager->getRepository(Movimiento::class)->find($idAsignacion);
+            $usuario->setMovimientoIdMovimiento($movimiento);
+            $entityManager->persist($usuario);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_agregar_usuario', ['idAsignacion' => $idAsignacion], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->renderForm('asignacion/new_usuario.html.twig', [
+                    'usuario' => $usuario,
+                    'idAsignacion' => $idAsignacion,
+                    'usuarios_all' => $usuarios_all,
+                    'form' => $form,
+        ]);
+    }
+
+    //--------------------------------------------------------------------------
+
+    #[Route('/eliminarUsuario/{idUsuario}', name: 'app_usuario_eliminar', methods: ['GET', 'POST'])]
+    public function eliminarUsuario(Request $request, Usuario $usuario, EntityManagerInterface $entityManager): Response {
+
+        //$id = $request->get('idFactura');
+        // $programa->setFechaBaja(new \datetime());
+        $idAsignacion = $usuario->getMovimientoIdMovimiento()->getIdMovimiento();
+        $usuario->setFechaBaja(new \datetime());
+
+        $entityManager->persist($usuario);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_agregar_usuario', ['idAsignacion' => $idAsignacion], Response::HTTP_SEE_OTHER);
+        //return $this->redirectToRoute('app_factura_', [], Response::HTTP_SEE_OTHER);        
+    }
+
+//-------------------------------------------------------------------------- 
 }

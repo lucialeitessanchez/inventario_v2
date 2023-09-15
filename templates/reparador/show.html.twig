@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reparador{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <br><br>
+        <div class="card-body">
+            <h1>Reparador</h1>
+            <div class="table-responsive">
+                <table class="table-sm table-striped mb-3">
+                    <tbody>
+                        <tr>
+                            <th>Id Reparador</th>
+                            <td>{{ reparador.idReparador }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nombre</th>
+                            <td>{{ reparador.reparador }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Direccion</th>
+                            <td>{{ reparador.domicilioReparador }}</td>
+                        </tr>
+                        <tr>
+                            <th>Contacto</th>
+                            <td>{{ reparador.contactoReparador }}</td>
+                        </tr>
+                        <tr>
+                            <th>Telefono</th>
+                            <td>{{ reparador.telefonoReparador }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ reparador.emailReparador }}</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div></div>
+        <div class="btn-group mb-3" role="group" aria-label="Basic outlined example">
+
+            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_reparador_index') }}">
+                Volver a los reparadores
+            </a>
+
+            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_reparador_edit', {'idReparador': reparador.idReparador}) }}">
+                Editar
+            </a>
+
+        </div>
+
+    </div>
+
+
+{% endblock %}
