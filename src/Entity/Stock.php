@@ -11,8 +11,8 @@ use Doctrine\ORM\Mapping as ORM;
  * @ORM\Table(name="stock", indexes={@ORM\Index(name="fk_stock_user1_idx", columns={"user_id"}), @ORM\Index(name="fk_stock_stock1_idx", columns={"stock_id_stock"}), @ORM\Index(name="fk_stock_responsable1_idx", columns={"responsable_id_responsable"}), @ORM\Index(name="fk_stock_rama1_idx", columns={"rama_id_rama"})})
  * @ORM\Entity
  */
-class Stock
-{
+class Stock {
+
     /**
      * @var int
      *
@@ -57,6 +57,8 @@ class Stock
      */
     private $fechaActualizacion;
 
+
+
     /**
      * @var \Rama
      *
@@ -97,118 +99,99 @@ class Stock
      */
     private $user;
 
-    public function getIdStock(): ?int
-    {
+    public function getIdStock(): ?int {
         return $this->idStock;
     }
 
-    public function getFechaStock(): ?\DateTimeInterface
-    {
+    public function getFechaStock(): ?\DateTimeInterface {
         return $this->fechaStock;
     }
 
-    public function setFechaStock(\DateTimeInterface $fechaStock): self
-    {
+    public function setFechaStock(\DateTimeInterface $fechaStock): self {
         $this->fechaStock = $fechaStock;
 
         return $this;
     }
 
-    public function getStockAdministrativo(): ?float
-    {
+    public function getStockAdministrativo(): ?float {
         return $this->stockAdministrativo;
     }
 
-    public function setStockAdministrativo(float $stockAdministrativo): self
-    {
+    public function setStockAdministrativo(float $stockAdministrativo): self {
         $this->stockAdministrativo = $stockAdministrativo;
 
         return $this;
     }
 
-    public function getStockFisico(): ?float
-    {
+    public function getStockFisico(): ?float {
         return $this->stockFisico;
     }
 
-    public function setStockFisico(float $stockFisico): self
-    {
+    public function setStockFisico(float $stockFisico): self {
         $this->stockFisico = $stockFisico;
 
         return $this;
     }
 
-    public function getStockMinimo(): ?float
-    {
+    public function getStockMinimo(): ?float {
         return $this->stockMinimo;
     }
 
-    public function setStockMinimo(float $stockMinimo): self
-    {
+    public function setStockMinimo(float $stockMinimo): self {
         $this->stockMinimo = $stockMinimo;
 
         return $this;
     }
 
-    public function getFechaActualizacion(): ?\DateTimeInterface
-    {
+    public function getFechaActualizacion(): ?\DateTimeInterface {
         return $this->fechaActualizacion;
     }
 
-    public function setFechaActualizacion(\DateTimeInterface $fechaActualizacion): self
-    {
+    public function setFechaActualizacion(\DateTimeInterface $fechaActualizacion): self {
         $this->fechaActualizacion = $fechaActualizacion;
 
         return $this;
     }
 
-    public function getRamaIdRama(): ?Rama
-    {
+  
+    public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;
     }
 
-    public function setRamaIdRama(?Rama $ramaIdRama): self
-    {
+    public function setRamaIdRama(?Rama $ramaIdRama): self {
         $this->ramaIdRama = $ramaIdRama;
 
         return $this;
     }
 
-    public function getResponsableIdResponsable(): ?Responsable
-    {
+    public function getResponsableIdResponsable(): ?Responsable {
         return $this->responsableIdResponsable;
     }
 
-    public function setResponsableIdResponsable(?Responsable $responsableIdResponsable): self
-    {
+    public function setResponsableIdResponsable(?Responsable $responsableIdResponsable): self {
         $this->responsableIdResponsable = $responsableIdResponsable;
 
         return $this;
     }
 
-    public function getStockIdStock(): ?self
-    {
+    public function getStockIdStock(): ?self {
         return $this->stockIdStock;
     }
 
-    public function setStockIdStock(?self $stockIdStock): self
-    {
+    public function setStockIdStock(?self $stockIdStock): self {
         $this->stockIdStock = $stockIdStock;
 
         return $this;
     }
 
-    public function getUser(): ?User
-    {
+    public function getUser(): ?User {
         return $this->user;
     }
 
-    public function setUser(?User $user): self
-    {
+    public function setUser(?User $user): self {
         $this->user = $user;
 
         return $this;
     }
-
 
 }

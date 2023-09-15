@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Alta Reparador {% endblock %}
+
+{% block body %}
+
+    <div class="container">  
+        <h1>Alta Proveedor</h1>
+
+
+
+        {{ form_start(form) }}
+
+        <div class="card-body">
+            <div align="left"> <h1>Alta Reparador</h1> </div>
+
+            <div class="form-row" >
+                <div class="form-group col-md-6">
+                    {{ form_label(form.reparador) }}
+                    {{ form_errors(form.reparador) }}
+                    {{ form_widget(form.reparador,{'attr': {'class': 'form-control'}})}}
+                </div>
+                       
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-4">
+                    {{ form_label(form.domicilioReparador) }}
+                    {{ form_errors(form.domicilioReparador) }}
+                    {{ form_widget(form.domicilioReparador,{'attr': {'class': 'form-control'}})}}
+                </div>
+                    <div class="form-group col-md-5">
+                    {{ form_label(form.contactoReparador) }}
+                    {{ form_errors(form.contactoReparador) }}
+                    {{ form_widget(form.contactoReparador,{'attr': {'class': 'form-control'}})}}
+                </div>      
+            </div>
+            <div class="form-row" >
+                <div class="form-group col-md-4">
+                    {{ form_label(form.telefonoReparador) }}
+                    {{ form_errors(form.telefonoReparador) }}
+                    {{ form_widget(form.telefonoReparador,{'attr': {'class': 'form-control'}})}}
+                </div>
+                <div class="form-group col-md-5">
+                    {{ form_label(form.emailReparador) }}
+                    {{ form_errors(form.emailReparador) }}
+                    {{ form_widget(form.emailReparador,{'attr': {'class': 'form-control'}})}}
+                </div>  
+            </div>
+            
+
+            {{ form_widget(form) }}
+
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">{# al guardar llevar a imprimir #}
+
+                <a href="{{ path('app_reparador_index') }}" class="btn btn-outline-primary">
+                    Volver al listado de reparadores
+                </a>
+                <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+                    Volver al menú principal
+                </a>
+            </div>
+            {{ form_end(form) }}
+
+        </div>
+    {% endblock %}

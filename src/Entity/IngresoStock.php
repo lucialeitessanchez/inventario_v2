@@ -8,11 +8,11 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * IngresoStock
  *
- * @ORM\Table(name="ingreso_stock", indexes={@ORM\Index(name="fk_ingreso_stock_rama1_idx", columns={"rama_id_rama"})})
+ * @ORM\Table(name="ingreso_stock", indexes={@ORM\Index(name="fk_ingreso_stock_rama1_idx", columns={"rama_id_rama"}),@ORM\Index(name="fk_responsable_id_responsable", columns={"responsable_id_responsable"}),@ORM\Index(name="fk_bien_id_bien", columns={"bien_id_bien"})})
  * @ORM\Entity
  */
-class IngresoStock
-{
+class IngresoStock {
+
     /**
      * @var int
      *
@@ -74,94 +74,118 @@ class IngresoStock
      */
     private $ramaIdRama;
 
-    public function getIdIngresoStock(): ?int
-    {
+    /**
+     * @var \Bien
+     *
+     * @ORM\ManyToOne(targetEntity="Bien")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="bien_id_bien", referencedColumnName="id_bien")
+     * })
+     */
+    private $bienIdBien;
+
+    /**
+     * @var \Responsable
+     *
+     * @ORM\ManyToOne(targetEntity="Responsable")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="responsable_id_responsable", referencedColumnName="id_responsable")
+     * })
+     */
+    private $responsableIdResponsable;
+
+    public function getIdIngresoStock(): ?int {
         return $this->idIngresoStock;
     }
 
-    public function getFechaIngreso(): ?\DateTimeInterface
-    {
+    public function getFechaIngreso(): ?\DateTimeInterface {
         return $this->fechaIngreso;
     }
 
-    public function setFechaIngreso(\DateTimeInterface $fechaIngreso): self
-    {
+    public function setFechaIngreso(\DateTimeInterface $fechaIngreso): self {
         $this->fechaIngreso = $fechaIngreso;
 
         return $this;
     }
 
-    public function getCantidadIngreso(): ?float
-    {
+    public function getCantidadIngreso(): ?float {
         return $this->cantidadIngreso;
     }
 
-    public function setCantidadIngreso(float $cantidadIngreso): self
-    {
+    public function setCantidadIngreso(float $cantidadIngreso): self {
         $this->cantidadIngreso = $cantidadIngreso;
 
         return $this;
     }
 
-    public function getObservacion(): ?string
-    {
+    public function getObservacion(): ?string {
         return $this->observacion;
     }
 
-    public function setObservacion(?string $observacion): self
-    {
+    public function setObservacion(?string $observacion): self {
         $this->observacion = $observacion;
 
         return $this;
     }
 
-    public function getFechaAlta(): ?\DateTimeInterface
-    {
+    public function getFechaAlta(): ?\DateTimeInterface {
         return $this->fechaAlta;
     }
 
-    public function setFechaAlta(\DateTimeInterface $fechaAlta): self
-    {
+    public function setFechaAlta(\DateTimeInterface $fechaAlta): self {
         $this->fechaAlta = $fechaAlta;
 
         return $this;
     }
 
-    public function getUsuarioAlta(): ?string
-    {
+    public function getUsuarioAlta(): ?string {
         return $this->usuarioAlta;
     }
 
-    public function setUsuarioAlta(string $usuarioAlta): self
-    {
+    public function setUsuarioAlta(string $usuarioAlta): self {
         $this->usuarioAlta = $usuarioAlta;
 
         return $this;
     }
 
-    public function getFechaBaja(): ?\DateTimeInterface
-    {
+    public function getFechaBaja(): ?\DateTimeInterface {
         return $this->fechaBaja;
     }
 
-    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self
-    {
+    public function setFechaBaja(?\DateTimeInterface $fechaBaja): self {
         $this->fechaBaja = $fechaBaja;
 
         return $this;
     }
 
-    public function getRamaIdRama(): ?Rama
-    {
+    public function getBienIdBien(): ?Bien {
+        return $this->bienIdBien;
+    }
+
+    public function setBienIdBien(?Bien $bienIdBien): self {
+        $this->bienIdBien = $bienIdBien;
+
+        return $this;
+    }
+
+    public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;
     }
 
-    public function setRamaIdRama(?Rama $ramaIdRama): self
-    {
+    public function setRamaIdRama(?Rama $ramaIdRama): self {
         $this->ramaIdRama = $ramaIdRama;
 
         return $this;
     }
 
+    public function getResponsableIdResponsable(): ?Responsable {
+        return $this->responsableIdResponsable;
+    }
+
+    public function setResponsableIdResponsable(?Responsable $responsableIdResponsable): self {
+        $this->responsableIdResponsable = $responsableIdResponsable;
+
+        return $this;
+    }
 
 }

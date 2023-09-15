@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Asignación - Usuario{% endblock %}
+
+{% block body %}
+    <div class="container"> 
+        <br>
+        {% for flashMessage in app.session.flashBag.get('aviso') %}
+            <div class="alert alert-success">                                
+                {{ flashMessage|raw|nl2br }}
+            </div>
+        {% endfor %}
+
+        {% for flashMessage in app.session.flashBag.get('error') %}
+            <div class="alert alert-danger">
+
+                {{ flashMessage|nl2br }}
+            </div>
+        {% endfor %}
+        {{ form_start(form) }}
+
+
+        <div class="card-body">
+            <div align="left"> <h1>Agregar usuario en Asignación Nro {{ idAsignacion }}</h1> </div>
+
+
+
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    {{ form_label(form.apenomUsuario) }}
+                    {{ form_errors(form.apenomUsuario) }}
+                    {{ form_widget(form.apenomUsuario,{'attr': {'class': 'form-control'}})}}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    {{ form_label(form.observacion) }}
+                    {{ form_errors(form.observacion) }}
+                    {{ form_widget(form.observacion,{'attr': {'class': 'form-control'}})}}
+                </div>
+
+            </div>
+            <div class="col-md-10">
+                <table class="table">
+
+                    <tr><th colspan="4"><h3>Usuarios ya ingresados</h3></th></tr>
+                    <tr>
+                        <th>Apellido y nombre</th>
+                        <th>Observación</th>
+                        
+                        <th>Accion</th>
+                    </tr>
+
+                    <tr>
+                        {% for usuario in usuarios_all %}
+                        <tbody>
+                            <tr>
+                                <td>{{ usuario.apenomUsuario }}</td>
+                                <td>{{ usuario.observacion }}</td>
+                                
+
+                                <td>
+                            {#        <a href="">Editar |</a>#}
+                                    <a href="{{ path('app_usuario_eliminar', {'idUsuario': usuario.idUsuario}) }}" class="eliminarUsuario" >Eliminar</a>
+
+                                </td>
+                            </tr> 
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            <br>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Basic outlined example">
+
+                <!-- <input type="submit" class="btn btn-outline-primary" value="Nueva Asignación">-->
+                <input type="submit" class="btn btn-outline-primary" value="Guardar">
+                <a href="{{ path('app_index_movimiento') }}" class="btn btn-outline-primary"> Volver al listado de movimientos </a>
+                <a href="{{ path('app_index') }}" class="btn btn-outline-primary"> Volver al menú principal </a>
+            </div>
+        </div>
+    </div>
+    {{ form_widget(form) }}
+
+
+    {{ form_end(form) }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    {% block javascript %}
+        <script src="{{ asset('js/asignacion_new.js') }}"></script>
+    {% endblock %}
+{% endblock %}
