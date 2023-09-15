@@ -348,14 +348,16 @@ class BienController extends AbstractController {
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
 
 // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
-        $biens = $entityManager->createQueryBuilder()
+        $biens = $entityManager->getRepository(Bien::class)->findAll();
+        
+        /*$entityManager->createQueryBuilder()
                 ->select('b')
                 ->from('App\Entity\Bien', 'b')
                 ->join('b.ultimoIdMovimiento', 'm')
                 ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
                 ->setParameter('tipo', 2)
                 ->getQuery()
-                ->getResult();
+                ->getResult();*/
 
         if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
             return $this->render('bien/index_asignados.html.twig', [
