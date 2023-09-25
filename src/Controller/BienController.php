@@ -344,25 +344,20 @@ class BienController extends AbstractController {
         $oficina = $user->getOficina();
 
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+//------25-9-2023
         $oficinasSelect = $entityManager->getRepository(Oficina::class)->findAll();
-
+//-----------
 // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
         $biens = $entityManager->getRepository(Bien::class)->findAll();
 
-        /* $entityManager->createQueryBuilder()
-          ->select('b')
-          ->from('App\Entity\Bien', 'b')
-          ->join('b.ultimoIdMovimiento', 'm')
-          ->where('m.tipoMovimientoIdtipoMovimiento = :tipo')
-          ->setParameter('tipo', 2)
-          ->getQuery()
-          ->getResult(); */
         $bienesIds = $request->query->get('selected_biens');
+//------25-9-2023
         //$responsableNombre = $request->query->get('responsable');
         $idResponsablePlanta = $request->query->get('idResponsablePlanta');
+
         $idResponsableFunc = $request->query->get('idResponsableFunc');
         $idOficinaNew = $request->query->get('idOficina');
-
+//---------------
         $responsableEntrega = $request->query->get('respEntrega');
 
         //if ($bienesIds && $responsableNombre && $responsableEntrega) {
@@ -375,7 +370,7 @@ class BienController extends AbstractController {
 
             foreach ($bienes as $bien) {
                 $ultimoMovimiento = $bien->getUltimoIdMovimiento();
-                $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
+                //   $responsablesActuales = $ultimoMovimiento->getResponsableIdResponsablePlanta();
 
                 /*  foreach ($responsablesActuales as $resp) {
                   echo "llama ".$resp->getResponsableIdResponsablePlanta();
@@ -1056,10 +1051,10 @@ class BienController extends AbstractController {
                 $movimiento->setObservacion("Cese por nueva asignacion");
                 $movimiento->setUsuarioAlta($user->getUsername());
                 $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
-//25-9-2023
+//------25-9-2023
                 $movimiento->setResponsableIdResponsableFunc($responsable_func_Cese);
                 $movimiento->setResponsableIdResponsablePlanta($responsable_planta_Cese);
-
+//---------------
                 $entityManager->persist($movimiento);
                 $entityManager->flush();
                 $movimientoC = $movimiento;
@@ -1077,9 +1072,11 @@ class BienController extends AbstractController {
                 } else {
                     $movimiento->setResponsableIdResponsablePlanta($responsable);
                 }
+                //------25-9-2023               
                 if ($responsableFunc->getIdResponsable()) {
                     $movimiento->setResponsableIdResponsableFunc($responsableFunc);
                 }
+//----------------                
                 $movimiento->setObservacion("Asignacion multiple");
                 $movimiento->setUsuarioAlta($user->getUsername());
                 $movimiento->setUbicacionIdUbicacion($uNew);
@@ -1101,7 +1098,6 @@ class BienController extends AbstractController {
                 // Agregar los datos de los bienes al PDF     
                 $pdf->SetFont('helvetica', 'B', 12);
                 $pdf->MultiCell(180, 6, "Datos del " . $tipo->getClasificacion() . ": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
                 $pdf->SetFont('helvetica', '', 11);
                 $pdf->MultiCell(40, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(140, 7, $bien->getCodigo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
@@ -1113,7 +1109,7 @@ class BienController extends AbstractController {
                 $pdf->MultiCell(140, 7, $bien->getMarca() . " " . $bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
                 $pdf->MultiCell(40, 7, "Nro Comprobante: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(140, 7, $idMovimiento . " " . $bien->getModelo(), "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+                $pdf->MultiCell(140, 7, $idMovimiento . " " , "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
                 if ($tipo->getClasificacion() == "BI") { //si es bi tiene todos estos datos o no 
                     if ($bien->getNroSerie()) {
