@@ -359,14 +359,19 @@ class BienController extends AbstractController {
           ->getResult(); */
         $bienesIds = $request->query->get('selected_biens');
         //$responsableNombre = $request->query->get('responsable');
-        $idResponsablePlanta=$request->query->get('idResponsablePlanta');
+        $idResponsablePlanta = $request->query->get('idResponsablePlanta');
+        $idResponsableFunc = $request->query->get('idResponsableFunc');
+        $idOficinaNew = $request->query->get('idOficina');
+
         $responsableEntrega = $request->query->get('respEntrega');
 
         //if ($bienesIds && $responsableNombre && $responsableEntrega) {
-        if ($bienesIds && $idResponsablePlanta && $responsableEntrega) {
+        if ($bienesIds && $idResponsablePlanta && $responsableEntrega && $idResponsableFunc && $idOficinaNew) {
             $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
             //$responsable = $entityManager->getRepository(Responsable::class)->findOneBy(['nombre' => $responsableNombre]);
-            $responsable=$entityManager->getRepository(Responsable::class)->find($idResponsablePlanta);
+            $responsable = $entityManager->getRepository(Responsable::class)->find($idResponsablePlanta);
+            $responsableFunc = $entityManager->getRepository(Responsable::class)->find($idResponsableFunc);
+            $oficinaNew = $entityManager->getRepository(Oficina::class)->find($idOficinaNew);
 
             foreach ($bienes as $bien) {
                 $ultimoMovimiento = $bien->getUltimoIdMovimiento();
@@ -377,7 +382,7 @@ class BienController extends AbstractController {
                   //$this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega);
 
                   } */
-                $this->multipleAsignacion($responsable, $bienes, $responsableEntrega);
+                $this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega, $responsableFunc, $oficinaNew);
             }
         }
 
@@ -983,7 +988,7 @@ class BienController extends AbstractController {
 
     //------------------------------------------------------------------------------------------------------------------------------
 
-    function multipleAsignacionNew($responsable, $bienes, $responsableEntrega) {
+    function multipleAsignacionNew($responsable, $bienes, $responsableEntrega, $responsableFunc, $oficinaNew) {
         $entityManager = $this->getDoctrine()->getManager();
         $ceseM = $entityManager->getRepository(TipoMovimiento::class)->find(13);
         $asignacionM = $entityManager->getRepository(TipoMovimiento::class)->find(2);
@@ -1064,13 +1069,16 @@ class BienController extends AbstractController {
                 $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
                 $movimiento->setFechaMovimiento($fechaActual);
                 $movimiento->setBienIdBien($bien);
-                $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+                $movimiento->setOficinaIdOficina($oficinaNew->getIdOficina());
                 $movimiento->setEstadoBien("ACTIVO");
                 $movimiento->setFechaAlta($bien->getFechaAlta());
                 if ($responsable->isFuncionario()) {
                     $movimiento->setResponsableIdResponsableFunc($responsable);
                 } else {
                     $movimiento->setResponsableIdResponsablePlanta($responsable);
+                }
+                if ($responsableFunc->getIdResponsable()) {
+                    $movimiento->setResponsableIdResponsableFunc($responsableFunc);
                 }
                 $movimiento->setObservacion("Asignacion multiple");
                 $movimiento->setUsuarioAlta($user->getUsername());

@@ -101,28 +101,49 @@
                         <label>Responsable planta</label>
 
                         <select name="idResponsablePlanta" id="idResponsablePlanta"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
+                            <option value="">Seleccione</option>
+                            {% for responsable in responsables %}
+
+                                <option value="{{ responsable.idResponsable }}">{{ responsable.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>   
+                    <div class="form-group col-md-4">
+                        <label>Oficina</label>
+
+                        <select name="idOficina" id="idOficina"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
+                            <option value="">Seleccione</option>
+                            {% for oficina in oficinas %}
+                                <option value="{{ oficina.idOficina }}">{{ oficina.nombreOficina }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>    
+                    <div class="form-group col-md-4">
+                        <label>Responsable Funcionario</label>
+
+                        <select name="idResponsableFunc" id="idResponsableFunc"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
+                          <option value="">Seleccione</option>
                             {% for responsable in responsables %}
                                 <option value="{{ responsable.idResponsable }}">{{ responsable.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>    
-                    
 
                 </div>
 
                 <div class="row">
                     <div class="form-group col-md-4">
                         <label>Quien otorga el bien</label>
-                        <input type="text" id="respEntrega" name="respEntrega" class="form-control" placeholder="Nombre quien entrega" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;">
+                        <input type="text" id="respEntrega" name="respEntrega" class="form-control" placeholder="Nombre quien otorga el bien" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;">
                     </div>
-                   <div class="form-group col-md-4" >
-                       <br>
+                    <div class="form-group col-md-4" >
+                        <br>
                         <input type="submit" class="btn btn-outline-primary" value="Cambiar responsable" id="enviarCB" style="font-size: 12px;">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 btn-group"></div>
-               </div>
+                </div>
             </div>
         </div>
     </form>
