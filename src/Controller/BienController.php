@@ -377,8 +377,9 @@ class BienController extends AbstractController {
                   //$this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega);
 
                   } */
-                $this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega, $responsableFunc, $oficinaNew);
+               // $this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega, $responsableFunc, $oficinaNew);
             }
+             $this->multipleAsignacionNew($responsable, $bienes, $responsableEntrega, $responsableFunc, $oficinaNew);
         }
 
         if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
@@ -1095,6 +1096,9 @@ class BienController extends AbstractController {
                 $idMovimiento = $movimiento->getIdMovimiento();
                 $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
 
+                //actualizar ultimo idMovimiento en bien
+                $bien->setUltimoIdMovimiento($movimiento);
+                
                 // Agregar los datos de los bienes al PDF     
                 $pdf->SetFont('helvetica', 'B', 12);
                 $pdf->MultiCell(180, 6, "Datos del " . $tipo->getClasificacion() . ": ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
