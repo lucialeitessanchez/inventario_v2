@@ -345,7 +345,12 @@ class BienController extends AbstractController {
 
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
 //------25-9-2023
-        $oficinasSelect = $entityManager->getRepository(Oficina::class)->findAll();
+        $oficinasSelect = $entityManager->getRepository(Oficina::class)
+                                        ->findBy(array('fechaBaja'=>null), array('nombreOficina' => 'ASC'));
+                                         //->findAll();
+        $responsablesSelect=$entityManager->getRepository(Responsable::class)
+                                          ->findBy(array('fechaBaja'=>null), array('nombre' => 'ASC'));                                          
+                                        //->findAll();
 //-----------
 // acceso a aquellos bienes donde el ultimoIdmovimiento sea del tipo movimiento 2, osea asignacion
         $biens = $entityManager->getRepository(Bien::class)->findAll();
@@ -387,7 +392,7 @@ class BienController extends AbstractController {
                         'biens' => $biens,
                         'ubicaciones' => $ubicaciones,
                         'oficinas' => $oficinasSelect,
-                        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+                        'responsables' =>$responsablesSelect,
                         'mensaje_txt' => $mensaje_txt ?? null,
             ]);
         } else {
@@ -406,7 +411,7 @@ class BienController extends AbstractController {
                         'biens' => $bienesVarios,
                         'ubicaciones' => $ubicaciones,
                         'oficinas' => $oficinasSelect,
-                        'responsables' => $entityManager->getRepository(Responsable::class)->findAll(),
+                        'responsables' =>$responsablesSelect,
                         'mensaje_txt' => $mensaje_txt ?? null,
             ]);
         }
@@ -1130,7 +1135,7 @@ class BienController extends AbstractController {
                     }
                 }
 
-                if ($pdf->GetY() > 250) { // Ajusta el valor 250 para que si se termina la pagina haga el salto y no se corte 
+                if ($pdf->GetY() > 180) { // Ajusta el valor 250 para que si se termina la pagina haga el salto y no se corte 
                     $pdf->AddPage();
                     $pdf->MultiCell(180, 6, "ASIGNACIONES BIENES DE CAPITAL", 'LRBT', 'C', 0, 1, '', '', true);
                     $pdf->Ln();
