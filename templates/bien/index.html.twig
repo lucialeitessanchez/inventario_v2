@@ -25,10 +25,10 @@
                                 </button>
                                 <button type="button" id="btnCsv" class="btn btn-outline-secondary" style="border: none; box-shadow: none;">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-excel" viewBox="0 0 16 16">
-                                    <path d="M5.884 6.68a.5.5 0 1 0-.768.64L7.349 10l-2.233 2.68a.5.5 0 0 0 .768.64L8 10.781l2.116 2.54a.5.5 0 0 0 .768-.641L8.651 10l2.233-2.68a.5.5 0 0 0-.768-.64L8 9.219l-2.116-2.54z"></path>
-                                    <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"></path>
+                                        <path d="M5.884 6.68a.5.5 0 1 0-.768.64L7.349 10l-2.233 2.68a.5.5 0 0 0 .768.64L8 10.781l2.116 2.54a.5.5 0 0 0 .768-.641L8.651 10l2.233-2.68a.5.5 0 0 0-.768-.64L8 9.219l-2.116-2.54z"></path>
+                                        <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"></path>
                                     </svg>
-                                 </button>
+                                </button>
                             </div>
 
                             <div class="card-block" style="height:400px;width: 1630px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
@@ -82,89 +82,96 @@
                                                 <td>{{ bien.color }}</td>
 
                                                 <td>{{ bien.descripcionObservacion }}</td>
-                                                <td>  {{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta.nombre }} </td>
-                                                <td>
-                                                    {% for ubicacion in ubicaciones %}
-                                                        {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
-                                                            {{ ubicacion.calle }} {{ ubicacion.nro }}
-                                                        {% endif %}
-                                                    {% endfor %}
-                                                </td>
-                                                <td>{{ bien.observacion }}</td>
-                                                <td>{{ bien.idUser }}</td>
-                                                <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
-                                                <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d ') : '' }}</td>
 
-                                                <td>
-                                                    <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
-                                                    {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento == 1 or app.user.id=='21'%}
-                                                        <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
+                                                <td>{% if (bien.ultimoIdMovimiento.responsableIdResponsablePlanta) %}  
+                                                    {{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta.nombre }} 
+
+                                                {% else %}
+                                                    sin dato por aca
                                                     {% endif %}
-                                                </td>
-                                            </tr>
-                                        {% else %}
-                                            <tr>
-                                                <td colspan="23">no records found</td>
-                                            </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <br><br>
+                                                    </td>
+                                                    <td>
+                                                        {% for ubicacion in ubicaciones %}
+                                                            {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                                                                {{ ubicacion.calle }} {{ ubicacion.nro }}
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </td>
+                                                    <td>{{ bien.observacion }}</td>
+                                                    <td>{{ bien.idUser }}</td>
+                                                    <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
+                                                    <td>{{ bien.fechaBaja ? bien.fechaBaja|date('Y-m-d ') : '' }}</td>
 
-                            <script>
-                                var busqueda = document.getElementById('buscar');
-                                var table = document.getElementById("tabla").tBodies[0];
+                                                    <td>
+                                                        <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
+                                                        {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento == 1 or app.user.id=='21'%}
+                                                            <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% else %}
+                                                    <tr>
+                                                        <td colspan="23">no records found</td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br><br>
 
-                                buscaTabla = function () {
-                                    texto = busqueda.value.toLowerCase();
-                                    var r = 0;
-                                    while (row = table.rows[r++])
-                                    {
-                                        if (row.innerText.toLowerCase().indexOf(texto) !== -1)
-                                            row.style.display = null;
-                                        else
-                                            row.style.display = 'none';
-                                    }
+                                            <script>
+                                                var busqueda = document.getElementById('buscar');
+                                                var table = document.getElementById("tabla").tBodies[0];
 
-                                }
+                                                buscaTabla = function () {
+                                                    texto = busqueda.value.toLowerCase();
+                                                    var r = 0;
+                                                    while (row = table.rows[r++])
+                                                    {
+                                                        if (row.innerText.toLowerCase().indexOf(texto) !== -1)
+                                                            row.style.display = null;
+                                                        else
+                                                            row.style.display = 'none';
+                                                    }
 
-                                busqueda.addEventListener('keyup', buscaTabla);
+                                                }
 
-                                $(document).ready(function () {
+                                                busqueda.addEventListener('keyup', buscaTabla);
 
-                                    $('#btnImprimir').click(function () {
-                                        var filtro = ($('#buscar').val());
-                                        // Obtener los IDs de los bienes visualizados
-                                        var bienIds = [];
-                                        $('#tabla tbody tr:visible').each(function () {
-                                            var bienId = $(this).data('bien-id');
-                                            bienIds.push(bienId);
-                                        });
-                                        console.log(bienIds);
+                                                $(document).ready(function () {
 
-
-                                        // Redirigir a la nueva página con los IDs de los bienes como parámetro
-                                        window.location.href = '{{ path('app_pdf_filtro_tabla') }}?ids=' + bienIds + '&filtro=' + filtro;
-                                    });
-
-                                     $('#btnCsv').click(function () {
-                                        var filtro = ($('#buscar').val());
-                                        // Obtener los IDs de los bienes visualizados
-                                        var bienIds = [];
-                                        $('#tabla tbody tr:visible').each(function () {
-                                            var bienId = $(this).data('bien-id');
-                                            bienIds.push(bienId);
-                                        });
-                                        console.log(bienIds);
+                                                    $('#btnImprimir').click(function () {
+                                                        var filtro = ($('#buscar').val());
+                                                        // Obtener los IDs de los bienes visualizados
+                                                        var bienIds = [];
+                                                        $('#tabla tbody tr:visible').each(function () {
+                                                            var bienId = $(this).data('bien-id');
+                                                            bienIds.push(bienId);
+                                                        });
+                                                        console.log(bienIds);
 
 
-                                        // Redirigir a la nueva página con los IDs de los bienes como parámetro
-                                        window.location.href = '{{ path('app_csv_bienes') }}?ids=' + bienIds + '&filtro=' + filtro;
-                                    });
-                                });
+                                                        // Redirigir a la nueva página con los IDs de los bienes como parámetro
+                                                        window.location.href = '{{ path('app_pdf_filtro_tabla') }}?ids=' + bienIds + '&filtro=' + filtro;
+                                                    });
 
-                            </script>
-                        {% endblock %}
+                                                    $('#btnCsv').click(function () {
+                                                        var filtro = ($('#buscar').val());
+                                                        // Obtener los IDs de los bienes visualizados
+                                                        var bienIds = [];
+                                                        $('#tabla tbody tr:visible').each(function () {
+                                                            var bienId = $(this).data('bien-id');
+                                                            bienIds.push(bienId);
+                                                        });
+                                                        console.log(bienIds);
+
+
+                                                        // Redirigir a la nueva página con los IDs de los bienes como parámetro
+                                                        window.location.href = '{{ path('app_csv_bienes') }}?ids=' + bienIds + '&filtro=' + filtro;
+                                                    });
+                                                });
+
+                                            </script>
+                                            {% endblock %}
