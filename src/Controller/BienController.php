@@ -1084,6 +1084,7 @@ class BienController extends AbstractController {
             $listaCESE .= $movimientoLast->getIdMovimiento() . ",";
         } //fin del for
 
+
         $idMovimientoLast = $movimientoLast->getIdMovimiento();
         $idMovimiento = $movimiento->getIdMovimiento();
 
@@ -1104,6 +1105,10 @@ class BienController extends AbstractController {
         $arr_ids_asignacion = explode(',', $listaASIGNACION);
         $arr_ids_cese = explode(',', $listaCESE);
 
+        /*echo "<pre>";
+        print_r($arr_ids_asignacion);
+        echo "</pre>";
+        die();*/
         $movimiento = $entityManager->getRepository(Movimiento::class)->find($arr_ids_asignacion[0]);
         $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($arr_ids_cese[0]);
 
@@ -1184,7 +1189,7 @@ class BienController extends AbstractController {
         $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 15, 'B', true);
         $pdf->MultiCell(90, 7, "Nombre y Apellido:.................................................", "R", 'L', 0, 1, '', '', true, 0, false, true, 15, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $pdf->GetY() . "---" . $responsableEntrega, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma y Aclaracion - " . $responsableEntrega, "LRB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
         $pdf->MultiCell(90, 7, "Firma y Aclaracion Receptor", "RB", 'C', 0, 0, '', '', true, 0, false, true, 30, 'B', true);
 
         $nombreArchivo = 'bienes_asignados.pdf';
