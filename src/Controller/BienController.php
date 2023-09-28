@@ -1176,10 +1176,12 @@ class BienController extends AbstractController {
             } else {
                 $pdf->MultiCell(30, 7, "", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
             }
-        }
+        }$posi=$pdf->GetY();
 //firma y final del pdf
         if ($pdf->GetY() > 250) { // Ajusta el valor 250 según tus necesidades
             $pdf->AddPage();
+        } else {
+            $pdf->MultiCell(180, 230-$pdf->GetY(), "", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
         }
       //  $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
         $pdf->Ln(3);
