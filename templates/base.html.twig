@@ -39,13 +39,15 @@
                             <nav aria-label="breadcrumb" role="navigation">
                                 <ul class="breadcrumb" style="padding:  0.25px; background-color: #e3e1e2">
 
-                                    <!--   <li class="breadcrumb-item"  href="#" id="dropdownMenuLinkHome" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                          
-                                           <a href="{{ path('app_index') }}"  id="dropdownMenuLinkPerson" data-toggle="dropdown"
-                                               title="Inicio"><i class="material-icons">home</i>Inicio</a>
-                                       
-                                       </li>-->
+                                    <li class="list-inline-item">
 
+                                        <a href="{{ path('app_index') }}">
+                                            <span class="material-icons">
+                                                home
+                                            </span>
+                                            {#  <img src="{{ asset('img/home.png') }}" title="Inicio" width="35" heigth="35" >#}
+                                        </a>
+                                    </li>
                                     <li class="nav-item dropdown active">
                                         <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Factura
@@ -94,18 +96,18 @@
 
                                                 <a class="dropdown-item"   href="{{ path('app_devolucion_new') }}">Devolución </a>
                                                 <!--<a href="#" class="dropdown-item">Completar Devolución</a>-->
-                                                  {% if is_granted('ROLE_JERARQUICO') %}
-                                                <div class="dropdown-divider alert-dark"></div>
-                                                <a class="dropdown-item"  href="{{ path('app_bidaniado_new') }}">BI/BU Dañado </a> 
+                                                {% if is_granted('ROLE_JERARQUICO') %}
+                                                    <div class="dropdown-divider alert-dark"></div>
+                                                    <a class="dropdown-item"  href="{{ path('app_bidaniado_new') }}">BI/BU Dañado </a> 
 
-                                                <a class="dropdown-item"   href="{{ path('app_envio_reparacion_new') }}">Envio a Reparación </a>
+                                                    <a class="dropdown-item"   href="{{ path('app_envio_reparacion_new') }}">Envio a Reparación </a>
 
-                                                <a class="dropdown-item"   href="{{ path('app_devolucion_reparador_new') }}">Devolución Reparador</a>
+                                                    <a class="dropdown-item"   href="{{ path('app_devolucion_reparador_new') }}">Devolución Reparador</a>
 
-                                                <a class="dropdown-item"   href="{{ path('app_retorno_bi_reparado_new') }}">Retorno BI/BU Reparado al usuario </a>
+                                                    <a class="dropdown-item"   href="{{ path('app_retorno_bi_reparado_new') }}">Retorno BI/BU Reparado al usuario </a>
 
-                                                <div class="dropdown-divider alert-dark"></div>
-                                                
+                                                    <div class="dropdown-divider alert-dark"></div>
+
                                                     <a href="{{ path('app_bibaja_new') }}" class="dropdown-item">Baja</a>
                                                     <div class="dropdown-divider alert-dark"></div>
                                                 {% endif %}
@@ -115,7 +117,7 @@
                                         </div>
                                     </li>
 
-                                    
+
                                     {% if is_granted('ROLE_JERARQUICO') %}
                                         <li class="nav-item dropdown">
                                             <a class="nav-link dropdown-toggle"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -126,7 +128,7 @@
                                                  <div class="dropdown-divider"></div>#}
                                                 <a class="dropdown-item"   href="{{ path('app_proveedor_index') }}">Proveedores disponibles </a>
                                                 <div class="dropdown-divider"></div>
-                                                  <a class="dropdown-item"   href="{{ path('app_reparador_index') }}">Reparadores disponibles </a>
+                                                <a class="dropdown-item"   href="{{ path('app_reparador_index') }}">Reparadores disponibles </a>
                                                 <div class="dropdown-divider"></div>
                                                 <a class="dropdown-item" href="{{ path('app_responsable_index') }}">ABM Responsable</a>
                                                 <div class="dropdown-divider"></div>
@@ -145,12 +147,15 @@
                                                 <a class="dropdown-item" href="{{ path('app_tipo_index') }}">ABM Tipo</a>
                                                 <a class="dropdown-item" href="#">ABM Bien</a>
                                                 <a class="dropdown-item" href="{{ path('app_user_index') }}">ABM Usuario</a>
-                                               
+
                                                 {#<a class="dropdown-item" href="{{ path('app_bien_asignacionVarios') }}">Multiple asignacion</a>#}
 
                                             </div>
                                         </li>
                                     {% endif %}
+
+                                    
+
                                     <li class="nav-item dropdown">
                                         <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 
@@ -199,6 +204,8 @@
                                 <a class="dropdown-item" href="#">Acerca de</a>
                             </div>
                         </li>
+
+
                         <li class="list-inline-item"><a href="{{ path('app_logout') }}"title="Salir"><i class="material-icons">exit_to_app</i></a>
                         </li>
                     </ul>
