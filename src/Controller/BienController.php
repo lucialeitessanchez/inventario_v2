@@ -1004,7 +1004,7 @@ class BienController extends AbstractController {
             $responsable_func_Cese = $entityManager->getRepository(Responsable::class)->find($uvieja->getResponsableIdResponsableFunc());
             $responsable_planta_Cese = $entityManager->getRepository(Responsable::class)->find($uvieja->getResponsableIdResponsablePlanta());
 
-            if ($uvieja->getResponsableIdResponsablePlanta() != $responsable) { //si el responsable actual es diferente al que lo quiere cambiar
+        //    if ($uvieja->getResponsableIdResponsablePlanta() != $responsable) { //si el responsable actual es diferente al que lo quiere cambiar
                 $fechaActual = new \DateTime();
 
                 //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
@@ -1068,7 +1068,7 @@ class BienController extends AbstractController {
 
                 //actualizar ultimo idMovimiento en bien
                 $bien->setUltimoIdMovimiento($movimiento);
-            }
+            //}
             //agrego movimiento de cese y datos del cese 
             $cese = new CeseMovimiento();
             $cese->setFechaCese($fechaActual);

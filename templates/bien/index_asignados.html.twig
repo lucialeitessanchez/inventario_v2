@@ -2,21 +2,21 @@
 {% block title %}Bien {% endblock %}
 
 {% block body %}
-    <div class="container" style="max-width: 1676px;">   
-        <br><br>
+    <div class="container" style="max-width: 1600px;">   
+         <br><br>
+         <form>
         <div class="box" style=" display: flex;
-             align-items: safe center;" > 
+             align-items: safe center;" >
+            
             <div class="container-fluid">
                 <div class="row">
-                    <div> <h1>Multiple Asignación</h1></div>
-                    <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-
-                    </a>
-                    <div class="col-md-4">
+                    <div> <h1>Multiple Asignación</h1></div> 
+                   <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a> 
+                   <div class="col-md-4">
                         <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
-                    </div>
-                    <form>
-                        <div class="card-block" style="height:350px;width: 1630px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+                    </div> 
+                    
+                 <div class="card-block" style="height:350px;width: 1600px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
                             <table id="tabla" class="table table-striped " width="100%" style="
                                    overflow:scroll;" >
                                 <thead class="table-tr-bg" style="position: sticky;
@@ -33,7 +33,6 @@
                                         <th>Nro Imei</th>
                                         <th>Marca</th>
                                         <th>Modelo</th>
-                                        <th>Estado</th>
                                         <th>Color</th>
                                         <th>Ubicacion</th>
                                         <th>Descripción Observación</th>
@@ -41,8 +40,7 @@
                                         <th>Usuario Alta</th>
                                         <th>Responsable</th>
                                         <th>Responsable Superior</th>
-                                        <th>F.Alta</th>
-                                        <th>Acciones</th>
+                                      {#  <th>Acciones</th>#}
                                     </tr>
 
                                 </thead>
@@ -61,7 +59,7 @@
                                             <td>{{ bien.nroImei }}</td>
                                             <td>{{ bien.marca }}</td>
                                             <td>{{ bien.modelo }}</td>
-                                            <td>{{ bien.estado }}</td>
+
                                             <td>{{ bien.color }}</td>
                                             <td>
                                                 {% for ubicacion in ubicaciones %}
@@ -75,13 +73,13 @@
                                             <td>{{ bien.idUser }}</td>
                                             <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
                                             <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>                      
-                                            <td>{{ bien.fechaAlta ? bien.fechaAlta|date('Y-m-d ') : '' }}</td>
+{#
                                             <td>
                                                 <a href="{{ path('app_bien_show', {'idBien': bien.idBien}) }}">Ver más</a>
                                                 {% if bien.ultimoIdMovimiento.tipoMovimientoIdtipoMovimiento.idTipoMovimiento == 1 %}
                                                     <a href="{{ path('app_bien_edit', {'idBien': bien.idBien}) }}">Editar</a>
                                                 {% endif %}
-                                            </td>
+                                            </td>#}
                                         </tr>
                                     {% else %}
                                         <tr>
@@ -90,27 +88,24 @@
                                     {% endfor %}
                                 </tbody>
                             </table>
-                        </div> 
+                        </div>   
                 </div>
-                <br>
-
-                {#<div class="btn-group">#}
-                <div class="row">
-
+            </div>
+        </div>
+         <br>
+        {#----------------------------------------------#}
+            <div class="row">
                     <div class="form-group col-md-4">
                         <label>Responsable planta</label>
-
                         <select name="idResponsablePlanta" id="idResponsablePlanta"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
                             <option value="">Seleccione</option>
                             {% for responsable in responsables %}
-
                                 <option value="{{ responsable.idResponsable }}">{{ responsable.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>   
                     <div class="form-group col-md-4">
                         <label>Oficina</label>
-
                         <select name="idOficina" id="idOficina"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
                             <option value="">Seleccione</option>
                             {% for oficina in oficinas %}
@@ -120,17 +115,14 @@
                     </div>    
                     <div class="form-group col-md-4">
                         <label>Superior Responsable</label>
-
                         <select name="idResponsableFunc" id="idResponsableFunc"  class="form-control" placeholder="Elija el nuevo responsable" style="font-size: 12px;">
-                          <option value="">Seleccione</option>
+                            <option value="">Seleccione</option>
                             {% for responsable in responsables %}
                                 <option value="{{ responsable.idResponsable }}">{{ responsable.nombre }}</option>
                             {% endfor %}
                         </select>
                     </div>    
-
                 </div>
-
                 <div class="row">
                     <div class="form-group col-md-4">
                         <label>Quien otorga el bien</label>
@@ -144,10 +136,10 @@
                 <div class="row">
                     <div class="col-md-6 btn-group"></div>
                 </div>
-            </div>
-        </div>
     </form>
-    <script>
+
+</div>    
+<script>
         var busqueda = document.getElementById('buscar');
         var table = document.getElementById("tabla").tBodies[0];
 

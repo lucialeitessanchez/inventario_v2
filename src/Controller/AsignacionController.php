@@ -83,6 +83,7 @@ class AsignacionController extends AbstractController {
             $cambiaPlanta = 0;
             $cambiaFuncionario = 0;
             $cambianLos2 = 0;
+            $nocambian = 0;
 
             if ($responsableLastF == $respoFunc && $responsableLastP != $respoPlanta) { //si el responsable anterior funcionario es igual al que cargo en la asignacion el cese es del resp
                 $respCesePlanta = $responsableLastP;
@@ -99,6 +100,13 @@ class AsignacionController extends AbstractController {
                 $respCesePlanta = $responsableLastP;
                 $respCeseFunc = $responsableLastF;
                 $cambianLos2 = 1;
+            }
+            //para los casos que se asigna a la misma persona que lo ingreso - 03/10/2023
+            if ($responsableLastF == $respoFunc && $responsableLastP == $respoPlanta) { //si el responsable anterior funcionario es igual al que cargo en la asignacion el cese es del resp
+                $respCesePlanta = $responsableLastP;
+                $respCeseFunc = $respoFunc;
+                // $respoFunc = $respoFunc;
+                $nocambian = 1;
             }
 
             //agrego movimiento de cese
@@ -184,9 +192,12 @@ class AsignacionController extends AbstractController {
             if ($cambianLos2 == 1) {
                 $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s</a> ";
             }
+            if ($nocambian == 1) {
+                $mensaje4 = "";
+            }
 
             $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b> \n" . "<a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante Asignación</a> ";
-            $session->getFlashBag()->add('aviso', $mensaje_txt . " / " . $mensaje1 . $mensaje2 . $mensaje3);
+            $session->getFlashBag()->add('aviso', $mensaje_txt . " / " . $mensaje1 . $mensaje2 . $mensaje3 . $mensaje4);
 
             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
             //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
@@ -330,7 +341,7 @@ class AsignacionController extends AbstractController {
           echo "</pre>";
           die(); */
         /* busco usuarios asignados para mostrar */
-        if (isset($arr_datos_bien['usuarios']) ) {
+        if (isset($arr_datos_bien['usuarios'])) {
             $listaUsuarios = "";
             for ($i = 0; $i < count($arr_datos_bien['usuarios']); $i++) {
                 $listaUsuarios .= $arr_datos_bien['usuarios'][$i] . ", ";
