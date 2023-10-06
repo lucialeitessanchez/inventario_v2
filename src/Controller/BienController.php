@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+
 use App\Entity\Asignacion;
 use App\Entity\CeseMovimiento;
 use App\Entity\Bien;
@@ -36,13 +37,10 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use App\Entity\Ubicacion;
-use Endroid\QrCode\QrCode;
-use Endroid\QrCode\Builder\BuilderInterface;
-use Endroid\QrCodeBundle\Response\QrCodeResponse;
 use function Symfony\Component\String\b;
 use League\Csv\Writer;
 use Symfony\Component\HttpFoundation\StreamedResponse;
-
+use Endroid\QrCode\Builder\BuilderInterface;
 #[Route('/bien')]
 class BienController extends AbstractController {
 
@@ -608,6 +606,47 @@ class BienController extends AbstractController {
         //die();
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
+    }
+
+    #[Route('/sticker/{idBien}', name: 'app_sticker')]
+    public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router,Request $request,$idBien,EntityManagerInterface $em):Response
+    {
+        $bien = $em->getRepository(Bien::class)->find($idBien);
+       //genero el QR
+        $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
+        $result = $qrBuilder
+        ->size(80)
+        ->margin(20)
+        ->data($url)
+        ->build();
+        $base64 = $result->getDataUri(); //aca  tengo la info del QR
+
+         // Crear una instancia de TCPDF
+         $pdf = new TCPDF();
+         // Agregar una página
+         $pdf->AddPage();
+        // Definir la tabla para controlar la disposición
+        $table = '<table style="width: 70%;"><tr>';
+        $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
+        $table .= '<td style="width: 100%;">';
+        $table .= '<p>'. '</p>';
+        $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+        $table .= '</td>';
+        $table .= '</tr></table>';
+
+        $html = $table;
+        $pdf->writeHTML($html);
+
+         // Generar el PDF y almacenarlo en una variable
+         $pdfOutput = $pdf->Output('etiqueta.pdf', 'S');
+
+         // Retornar el PDF como respuesta
+         $response = new Response($pdfOutput);
+         $response->headers->set('Content-Type', 'application/pdf');
+         $response->headers->set('Content-Disposition', 'inline; filename="etiqueta.pdf"');
+
+         return $response;
     }
 
     #[Route('/{idBien}/generateQR', name: 'app_bien_generateQR', methods: ['GET', 'POST'])]
