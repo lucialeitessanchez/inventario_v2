@@ -607,7 +607,7 @@ class BienController extends AbstractController {
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
-
+//------------------------------------------------------------------------------------------------------------
     #[Route('/sticker/{idBien}', name: 'app_sticker')]
     public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router,Request $request,$idBien,EntityManagerInterface $em):Response
     {
@@ -649,49 +649,76 @@ class BienController extends AbstractController {
          return $response;
     }
 
-    #[Route('/{idBien}/generateQR', name: 'app_bien_generateQR', methods: ['GET', 'POST'])]
-    public function generateQR($idBien, UrlGeneratorInterface $urlGenerator, EntityManagerInterface $entityManager): Response {
-        $bien = $entityManager->getRepository(Bien::class)->find($idBien); // Obtengo la instancia del bien
-        $url = $urlGenerator->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL);
+    #[Route('/etiquetas', name: 'app_sticker_varias')]
+    public function etiquetasVarias(Request $request, EntityManagerInterface $entityManager, UrlGeneratorInterface $router, BuilderInterface $qrBuilder): Response
+    {
+        // Obtener los IDs de bienes seleccionados desde el formulario
+        $bienesIds = $request->request->get('selected_biens');
+    
+        if ($bienesIds) {
+            // Buscar los bienes seleccionados en la base de datos
+            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
+    
+            // Crear una instancia de TCPDF
+            $pdf = new TCPDF();
+            $pdf->AddPage();
+            $maxContentHeight = 250; // Altura máxima del contenido en la página actual
 
-        $qrCode = $this->get('endroid.qrcode.generator')->generate($url);
-        $qrPath = $this->getParameter('kernel.project_dir') . '/var/tmp/qr_code.png';
-        file_put_contents($qrPath, $qrCode->get());
+        foreach($bienes as $bien){ // por cada bien debo crear un QR y descripcion
 
-        $pdf = new TCPDF();
-        $pdf->SetCreator('Your Company');
-        $pdf->SetAuthor('Your Name');
-        $pdf->SetTitle('Etiqueta de Bien');
-        $pdf->SetMargins(10, 10, 10);
+        $idBien = $bien->getIdBien();
+        //genero el QR
+        $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
+        $result = $qrBuilder
+        ->size(80)
+        ->margin(20)
+        ->data($url)
+        ->build();
+        $base64 = $result->getDataUri(); //aca  tengo la info del QR
+        
+          // Obtener la altura del contenido actual en la página
+          $currentContentHeight = $pdf->GetY();
 
-        $pdf->AddPage();
+          // Verificar si es necesario agregar una nueva página
+          if ($currentContentHeight + 30 > $maxContentHeight) { // el 30 es el valor que calcula para hacer el salto
+              $pdf->AddPage();
+          }
 
-        $containerX = 50;
-        $containerY = 50;
-        $containerWidth = 100;
-        $containerHeight = 150;
+        // Definir la tabla para controlar la disposición
+        $table = '<table style="width: 70%; border: 1px solid black; border-collapse: collapse; table-layout: fixed;"><tr>';
+        $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
+        $table .= '<td style="width: 100%;">';
+        $table .= '<p>'. '</p>';
+        $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+        $table .= '</td>';
+        $table .= '</tr></table>';
 
-        $pdf->RoundedRect($containerX, $containerY, $containerWidth, $containerHeight, 5, '1111', 'D');
+        $html = $table;
+        $pdf->writeHTML($html);
 
-        $pdf->Image($qrPath, $containerX + 10, $containerY + 10, 80, 80);
+        }
+        
+        $pdfOutput = $pdf->Output('etiquetas.pdf', 'S');
 
-        $pdf->Line($containerX + 90, $containerY + 10, $containerX + 90, $containerY + $containerHeight - 10);
-
-        $pdf->SetFont('helvetica', 'B', 12);
-        $pdf->SetXY($containerX + 95, $containerY + 10);
-        $pdf->MultiCell($containerWidth - 95 - 10, 5, $bien->getDescripcionObservacion(), 0, 'L');
-
-        $filename = "etiqueta.pdf";
-        $pdf->Output($qrPath, 'F');
-
-        $response = new BinaryFileResponse($qrPath);
-        $response->setContentDisposition(
-                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-                $filename
-        );
+        // Retornar el PDF como respuesta
+        $response = new Response($pdfOutput);
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('Content-Disposition', 'inline; filename="etiqueta.pdf"');
 
         return $response;
     }
+
+    // Renderizar la página inicial si no se han seleccionado bienes
+    $biens = $entityManager->getRepository(Bien::class)->findAll();
+    $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+
+    return $this->render('bien/etiquetas_varios.html.twig', [
+        'biens' => $biens,
+        'ubicaciones' => $ubicaciones,
+    ]);
+}
+
 
 // -------------------------------------------------------------------
 
