@@ -685,7 +685,7 @@ class BienController extends AbstractController {
           }
 
         // Definir la tabla para controlar la disposición
-        $table = '<table style="width: 70%;"><tr>';
+        $table = '<table style="width: 70%; border: 1px solid black; border-collapse: collapse; table-layout: fixed;"><tr>';
         $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
