@@ -662,7 +662,8 @@ class BienController extends AbstractController {
             // Crear una instancia de TCPDF
             $pdf = new TCPDF();
             $pdf->AddPage();
-    
+            $maxContentHeight = 250; // Altura máxima del contenido en la página actual
+
         foreach($bienes as $bien){ // por cada bien debo crear un QR y descripcion
 
         $idBien = $bien->getIdBien();
@@ -674,6 +675,14 @@ class BienController extends AbstractController {
         ->data($url)
         ->build();
         $base64 = $result->getDataUri(); //aca  tengo la info del QR
+        
+          // Obtener la altura del contenido actual en la página
+          $currentContentHeight = $pdf->GetY();
+
+          // Verificar si es necesario agregar una nueva página
+          if ($currentContentHeight + 30 > $maxContentHeight) { // el 30 es el valor que calcula para hacer el salto
+              $pdf->AddPage();
+          }
 
         // Definir la tabla para controlar la disposición
         $table = '<table style="width: 70%;"><tr>';
