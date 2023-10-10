@@ -1,24 +1,20 @@
 {% extends 'base.html.twig' %}
-{% block title %}Etiquetas {% endblock %}
+{% block title %}Etiquetas{% endblock %}
 
 {% block body %}
-    <div class="container" style="max-width: 1600px;">   
-         <br><br>
-         <form>
-        <div class="box" style=" display: flex;
-             align-items: safe center;" >
-            
-            <div class="container-fluid">
-                <div class="row">
-                    <div> <h2>Imprimir varias etiquetas - Seleccionar bienes a imprimir</h2></div> 
-                   <a class="nav-link"  href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a> 
-                   <div class="col-md-4">
-                        <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar" />   
-                    </div> 
-                    
-                 <div class="card-block" style="height:350px;width: 1600px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
-                            <table id="tabla" class="table table-striped " width="100%" style="
-                                   overflow:scroll;" >
+    <div class="container" style="max-width: 1600px;">
+        <br><br>
+        <form method="post" action="{{ path('app_sticker_varias') }}">
+            <div class="box" style="display: flex; align-items: center;">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div><h2>Imprimir varias etiquetas - Seleccionar bienes a imprimir</h2></div>
+                        <div class="col-md-4">
+                            <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2"
+                                   placeholder="Escriba para filtrar"/>
+                        </div>
+                        <div class="card-block" style="height:350px;width: 1600px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+                            <table id="tabla" class="table table-striped" width="100%" style="overflow:scroll;">
                                 <thead class="table-tr-bg" style="position: sticky;
                                        top: 0;
                                        z-index: 10;
@@ -81,18 +77,18 @@
                                     {% endfor %}
                                 </tbody>
                             </table>
-                        </div>   
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-         <br>
-        {#----------------------------------------------#}
-                <div class="row">
-                    <div class="col-md-6 btn-group"></div>
+            <br>
+            <div class="row">
+                <div class="col-md-6 btn-group">
+                    <button type="submit" class="btn btn-outline-primary" id="enviarCB">Imprimir etiqueta</button>
                 </div>
-    </form>
-
-</div>    
+            </div>
+        </form>
+    </div>  
 <script>
         var busqueda = document.getElementById('buscar');
         var table = document.getElementById("tabla").tBodies[0];

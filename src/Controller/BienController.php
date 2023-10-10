@@ -650,18 +650,65 @@ class BienController extends AbstractController {
     }
 
     #[Route('/etiquetas', name: 'app_sticker_varias')]
-    public function etiquetasVarias(Request $request,EntityManagerInterface $entityManager): Response {
-        
-        $biens = $entityManager->getRepository(Bien::class)->findAll();
-        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
-        $bienesIds = $request->query->get('selected_biens');
+    public function etiquetasVarias(Request $request, EntityManagerInterface $entityManager, UrlGeneratorInterface $router, BuilderInterface $qrBuilder): Response
+    {
+        // Obtener los IDs de bienes seleccionados desde el formulario
+        $bienesIds = $request->request->get('selected_biens');
+    
+        if ($bienesIds) {
+            // Buscar los bienes seleccionados en la base de datos
+            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
+    
+            // Crear una instancia de TCPDF
+            $pdf = new TCPDF();
+            $pdf->AddPage();
+    
+        foreach($bienes as $bien){ // por cada bien debo crear un QR y descripcion
 
-        return $this->render('bien/etiquetas_varios.html.twig', [
-            'biens' => $biens,
-            'ubicaciones' => $ubicaciones,
-            'mensaje_txt' => $mensaje_txt ?? null,
-]);
+        $idBien = $bien->getIdBien();
+        //genero el QR
+        $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
+        $result = $qrBuilder
+        ->size(80)
+        ->margin(20)
+        ->data($url)
+        ->build();
+        $base64 = $result->getDataUri(); //aca  tengo la info del QR
+
+        // Definir la tabla para controlar la disposición
+        $table = '<table style="width: 70%;"><tr>';
+        $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
+        $table .= '<td style="width: 100%;">';
+        $table .= '<p>'. '</p>';
+        $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+        $table .= '</td>';
+        $table .= '</tr></table>';
+
+        $html = $table;
+        $pdf->writeHTML($html);
+
+        }
+        
+        $pdfOutput = $pdf->Output('etiquetas.pdf', 'S');
+
+        // Retornar el PDF como respuesta
+        $response = new Response($pdfOutput);
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('Content-Disposition', 'inline; filename="etiqueta.pdf"');
+
+        return $response;
     }
+
+    // Renderizar la página inicial si no se han seleccionado bienes
+    $biens = $entityManager->getRepository(Bien::class)->findAll();
+    $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+
+    return $this->render('bien/etiquetas_varios.html.twig', [
+        'biens' => $biens,
+        'ubicaciones' => $ubicaciones,
+    ]);
+}
 
 
 // -------------------------------------------------------------------
