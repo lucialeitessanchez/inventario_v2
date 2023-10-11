@@ -1109,15 +1109,16 @@ class BienController extends AbstractController {
                 $movimiento->setOficinaIdOficina($oficinaNew->getIdOficina());
                 $movimiento->setEstadoBien("ACTIVO");
                 $movimiento->setFechaAlta($bien->getFechaAlta());
-                if ($responsable->isFuncionario()) {
-                    $movimiento->setResponsableIdResponsableFunc($responsable);
-                } else {
+                //if ($responsable->isFuncionario()) {
+                    $movimiento->setResponsableIdResponsableFunc($responsableFunc);
+                //} else {
                     $movimiento->setResponsableIdResponsablePlanta($responsable);
-                }
+                //}
                 //------25-9-2023               
+                /*
                 if ($responsableFunc->getIdResponsable()) {
                     $movimiento->setResponsableIdResponsableFunc($responsableFunc);
-                }
+                }*/
 //----------------                
                 $movimiento->setObservacion("Asignacion multiple");
                 $movimiento->setUsuarioAlta($user->getUsername());
