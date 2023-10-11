@@ -632,7 +632,7 @@ class BienController extends AbstractController {
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
         if(!$bien->getDescripcion()){
-            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari." ".$bien->getRama() . '</p>';
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari." ".$bien->getRamaIdRama() . '</p>';
         }
         else{
         $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
