@@ -631,7 +631,12 @@ class BienController extends AbstractController {
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        if(!$bien->getDescripcion()){
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari." ".$bien->getRama() . '</p>';
+        }
+        else{
         $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
