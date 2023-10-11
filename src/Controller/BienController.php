@@ -631,7 +631,12 @@ class BienController extends AbstractController {
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        if( NULL == $bien->getDescripcionObservacion()){
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
+        }
+        else{
         $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
@@ -690,7 +695,12 @@ class BienController extends AbstractController {
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        if( NULL == $bien->getDescripcionObservacion()){
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
+        }
+        else{
         $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
@@ -1104,15 +1114,16 @@ class BienController extends AbstractController {
                 $movimiento->setOficinaIdOficina($oficinaNew->getIdOficina());
                 $movimiento->setEstadoBien("ACTIVO");
                 $movimiento->setFechaAlta($bien->getFechaAlta());
-                if ($responsable->isFuncionario()) {
-                    $movimiento->setResponsableIdResponsableFunc($responsable);
-                } else {
+                //if ($responsable->isFuncionario()) {
+                    $movimiento->setResponsableIdResponsableFunc($responsableFunc);
+                //} else {
                     $movimiento->setResponsableIdResponsablePlanta($responsable);
-                }
+                //}
                 //------25-9-2023               
+                /*
                 if ($responsableFunc->getIdResponsable()) {
                     $movimiento->setResponsableIdResponsableFunc($responsableFunc);
-                }
+                }*/
 //----------------                
                 $movimiento->setObservacion("Asignacion multiple");
                 $movimiento->setUsuarioAlta($user->getUsername());
