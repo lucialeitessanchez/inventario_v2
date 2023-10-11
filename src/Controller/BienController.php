@@ -631,7 +631,12 @@ class BienController extends AbstractController {
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
-        $table .= '<p>Descripción: ' .$bien->getRamaIdRama()." ".$bien->getDescripcionObservacion() . '</p>';
+        if( NULL == $bien->getDescripcionObservacion()){
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
+        }
+        else{
+        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
@@ -690,7 +695,12 @@ class BienController extends AbstractController {
         $table .= '<td style="width: 100%;">';
         $table .= '<p>'. '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+        if( NULL == $bien->getDescripcionObservacion()){
+            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
+        }
+        else{
         $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
