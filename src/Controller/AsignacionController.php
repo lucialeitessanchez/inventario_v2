@@ -682,9 +682,13 @@ class AsignacionController extends AbstractController {
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
         //$pdf->SetMargins(10, 10, 10, false); // set the margins 
+        $pdf->SetFont('helvetica', 'I', 7);
+        $fechaGen = new \Datetime("now");
+
+        $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
-  //      $pdf->Ln(0.5);
+        $pdf->MultiCell(90, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        //      $pdf->Ln(0.5);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
@@ -739,24 +743,31 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+        $pdf->MultiCell(90, 7, "", "LRT", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(90, 5, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 5, 'B', true);
-        $pdf->MultiCell(90, 5, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 3, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
-        $pdf->MultiCell(90, 7, "Firma Resp asignación: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
+        $pdf->MultiCell(90, 7, "Firma Resp asignación: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->SetFont('helvetica', 'I', 7);
         $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
-$pdf->Ln(2);
+
         //*************DUPLICADO****************
-        
-        $pdf->SetFont('helvetica', 'B', 7);
+        $pdf->MultiCell(180, 7, "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "", '', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->Ln();
+        $pdf->Ln();
+        $image_file = 'img/logo_migyd.png';
+        //$pdf->Ln(55);
+        $pdf->Image($image_file, 15, 150, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
+        $pdf->Ln();
+
+        $pdf->SetFont('helvetica', 'B', 8);
         $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
- //       $pdf->Ln(0.5);
+        //       $pdf->Ln(0.5);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
@@ -813,18 +824,18 @@ $pdf->Ln(2);
 
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
 
-        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-        $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(90, 7, "", "LRT", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
-        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 5, 'B', true);
-        $pdf->MultiCell(90, 7, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 3, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
         $pdf->MultiCell(90, 7, "Firma Resp asignación: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
 
+        $pdf->SetFont('helvetica', 'I', 7);
         $pdf->MultiCell(180, 4, "Duplicado para informática", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 4, 'B', true);
 
-        
         $filename = "asignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
