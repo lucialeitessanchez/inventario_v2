@@ -666,6 +666,8 @@ class AsignacionController extends AbstractController {
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
+         $bien = $entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
         /*    echo "<pre>";
           print_r($arr_datos_bien);
           echo "</pre>";
@@ -687,7 +689,7 @@ class AsignacionController extends AbstractController {
 
         $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(90, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(90, 6, $tipo->getClasificacion() ."-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
         //      $pdf->Ln(0.5);
 
         $pdf->SetFont('helvetica', 'B', 8);
@@ -698,7 +700,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 8, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
         //  $pdf->Ln(1);
 
-        $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "ASIGNACIÓN ".$tipo->getClasificacion() , 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
@@ -757,6 +759,8 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
 
         //*************DUPLICADO****************
+        //$image_file0 = 'img/tijera.png';
+        //$pdf->Image($image_file0, 5, 148, '', 3, 'PNG', '', 'T', true, 100, '', false, false, 0, false, false, false);
         $pdf->MultiCell(180, 7, "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "", '', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->Ln();
         $pdf->Ln();
@@ -766,7 +770,7 @@ class AsignacionController extends AbstractController {
         $pdf->Ln();
 
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(180, 6, "BI-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion() ."-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
         //       $pdf->Ln(0.5);
 
         $pdf->SetFont('helvetica', 'B', 8);
@@ -777,7 +781,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
         //  $pdf->Ln(1);
 
-        $pdf->MultiCell(180, 6, "ASIGNACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "ASIGNACIÓN ".$tipo->getClasificacion() , 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);

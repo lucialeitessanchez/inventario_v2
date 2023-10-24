@@ -376,7 +376,8 @@ class PrestamoController extends AbstractController {
         $datosBien = new ObtenerDatosBien($entityManager);
 
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
-
+        $bien = $entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
         //obtener ultimo movimiento del bien y datos del movimiento
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -391,7 +392,7 @@ class PrestamoController extends AbstractController {
         //$pdf->SetFont('helvetica', 'B', 12);
         $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(90, 6, "BI-03 [PRESTAMO] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(90, 6, $tipo->getClasificacion() . "-03 [PRESTAMO] ", 0, 'R', 0, 1, '', '', true);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
@@ -402,11 +403,11 @@ class PrestamoController extends AbstractController {
         //$pdf->MultiCell(90, 7, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(60, 7, "FECHA Estimada DEVOLUCIÓN: " . $arr_datos_bien['fechaEstimadaDevolucion'], "RT", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
 
-        $pdf->MultiCell(180, 6, "PRÉSTAMO BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "PRÉSTAMO " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
-    
+
         $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
 
@@ -424,7 +425,7 @@ class PrestamoController extends AbstractController {
 
         $pdf->SetFont('helvetica', 'B', 8);
         $pdf->MultiCell(180, 7, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-    
+
         $pdf->SetFont('helvetica', '', 7);
         $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -458,19 +459,18 @@ class PrestamoController extends AbstractController {
         $pdf->SetFont('helvetica', 'I', 7);
         $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
 
-        
-         //*************DUPLICADO****************
+        //*************DUPLICADO****************
         $pdf->MultiCell(180, 7, "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "", '', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->Ln();
-        
+
         $image_file = 'img/logo_migyd.png';
         //$pdf->Ln(55);
         $pdf->Image($image_file, 15, 152, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
         $pdf->Ln();
-        
+
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(180, 6, "BI-03 [PRESTAMO] ", 0, 'R', 0, 1, '', '', true);
-  
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion() . "-03 [PRESTAMO] ", 0, 'R', 0, 1, '', '', true);
+
         $pdf->SetFont('helvetica', 'B', 8);
 
 //para alinear middle 
@@ -480,11 +480,11 @@ class PrestamoController extends AbstractController {
         //$pdf->MultiCell(90, 7, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(60, 7, "FECHA Estimada DEVOLUCIÓN: " . $arr_datos_bien['fechaEstimadaDevolucion'], "RT", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
 
-        $pdf->MultiCell(180, 6, "PRÉSTAMO BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "PRÉSTAMO " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
-    
+
         $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
 
@@ -502,7 +502,7 @@ class PrestamoController extends AbstractController {
 
         $pdf->SetFont('helvetica', 'B', 8);
         $pdf->MultiCell(180, 7, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-    
+
         $pdf->SetFont('helvetica', '', 7);
         $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
