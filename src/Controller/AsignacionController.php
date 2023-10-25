@@ -182,7 +182,7 @@ class AsignacionController extends AbstractController {
             $mensaje1 = "";
             $mensaje2 = "";
             $mensaje3 = "";
-
+            $mensaje4 = "";
             if ($cambiaPlanta == 1) {
                 $mensaje1 = "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}' target='_blank'>Imprimir Cese Resp.Planta</a> "; //link del cese
             }
@@ -651,4 +651,203 @@ class AsignacionController extends AbstractController {
         return $response;
     }
 
+    // -------------------------------------------------------------------
+    #[Route('/pdfPorDupli/{idBien}/{idMovimiento}', name: 'app_pdfAsignacion_porDupli', methods: ['GET'], requirements: ['idBien' => '\d+'])]
+    public function pdfAsignacionPorDupli(Request $request, $idBien, $idMovimiento, EntityManagerInterface $entityManager): Response {
+        //public function pdfAsignacion(Request $request,int $idBien,EntityManagerInterface $entityManager) {
+        //obterner datos del bien
+
+        $datosBien = new ObtenerDatosBien($entityManager);
+
+        $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
+        $bien = $entityManager->getRepository(Bien::class)->find($idBien);
+        $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
+        /*    echo "<pre>";
+          print_r($arr_datos_bien);
+          echo "</pre>";
+          die(); */
+        /* busco usuarios asignados para mostrar */
+        if (isset($arr_datos_bien['usuarios'])) {
+            $listaUsuarios = "";
+            for ($i = 0; $i < count($arr_datos_bien['usuarios']); $i++) {
+                $listaUsuarios .= $arr_datos_bien['usuarios'][$i] . ", ";
+            }
+        }
+        //   echo $listaUsuarios;die();
+        //obtener ultimo movimiento del bien y datos del movimiento
+        $pdf = new Reportes('P');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        //$pdf->SetMargins(10, 10, 10, false); // set the margins 
+        $pdf->SetFont('helvetica', 'I', 7);
+        $fechaGen = new \Datetime("now");
+
+        $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
+        $pdf->SetFont('helvetica', 'B', 8);
+        $pdf->MultiCell(90, 6, $tipo->getClasificacion() . "-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        //      $pdf->Ln(0.5);
+
+        $pdf->SetFont('helvetica', 'B', 8);
+
+//para alinear middle 
+//$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
+        $pdf->MultiCell(90, 8, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], 1, '', 0, 0, '', '', true, 0, false, true, 8, 'M', true);
+        $pdf->MultiCell(90, 8, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 8, 'M', true);
+        //  $pdf->Ln(1);
+
+        $pdf->MultiCell(180, 6, "ASIGNACIÓN " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 8);
+        $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(35, 7, "Ubicación: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(55, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(70, 7, $arr_datos_bien['responsableplanta'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(35, 7, "Responsable Superior: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(55, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(160, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->SetFont('helvetica', 'B', 8);
+        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 7);
+        $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Descripción: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(50, 7, $arr_datos_bien['descripcion'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Marca-Modelo: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(50, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $textoDetalle = "         Nro Serie: " . $arr_datos_bien['nroserie'] . "                  Nro Imei: " . $arr_datos_bien['nroimei'] . "             Nro Sari: " . $arr_datos_bien['nrosari'];
+
+        $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(180, 7, "           Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        if (isset($listaUsuarios)) {
+            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        }
+        $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(90, 7, "", "LRT", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 3, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
+
+        $pdf->MultiCell(90, 7, "Firma Resp asignación: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->SetFont('helvetica', 'I', 7);
+        $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+
+        //*************DUPLICADO****************
+        $image_file0 = 'img/tijera1.jpg';
+        $pdf->MultiCell(180, 4, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->Image($image_file0, 5, 147, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
+        $pdf->Ln();
+
+        $image_file = 'img/logo_migyd.png';
+        //$pdf->Ln(55);
+        $pdf->Image($image_file, 15, 153, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
+        $pdf->Ln();
+
+        $pdf->SetFont('helvetica', 'B', 8);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion() . "-02 [ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        //       $pdf->Ln(0.5);
+
+        $pdf->SetFont('helvetica', 'B', 8);
+
+//para alinear middle 
+//$pdf->MultiCell(90, 15, 'teszt', '1', 'C', false, 1, 1, true, 0, false, true, 15,  'M', true);
+        $pdf->MultiCell(90, 7, "NRO COMPROBANTE: " . $arr_datos_bien['nro_comp'], 1, '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
+        $pdf->MultiCell(90, 7, "FECHA: " . $arr_datos_bien['fecha_ultimo_mov'], 1, 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
+        //  $pdf->Ln(1);
+
+        $pdf->MultiCell(180, 6, "ASIGNACIÓN " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 8);
+        $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(35, 7, "Ubicación: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(55, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(70, 7, $arr_datos_bien['responsableplanta'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(35, 7, "Responsable Superior: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(55, 7, $arr_datos_bien['responsablefunc'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(160, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->SetFont('helvetica', 'B', 8);
+        $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+
+        $pdf->SetFont('helvetica', '', 7);
+        $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Descripción: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(50, 7, $arr_datos_bien['descripcion'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(20, 7, "Marca-Modelo: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(50, 7, $arr_datos_bien['marca'] . " / " . $arr_datos_bien['modelo'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $textoDetalle = "         Nro Serie: " . $arr_datos_bien['nroserie'] . "                  Nro Imei: " . $arr_datos_bien['nroimei'] . "             Nro Sari: " . $arr_datos_bien['nrosari'];
+
+        $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(180, 7, "           Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(180, 7, "Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        if (isset($listaUsuarios)) {
+            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        }
+        $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
+
+        $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(90, 7, "", "LRT", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 0, '', '', true, 0, false, true, 3, 'B', true);
+        $pdf->MultiCell(90, 3, "", "LR", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
+
+        $pdf->MultiCell(90, 7, "Firma Resp asignación: " . $arr_datos_bien['quien_entrego'], "LRB", 'C', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+        $pdf->MultiCell(90, 7, "Firma Receptor: " . $arr_datos_bien['quien_recibe'], "RB", 'C', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+
+        $pdf->SetFont('helvetica', 'I', 7);
+        $pdf->MultiCell(180, 4, "Duplicado para informática", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 4, 'B', true);
+
+        $filename = "asignacion_B" . $idBien . "-C" . $idMovimiento;
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+//        return $this->render('asignacion/new.html.twig', array('form' => $form->createView()));
+        // genero una respuesta para la descarga del archivo
+        $response = new BinaryFileResponse($file);
+        $response->setContentDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                $filename
+        );
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+    }
+
+//-----------------------------------------------------------------------------------------------------
 }
