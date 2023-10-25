@@ -460,7 +460,10 @@ class PrestamoController extends AbstractController {
         $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
 
         //*************DUPLICADO****************
-        $pdf->MultiCell(180, 7, "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "", '', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+
+        $image_file0 = 'img/tijera1.jpg';
+        $pdf->MultiCell(180, 4, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->Image($image_file0, 5, 144, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
         $image_file = 'img/logo_migyd.png';

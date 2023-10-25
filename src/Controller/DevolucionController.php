@@ -429,7 +429,7 @@ class DevolucionController extends AbstractController {
         //$pdf->SetFont('helvetica', 'B', 12);
         $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(90, 6, $tipo->getClasificacion()."-04 [DEVOLUCION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(90, 6, $tipo->getClasificacion() . "-04 [DEVOLUCION] ", 0, 'R', 0, 1, '', '', true);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
@@ -441,7 +441,7 @@ class DevolucionController extends AbstractController {
         //$pdf->MultiCell(90, 7, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(60, 7, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'], "RT", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
 
-        $pdf->MultiCell(180, 6, "DEVOLUCIÓN ".$tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "DEVOLUCIÓN " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
 
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
@@ -499,16 +499,18 @@ class DevolucionController extends AbstractController {
         $pdf->MultiCell(180, 5, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
 
         //*************DUPLICADO****************
-        $pdf->MultiCell(180, 5, "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $image_file0 = 'img/tijera1.jpg';
+        $pdf->MultiCell(180, 4, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->Image($image_file0, 4, 150, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
         $image_file = 'img/logo_migyd.png';
         //$pdf->Ln(55);
-        $pdf->Image($image_file, 15, 153, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
+        $pdf->Image($image_file, 15, 154, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(180, 6, $tipo->getClasificacion() ."-04 [DEVOLUCION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, $tipo->getClasificacion() . "-04 [DEVOLUCION] ", 0, 'R', 0, 1, '', '', true);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
@@ -520,7 +522,7 @@ class DevolucionController extends AbstractController {
         //$pdf->MultiCell(90, 7, "", "LRB", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(60, 7, "NRO COMPROBANTE PRESTAMO: " . $arr_datos_bien['comp_prestamo'], "RT", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
 
-        $pdf->MultiCell(180, 6, "DEVOLUCIÓN ".$tipo->getClasificacion() , 'LRBT', 'C', 0, 1, '', '', true);
+        $pdf->MultiCell(180, 6, "DEVOLUCIÓN " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
 
         $pdf->MultiCell(180, 6, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 

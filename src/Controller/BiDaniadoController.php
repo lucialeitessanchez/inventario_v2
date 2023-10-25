@@ -436,7 +436,6 @@ class BiDaniadoController extends AbstractController {
         //***************DUPLICADO******************//
 
         $image_file0 = 'img/tijera1.jpg';
-
         $pdf->MultiCell(180, 5, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
         $pdf->Image($image_file0, 6, 147, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
         $pdf->Ln();
