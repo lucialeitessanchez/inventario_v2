@@ -93,7 +93,7 @@ class AsignacionController extends AbstractController {
             }
             if ($responsableLastF != $respoFunc && $responsableLastP == $respoPlanta) {
                 $respCeseFunc = $responsableLastF;
-                //$respCesePlanta = $respoPlanta;
+                $respCesePlanta = $responsableLastP;
                 $cambiaFuncionario = 1;
             }
             if ($responsableLastF != $respoFunc && $responsableLastP != $respoPlanta) {
