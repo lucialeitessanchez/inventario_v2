@@ -30,6 +30,7 @@
                                 <th>Modelo</th>
                                 <th>Estado</th>
                                 <th>Color</th>
+                                <th>Oficina</th>
                                 <th>Ubicación</th>
                                 <th>Responsable</th>
                                 <th>Superior Responsable</th>
@@ -59,6 +60,13 @@
                                     <td>{{ movimiento.bienIdBien.modelo }}</td>
                                     <td>{{ movimiento.bienIdBien.estado }}</td>
                                     <td>{{ movimiento.bienIdBien.color }}</td>
+                                    <td>
+                                        {% for oficina in oficinas %}
+                                            {% if movimiento.oficinaIdOficina == oficina.idOficina %}
+                                                {{ oficina.nombreOficina }}
+                                            {% endif %}
+                                        {% endfor %}                                        
+                                    </td>
                                     <td>
                                         {% for ubicacion in ubicaciones %}
                                             {% if movimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}

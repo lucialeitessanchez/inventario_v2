@@ -33,10 +33,12 @@ class MovimientoController extends AbstractController {
         // $idUbicacion=$movimientos->getUbicacionIdUbicacion();
 
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+        $oficinas= $entityManager->getRepository(Oficina::class)->findAll();
         if ($oficina == "Sectorial Informática" || $oficina == "Sectorial Informática - Anexo") { // si es de informatica que nos muestre todo
             return $this->render('movimiento/index.html.twig', [
                         'movimientos' => $movimientos,
                         'ubicaciones' => $ubicaciones,
+                        'oficinas'=>$oficinas,
             ]);
         } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
@@ -380,22 +382,10 @@ class MovimientoController extends AbstractController {
         $pdf->MultiCell(180, 6, "CESE ASIGNACION " . $tipo->getClasificacion(), 'LRBT', 'C', 0, 1, '', '', true);
 
         if ($cambiaPlanta == 1 || $cambianLos2 == 1) {
-            $pdf->MultiCell(180, 6, "CAMBIO RESPO PLANTA Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
             $pdf->SetFont('helvetica', '', 8);
-            /* $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-              $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-              $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-              $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-              $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-              $pdf->MultiCell(140, 7, $respCesePlanta, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-              $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-              $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-             * 
-             */
+       
             $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
             $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
 
@@ -413,22 +403,8 @@ class MovimientoController extends AbstractController {
         }
         if ($cambiaFuncionario == 1 || $cambianLos2 == 1) {
 
-            /* $pdf->SetFont('helvetica', 'B', 11);
-              $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-              $pdf->SetFont('helvetica', '', 11);
-              $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-              $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-              $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-              $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-              $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-              $pdf->MultiCell(140, 7, $respCeseFunc, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-             * 
-             */
             $pdf->SetFont('helvetica', 'B', 8);
-            $pdf->MultiCell(180, 6, "CAMBIO FUNCIONARIO Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
             $pdf->SetFont('helvetica', '', 8);
             $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
             $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -445,53 +421,12 @@ class MovimientoController extends AbstractController {
             $pdf->MultiCell(20, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
             $pdf->MultiCell(160, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-        /* if ( $cambianLos2 == 1){
-          $pdf->MultiCell(180, 6, "Deja de ser responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
-          $pdf->SetFont('helvetica', '', 8);
-          /* $pdf->MultiCell(40, 6, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-          $pdf->MultiCell(140, 6, $arr_datos_bien['oficina'], "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
-
-          $pdf->MultiCell(40, 7, "Ubicación: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-          $pdf->MultiCell(140, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(40, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-          $pdf->MultiCell(140, 7, $respCesePlanta, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(40, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-          $pdf->MultiCell(140, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-         * 
-         */
-        /* $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(35, 7, "Ubicación: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(55, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(20, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(160, 7, $respCesePlanta, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          //     $pdf->MultiCell(35, 7, "Responsable Superior: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          //    $pdf->MultiCell(55, 7, $respCeseFunc, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(20, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(160, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(20, 7, "Oficina: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(70, 7, $arr_datos_bien['oficina'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(35, 7, "Ubicación: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(55, 7, $arr_datos_bien['ubicacion'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          //    $pdf->MultiCell(20, 7, "Agente: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          //    $pdf->MultiCell(70, 7, $respCesePlanta, "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(35, 7, "Responsable Superior: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(55, 7, $respCeseFunc, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          $pdf->MultiCell(20, 7, "Área: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-          $pdf->MultiCell(160, 7, $arr_datos_bien['area'], "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
-          } */
+     
+        if ($cambiaFuncionario==0 && $cambiaPlanta==0 && $cambianLos2==0){
+               $pdf->SetFont('helvetica', 'B', 10);
+             $pdf->MultiCell(180, 10, "NO SE CAMBIO EL RESPONSABLE - VERIFICAR EN LISTADO DE MOVIMIENTOS", "LR", 'C', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+        
+        }
         $pdf->SetFont('helvetica', 'B', 8);
         $pdf->MultiCell(180, 6, "Datos del Bien: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
@@ -515,7 +450,7 @@ class MovimientoController extends AbstractController {
         //f->MultiCell(160, 5, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
         $pdf->MultiCell(180, 3, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
-        if ($cambiaFuncionario == 1 || $cambiaPlanta) {
+        if ($cambiaFuncionario == 1 || $cambiaPlanta==1) {
             $pdf->MultiCell(180, 20, "Firma y Aclaracion - Persona que recepciona", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
         }
         if ($cambianLos2 == 1) {
@@ -525,7 +460,7 @@ class MovimientoController extends AbstractController {
         $pdf->MultiCell(180, 3, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
 //***************DUPLICADO******************//
-        if ($cambiaFuncionario == 1 || $cambiaPlanta) {
+        if ($cambiaFuncionario == 1 || $cambiaPlanta==1) {
             $image_file0 = 'img/tijera1.jpg';
             $pdf->Ln();
             $pdf->MultiCell(180, 5, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
