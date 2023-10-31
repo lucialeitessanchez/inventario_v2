@@ -84,7 +84,7 @@
                                             <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }} " target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
-                                            <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
+                                            <a href="{{ path('app_pdfAsignacion_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
                                             <a href="{{ path('app_agregar_usuario', {'idAsignacion': movimiento.idMovimiento}) }}" target='_blank'>Agregar/Eliminar Usuario</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
@@ -106,7 +106,7 @@
                                             <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==13) %}
-                                            <a href="{{ path('app_pdf_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdf_cese_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                     </td>
                                     <td>
