@@ -88,10 +88,10 @@
                                             <a href="{{ path('app_agregar_usuario', {'idAsignacion': movimiento.idMovimiento}) }}" target='_blank'>Agregar/Eliminar Usuario</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
-                                            <a href="{{ path('app_pdfPrestamo', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfPrestamoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==4) %}
-                                            <a href="{{ path('app_pdfDevolucion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfDevolucionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
                                             <a href="{{ path('app_pdfBiDaniado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
