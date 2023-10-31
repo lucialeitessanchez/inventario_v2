@@ -184,19 +184,19 @@ class AsignacionController extends AbstractController {
             $mensaje3 = "";
             $mensaje4 = "";
             if ($cambiaPlanta == 1) {
-                $mensaje1 = "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}' target='_blank'>Imprimir Cese Resp.Planta</a> "; //link del cese
+                $mensaje1 = "<a href='pdfCesePorDupli/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}' target='_blank'>Imprimir Cese Resp.Planta</a> "; //link del cese
             }
             if ($cambiaFuncionario == 1) {
-                $mensaje2 = " / " . "<a href='pdfCese/{$idBien[2]}/{$idMovimientoCese}/{$respCeseFunc}' target='_blank'>Imprimir Cese Resp.Func.</a> "; //link del cese
+                $mensaje2 = " / " . "<a href='pdfCesePorDupli/{$idBien[2]}/{$idMovimientoCese}/{$respCeseFunc}' target='_blank'>Imprimir Cese Resp.Func.</a> "; //link del cese
             }
             if ($cambianLos2 == 1) {
-                $mensaje3 = "<a href='pdfCeseVar/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s</a> ";
+                $mensaje3 = "<a href='pdfCeseVarPorDupli/{$idBien[2]}/{$idMovimientoCese}/{$respCesePlanta}/{$respCeseFunc}' target='_blank'>Imprimir Comprobante/s de Cese/s</a> ";
             }
             if ($nocambian == 1) {
                 $mensaje4 = "";
             }
 
-            $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b> \n" . "<a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante Asignación</a> ";
+            $mensaje_txt = "Se guardó correctamente el cese con el Nro de Comprobante: <b>{$idMovimiento}</b> \n" . "<a href='pdfPorDupli/{$idBien[2]}/{$idMovimiento}' target='_blank'>Imprimir Comprobante Asignación</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt . " / " . $mensaje1 . $mensaje2 . $mensaje3 . $mensaje4);
 
             return $this->redirectToRoute('app_asignacion_new', [], Response::HTTP_SEE_OTHER);
@@ -1059,8 +1059,13 @@ class AsignacionController extends AbstractController {
         // $cache_dir = $this->getParameter('kernel.cache_dir');
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
+        
+        $pdf->SetFont('helvetica', 'I', 7);
+        $fechaGen = new \Datetime("now");
+
+        $pdf->MultiCell(90, 6, "Fecha generación. " . $fechaGen->format('d-m-Y H:i:s'), 0, 'L', 0, 0, '', '', true);
         $pdf->SetFont('helvetica', 'B', 8);
-        $pdf->MultiCell(180, 6, "BI-02 [CESE-ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
+        $pdf->MultiCell(90, 6, $tipo->getClasificacion() . "-02 [CESE-ASIGNACION] ", 0, 'R', 0, 1, '', '', true);
 
         $pdf->SetFont('helvetica', 'B', 8);
 
