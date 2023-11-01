@@ -94,13 +94,13 @@
                                             <a href="{{ path('app_pdfDevolucionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
-                                            <a href="{{ path('app_pdfBiDaniado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfBiDaniado_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==6) %}
-                                            <a href="{{ path('app_pdfEnvioReparacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfEnvioReparacionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==7) %}
-                                            <a href="{{ path('app_pdfDevolucionReparador', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfDevolucionReparadorPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
                                             <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>

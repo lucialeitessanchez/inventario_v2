@@ -97,7 +97,7 @@ class BiDaniadoController extends AbstractController {
             $entityManager->flush();
             //  }
 
-            $mensaje_txt = "Se registró correctamente el BI como Dañado con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se registró correctamente el BI como Dañado con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdfPorDupli/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_bidaniado_new', [], Response::HTTP_SEE_OTHER);
