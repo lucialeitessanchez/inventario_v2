@@ -103,7 +103,7 @@
                                             <a href="{{ path('app_pdfDevolucionReparadorPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
-                                            <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfRetorno_bi_reparadoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==13) %}
                                             <a href="{{ path('app_pdf_cese_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>

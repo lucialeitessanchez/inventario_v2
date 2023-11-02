@@ -2,7 +2,6 @@
 
 namespace App\Controller;
 
-
 use App\Entity\Asignacion;
 use App\Entity\CeseMovimiento;
 use App\Entity\Bien;
@@ -41,6 +40,7 @@ use function Symfony\Component\String\b;
 use League\Csv\Writer;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Endroid\QrCode\Builder\BuilderInterface;
+
 #[Route('/bien')]
 class BienController extends AbstractController {
 
@@ -131,7 +131,8 @@ class BienController extends AbstractController {
         $user = $this->getUser();
         $oficina = $user->getOficina();
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
-
+        $oficinas = $entityManager->getRepository(Oficina::class)->findAll();
+        
         $biens = $entityManager
                 ->getRepository(Bien::class)
                 ->findAll();
@@ -140,6 +141,7 @@ class BienController extends AbstractController {
             return $this->render('bien/index.html.twig', [
                         'biens' => $biens,
                         'ubicaciones' => $ubicaciones,
+                        'oficinas'=>$oficinas,
             ]);
         } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
@@ -156,6 +158,7 @@ class BienController extends AbstractController {
             return $this->render('bien/index.html.twig', [
                         'biens' => $bienesVarios,
                         'ubicaciones' => $ubicaciones,
+                        'oficinas'=>$oficinas,
             ]);
         }
     }
@@ -607,109 +610,42 @@ class BienController extends AbstractController {
         //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
         return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
     }
+
 //------------------------------------------------------------------------------------------------------------
     #[Route('/sticker/{idBien}', name: 'app_sticker')]
-    public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router,Request $request,$idBien,EntityManagerInterface $em):Response
-    {
+    public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router, Request $request, $idBien, EntityManagerInterface $em): Response {
         $bien = $em->getRepository(Bien::class)->find($idBien);
-       //genero el QR
+        //genero el QR
         $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
         $result = $qrBuilder
-        ->size(80)
-        ->margin(20)
-        ->data($url)
-        ->build();
+                ->size(80)
+                ->margin(20)
+                ->data($url)
+                ->build();
         $base64 = $result->getDataUri(); //aca  tengo la info del QR
-
-         // Crear una instancia de TCPDF
-         $pdf = new TCPDF();
-         // Agregar una página
-         $pdf->AddPage();
+        // Crear una instancia de TCPDF
+        $pdf = new TCPDF();
+        // Agregar una página
+        $pdf->AddPage();
         // Definir la tabla para controlar la disposición
         $table = '<table style="width: 70%;"><tr>';
         $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
         $table .= '<td style="width: 100%;">';
-        $table .= '<p>'. '</p>';
+        $table .= '<p>' . '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
-        if( NULL == $bien->getDescripcionObservacion()){
-            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
+        if (NULL == $bien->getDescripcionObservacion()) {
+            $table .= '<p>Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . " " . $bien->getRamaIdRama() . '</p>';
+        } else {
+            $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
         }
-        else{
-        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
-    }
         $table .= '</td>';
         $table .= '</tr></table>';
 
         $html = $table;
         $pdf->writeHTML($html);
 
-         // Generar el PDF y almacenarlo en una variable
-         $pdfOutput = $pdf->Output('etiqueta.pdf', 'S');
-
-         // Retornar el PDF como respuesta
-         $response = new Response($pdfOutput);
-         $response->headers->set('Content-Type', 'application/pdf');
-         $response->headers->set('Content-Disposition', 'inline; filename="etiqueta.pdf"');
-
-         return $response;
-    }
-
-    #[Route('/etiquetas', name: 'app_sticker_varias')]
-    public function etiquetasVarias(Request $request, EntityManagerInterface $entityManager, UrlGeneratorInterface $router, BuilderInterface $qrBuilder): Response
-    {
-        // Obtener los IDs de bienes seleccionados desde el formulario
-        $bienesIds = $request->request->get('selected_biens');
-    
-        if ($bienesIds) {
-            // Buscar los bienes seleccionados en la base de datos
-            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
-    
-            // Crear una instancia de TCPDF
-            $pdf = new TCPDF();
-            $pdf->AddPage();
-            $maxContentHeight = 250; // Altura máxima del contenido en la página actual
-
-        foreach($bienes as $bien){ // por cada bien debo crear un QR y descripcion
-
-        $idBien = $bien->getIdBien();
-        //genero el QR
-        $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
-        $result = $qrBuilder
-        ->size(80)
-        ->margin(20)
-        ->data($url)
-        ->build();
-        $base64 = $result->getDataUri(); //aca  tengo la info del QR
-        
-          // Obtener la altura del contenido actual en la página
-          $currentContentHeight = $pdf->GetY();
-
-          // Verificar si es necesario agregar una nueva página
-          if ($currentContentHeight + 30 > $maxContentHeight) { // el 30 es el valor que calcula para hacer el salto
-              $pdf->AddPage();
-          }
-
-        // Definir la tabla para controlar la disposición
-        $table = '<table style="width: 70%; border: 1px solid black; border-collapse: collapse; table-layout: fixed;"><tr>';
-        $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
-        $table .= '<td style="width: 100%;">';
-        $table .= '<p>'. '</p>';
-        $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
-        if( NULL == $bien->getDescripcionObservacion()){
-            $table .= '<p>Descripción: ' . $bien->getNroSerie()." ".$bien->getNroSari()." ".$bien->getRamaIdRama() . '</p>';
-        }
-        else{
-        $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
-    }
-        $table .= '</td>';
-        $table .= '</tr></table>';
-
-        $html = $table;
-        $pdf->writeHTML($html);
-
-        }
-        
-        $pdfOutput = $pdf->Output('etiquetas.pdf', 'S');
+        // Generar el PDF y almacenarlo en una variable
+        $pdfOutput = $pdf->Output('etiqueta.pdf', 'S');
 
         // Retornar el PDF como respuesta
         $response = new Response($pdfOutput);
@@ -719,16 +655,75 @@ class BienController extends AbstractController {
         return $response;
     }
 
-    // Renderizar la página inicial si no se han seleccionado bienes
-    $biens = $entityManager->getRepository(Bien::class)->findAll();
-    $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+    #[Route('/etiquetas', name: 'app_sticker_varias')]
+    public function etiquetasVarias(Request $request, EntityManagerInterface $entityManager, UrlGeneratorInterface $router, BuilderInterface $qrBuilder): Response {
+        // Obtener los IDs de bienes seleccionados desde el formulario
+        $bienesIds = $request->request->get('selected_biens');
 
-    return $this->render('bien/etiquetas_varios.html.twig', [
-        'biens' => $biens,
-        'ubicaciones' => $ubicaciones,
-    ]);
-}
+        if ($bienesIds) {
+            // Buscar los bienes seleccionados en la base de datos
+            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
 
+            // Crear una instancia de TCPDF
+            $pdf = new TCPDF();
+            $pdf->AddPage();
+            $maxContentHeight = 250; // Altura máxima del contenido en la página actual
+
+            foreach ($bienes as $bien) { // por cada bien debo crear un QR y descripcion
+                $idBien = $bien->getIdBien();
+                //genero el QR
+                $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
+                $result = $qrBuilder
+                        ->size(80)
+                        ->margin(20)
+                        ->data($url)
+                        ->build();
+                $base64 = $result->getDataUri(); //aca  tengo la info del QR
+                // Obtener la altura del contenido actual en la página
+                $currentContentHeight = $pdf->GetY();
+
+                // Verificar si es necesario agregar una nueva página
+                if ($currentContentHeight + 30 > $maxContentHeight) { // el 30 es el valor que calcula para hacer el salto
+                    $pdf->AddPage();
+                }
+
+                // Definir la tabla para controlar la disposición
+                $table = '<table style="width: 70%; border: 1px solid black; border-collapse: collapse; table-layout: fixed;"><tr>';
+                $table .= '<td style="width: 40%;">' . '<img src="' . $base64 . '" />' . '</td>'; //el QR como imagen
+                $table .= '<td style="width: 100%;">';
+                $table .= '<p>' . '</p>';
+                $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
+                if (NULL == $bien->getDescripcionObservacion()) {
+                    $table .= '<p>Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . " " . $bien->getRamaIdRama() . '</p>';
+                } else {
+                    $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+                }
+                $table .= '</td>';
+                $table .= '</tr></table>';
+
+                $html = $table;
+                $pdf->writeHTML($html);
+            }
+
+            $pdfOutput = $pdf->Output('etiquetas.pdf', 'S');
+
+            // Retornar el PDF como respuesta
+            $response = new Response($pdfOutput);
+            $response->headers->set('Content-Type', 'application/pdf');
+            $response->headers->set('Content-Disposition', 'inline; filename="etiqueta.pdf"');
+
+            return $response;
+        }
+
+        // Renderizar la página inicial si no se han seleccionado bienes
+        $biens = $entityManager->getRepository(Bien::class)->findAll();
+        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+
+        return $this->render('bien/etiquetas_varios.html.twig', [
+                    'biens' => $biens,
+                    'ubicaciones' => $ubicaciones,
+        ]);
+    }
 
 // -------------------------------------------------------------------
 
@@ -1080,71 +1075,71 @@ class BienController extends AbstractController {
             $responsable_func_Cese = $entityManager->getRepository(Responsable::class)->find($uvieja->getResponsableIdResponsableFunc());
             $responsable_planta_Cese = $entityManager->getRepository(Responsable::class)->find($uvieja->getResponsableIdResponsablePlanta());
 
-        //    if ($uvieja->getResponsableIdResponsablePlanta() != $responsable) { //si el responsable actual es diferente al que lo quiere cambiar
-                $fechaActual = new \DateTime();
+            //    if ($uvieja->getResponsableIdResponsablePlanta() != $responsable) { //si el responsable actual es diferente al que lo quiere cambiar
+            $fechaActual = new \DateTime();
 
-                //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
-                $mov = $bien->getUltimoIdMovimiento();
-                $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov);
+            //aca tengo que buscar el movimiento antes de ser guardado y comparar lo que cambia
+            $mov = $bien->getUltimoIdMovimiento();
+            $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($mov);
 
-                //primero hago el cese
-                $movimiento = new Movimiento();
-                $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
-                $movimiento->setFechaMovimiento($fechaActual);
-                $movimiento->setBienIdBien($bien);
-                $movimiento->setOficinaIdOficina($oficina->getIdOficina());
-                $movimiento->setEstadoBien("ACTIVO");
-                $movimiento->setFechaAlta($bien->getFechaAlta());
-                $movimiento->setObservacion("Cese por nueva asignacion");
-                $movimiento->setUsuarioAlta($user->getUsername());
-                $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
+            //primero hago el cese
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($ceseM);
+            $movimiento->setFechaMovimiento($fechaActual);
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($oficina->getIdOficina());
+            $movimiento->setEstadoBien("ACTIVO");
+            $movimiento->setFechaAlta($bien->getFechaAlta());
+            $movimiento->setObservacion("Cese por nueva asignacion");
+            $movimiento->setUsuarioAlta($user->getUsername());
+            $movimiento->setUbicacionIdUbicacion($ubicacionVieja); //ya tengo el id de la ubicacion
 //------25-9-2023
-                $movimiento->setResponsableIdResponsableFunc($responsable_func_Cese);
-                $movimiento->setResponsableIdResponsablePlanta($responsable_planta_Cese);
+            $movimiento->setResponsableIdResponsableFunc($responsable_func_Cese);
+            $movimiento->setResponsableIdResponsablePlanta($responsable_planta_Cese);
 //---------------
-                $entityManager->persist($movimiento);
-                $entityManager->flush();
-                $movimientoC = $movimiento;
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
+            $movimientoC = $movimiento;
 
-                //el movimiento de asignacion
-                $movimiento = new Movimiento();
-                $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
-                $movimiento->setFechaMovimiento($fechaActual);
-                $movimiento->setBienIdBien($bien);
-                $movimiento->setOficinaIdOficina($oficinaNew->getIdOficina());
-                $movimiento->setEstadoBien("ACTIVO");
-                $movimiento->setFechaAlta($bien->getFechaAlta());
-                //if ($responsable->isFuncionario()) {
-                    $movimiento->setResponsableIdResponsableFunc($responsableFunc);
-                //} else {
-                    $movimiento->setResponsableIdResponsablePlanta($responsable);
-                //}
-                //------25-9-2023               
-                /*
-                if ($responsableFunc->getIdResponsable()) {
-                    $movimiento->setResponsableIdResponsableFunc($responsableFunc);
-                }*/
+            //el movimiento de asignacion
+            $movimiento = new Movimiento();
+            $movimiento->setTipoMovimientoIdtipoMovimiento($asignacionM);
+            $movimiento->setFechaMovimiento($fechaActual);
+            $movimiento->setBienIdBien($bien);
+            $movimiento->setOficinaIdOficina($oficinaNew->getIdOficina());
+            $movimiento->setEstadoBien("ACTIVO");
+            $movimiento->setFechaAlta($bien->getFechaAlta());
+            //if ($responsable->isFuncionario()) {
+            $movimiento->setResponsableIdResponsableFunc($responsableFunc);
+            //} else {
+            $movimiento->setResponsableIdResponsablePlanta($responsable);
+            //}
+            //------25-9-2023               
+            /*
+              if ($responsableFunc->getIdResponsable()) {
+              $movimiento->setResponsableIdResponsableFunc($responsableFunc);
+              } */
 //----------------                
-                $movimiento->setObservacion("Asignacion multiple");
-                $movimiento->setUsuarioAlta($user->getUsername());
-                $movimiento->setUbicacionIdUbicacion($uNew);
-                $entityManager->persist($movimiento);
-                $entityManager->flush();
+            $movimiento->setObservacion("Asignacion multiple");
+            $movimiento->setUsuarioAlta($user->getUsername());
+            $movimiento->setUbicacionIdUbicacion($uNew);
+            $entityManager->persist($movimiento);
+            $entityManager->flush();
 
-                //la asignacion en la entidad
-                $asignacion = new Asignacion();
-                $asignacion->setFechaAsignacion($fechaActual);
-                $asignacion->setMovimientoIdMovimiento($movimiento);
-                $asignacion->setApenomQuienEntrego($responsableEntrega);
-                $asignacion->setObservacion("Asignacion Multiple");
-                $entityManager->persist($asignacion);
-                $entityManager->flush();
+            //la asignacion en la entidad
+            $asignacion = new Asignacion();
+            $asignacion->setFechaAsignacion($fechaActual);
+            $asignacion->setMovimientoIdMovimiento($movimiento);
+            $asignacion->setApenomQuienEntrego($responsableEntrega);
+            $asignacion->setObservacion("Asignacion Multiple");
+            $entityManager->persist($asignacion);
+            $entityManager->flush();
 
-                $idMovimiento = $movimiento->getIdMovimiento();
-                $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
+            $idMovimiento = $movimiento->getIdMovimiento();
+            $tipo = $entityManager->getRepository(Tipo::class)->find(($bien->getRamaIdRama())->getTipoIdTipo());
 
-                //actualizar ultimo idMovimiento en bien
-                $bien->setUltimoIdMovimiento($movimiento);
+            //actualizar ultimo idMovimiento en bien
+            $bien->setUltimoIdMovimiento($movimiento);
             //}
             //agrego movimiento de cese y datos del cese 
             $cese = new CeseMovimiento();
@@ -1182,10 +1177,10 @@ class BienController extends AbstractController {
         $arr_ids_asignacion = explode(',', $listaASIGNACION);
         $arr_ids_cese = explode(',', $listaCESE);
 
-        /*echo "<pre>";
-        print_r($arr_ids_asignacion);
-        echo "</pre>";
-        die();*/
+        /* echo "<pre>";
+          print_r($arr_ids_asignacion);
+          echo "</pre>";
+          die(); */
         $movimiento = $entityManager->getRepository(Movimiento::class)->find($arr_ids_asignacion[0]);
         $movimientoLast = $entityManager->getRepository(Movimiento::class)->find($arr_ids_cese[0]);
 
@@ -1253,14 +1248,14 @@ class BienController extends AbstractController {
             } else {
                 $pdf->MultiCell(30, 7, "", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
             }
-        }$posi=$pdf->GetY();
+        }$posi = $pdf->GetY();
 //firma y final del pdf
         if ($pdf->GetY() > 250) { // Ajusta el valor 250 según tus necesidades
             $pdf->AddPage();
         } else {
-            $pdf->MultiCell(180, 230-$pdf->GetY(), "", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+            $pdf->MultiCell(180, 230 - $pdf->GetY(), "", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
         }
-      //  $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
+        //  $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 20, 'B', true);
         $pdf->Ln(3);
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
         $pdf->MultiCell(90, 7, "Receptor", "LRTB", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);

@@ -428,7 +428,7 @@ class DevolucionReparadorController extends AbstractController {
         $pdf->MultiCell(60, 7, "NRO COMPROBANTE: " . $arr_datos_bien['comp_devolucion'], "BTL", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(30, 7, "FECHA: " . $arr_datos_bien['fechaDevolucion'], "BTR", 'L', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->SetFont('helvetica', 'B', 7);
-        $pdf->MultiCell(90, 7, "NRO COMPROBANTE BI DAÑADO: " . $arr_datos_bien['comp_envio'], "BTR", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
+        $pdf->MultiCell(90, 7, "NRO COMPROBANTE ENVIO: " . $arr_datos_bien['comp_envio'], "BTR", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->SetFont('helvetica', 'B', 7);
 
         $pdf->MultiCell(180, 6, "DEVOLUCIÓN REPARADOR", 'LRBT', 'C', 0, 1, '', '', true);
@@ -490,7 +490,7 @@ class DevolucionReparadorController extends AbstractController {
         $pdf->MultiCell(60, 7, "NRO COMPROBANTE: " . $arr_datos_bien['comp_devolucion'], "BTL", '', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->MultiCell(30, 7, "FECHA: " . $arr_datos_bien['fechaDevolucion'], "BTR", 'L', 0, 0, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->SetFont('helvetica', 'B', 7);
-        $pdf->MultiCell(90, 7, "NRO COMPROBANTE BI DAÑADO: " . $arr_datos_bien['comp_envio'], "BTR", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
+        $pdf->MultiCell(90, 7, "NRO COMPROBANTE ENVIO: " . $arr_datos_bien['comp_envio'], "BTR", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->SetFont('helvetica', 'B', 7);
 
         $pdf->MultiCell(180, 6, "DEVOLUCIÓN REPARADOR", 'LRBT', 'C', 0, 1, '', '', true);

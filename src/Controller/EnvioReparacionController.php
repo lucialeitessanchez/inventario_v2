@@ -418,7 +418,7 @@ class EnvioReparacionController extends AbstractController {
 
         //   $pdf->MultiCell(40, 7, "", "LRB", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true, 0, false, true, 7, 'M', true);
 
-        $pdf->MultiCell(180, 6, "ENVÍO REPARACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, "ENVÍO REPARACIÓN ".$tipo->getClasificacion() , 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
         $pdf->MultiCell(180, 7, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
@@ -497,7 +497,7 @@ class EnvioReparacionController extends AbstractController {
         $pdf->MultiCell(90, 7, "NRO COMPROBANTE BI DAÑADO: " . $arr_datos_bien['comp_bidaniado'], "TR", 'R', 0, 1, '', '', true, 0, false, true, 7, 'M', true);
         $pdf->SetFont('helvetica', 'B', 7);
 
-        $pdf->MultiCell(180, 6, "ENVÍO REPARACIÓN BIEN DE USO", 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
+        $pdf->MultiCell(180, 6, "ENVÍO REPARACIÓN ".$tipo->getClasificacion() , 'LRBT', 'C', 0, 1, '', '', true, 0, false, true, 6, 'M', true);
         $pdf->MultiCell(180, 7, "Responsable de la tenencia, guarda y conservación: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
