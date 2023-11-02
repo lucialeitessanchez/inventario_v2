@@ -117,12 +117,11 @@ class DevolucionController extends AbstractController {
             //  }
 
 
-            $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente la DEVOLUCIÓN con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdfPorDupli/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_devolucion_new', [], Response::HTTP_SEE_OTHER);
-            //return $this->redirectToRoute('app_pdfAsignacion', array('idBien' => $idBien[2]), Response::HTTP_SEE_OTHER);
-            // return $this->pdfAsignacion($request,$idBien[2]);
+       
         }
         return $this->render('devolucion/new.html.twig', array('form' => $form->createView()));
     }

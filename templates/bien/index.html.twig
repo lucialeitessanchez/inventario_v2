@@ -52,6 +52,7 @@
                                             <th>Color</th>
                                             <th>Descripción Observación</th>
                                             <th>Responsable</th>
+                                            <th>Oficina</th>
                                             <th>Ubicación </th>
                                             <th>Observación</th>
                                             <th>Usuario Alta</th>
@@ -89,6 +90,13 @@
                                                 {% else %}
                                                     sin dato por aca
                                                     {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% for oficina in oficinas %}
+                                                            {% if bien.ultimoIdMovimiento.oficinaIdOficina == oficina.idOficina %}
+                                                                {{ oficina.nombreOficina }}
+                                                            {% endif %}
+                                                        {% endfor %}                                        
                                                     </td>
                                                     <td>
                                                         {% for ubicacion in ubicaciones %}

@@ -30,6 +30,7 @@
                                 <th>Modelo</th>
                                 <th>Estado</th>
                                 <th>Color</th>
+                                <th>Oficina</th>
                                 <th>Ubicación</th>
                                 <th>Responsable</th>
                                 <th>Superior Responsable</th>
@@ -60,6 +61,13 @@
                                     <td>{{ movimiento.bienIdBien.estado }}</td>
                                     <td>{{ movimiento.bienIdBien.color }}</td>
                                     <td>
+                                        {% for oficina in oficinas %}
+                                            {% if movimiento.oficinaIdOficina == oficina.idOficina %}
+                                                {{ oficina.nombreOficina }}
+                                            {% endif %}
+                                        {% endfor %}                                        
+                                    </td>
+                                    <td>
                                         {% for ubicacion in ubicaciones %}
                                             {% if movimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
                                                 {{ ubicacion.calle }} {{ ubicacion.nro }}
@@ -76,29 +84,29 @@
                                             <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }} " target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
-                                            <a href="{{ path('app_pdfAsignacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
+                                            <a href="{{ path('app_pdfAsignacion_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
                                             <a href="{{ path('app_agregar_usuario', {'idAsignacion': movimiento.idMovimiento}) }}" target='_blank'>Agregar/Eliminar Usuario</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
-                                            <a href="{{ path('app_pdfPrestamo', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfPrestamoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==4) %}
-                                            <a href="{{ path('app_pdfDevolucion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfDevolucionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
-                                            <a href="{{ path('app_pdfBiDaniado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfBiDaniado_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==6) %}
-                                            <a href="{{ path('app_pdfEnvioReparacion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfEnvioReparacionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==7) %}
-                                            <a href="{{ path('app_pdfDevolucionReparador', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfDevolucionReparadorPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
-                                            <a href="{{ path('app_pdfRetorno_bi_reparado', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdfRetorno_bi_reparadoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                         {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==13) %}
-                                            <a href="{{ path('app_pdf_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                            <a href="{{ path('app_pdf_cese_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
                                         {% endif %}
                                     </td>
                                     <td>

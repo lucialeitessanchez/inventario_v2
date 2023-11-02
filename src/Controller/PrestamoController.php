@@ -101,7 +101,7 @@ class PrestamoController extends AbstractController {
             $entityManager->flush();
             //  }
 
-            $mensaje_txt = "Se guardó correctamente el PRESTAMO con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdf/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
+            $mensaje_txt = "Se guardó correctamente el PRESTAMO con el Nro de Comprobante: <b>{$idMovimiento}</b> <a href='pdfPorDupli/{$idBien[2]}/{$idMovimiento}' target='_blank'> ->>Imprimir comprobante</a> ";
             $session->getFlashBag()->add('aviso', $mensaje_txt);
 
             return $this->redirectToRoute('app_prestamo_new', [], Response::HTTP_SEE_OTHER);
