@@ -5,8 +5,8 @@
         <group>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/BienController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/movimiento/index.html.twig</file>
-            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/EnvioReparacionController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/MovimientoController.php</file>
+            <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/src/Controller/AsignacionController.php</file>
             <file>file:/home/veronica/mnt/desarrollo/public_html/inventario_bienesv2/templates/bien/index.html.twig</file>
         </group>
     </open-files>
