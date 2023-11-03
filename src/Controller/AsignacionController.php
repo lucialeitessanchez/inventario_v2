@@ -733,12 +733,12 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         if (isset($listaUsuarios)) {
-            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
             $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        } else {
+            $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-        $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -814,12 +814,12 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, "Observaciones: " . $arr_datos_bien['observacion'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         if (isset($listaUsuarios)) {
-            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 10, 'B', true);
-            $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 10, 'B', true);
+            $pdf->MultiCell(40, 7, "Usuarios asignados ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(140, 7, $listaUsuarios, "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
+        } else {
+            $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+            $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         }
-        $pdf->MultiCell(20, 7, "", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
-        $pdf->MultiCell(160, 7, "____________________________________________________________________________________________________________", "R", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-
         $pdf->MultiCell(180, 7, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 8, 'B', true);
 
         $pdf->MultiCell(90, 7, "", "LT", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -1053,7 +1053,7 @@ class AsignacionController extends AbstractController {
         // $cache_dir = $this->getParameter('kernel.cache_dir');
         //$file = $cache_dir. DIRECTORY_SEPARATOR .$filename;
         //$file = tempnam($cache_dir, 'reporte_bien');
-        
+
         $pdf->SetFont('helvetica', 'I', 7);
         $fechaGen = new \Datetime("now");
 
@@ -1088,7 +1088,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
-       $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(20, 7, "Descripción: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -1101,7 +1101,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(180, 7, "           Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
+
         $pdf->MultiCell(180, 7, "Observaciones: Cese de asignación", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 3, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
@@ -1111,12 +1111,12 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 3, "Original para el usuario", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
         //***************DUPLICADO******************//
-          $image_file0 = 'img/tijera1.jpg';
-            $pdf->Ln();
-            $pdf->MultiCell(180, 5, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
-            $pdf->Image($image_file0, 6, 139, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
-            $pdf->Ln();
-             $image_file = 'img/logo_migyd.png';
+        $image_file0 = 'img/tijera1.jpg';
+        $pdf->Ln();
+        $pdf->MultiCell(180, 5, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
+        $pdf->Image($image_file0, 6, 139, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
+        $pdf->Ln();
+        $image_file = 'img/logo_migyd.png';
         $pdf->Image($image_file, 15, 148, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
@@ -1150,7 +1150,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 6, "Datos del BI: ", "RL", 'L', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
 
         $pdf->SetFont('helvetica', '', 8);
-       $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
+        $pdf->MultiCell(20, 7, "Código: ", "L", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(20, 7, $arr_datos_bien['codigo'], "", 'L', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(20, 7, "Descripción: ", "", 'R', 0, 0, '', '', true, 0, false, true, 7, 'B', true);
@@ -1163,7 +1163,7 @@ class AsignacionController extends AbstractController {
         $pdf->MultiCell(180, 7, $textoDetalle, "RL", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
 
         $pdf->MultiCell(180, 7, "           Detalles: " . $arr_datos_bien['detalle'], "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
-        
+
         $pdf->MultiCell(180, 7, "Observaciones: Cese de asignación", "LR", 'L', 0, 1, '', '', true, 0, false, true, 7, 'B', true);
         $pdf->MultiCell(180, 3, "", "LRB", 'L', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
@@ -1172,7 +1172,6 @@ class AsignacionController extends AbstractController {
         $pdf->SetFont('helvetica', 'I', 7);
         $pdf->MultiCell(180, 3, "Duplicado para informática", "LRB", 'C', 0, 1, '', '', true, 0, false, true, 3, 'B', true);
 
-        
         $filename = "ceseAsignacion_B" . $idBien . "-C" . $idMovimiento;
         ob_end_clean();
         $pdf->Output("$filename.pdf", 'I');
