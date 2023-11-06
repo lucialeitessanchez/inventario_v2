@@ -1026,10 +1026,12 @@ class BienController extends AbstractController {
         $csv->insertOne(['Codigo de bien', 'Descripcion', 'Descripcion Obs', 'Estado', 'Fecha de alta', 'Responsable']);
 
         foreach ($bienes as $bien) {
+            if(empty($bien->getFechaBaja)){ //si no tiene fecha de baja, osea el bien esta de alta
             $movimiento = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
             $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
             $fecha = $bien->getFechaAlta()->format('d/m/Y');
             $csv->insertOne([$bien->getCodigo(), $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), $bien->getDescripcionObservacion(), $bien->getEstado(), $fecha, $responsable->getNombre()]);
+        }
         }
 
         $filename = 'bienes.csv';
