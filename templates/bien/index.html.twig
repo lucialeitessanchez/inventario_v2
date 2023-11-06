@@ -65,7 +65,7 @@
                                     </thead>
                                     <tbody>
                                         {% for bien in biens %}
-
+                                            {% if bien.fechaBaja is null %}
                                             <tr data-bien-id="{{ bien.idBien }}">
 
                                                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
@@ -121,6 +121,7 @@
                                                     <tr>
                                                         <td colspan="23">no records found</td>
                                                     </tr>
+                                                    {% endif %}
                                                     {% endfor %}
                                                     </tbody>
                                                 </table>
