@@ -49,7 +49,8 @@ class Reportes extends \TCPDF {
     public function Header() {
 // -- Logo
       
-        $image_file = 'img/logo_migyd.png';
+        //$image_file = 'img/logo_migyd.png';
+        $image_file = 'img/gob-santafe.png';
       
         $this->Image($image_file, 15, 15,'', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
     }
