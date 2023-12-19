@@ -5,7 +5,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Tipo
+ * ControlInventarioH
  *
  * @ORM\Table(name="control_inventario_h")
  * @ORM\Entity
@@ -41,7 +41,7 @@ class ControlInventarioH {
     /**
      * @var \DateTime|null
      *
-     * @ORM\Column(name="fecha_alta", type="date", nullable=true)
+     * @ORM\Column(name="fecha_alta", type="datetime", nullable=false)
      */
     private $fechaAlta;
 
@@ -85,6 +85,7 @@ class ControlInventarioH {
 
         return $this;
     }
+
     public function getBienIdBien(): ?Bien {
         return $this->bienIdBien;
     }
@@ -114,7 +115,7 @@ class ControlInventarioH {
 
         return $this;
     }
-    
+
     /*  public function __toString() {
       return strval($this->getNombreTipo()); }
      */

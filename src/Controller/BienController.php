@@ -11,6 +11,7 @@ use App\Entity\User;
 use App\Entity\TipoMovimiento;
 use App\Entity\Oficina;
 use App\Entity\Responsable;
+use App\Entity\ControlInventarioH;
 use App\Form\BienShowType;
 use App\Form\BienType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -36,7 +37,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use App\Entity\Ubicacion;
-use function Symfony\Component\String\b;
+//use function Symfony\Component\String\b;
 use League\Csv\Writer;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Endroid\QrCode\Builder\BuilderInterface;
@@ -132,7 +133,7 @@ class BienController extends AbstractController {
         $oficina = $user->getOficina();
         $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
         $oficinas = $entityManager->getRepository(Oficina::class)->findAll();
-        
+
         $biens = $entityManager
                 ->getRepository(Bien::class)
                 ->findAll();
@@ -141,7 +142,7 @@ class BienController extends AbstractController {
             return $this->render('bien/index.html.twig', [
                         'biens' => $biens,
                         'ubicaciones' => $ubicaciones,
-                        'oficinas'=>$oficinas,
+                        'oficinas' => $oficinas,
             ]);
         } else {
             $tipos = $entityManager->getRepository(Tipo::class)->findAll();
@@ -158,7 +159,7 @@ class BienController extends AbstractController {
             return $this->render('bien/index.html.twig', [
                         'biens' => $bienesVarios,
                         'ubicaciones' => $ubicaciones,
-                        'oficinas'=>$oficinas,
+                        'oficinas' => $oficinas,
             ]);
         }
     }
@@ -1026,12 +1027,12 @@ class BienController extends AbstractController {
         $csv->insertOne(['Codigo de bien', 'Descripcion', 'Descripcion Obs', 'Estado', 'Fecha de alta', 'Responsable']);
 
         foreach ($bienes as $bien) {
-            if(empty($bien->getFechaBaja)){ //si no tiene fecha de baja, osea el bien esta de alta
-            $movimiento = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
-            $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
-            $fecha = $bien->getFechaAlta()->format('d/m/Y');
-            $csv->insertOne([$bien->getCodigo(), $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), $bien->getDescripcionObservacion(), $bien->getEstado(), $fecha, $responsable->getNombre()]);
-        }
+            if (empty($bien->getFechaBaja)) { //si no tiene fecha de baja, osea el bien esta de alta
+                $movimiento = $entityManager->getRepository(Movimiento::class)->find($bien->getUltimoIdMovimiento());
+                $responsable = $entityManager->getRepository(Responsable::class)->find($movimiento->getResponsableIdResponsablePlanta());
+                $fecha = $bien->getFechaAlta()->format('d/m/Y');
+                $csv->insertOne([$bien->getCodigo(), $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() . "-" . $bien->getRamaIdRama(), $bien->getDescripcionObservacion(), $bien->getEstado(), $fecha, $responsable->getNombre()]);
+            }
         }
 
         $filename = 'bienes.csv';
@@ -1289,4 +1290,52 @@ class BienController extends AbstractController {
         return $response;
     }
 
+//---------------------------------------------------------------------------------
+    #[Route('/controlInventario', name: 'app_controlInventario')]
+    public function controlInventario(Request $request, EntityManagerInterface $entityManager): Response {
+
+        $session = $request->getSession();
+        // $fechaAlta = new \DateTime ();
+        $userId = $this->getUser()->getId();
+        $user = $entityManager->getRepository(User::class)->find($userId);
+        $bienesIds = $request->request->get('selected_biens');
+        $fechaControl = new \DateTime($request->request->get('fechaControl'));
+
+        // Renderizar la página inicial si no se han seleccionado bienes
+        $biens = $entityManager->getRepository(Bien::class)->findAll();
+        $ubicaciones = $entityManager->getRepository(Ubicacion::class)->findAll();
+
+        if ($bienesIds) {
+            // Buscar los bienes seleccionados en la base de datos
+            $bienes = $entityManager->getRepository(Bien::class)->findBy(['idBien' => $bienesIds]);
+
+            foreach ($bienes as $bien) {
+
+                //agregar registro en controlInventarioH
+                $control = new ControlInventarioH();
+                $control->setBienIdBien($bien);
+                $control->setFechaControl($fechaControl);
+                $control->setFechaAlta(new \DateTime());
+                $control->setIdUser($user);
+                //actualizar en bien el ultimo_id_control
+                $entityManager->persist($control);
+                $entityManager->flush();
+                $idControl = $control->getIdControl();
+
+                $bien->setUltimoIdControl($control);
+                $entityManager->persist($bien);
+                $entityManager->flush();
+            }
+
+            $mensaje_txt = "Se actualizaron correctamente los datos de control de inventario";
+            $session->getFlashBag()->add('aviso', $mensaje_txt);
+
+            return $this->redirectToRoute('app_controlInventario', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('bien/controlInventario.html.twig', [
+                    'biens' => $biens,
+                    'ubicaciones' => $ubicaciones,
+        ]);
+    }
 }

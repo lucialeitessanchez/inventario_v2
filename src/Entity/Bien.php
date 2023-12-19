@@ -241,6 +241,18 @@ class Bien {
      * })
      */
     private $idUser;
+    
+    
+      /**
+     * @var \ControlInventarioH
+     *
+     * @ORM\ManyToOne(targetEntity="ControlInventarioH")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="ultimo_id_control", referencedColumnName="id_control")
+     * })
+     */
+    private $ultimoIdControl;
+    
 
     public function getIdBien(): ?int {
         return $this->idBien;
@@ -536,4 +548,14 @@ class Bien {
         return $this;
     }
 
+     public function getUltimoIdControl(): ?ControlInventarioH {
+        return $this->ultimoIdControl;
+    }
+
+    public function setUltimoIdControl(?ControlInventarioH $ultimoIdControl): self {
+        $this->ultimoIdControl = $ultimoIdControl;
+
+        return $this;
+    }
+ 
 }
