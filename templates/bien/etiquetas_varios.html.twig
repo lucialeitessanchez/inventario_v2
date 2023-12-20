@@ -65,7 +65,7 @@
                                             </td>
                                             <td>{{ bien.descripcionObservacion }}</td>
                                             <td>{{ bien.observacion }}</td>
-                                            <td>{{ bien.idUser }}</td>
+                                            <td>{%if bien.idUser %}{{ bien.idUser }}{% endif %}</td>
                                             <td>{{ bien.ultimoIdMovimiento.responsableIdResponsablePlanta }}</td>
                                             <td>{{ bien.ultimoIdMovimiento.responsableIdResponsableFunc }}</td>                   
                                 

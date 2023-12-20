@@ -475,7 +475,7 @@ class DevolucionReparadorController extends AbstractController {
         $pdf->Image($image_file0, 5, 148, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
-        $image_file = 'img/logo_migyd.png';
+        $image_file = 'img/gob-santafe.png';
         //$pdf->Ln(55);
         $pdf->Image($image_file, 15, 157, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
         $pdf->Ln();
