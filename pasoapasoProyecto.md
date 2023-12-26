@@ -2,7 +2,9 @@
           return $er->createQueryBuilder('r')
           ->where('r.areaIdArea!=0')
           ->orderBy('r.nombre', 'ASC');
-          }# -----------------------CREAR proyecto ---------------------------------------
+          }
+          
+# -----------------------CREAR proyecto ---------------------------------------
 
 composer create-project symfony/skeleton:"^5.4" my_project_directory
 cd my_project_directory
