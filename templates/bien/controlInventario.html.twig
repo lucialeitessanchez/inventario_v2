@@ -26,6 +26,7 @@
                             <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2"
                                    placeholder="Escriba para filtrar"/>
                         </div>
+                        <button type="button" id="btnImprimir" name="btnImprimir" class="btn btn-outline-primary" data-url="{{ path("app_pdf_controlInventario") }}" style=" box-shadow: none;">Imprimir reporte Bienes verificados</button>
                         <div class="card-block" style="height:350px;width: 1600px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
                             <table id="tabla" class="table table-striped" width="100%" style="overflow:scroll;">
                                 <thead class="table-tr-bg" style="position: sticky;
@@ -96,12 +97,13 @@
             <div class="row">
                 <div class="form-group col-md-2">
                     <label>Fecha Control</label>
-                    <input type="date" id="fechaControl" name="fechaControl" class="form-control" placeholder="Fecha en que se realizó el control" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;">
+                    <input type="date" id="fechaControl" name="fechaControl" class="form-control" required="true" placeholder="Fecha en que se realizó el control" aria-label="Input group example" aria-describedby="btnGroupAddon" style="font-size: 12px;">
                 </div>
 
                 <div class="col-md-6 form-group">
                     <br>
                     <button type="submit" class="btn btn-outline-primary" id="enviarCB">Guardar control</button>
+                    
                 </div>
             </div>
         </form>
@@ -124,7 +126,10 @@
 
         busqueda.addEventListener('keyup', buscaTabla);
 
-
-
     </script>
+
+{% block javascript %}
+    <script src="{{ asset('js/control_inventario.js') }}"></script>
+{% endblock %}
+
 {% endblock %}

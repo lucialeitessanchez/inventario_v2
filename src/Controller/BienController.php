@@ -11,7 +11,12 @@ use App\Entity\User;
 use App\Entity\TipoMovimiento;
 use App\Entity\Oficina;
 use App\Entity\Responsable;
+use App\Entity\CabeceraFactura;
+use App\Entity\Movimiento;
+use App\Entity\Proveedor;
+use App\Entity\TipoAdquisicion;
 use App\Entity\ControlInventarioH;
+use App\Entity\Ubicacion;
 use App\Form\BienShowType;
 use App\Form\BienType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,10 +24,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use App\Entity\CabeceraFactura;
-use App\Entity\Movimiento;
-use App\Entity\Proveedor;
-use App\Entity\TipoAdquisicion;
+
 use App\Report\Reportes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Service\ObtenerDatosBien; //el servicio que se utiliza para obetener los datos del bien
@@ -36,7 +38,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBag;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use App\Entity\Ubicacion;
 //use function Symfony\Component\String\b;
 use League\Csv\Writer;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -1337,5 +1338,94 @@ class BienController extends AbstractController {
                     'biens' => $biens,
                     'ubicaciones' => $ubicaciones,
         ]);
+    }
+
+    //------------------------------------------------------------------------------------------------------------------------------
+    #[Route('/pdf_controlInventario', name: 'app_pdf_controlInventario', methods: ['GET'])]
+            function pdf_controlInventario() {
+
+        $entityManager = $this->getDoctrine()->getManager();
+
+        $bienes = $entityManager
+                ->getRepository(Bien::class)
+                ->findBy(array('fechaBaja' => null), array('ultimoIdControl' => 'ASC'));
+        $ubicaciones=$entityManager->getRepository(Ubicacion::class)->findBy(array());
+        
+       /*  foreach ($ubicaciones as $ubicacion){
+             //   if ($ubicacion->getIdUbicacion()==$bien->getUltimoMovimiento()->getUbicacionIdUbicacion()){
+                  //  $pdf->MultiCell(50, 7, "Ubicacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                  echo $ubicacion->getIdUbicacion();
+               // } else {
+            //        $pdf->MultiCell(50, 7, "Sin dato ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                //}
+            }
+            die();*/
+        /*    $i = 0;
+          foreach ($bienes as $bien) {
+          if ($bien->getUltimoIdControl()) {
+          // $arr_bien[$i]['fechaControl']=$bien->getUltimoIdControl()->getFechaControl()->format('d/m/Y');
+          $arr_bien[$i]['idBien'] = $bien->getIdBien();
+          $arr_bien[$i]['fechaControl']=$bien->getUltimoIdControl()->getFechaControl()->format('d/m/Y');
+          $i++;
+          }
+          } */
+        /* echo "<pre>";
+          print_r($arr_bien);
+          echo "</pre>";
+
+          echo count($bienes);
+          die();
+         */
+        $pdf = new Reportes('L');
+        $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+        $pdf->Ln(6);
+
+        $pdf->SetFont('helvetica', 'B', 11);
+        $pdf->MultiCell(180, 6, "BIENES VERIFICADOS", 0, 'L', 0, 1, '', '', true);
+        $pdf->Ln(4);
+
+        $pdf->SetFont('helvetica', '', 9);
+        $pdf->MultiCell(20, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(60, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(60, 7, "Descripcion Obs ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(60, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(50, 7, "Ubicacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+        $pdf->MultiCell(30, 7, "Fecha Relevamiento ", "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+        foreach ($bienes as $bien) {
+            if ($bien->getUltimoIdControl()) {
+                $pdf->MultiCell(20, 7, $bien->getCodigo(), "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(60, 7,  $bien->getRamaIdRama()->getTipoIdTipo()->getNombreTipo() ."-".$bien->getRamaIdRama(), "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(60, 7, $bien->getDescripcionObservacion(), "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(60, 7,$bien->getUltimoIdMovimiento()->getResponsableIdResponsablePlanta(), "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+            foreach ($ubicaciones as $ubicacion){
+                if ($ubicacion->getIdUbicacion()==$bien->getUltimoIdMovimiento()->getUbicacionIdUbicacion()){
+                    $pdf->MultiCell(50, 7, $ubicacion->getCalle()." ".$ubicacion->getNro(), "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                } /*else {
+                    $pdf->MultiCell(50, 7, "Sin dato ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                }*/
+            }
+                
+                $pdf->MultiCell(30, 7,$bien->getUltimoIdControl()->getFechaControl()->format('d/m/Y'), "LTBR", 'C', 0, 1, '', '', true, 0, false, true, 6, 'B', true);
+            }
+        }
+        $nombreArchivo = 'inventario.pdf';
+        // Generar el contenido del PDF
+        //$content = $pdf->Output('', 'S');
+        $cache_dir = $this->getParameter('kernel.cache_dir');
+        $filename = $pdf->Output($cache_dir . '/' . $nombreArchivo, 'F');
+
+        ob_end_clean();
+        $pdf->Output("$filename.pdf", 'I');
+
+        //application/pdf
+        /*     $response = new BinaryFileResponse($filename);
+          $response->headers->set('Content-type', 'application/octet-stream');
+          $response->deleteFileAfterSend(true);
+          $response->setContentDisposition(
+          ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+          $nombreArchivo
+          );
+
+          return $response; */
     }
 }
