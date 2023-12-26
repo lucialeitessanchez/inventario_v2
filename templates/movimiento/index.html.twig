@@ -62,10 +62,10 @@
                                     <td>{{ movimiento.bienIdBien.color }}</td>
                                     <td>
                                         {% for oficina in oficinas %}
-                                            {% if movimiento.oficinaIdOficina == oficina.idOficina %}
-                                                {{ oficina.nombreOficina }}
+                                            {% if (movimiento.oficinaIdOficina == oficina.idOficina) %}
+                                             {{ oficina.nombreOficina }}
                                             {% endif %}
-                                        {% endfor %}                                        
+                                         {% endfor %}                                       
                                     </td>
                                     <td>
                                         {% for ubicacion in ubicaciones %}
