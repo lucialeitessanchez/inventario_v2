@@ -52,7 +52,6 @@ class Reportes extends \TCPDF {
         //$image_file = 'img/logo_migyd.png'; <img src="//www.santafe.gob.ar/assets/standard/images/marca-footer.png" alt="Santa Fe" style="margin-bottom:10px;">
         $image_file = 'http://www.santafe.gob.ar/assets/standard/images/marca-footer.png';
 
-      
         $this->Image($image_file, 15, 15,'', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
 
     }
