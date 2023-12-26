@@ -70,10 +70,10 @@ class ReportesController extends AbstractController
                 // Vuelve a imprimir las celdas de encabezado
                 $pdf->SetFont('helvetica', 'B', 12);
                 $pdf->MultiCell(30, 7, "Codigo bien ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(30, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(30, 7, "Tipo BI", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(30, 7, "Estado ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->MultiCell(30, 7, "Observacion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
-                $pdf->MultiCell(30, 7, "Responsable ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
+                $pdf->MultiCell(30, 7, "Descripcion ", "LTBR", 'C', 0, 0, '', '', true, 0, false, true, 6, 'B', true);
                 $pdf->Ln(); // salto de línea
                 $pdf->SetFont('helvetica', '', 11);
             }
