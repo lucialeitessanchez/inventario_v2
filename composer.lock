@@ -1704,22 +1704,22 @@
         },
         {
             "name": "endroid/qr-code-bundle",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/endroid/qr-code-bundle.git",
-                "reference": "5a1390e1cd393206e1de39b2e7c33c45b7b3ff45"
+                "reference": "9768aa05cf248b2609ab8c9c85ac5627a40bc302"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/endroid/qr-code-bundle/zipball/5a1390e1cd393206e1de39b2e7c33c45b7b3ff45",
-                "reference": "5a1390e1cd393206e1de39b2e7c33c45b7b3ff45",
+                "url": "https://api.github.com/repos/endroid/qr-code-bundle/zipball/9768aa05cf248b2609ab8c9c85ac5627a40bc302",
+                "reference": "9768aa05cf248b2609ab8c9c85ac5627a40bc302",
                 "shasum": ""
             },
             "require": {
                 "endroid/installer": "^1.2.2",
                 "endroid/qr-code": "^4.8.1",
-                "php": "^8.0",
+                "php": "^8.1",
                 "symfony/framework-bundle": "^5.4||^6.0",
                 "symfony/twig-bundle": "^5.4||^6.0",
                 "symfony/yaml": "^5.4||^6.0"
@@ -1763,7 +1763,7 @@
             ],
             "support": {
                 "issues": "https://github.com/endroid/qr-code-bundle/issues",
-                "source": "https://github.com/endroid/qr-code-bundle/tree/4.3.1"
+                "source": "https://github.com/endroid/qr-code-bundle/tree/4.3.2"
             },
             "funding": [
                 {
@@ -1771,7 +1771,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-02-23T08:58:08+00:00"
+            "time": "2023-08-25T12:33:02+00:00"
         },
         {
             "name": "friendsofphp/proxy-manager-lts",
@@ -10717,5 +10717,5 @@
         "ext-iconv": "*"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.3.0"
 }

@@ -52,6 +52,7 @@
                                             <th>Color</th>
                                             <th>Descripción Observación</th>
                                             <th>Responsable</th>
+                                            <th>Oficina</th>
                                             <th>Ubicación </th>
                                             <th>Observación</th>
                                             <th>Usuario Alta</th>
@@ -64,7 +65,7 @@
                                     </thead>
                                     <tbody>
                                         {% for bien in biens %}
-
+                                            {% if bien.fechaBaja is null %}
                                             <tr data-bien-id="{{ bien.idBien }}">
 
                                                 <td>{{ bien.fechaAdquisicion ? bien.fechaAdquisicion|date('d-m-Y') : '' }}</td>
@@ -91,6 +92,13 @@
                                                     {% endif %}
                                                     </td>
                                                     <td>
+                                                        {% for oficina in oficinas %}
+                                                            {% if bien.ultimoIdMovimiento.oficinaIdOficina == oficina.idOficina %}
+                                                                {{ oficina.nombreOficina }}
+                                                            {% endif %}
+                                                        {% endfor %}                                        
+                                                    </td>
+                                                    <td>
                                                         {% for ubicacion in ubicaciones %}
                                                             {% if bien.ultimoIdMovimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
                                                                 {{ ubicacion.calle }} {{ ubicacion.nro }}
@@ -113,6 +121,7 @@
                                                     <tr>
                                                         <td colspan="23">no records found</td>
                                                     </tr>
+                                                    {% endif %}
                                                     {% endfor %}
                                                     </tbody>
                                                 </table>
