@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock{% endblock %}
+
+{% block body %}
+    <h1>Stock</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id Stock</th>
+                <td>{{ stock.idStock }}</td>
+            </tr>
+            <tr>
+                <th>FechaStock</th>
+                <td>{{ stock.fechaStock ? stock.fechaStock|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>StockAdministrativo</th>
+                <td>{{ stock.stockAdministrativo }}</td>
+            </tr>
+            <tr>
+                <th>StockFisico</th>
+                <td>{{ stock.stockFisico }}</td>
+            </tr>
+            <tr>
+                <th>StockMinimo</th>
+                <td>{{ stock.stockMinimo }}</td>
+            </tr>
+            <tr>
+                <th>FechaActualizacion</th>
+                <td>{{ stock.fechaActualizacion ? stock.fechaActualizacion|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_stock_index') }}">back to list</a>
+
+    <a href="{{ path('app_stock_edit', {'idStock': stock.idStock}) }}">edit</a>
+
+    {{ include('stock/_delete_form.html.twig') }}
+{% endblock %}

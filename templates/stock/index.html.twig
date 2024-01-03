@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock index{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Stock </h1>
+
+        <table class="table table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>IdStock</th>
+                    <th>FechaStock</th>
+                    <th>StockAdministrativo</th>
+                    <th>StockFisico</th>
+                    <th>StockMinimo</th>
+                    <th>FechaActualizacion</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for stock in stocks %}
+                <tr>
+                    <td>{{ stock.idStock }}</td>
+                    <td>{{ stock.fechaStock ? stock.fechaStock|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ stock.stockAdministrativo }}</td>
+                    <td>{{ stock.stockFisico }}</td>
+                    <td>{{ stock.stockMinimo }}</td>
+                    <td>{{ stock.fechaActualizacion ? stock.fechaActualizacion|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>
+                        <a href="{{ path('app_stock_show', {'idStock': stock.idStock}) }}" class="btn btn-info btn-sm">Show</a>
+                        <a href="{{ path('app_stock_edit', {'idStock': stock.idStock}) }}" class="btn btn-primary btn-sm">Edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">No records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_stock_new') }}" class="btn btn-success">Create New</a>
+    </div>
+{% endblock %}
