@@ -779,6 +779,10 @@ class BienController extends AbstractController {
         $arr_datos_bien = $datosBien->getDatosBien($idBien, $idMovimiento);
 
         //obtener ultimo movimiento del bien y datos del movimiento
+        $pdf = new TCPDF();
+        $pdf->SetMargins(15, 15, 15);
+        $pdf->AddPage();
+
         $pdf = new Reportes('P');
         $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
         $pdf->Ln(6);
