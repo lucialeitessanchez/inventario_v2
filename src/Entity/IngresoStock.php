@@ -79,7 +79,7 @@ class IngresoStock {
      *
      * @ORM\ManyToOne(targetEntity="Bien")
      * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="bien_id_bien", referencedColumnName="id_bien")
+     *   @ORM\JoinColumn(name="bien_id_bien",  nullable=true, referencedColumnName="id_bien")
      * })
      */
     private $bienIdBien;
