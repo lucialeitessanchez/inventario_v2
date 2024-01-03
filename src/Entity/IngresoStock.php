@@ -75,16 +75,6 @@ class IngresoStock {
     private $ramaIdRama;
 
     /**
-     * @var \Bien
-     *
-     * @ORM\ManyToOne(targetEntity="Bien")
-     * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="bien_id_bien", referencedColumnName="id_bien")
-     * })
-     */
-    private $bienIdBien;
-
-    /**
      * @var \Responsable
      *
      * @ORM\ManyToOne(targetEntity="Responsable")
@@ -158,15 +148,6 @@ class IngresoStock {
         return $this;
     }
 
-    public function getBienIdBien(): ?Bien {
-        return $this->bienIdBien;
-    }
-
-    public function setBienIdBien(?Bien $bienIdBien): self {
-        $this->bienIdBien = $bienIdBien;
-
-        return $this;
-    }
 
     public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;

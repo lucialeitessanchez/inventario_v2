@@ -9,27 +9,26 @@
         <table class="table table-striped">
             <thead class="thead-dark">
                 <tr>
-                    <th>IdStock</th>
-                    <th>FechaStock</th>
-                    <th>StockAdministrativo</th>
-                    <th>StockFisico</th>
-                    <th>StockMinimo</th>
-                    <th>FechaActualizacion</th>
-                    <th>Actions</th>
+                    <th>Stock</th>
+                    <th>Fecha Stock</th>
+                    <th>Stock Administrativo</th>
+                    <th>Stock Fisico</th>
+                    <th>Stock Minimo</th>
+                    <th>Fecha de ultm. actualizacion</th>
+                    <th>Detalles</th>
                 </tr>
             </thead>
             <tbody>
             {% for stock in stocks %}
                 <tr>
                     <td>{{ stock.idStock }}</td>
-                    <td>{{ stock.fechaStock ? stock.fechaStock|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ stock.fechaStock ? stock.fechaStock|date('d-m-Y') : '' }}</td>
                     <td>{{ stock.stockAdministrativo }}</td>
                     <td>{{ stock.stockFisico }}</td>
                     <td>{{ stock.stockMinimo }}</td>
                     <td>{{ stock.fechaActualizacion ? stock.fechaActualizacion|date('Y-m-d H:i:s') : '' }}</td>
                     <td>
-                        <a href="{{ path('app_stock_show', {'idStock': stock.idStock}) }}" class="btn btn-info btn-sm">Show</a>
-                        <a href="{{ path('app_stock_edit', {'idStock': stock.idStock}) }}" class="btn btn-primary btn-sm">Edit</a>
+                        <a href="{{ path('app_stock_show', {'idStock': stock.idStock}) }}" class="btn btn-info btn-sm">Ver</a>
                     </td>
                 </tr>
             {% else %}
@@ -40,6 +39,5 @@
             </tbody>
         </table>
 
-        <a href="{{ path('app_stock_new') }}" class="btn btn-success">Create New</a>
     </div>
 {% endblock %}

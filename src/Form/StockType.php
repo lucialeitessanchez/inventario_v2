@@ -8,7 +8,6 @@ use App\Entity\Stock;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -24,7 +23,8 @@ class StockType extends AbstractType
                 'widget' => 'single_text',
                 'attr' => [
                     'class' => 'datepicker', // Agrega la clase 'datepicker'
-                ],])
+                ],
+            ])
             ->add('stockAdministrativo')
             ->add('stockFisico')
             ->add('stockMinimo')
@@ -32,20 +32,20 @@ class StockType extends AbstractType
                 'widget' => 'single_text',
                 'attr' => [
                     'class' => 'datepicker', // Agrega la clase 'datepicker'
-                ],])
+                ],
+            ])
             ->add('responsableIdResponsable')
             ->add('stockIdStock')
             ->add('user')
             ->add('ramaIdRama', EntityType::class, [
                 'class' => Rama::class,
-                'placeholder' => 'Seleccione una rama', //se fija si la rama es del tipo referenciado a stock consumible o insumo informatico 
+                'placeholder' => 'Seleccione una rama', // se fija si la rama es del tipo referenciado a stock consumible o insumo informatico 
                 'query_builder' => function (EntityRepository $er) {
                     return $er->createQueryBuilder('r')
                         ->where('r.subClasificacion IS NOT NULL');
                 },
             ])
             ->addEventListener(FormEvents::PRE_SUBMIT, [$this, 'onPreSubmit']);
-    
     }
 
     public function onPreSubmit(FormEvent $event): void
@@ -53,18 +53,9 @@ class StockType extends AbstractType
         $form = $event->getForm();
         $data = $event->getData();
 
-        // Verifica si la rama está definida y agrega el filtro solo si es necesario
+        // Verifica si la rama está definida y realiza cualquier lógica necesaria
         if (isset($data['ramaIdRama']) && $data['ramaIdRama']) {
-            $form->get('ramaIdRama')->addViewTransformer(new CallbackTransformer(
-                function ($originalValue) use ($data) {
-                    // Si la rama está definida, devuelve el valor original
-                    return $originalValue;
-                },
-                function ($submittedValue) use ($data) {
-                    // Si la rama está definida, devuelve el valor original
-                    return $submittedValue;
-                }
-            ));
+            
         }
     }
 }

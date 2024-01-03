@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}IngresoStock{% endblock %}
+
+{% block body %}
+    <h1>IngresoStock</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>IdIngresoStock</th>
+                <td>{{ ingreso_stock.idIngresoStock }}</td>
+            </tr>
+            <tr>
+                <th>FechaIngreso</th>
+                <td>{{ ingreso_stock.fechaIngreso ? ingreso_stock.fechaIngreso|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CantidadIngreso</th>
+                <td>{{ ingreso_stock.cantidadIngreso }}</td>
+            </tr>
+            <tr>
+                <th>Observacion</th>
+                <td>{{ ingreso_stock.observacion }}</td>
+            </tr>
+            <tr>
+                <th>FechaAlta</th>
+                <td>{{ ingreso_stock.fechaAlta ? ingreso_stock.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UsuarioAlta</th>
+                <td>{{ ingreso_stock.usuarioAlta }}</td>
+            </tr>
+            <tr>
+                <th>FechaBaja</th>
+                <td>{{ ingreso_stock.fechaBaja ? ingreso_stock.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_ingreso_stock_index') }}">back to list</a>
+
+    <a href="{{ path('app_ingreso_stock_edit', {'idIngresoStock': ingreso_stock.idIngresoStock}) }}">edit</a>
+
+    {{ include('ingreso_stock/_delete_form.html.twig') }}
+{% endblock %}
