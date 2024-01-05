@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\IngresoStock;
+use App\Entity\Stock;
 use App\Form\IngresoStockType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +25,12 @@ class IngresoStockController extends AbstractController
             'ingreso_stocks' => $ingresoStocks,
         ]);
     }
+    public function agregarStock($rama,$cantidad,EntityManagerInterface $entityManager){
+        $stock = $entityManager->getRepository(Stock::class)->findBy(['ramaIdRama' => $rama]);//obtener el objeto de stock 
+        $stock->setStockAdministrativo($stock->getStockAdministrativo()+$cantidad);
 
+    }
+    
     #[Route('/new', name: 'app_ingreso_stock_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -35,8 +41,8 @@ class IngresoStockController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($ingresoStock);
             $entityManager->flush();
-
-            return $this->redirectToRoute('app_ingreso_stock_index', [], Response::HTTP_SEE_OTHER);
+            agregarStock($ingresoStock->getRamaIdRama(),$ingresoStock->getCantidadIngreso()); //rama 
+            return $this->redirectToRoute('app_stock_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->renderForm('ingreso_stock/new.html.twig', [
@@ -44,6 +50,7 @@ class IngresoStockController extends AbstractController
             'form' => $form,
         ]);
     }
+
 
     #[Route('/{idIngresoStock}', name: 'app_ingreso_stock_show', methods: ['GET'])]
     public function show(IngresoStock $ingresoStock): Response
