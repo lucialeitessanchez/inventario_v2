@@ -18,13 +18,13 @@
                         {{ form_widget(form.fechaStock, {'attr': {'class': 'form-control'}}) }}
                     </div>
                     
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" style="display: none;">
                         {{ form_label(form.stockAdministrativo) }}
                         {{ form_errors(form.stockAdministrativo) }}
                         {{ form_widget(form.stockAdministrativo, {'attr': {'class': 'form-control'}}) }}
                     </div>
                     
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" style="display: none;">
                         {{ form_label(form.stockFisico) }}
                         {{ form_errors(form.stockFisico) }}
                         {{ form_widget(form.stockFisico, {'attr': {'class': 'form-control'}}) }}
@@ -39,12 +39,12 @@
 
                 <div class="form-row">
 
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" style="display: none;">
                         {{ form_label(form.fechaActualizacion) }}
                         {{ form_errors(form.fechaActualizacion) }}
                         {{ form_widget(form.fechaActualizacion, {'attr': {'class': 'form-control'}}) }}
                     </div>
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" style="display: none;">
                         {{ form_label(form.ramaIdRama, 'Rama') }}
                         {{ form_errors(form.ramaIdRama) }}
                         {{ form_widget(form.ramaIdRama, {'attr': {'class': 'form-control'}}) }}
@@ -55,22 +55,16 @@
                         {{ form_errors(form.responsableIdResponsable) }}
                         {{ form_widget(form.responsableIdResponsable, {'attr': {'class': 'form-control'}}) }}
                     </div>
-                      
                 </div>
 
 
                 <div class="form-row">
-                    <div class="form-group col-md-2">
+                    <div class="form-group col-md-2" style="display: none;">
                         {{ form_label(form.stockIdStock) }}
                         {{ form_errors(form.stockIdStock) }}
                         {{ form_widget(form.stockIdStock, {'attr': {'class': 'form-control'}}) }}
                     </div>
                     
-                    <div class="form-group col-md-2" style="display: none;">
-                        {{ form_label(form.user) }}
-                        {{ form_errors(form.user) }}
-                        {{ form_widget(form.user, {'attr': {'class': 'form-control'}}) }}
-                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-primary">Guardar</button>

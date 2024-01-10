@@ -39,10 +39,39 @@ class IngresoStockController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+             // Asigna el usuario de alta
+            $user = $this->getUser();
+            $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
+            $ingresoStock->setUsuarioAlta($userEntity);
+
             $entityManager->persist($ingresoStock);
             $entityManager->flush();
-            agregarStock($ingresoStock->getRamaIdRama(),$ingresoStock->getCantidadIngreso()); //rama 
-            return $this->redirectToRoute('app_stock_index', [], Response::HTTP_SEE_OTHER);
+
+            $rama=$ingresoStock->getRamaIdRama();
+            $cantidad=$ingresoStock->getCantidadIngreso();
+
+            $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $rama]);
+
+            if($stock){ //si existe que actualice nomas
+                //y que despues vaya a la pantalla del index del stock
+                $stock->setStockAdministrativo($stock->getStockAdministrativo() + $cantidad);
+                $stock->setStockFisico($stock->getStockFisico() + $cantidad);
+                $stock->setFechaActualizacion(new \DateTime());
+                $stockRelacionado = $entityManager->getRepository(Stock::class)->findOneBy(['idStock' => $ingresoStock->getStockIdStock()]);
+                $stock->setStockIdStock($stockRelacionado);
+
+                $stocks = $entityManager
+                ->getRepository(Stock::class)
+                ->findAll();
+
+            return $this->render('stock/index.html.twig', [
+                'stocks' => $stocks,
+            ]);
+                    
+            }
+            else{
+                return $this->redirectToRoute('app_stock_new', array('idRama' => $rama,'cantidad'=>$cantidad), Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->renderForm('ingreso_stock/new.html.twig', [

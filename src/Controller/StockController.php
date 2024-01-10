@@ -30,15 +30,23 @@ class StockController extends AbstractController
     #[Route('/new', name: 'app_stock_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $session = $request->getSession();
+        $rama= $request->get('idRama'); //lo que me manda el controller de ingreso stock
+        $cantidad = $request->get('cantidad'); //igual que arriba
+        
         $user = $this->getUser();
+
         $stock = new Stock();
         $form = $this->createForm(StockType::class, $stock);
         $form->handleRequest($request);
 
-     //   $stock->setUser($user);
-
         if ($form->isSubmitted() && $form->isValid()) {
+            $stock->setUser($user);
+            $stock->setStockAdministrativo($cantidad);
+            $stock->setStockFisico($cantidad);
+            $stock->setFechaActualizacion(new \DateTime());
+            $stock->setRamaIdRama($rama);
+            $stock->setStockIdStock($stock->getIdStock());
+
             $entityManager->persist($stock);
             $entityManager->flush();
 
