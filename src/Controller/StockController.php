@@ -105,4 +105,7 @@ class StockController extends AbstractController
 
         return $this->redirectToRoute('app_stock_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    //tiene que juntar todos los ingresos y egresos de un mismo stock
+    
 }

@@ -37,7 +37,6 @@ class IngresoStockController extends AbstractController
         $ingresoStock = new IngresoStock();
         $form = $this->createForm(IngresoStockType::class, $ingresoStock);
         $form->handleRequest($request);
-
         if ($form->isSubmitted() && $form->isValid()) {
              // Asigna el usuario de alta
             $user = $this->getUser();
@@ -57,8 +56,7 @@ class IngresoStockController extends AbstractController
                 $stock->setStockAdministrativo($stock->getStockAdministrativo() + $cantidad);
                 $stock->setStockFisico($stock->getStockFisico() + $cantidad);
                 $stock->setFechaActualizacion(new \DateTime());
-                $stockRelacionado = $entityManager->getRepository(Stock::class)->findOneBy(['idStock' => $ingresoStock->getStockIdStock()]);
-                $stock->setStockIdStock($stockRelacionado);
+                $stock->setStockIdStock($stock);
 
                 $stocks = $entityManager
                 ->getRepository(Stock::class)
