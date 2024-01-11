@@ -459,7 +459,7 @@ class MovimientoController extends AbstractController {
             $pdf->MultiCell(180, 5, "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", "", '', 0, 1, '', '', true, 0, false, true, 5, 'B', true);
             $pdf->Image($image_file0, 6, 139, '', 7, 'JPG', '', 'T', true, 75, '', false, false, 0, false, false, false);
             $pdf->Ln();
-             $image_file = 'img/logo_migyd.png';
+             $image_file = 'img/gob-santafe.png';
         $pdf->Image($image_file, 15, 148, '', 10, 'PNG', '', 'T', true, 300, '', false, false, 0, false, false, false);
         $pdf->Ln();
 
