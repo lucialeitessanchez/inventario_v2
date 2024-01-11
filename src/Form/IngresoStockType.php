@@ -49,7 +49,7 @@ class IngresoStockType extends AbstractType
         $form = $event->getForm();
         $data = $event->getData();
 
-        // Verifica si la rama está definida y realiza cualquier lógica necesaria
+        // Verifica si la rama está definida
         if (isset($data['ramaIdRama']) && $data['ramaIdRama']) {
             
         }

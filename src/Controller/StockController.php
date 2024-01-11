@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Rama;
 use App\Entity\Stock;
 use App\Form\StockType;
 use App\Entity\User;
@@ -30,22 +31,30 @@ class StockController extends AbstractController
     #[Route('/new', name: 'app_stock_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        
         $rama= $request->get('idRama'); //lo que me manda el controller de ingreso stock
         $cantidad = $request->get('cantidad'); //igual que arriba
         
         $user = $this->getUser();
+        $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
+
+        // Utilizo findOneBy en lugar de findBy para obtener una única entidad, si no me devuelve un array
+        $ramaEntity = $entityManager->getRepository(Rama::class)->findOneBy(['rama' => $rama]);
 
         $stock = new Stock();
         $form = $this->createForm(StockType::class, $stock);
+        $stock->setFechaActualizacion(new \DateTime());
         $form->handleRequest($request);
+        $stock->setRamaIdRama($ramaEntity);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $stock->setUser($user);
+            
+            $stock->setUser($userEntity);
             $stock->setStockAdministrativo($cantidad);
             $stock->setStockFisico($cantidad);
-            $stock->setFechaActualizacion(new \DateTime());
-            $stock->setRamaIdRama($rama);
-            $stock->setStockIdStock($stock->getIdStock());
+            
+        
+    
 
             $entityManager->persist($stock);
             $entityManager->flush();
@@ -62,6 +71,7 @@ class StockController extends AbstractController
     #[Route('/{idStock}', name: 'app_stock_show', methods: ['GET'])]
     public function show(Stock $stock): Response
     {
+        $stock->setStockIdStock($stock);
         return $this->render('stock/show.html.twig', [
             'stock' => $stock,
         ]);

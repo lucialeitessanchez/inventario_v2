@@ -33,13 +33,6 @@ class StockType extends AbstractType
                 'required' => false, // Establece 'false' para indicar que el campo no es obligatorio
             ])
             ->add('stockMinimo')
-            ->add('fechaActualizacion', DateType::class, [
-                'required' => false,
-                'widget' => 'single_text',
-                'attr' => [
-                    'class' => 'datepicker', // Agrega la clase 'datepicker'
-                ],
-            ])
             ->add('responsableIdResponsable')
             ->add('stockIdStock', EntityType::class, [
                 'class' => Stock::class, 

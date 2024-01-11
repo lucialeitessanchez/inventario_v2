@@ -80,7 +80,7 @@ class Stock {
     private $responsableIdResponsable;
 
     /**
-     * @var \Stock
+     * @var \Stock|null
      *
      * @ORM\ManyToOne(targetEntity="Stock")
      * @ORM\JoinColumns({
@@ -153,7 +153,7 @@ class Stock {
         return $this;
     }
 
-  
+
     public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;
     }
@@ -193,5 +193,6 @@ class Stock {
 
         return $this;
     }
-
+    public function __toString() {
+        return strval($this->getRamaIdRama()); }
 }
