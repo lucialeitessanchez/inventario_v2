@@ -69,9 +69,10 @@ class StockController extends AbstractController
     }
 
     #[Route('/{idStock}', name: 'app_stock_show', methods: ['GET'])]
-    public function show(Stock $stock): Response
+    public function show(Stock $stock,EntityManagerInterface $entityManager): Response
     {
         $stock->setStockIdStock($stock);
+        $entityManager->flush();
         return $this->render('stock/show.html.twig', [
             'stock' => $stock,
         ]);

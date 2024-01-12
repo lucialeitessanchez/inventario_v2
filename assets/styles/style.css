@@ -30,6 +30,14 @@ body{
 table {
     font-size: 1.75rem; }
 
+#btnMas {
+        background-image: url('https://img.freepik.com/vector-premium/agregar-icono-agregar-publicacion-video-foto-imagenes-vectoriales_292645-294.jpg?w=740');
+        background-size: cover;
+        width: 40px; /* ajusta el tamaño según sea necesario */
+        height: 40px; /* ajusta el tamaño según sea necesario */
+        border: none;
+        box-shadow: none;
+      }
 
 .semaforo{
     width: 112px;
