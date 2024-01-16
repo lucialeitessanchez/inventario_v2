@@ -41,7 +41,7 @@ public function nuevo(Request $request, EntityManagerInterface $entityManager, $
     $form = $this->createForm(IngresoStockType::class, $ingresoStock);
     $form->handleRequest($request);
 
-    $rama = ($entityManager->getRepository(Rama::class)->findByOne(['rama'=>$idRam]))->getIdRama();
+    $rama = ($entityManager->getRepository(Rama::class)->findOneBy(['rama'=>$idRam]))->getIdRama();
     
     if ($form->isSubmitted() && $form->isValid()) {
         $user = $this->getUser();
