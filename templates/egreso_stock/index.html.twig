@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}EgresoStock index{% endblock %}
+
+{% block body %}
+    <h1>EgresoStock index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>IdEgresoStock</th>
+                <th>FechaEgreso</th>
+                <th>Motivo</th>
+                <th>CantidadEgreso</th>
+                <th>Observacion</th>
+                <th>FechaAlta</th>
+                <th>UsuarioAlta</th>
+                <th>FechaBaja</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for egreso_stock in egreso_stocks %}
+            <tr>
+                <td>{{ egreso_stock.idEgresoStock }}</td>
+                <td>{{ egreso_stock.fechaEgreso ? egreso_stock.fechaEgreso|date('Y-m-d') : '' }}</td>
+                <td>{{ egreso_stock.motivo }}</td>
+                <td>{{ egreso_stock.cantidadEgreso }}</td>
+                <td>{{ egreso_stock.observacion }}</td>
+                <td>{{ egreso_stock.fechaAlta ? egreso_stock.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ egreso_stock.usuarioAlta ? egreso_stock.usuarioAlta|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ egreso_stock.fechaBaja ? egreso_stock.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_egreso_stock_show', {'idEgresoStock': egreso_stock.idEgresoStock}) }}">show</a>
+                    <a href="{{ path('app_egreso_stock_edit', {'idEgresoStock': egreso_stock.idEgresoStock}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_egreso_stock_new') }}">Create new</a>
+{% endblock %}

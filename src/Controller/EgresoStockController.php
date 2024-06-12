@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\EgresoStock;
+use App\Entity\Rama;
+use App\Entity\Stock;
+use App\Form\EgresoStockType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+#[Route('/egreso/stock')]
+class EgresoStockController extends AbstractController
+{
+    #[Route('/', name: 'app_egreso_stock_index', methods: ['GET'])]
+    public function index(EntityManagerInterface $entityManager): Response
+    {
+        $egresoStocks = $entityManager
+            ->getRepository(EgresoStock::class)
+            ->findAll();
+
+        return $this->render('egreso_stock/index.html.twig', [
+            'egreso_stocks' => $egresoStocks,
+        ]);
+    }
+
+    #[Route('/{idRam}/nuevoEgreso', name: 'app_egreso_stock_nuevo', methods: ['GET', 'POST'])]
+    public function nuevo(Request $request, EntityManagerInterface $entityManager, $idRam): Response
+    {
+        $egresoStock = new EgresoStock();
+        $form = $this->createForm(EgresoStockType::class, $egresoStock);
+        $form->handleRequest($request);
+
+        $rama = ($entityManager->getRepository(Rama::class)->findOneBy(['rama'=>$idRam]))->getIdRama();
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user = $this->getUser();
+            $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
+            $egresoStock->setUsuarioAlta($userEntity);
+
+            $entityManager->persist($egresoStock);
+            $entityManager->flush();
+
+            $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
+            if($stock){ //si existe que actualice nomas
+                //y que despues vaya a la pantalla del index del stock
+                $stock->setStockAdministrativo($stock->getStockAdministrativo() + $cantidad);
+                $stock->setStockFisico($stock->getStockFisico() + $cantidad);
+                $stock->setFechaActualizacion(new \DateTime());
+                $stock->setStockIdStock($stock);
+                $entityManager->flush();
+                $stocks = $entityManager
+                ->getRepository(Stock::class)
+                ->findAll();
+
+            return $this->render('stock/index.html.twig', [
+                'stocks' => $stocks,
+            ]);
+                    
+            }
+            
+            return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
+                'egreso_stock' => $egresoStock,
+                'idRama' => $rama,
+                'form' => $form,
+            ]);
+        }
+
+        return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
+            'egreso_stock' => $egresoStock,
+            'idRama' => $rama,
+            'form' => $form,
+        ]);
+
+    }
+
+    #[Route('/{idEgresoStock}', name: 'app_egreso_stock_show', methods: ['GET'])]
+    public function show(EgresoStock $egresoStock): Response
+    {
+        return $this->render('egreso_stock/show.html.twig', [
+            'egreso_stock' => $egresoStock,
+        ]);
+    }
+
+    #[Route('/{idEgresoStock}/edit', name: 'app_egreso_stock_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, EgresoStock $egresoStock, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(EgresoStockType::class, $egresoStock);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_egreso_stock_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->renderForm('egreso_stock/edit.html.twig', [
+            'egreso_stock' => $egresoStock,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{idEgresoStock}', name: 'app_egreso_stock_delete', methods: ['POST'])]
+    public function delete(Request $request, EgresoStock $egresoStock, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$egresoStock->getIdEgresoStock(), $request->request->get('_token'))) {
+            $entityManager->remove($egresoStock);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_egreso_stock_index', [], Response::HTTP_SEE_OTHER);
+    }
+}

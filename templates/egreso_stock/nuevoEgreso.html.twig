@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nuevo Ingreso de Stock{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-body">
+                <div align="left"> <h1>Nuevo Egreso de Stock</h1> </div>
+
+                <form method="post" >
+                    {{ form_start(form) }}
+                    
+                    <div class="form-row">
+                        <div class="form-group col-md-2">
+                            {{ form_label(form.fechaEgreso) }}
+                            {{ form_errors(form.fechaEgreso) }}
+                            {{ form_widget(form.fechaEgreso, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="form-group col-md-2">
+                            {{ form_label(form.cantidadEgreso, 'Ingrese Cantidad') }}
+                            {{ form_errors(form.cantidadEgreso) }}
+                            {{ form_widget(form.cantidadEgreso, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                            <div class="form-group col-md-4">
+                            {{ form_label(form.motivo) }}
+                            {{ form_errors(form.motivo) }}
+                            {{ form_widget(form.motivo, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="form-group col-md-4">
+                            {{ form_label(form.observacion) }}
+                            {{ form_errors(form.observacion) }}
+                            {{ form_widget(form.observacion, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        
+                        <div class="form-group col-md-2" style="display: none;">
+                            {{ form_label(form.usuarioAlta) }}
+                            {{ form_errors(form.usuarioAlta) }}
+                            {{ form_widget(form.usuarioAlta, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                    
+                        <div class="form-group col-md-2" style="display: none;">
+                            {{ form_label(form.fechaBaja) }}
+                            {{ form_errors(form.fechaBaja) }}
+                            {{ form_widget(form.fechaBaja, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="form-group col-md-2">
+                            {{ form_label(form.fechaAlta) }}
+                            {{ form_errors(form.fechaAlta) }}
+                            {{ form_widget(form.fechaAlta, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="form-group col-md-2">
+                            {{ form_label(form.ramaIdRama,'Rama') }}
+                            {{ form_errors(form.ramaIdRama) }}
+                            {{ form_widget(form.ramaIdRama, {'attr': {'class': 'form-control', 'disabled': 'disabled'}}) }}
+                        </div>
+                        <div class="form-group col-md-4">
+                            {{ form_label(form.responsableIdResponsable,'Responsable del egreso') }}
+                            {{ form_errors(form.responsableIdResponsable) }}
+                            {{ form_widget(form.responsableIdResponsable, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+
+                    {{ form_end(form) }}
+                </form>
+            </div>
+        </div>
+    </div>
+
+<script>
+  window.onload = function() {
+    var idRama = "{{ idRama }}";
+    console.log("Valor de idRama:", idRama.id);
+
+    var selectElement = document.getElementById('egreso_stock_ramaIdRama');
+    console.log(selectElement.options[1].value);
+
+    for (var i = 0; i < selectElement.options.length; i++) {
+      if (selectElement.options[i].value === idRama) {
+        console.log(selectElement.options[i].value);
+        selectElement.selectedIndex = i;
+        break;
+      }
+    }
+  };
+</script>
+
+
+{% endblock %}
