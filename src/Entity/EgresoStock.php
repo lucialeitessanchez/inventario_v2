@@ -32,7 +32,7 @@ class EgresoStock {
     /**
      * @var string
      *
-     * @ORM\Column(name="motivo", type="string", length=0, nullable=false)
+     * @ORM\Column(name="motivo", type="string", length=255, nullable=false)
      */
     private $motivo;
 

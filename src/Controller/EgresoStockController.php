@@ -47,8 +47,8 @@ class EgresoStockController extends AbstractController
             $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
             if($stock){ //si existe que actualice nomas
                 //y que despues vaya a la pantalla del index del stock
-                $stock->setStockAdministrativo($stock->getStockAdministrativo() + $cantidad);
-                $stock->setStockFisico($stock->getStockFisico() + $cantidad);
+                $stock->setStockAdministrativo($stock->getStockAdministrativo() - $egresoStock->getCantidadEgreso());
+                $stock->setStockFisico($stock->getStockFisico() - $egresoStock->getCantidadEgreso());
                 $stock->setFechaActualizacion(new \DateTime());
                 $stock->setStockIdStock($stock);
                 $entityManager->flush();
