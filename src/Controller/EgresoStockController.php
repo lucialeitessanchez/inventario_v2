@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\EgresoStock;
 use App\Entity\Rama;
 use App\Entity\Stock;
+use App\Entity\User;
 use App\Form\EgresoStockType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,13 +34,16 @@ class EgresoStockController extends AbstractController
         $egresoStock = new EgresoStock();
         $form = $this->createForm(EgresoStockType::class, $egresoStock);
         $form->handleRequest($request);
-
-        $rama = ($entityManager->getRepository(Rama::class)->findOneBy(['rama'=>$idRam]))->getIdRama();
+        $rama = $entityManager->getRepository(Rama::class)->findOneBy(['rama' => $idRam]);
+    
         
         if ($form->isSubmitted() && $form->isValid()) {
+             // Asigna el usuario de alta
+            $egresoStock->setRamaIdRama($rama);
             $user = $this->getUser();
             $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
             $egresoStock->setUsuarioAlta($userEntity);
+
 
             $entityManager->persist($egresoStock);
             $entityManager->flush();
