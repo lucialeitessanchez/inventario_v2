@@ -33,6 +33,7 @@ class EgresoStockType extends AbstractType
             ->add('usuarioAlta')
             ->add('fechaBaja', DateType::class, [
                 'widget' => 'single_text',
+                'required'=> false,
                 'attr' => [
                     'class' => 'datepicker', // Agrega la clase 'datepicker'
                 ],])

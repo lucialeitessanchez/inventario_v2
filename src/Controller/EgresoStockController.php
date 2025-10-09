@@ -46,6 +46,7 @@ class EgresoStockController extends AbstractController
 
             $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
             if($stock){ //si existe que actualice nomas
+                
                 //y que despues vaya a la pantalla del index del stock
                 $stock->setStockAdministrativo($stock->getStockAdministrativo() - $egresoStock->getCantidadEgreso());
                 $stock->setStockFisico($stock->getStockFisico() - $egresoStock->getCantidadEgreso());
@@ -61,12 +62,8 @@ class EgresoStockController extends AbstractController
             ]);
                     
             }
-            
-            return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
-                'egreso_stock' => $egresoStock,
-                'idRama' => $rama,
-                'form' => $form,
-            ]);
+            else{
+                return $this->redirectToRoute('app_stock_new', array('idRama' => $rama,'cantidad'=>$egresoStock->getCantidadEgreso()), Response::HTTP_SEE_OTHER);}
         }
 
         return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
