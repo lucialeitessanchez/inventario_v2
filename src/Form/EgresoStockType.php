@@ -7,6 +7,7 @@ use App\Entity\Rama;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -22,7 +23,17 @@ class EgresoStockType extends AbstractType
             'attr' => [
                 'class' => 'datepicker', // Agrega la clase 'datepicker'
             ],])
-            ->add('motivo')
+            ->add('motivo', ChoiceType::class, [
+                'choices' => [
+                    'Entrega' => 'Entrega',
+                    'Vencido' => 'Vencido',
+                    'Roto' => 'Roto',
+                    'Otro' => 'Otro',
+                ],
+                'placeholder' => 'Seleccione un motivo',
+                'required' => true,
+                'attr' => ['class' => 'form-select'],
+            ])
             ->add('cantidadEgreso')
             ->add('observacion')
             ->add('fechaAlta', DateType::class, [
