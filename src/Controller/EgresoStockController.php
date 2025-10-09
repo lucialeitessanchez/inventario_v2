@@ -34,48 +34,49 @@ class EgresoStockController extends AbstractController
         $egresoStock = new EgresoStock();
         $form = $this->createForm(EgresoStockType::class, $egresoStock);
         $form->handleRequest($request);
+    
         $rama = $entityManager->getRepository(Rama::class)->findOneBy(['rama' => $idRam]);
     
-        
+        if (!$rama) {
+            throw $this->createNotFoundException("No se encontró la rama con nombre $idRam");
+        }
+    
         if ($form->isSubmitted() && $form->isValid()) {
-             // Asigna el usuario de alta
             $egresoStock->setRamaIdRama($rama);
+    
             $user = $this->getUser();
             $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
             $egresoStock->setUsuarioAlta($userEntity);
-
-
+    
             $entityManager->persist($egresoStock);
             $entityManager->flush();
-
-            $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
-            if($stock){ //si existe que actualice nomas
-                
-                //y que despues vaya a la pantalla del index del stock
+    
+            // buscar stock por rama (no por string)
+            $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $rama]);
+            if ($stock) {
                 $stock->setStockAdministrativo($stock->getStockAdministrativo() - $egresoStock->getCantidadEgreso());
                 $stock->setStockFisico($stock->getStockFisico() - $egresoStock->getCantidadEgreso());
                 $stock->setFechaActualizacion(new \DateTime());
-                $stock->setStockIdStock($stock);
                 $entityManager->flush();
-                $stocks = $entityManager
-                ->getRepository(Stock::class)
-                ->findAll();
-
-            return $this->render('stock/index.html.twig', [
-                'stocks' => $stocks,
-            ]);
-                    
+    
+                $stocks = $entityManager->getRepository(Stock::class)->findAll();
+    
+                return $this->render('stock/index.html.twig', [
+                    'stocks' => $stocks,
+                ]);
+            } else {
+                return $this->redirectToRoute('app_stock_new', [
+                    'idRama' => $rama->getIdRama(),
+                    'cantidad' => $egresoStock->getCantidadEgreso()
+                ], Response::HTTP_SEE_OTHER);
             }
-            else{
-                return $this->redirectToRoute('app_stock_new', array('idRama' => $rama,'cantidad'=>$egresoStock->getCantidadEgreso()), Response::HTTP_SEE_OTHER);}
         }
-
+    
         return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
             'egreso_stock' => $egresoStock,
-            'idRama' => $rama,
+            'idRama' => $rama->getIdRama(), //pasa el ID numérico
             'form' => $form,
         ]);
-
     }
 
     #[Route('/{idEgresoStock}', name: 'app_egreso_stock_show', methods: ['GET'])]

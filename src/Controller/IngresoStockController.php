@@ -53,7 +53,7 @@ public function nuevo(Request $request, EntityManagerInterface $entityManager, $
 
         $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
     }
-
+    
     return $this->renderForm('ingreso_stock/nuevo.html.twig', [
         'ingreso_stock' => $ingresoStock,
         'idRama' => $rama,
