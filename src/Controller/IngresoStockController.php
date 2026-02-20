@@ -29,42 +29,15 @@ class IngresoStockController extends AbstractController
     public function agregarStock($rama,$cantidad,EntityManagerInterface $entityManager){
         $stock = $entityManager->getRepository(Stock::class)->findBy(['ramaIdRama' => $rama]);//obtener el objeto de stock 
         $stock->setStockAdministrativo($stock->getStockAdministrativo()+$cantidad);
+        return $stock;
 
     }
-   
-   
 
-#[Route('/{idRam}/nuevo', name: 'app_ingreso_stock_nuevo', methods: ['GET', 'POST'])]
-public function nuevo(Request $request, EntityManagerInterface $entityManager, $idRam): Response
-{
-    $ingresoStock = new IngresoStock();
-    $form = $this->createForm(IngresoStockType::class, $ingresoStock);
-    $form->handleRequest($request);
-
-    $rama = ($entityManager->getRepository(Rama::class)->findOneBy(['rama'=>$idRam]))->getIdRama();
-    
-    if ($form->isSubmitted() && $form->isValid()) {
-        $user = $this->getUser();
-        $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
-        $ingresoStock->setUsuarioAlta($userEntity);
-
-        $entityManager->persist($ingresoStock);
-        $entityManager->flush();
-
-        $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $idRam]);
-    }
-    
-    return $this->renderForm('ingreso_stock/nuevo.html.twig', [
-        'ingreso_stock' => $ingresoStock,
-        'idRama' => $rama,
-        'form' => $form,
-    ]);
-
-}
 
     #[Route('/new', name: 'app_ingreso_stock_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $idRama = $request->query->get('idRama');
         $ingresoStock = new IngresoStock();
         $form = $this->createForm(IngresoStockType::class, $ingresoStock);
         $form->handleRequest($request);
@@ -106,6 +79,7 @@ public function nuevo(Request $request, EntityManagerInterface $entityManager, $
         return $this->renderForm('ingreso_stock/new.html.twig', [
             'ingreso_stock' => $ingresoStock,
             'form' => $form,
+            'idRama' => $idRama,
         ]);
     }
 

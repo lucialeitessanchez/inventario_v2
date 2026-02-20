@@ -66,4 +66,22 @@
             </div>
         </div>
     </div>
+<script>
+  window.onload = function() {
+    var idRama = "{{ idRama }}";
+    console.log("Valor de idRama:", idRama.id);
+
+    var selectElement = document.getElementById('ingreso_stock_ramaIdRama');
+    console.log(selectElement.options[1].value);
+
+    for (var i = 0; i < selectElement.options.length; i++) {
+      if (selectElement.options[i].value === idRama) {
+        console.log(selectElement.options[i].value);
+        selectElement.selectedIndex = i;
+        break;
+      }
+    }
+  };
+</script>
+
 {% endblock %}

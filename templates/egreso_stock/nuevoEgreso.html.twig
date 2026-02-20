@@ -73,22 +73,22 @@
     </div>
 
 <script>
-  window.onload = function() {
-    var idRama = "{{ idRama }}";
-    console.log("Valor de idRama:", idRama.id);
+window.onload = function() {
+    var idRama = "{{ idRama|default('') }}";
+    console.log("Valor de idRama:", idRama);
 
     var selectElement = document.getElementById('egreso_stock_ramaIdRama');
-    console.log(selectElement.options[1].value);
+    if (!selectElement) return;
 
     for (var i = 0; i < selectElement.options.length; i++) {
-      if (selectElement.options[i].value === idRama) {
-        console.log(selectElement.options[i].value);
-        selectElement.selectedIndex = i;
-        break;
-      }
+        if (selectElement.options[i].value == idRama) {
+            selectElement.selectedIndex = i;
+            break;
+        }
     }
-  };
+};
 </script>
 
 
 {% endblock %}
+

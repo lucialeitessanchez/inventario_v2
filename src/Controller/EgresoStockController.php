@@ -29,19 +29,35 @@ class EgresoStockController extends AbstractController
     }
 
     #[Route('/{idRam}/nuevoEgreso', name: 'app_egreso_stock_nuevo', methods: ['GET', 'POST'])]
-    public function nuevo(Request $request, EntityManagerInterface $entityManager, $idRam): Response
+    public function nuevo(Request $request, EntityManagerInterface $entityManager, int $idRam): Response
     {
         $egresoStock = new EgresoStock();
         $form = $this->createForm(EgresoStockType::class, $egresoStock);
         $form->handleRequest($request);
     
-        $rama = $entityManager->getRepository(Rama::class)->findOneBy(['rama' => $idRam]);
+        //buscar rama por ID
+        $rama = $entityManager->getRepository(Rama::class)->find($idRam);
     
         if (!$rama) {
-            throw $this->createNotFoundException("No se encontró la rama con nombre $idRam");
+            throw $this->createNotFoundException("No se encontró la rama con id $idRam");
         }
     
+        //buscar stock UNA sola vez
+        $stock = $entityManager->getRepository(Stock::class)
+            ->findOneBy(['ramaIdRama' => $rama]);
+    
         if ($form->isSubmitted() && $form->isValid()) {
+    
+            $cantidadEgreso = $egresoStock->getCantidadEgreso();
+    
+            // CONTROL DE STOCK MÍNIMO 
+            if ($stock && ($stock->getStockFisico() - $cantidadEgreso) < $stock->getStockMinimo()) {
+                $this->addFlash('error', 'No se puede realizar el egreso porque el stock quedaría por debajo del mínimo.');
+                
+                return $this->redirectToRoute('app_stock_index');
+            }
+    
+            // setear relaciones
             $egresoStock->setRamaIdRama($rama);
     
             $user = $this->getUser();
@@ -51,31 +67,27 @@ class EgresoStockController extends AbstractController
             $entityManager->persist($egresoStock);
             $entityManager->flush();
     
-            // buscar stock por rama (no por string)
-            $stock = $entityManager->getRepository(Stock::class)->findOneBy(['ramaIdRama' => $rama]);
+            // actualizar stock
             if ($stock) {
-                $stock->setStockAdministrativo($stock->getStockAdministrativo() - $egresoStock->getCantidadEgreso());
-                $stock->setStockFisico($stock->getStockFisico() - $egresoStock->getCantidadEgreso());
+                $stock->setStockAdministrativo($stock->getStockAdministrativo() - $cantidadEgreso);
+                $stock->setStockFisico($stock->getStockFisico() - $cantidadEgreso);
                 $stock->setFechaActualizacion(new \DateTime());
+    
                 $entityManager->flush();
     
-                $stocks = $entityManager->getRepository(Stock::class)->findAll();
-    
-                return $this->render('stock/index.html.twig', [
-                    'stocks' => $stocks,
-                ]);
+                return $this->redirectToRoute('app_stock_index');
             } else {
                 return $this->redirectToRoute('app_stock_new', [
                     'idRama' => $rama->getIdRama(),
-                    'cantidad' => $egresoStock->getCantidadEgreso()
+                    'cantidad' => $cantidadEgreso
                 ], Response::HTTP_SEE_OTHER);
             }
         }
     
         return $this->renderForm('egreso_stock/nuevoEgreso.html.twig', [
             'egreso_stock' => $egresoStock,
-            'idRama' => $rama->getIdRama(), //pasa el ID numérico
             'form' => $form,
+            'idRama' => $idRam,
         ]);
     }
 
