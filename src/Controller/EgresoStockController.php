@@ -50,12 +50,7 @@ class EgresoStockController extends AbstractController
     
             $cantidadEgreso = $egresoStock->getCantidadEgreso();
     
-            // CONTROL DE STOCK MÍNIMO 
-            if ($stock && ($stock->getStockFisico() - $cantidadEgreso) < $stock->getStockMinimo()) {
-                $this->addFlash('error', 'No se puede realizar el egreso porque el stock quedaría por debajo del mínimo.');
-                
-                return $this->redirectToRoute('app_stock_index');
-            }
+            
     
             // setear relaciones
             $egresoStock->setRamaIdRama($rama);
@@ -66,9 +61,23 @@ class EgresoStockController extends AbstractController
     
             $entityManager->persist($egresoStock);
             $entityManager->flush();
-    
+            
+            $nuevoStock = $stock->getStockFisico() - $cantidadEgreso;
+
+            
             // actualizar stock
             if ($stock) {
+                // NO permitir negativo
+                if ($nuevoStock < 0) {
+                    $this->addFlash('error', 'No hay stock suficiente para realizar el egreso.');
+                    return $this->redirectToRoute('app_stock_index');
+                }
+
+                // ALERTA si queda en mínimo o por debajo del mínimo
+                if ($nuevoStock <= $stock->getStockMinimo()) {
+                    $this->addFlash('warning', 'El stock ha alcanzado o está por debajo del mínimo. Se recomienda reposición.');
+                }
+            
                 $stock->setStockAdministrativo($stock->getStockAdministrativo() - $cantidadEgreso);
                 $stock->setStockFisico($stock->getStockFisico() - $cantidadEgreso);
                 $stock->setFechaActualizacion(new \DateTime());

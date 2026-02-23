@@ -8,12 +8,20 @@
 
 {% for message in app.flashes('error') %}
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: '{{ message|e('js') }}'
-    });
+Swal.fire({
+    icon: 'error',
+    title: 'Error',
+    text: '{{ message|e('js') }}'
+});
+</script>
+{% endfor %}
+
+{% for message in app.flashes('warning') %}
+<script>
+Swal.fire({
+    icon: 'warning',
+    title: 'Atención',
+    text: '{{ message|e('js') }}'
 });
 </script>
 {% endfor %}
