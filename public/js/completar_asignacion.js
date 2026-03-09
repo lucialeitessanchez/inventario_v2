@@ -1,15 +1,11 @@
 $(document).ready(function () {
 
 
-    /* $('#asignacion_idOficina').change(function () {
-     alert("SELECCIONO" + $('#asignacion_idOficina').val());
-     let idOficina = $('#asignacion_idOficina').val();
-     var url = 'ubicacion/' + idOficina;  //que llame a la url con el id que tiene guardado de la seleccion
-     */
+
 
 
     $('#asignacion_idOficina').change(function () {
-        //  alert("SELECCIONO" + $('#asignacion_idOficina').val());
+    
         let idOficina = $('#asignacion_idOficina').val();
         var url = 'ubicacion/' + idOficina; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -23,12 +19,12 @@ $(document).ready(function () {
         })
                 .then(response => response.json())
                 .catch(error => console.error('Error:', error))
-                // .then(response => console.log(response)); // esto me devuelve el cambio de tipo
+            
                 .then(response => setUbicacion(response)); // esto setea la ubicacion
     });
 // =======================================================================
     $('#asignacion_idResponsable').change(function () {
-        //   alert("SELECCIONO" + $('#asignacion_idResponsable').val());
+    
         let idResponsable = $('#asignacion_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -76,21 +72,14 @@ $('#asignacion_agregar').click(function () {
 });
 // =======================================================================
 $('#completar_asignacion_buscar').click(function () {
-//alert("busca"+$('#idAsignacion').val());
+
     var idMovimiento = $('#idAsignacion').val();
 
     //saco solo el id
-    //   var arrcodigo = codigo.split('-');
-    //   console.log(arrcodigo[2]);
 
     if (idMovimiento.length === 0) {
-
-        alert("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
+        Swal.fire("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
     } else {
-// var idBien=arrcodigo[2];   
-
-        //  let idMovimiento = arrcodigo[2];
-      // $('#idmov').val(idMovimiento);
        
         var url = 'buscacomprobante/' + idMovimiento; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -133,7 +122,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }
 }
 // =======================================================================
@@ -141,7 +130,7 @@ function setDatosBien(bien) {
 function setDatosMovimiento(movimiento) {
 
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 2) {
-        // alert(movimiento.tipo);
+        
         $('#tipo').val(movimiento.tipo);
         $('#rama').val(movimiento.rama);
         $('#marca').val(movimiento.marca);
@@ -155,9 +144,8 @@ function setDatosMovimiento(movimiento) {
         $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
         $('#fechaAsignacion').val(movimiento.fecha_mov);
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
-        //if (typeof movimiento.quienrecibio !== "undefined"){
         $('#completar_asignacion_apenomReceptorFirmante').val(movimiento.quienrecibio);
-        //alert(movimiento.quienrecibio.length);
+    
 
         if (typeof movimiento.quienrecibio !== "undefined") {
 
@@ -168,7 +156,7 @@ function setDatosMovimiento(movimiento) {
         }
         //}
     } else {
-        alert("NO SE ENCONTRARON DATOS PARA ESE NRO DE COMPROBANTE. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS PARA ESE NRO DE COMPROBANTE. VERIFIQUE");
     }
 }
 // =======================================================================

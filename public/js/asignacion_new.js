@@ -88,8 +88,7 @@ $('#asignacion_buscar').click(function () {
         //busca por codigo de bien
         var arrcodigo = codigo.split('-');
         if (arrcodigo.length < 3) {
-
-            alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+            Swal.fire("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
         } else {
             // var idBien=arrcodigo[2];   
 
@@ -159,7 +158,8 @@ var tiposNoValidos=[3,5,6,9,10,12];
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO ESTA DISPONIBLE PARA SU ASIGNACIÓN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO ESTA DISPONIBLE PARA SU ASIGNACIÓN. VERIFIQUE");
+        //alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO ESTA DISPONIBLE PARA SU ASIGNACIÓN. VERIFIQUE");
     }
 }
 // =======================================================================

@@ -92,7 +92,7 @@ function setDatosBien(bien) {
 
     if (typeof bien !== "undefined") {
         if (bien.ult_mov.idtipomovimiento==12){
-            alert("EL BI YA FUE DADO DE BAJA. VERIFIQUE");
+            Swal.fire("EL BI YA FUE DADO DE BAJA. VERIFIQUE");
             die();
         }
         $('#tipo').val(bien.tipo);
@@ -114,18 +114,6 @@ function setDatosBien(bien) {
         $('#fecha_movimiento').val(bien.ult_mov.fecha_movimiento);
         $('#idoficina').val(bien.ult_mov.idoficina);
         $('#oficina').val(bien.ult_mov.oficina);
-        // $('#tabla_componente').empty();
-        /* if (typeof bien.ult_mov !== "undefined") {
-         $('#tabla_componente').append('<tr><td>Fecha</td><td>Tipo</td><td>Resp.Planta</td>\n\
-         <td>Resp.Superior</td><td>Oficina</td></tr>');
-         $.each(bien.historico, function (index, unMov) {
-         
-         $('#tabla_componente').append('<tr><td style="font-size:12px;">' + unMov.fechamov + '</td>\n\
-         <td>' + unMov.tipomovimiento + ' Nro: '+unMov.idmovimiento+'</td>\n\
-         <td>' + unMov.respoplanta + '</td><td>' + unMov.respofunc + '</td><td>' + unMov.oficina + '</td>\n\
-         </tr>');
-         });
-         }*/
     } else {
         alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }

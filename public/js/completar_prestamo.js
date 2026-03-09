@@ -1,15 +1,5 @@
 $(document).ready(function () {
-
-
-    /* $('#asignacion_idOficina').change(function () {
-     alert("SELECCIONO" + $('#asignacion_idOficina').val());
-     let idOficina = $('#asignacion_idOficina').val();
-     var url = 'ubicacion/' + idOficina;  //que llame a la url con el id que tiene guardado de la seleccion
-     */
-
-
     $('#prestamo_idOficina').change(function () {
-        //  alert("SELECCIONO" + $('#asignacion_idOficina').val());
         let idOficina = $('#asignacion_idOficina').val();
         var url = 'ubicacion/' + idOficina; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -28,7 +18,7 @@ $(document).ready(function () {
     });
 // =======================================================================
     $('#prestamo_idResponsable').change(function () {
-        //   alert("SELECCIONO" + $('#asignacion_idResponsable').val());
+    
         let idResponsable = $('#prestamo_idResponsable').val();
         var url = 'dni/' + idResponsable; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -76,19 +66,12 @@ $('#prestamo_agregar').click(function () {
 });
 // =======================================================================
 $('#completar_prestamo_buscar').click(function () {
-//alert("busca"+$('#idAsignacion').val());
+
     var idMovimiento = $('#idPrestamo').val();
-    //saco solo el id
-    //   var arrcodigo = codigo.split('-');
-    //   console.log(arrcodigo[2]);
 
     if (idMovimiento.length === 0) {
-
-        alert("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
+        Swal.fire("DEBE INGRESAR NRO de COMPROBANTE DE ASIGNACIÓN");
     } else {
-// var idBien=arrcodigo[2];   
-
-        //  let idMovimiento = arrcodigo[2];
 
         var url = 'buscacomprobante/' + idMovimiento; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -129,7 +112,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS PARA ESE NRO DE COMPROBANTE. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS PARA ESE NRO DE COMPROBANTE. VERIFIQUE");
     }
 }
 // =======================================================================
@@ -153,7 +136,7 @@ function setDatosMovimiento(movimiento) {
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
         
         $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-        //alert(movimiento.quienrecibio.length);
+    
 
         if (typeof movimiento.quienrecibio !== "undefined") {
 
@@ -164,7 +147,7 @@ function setDatosMovimiento(movimiento) {
         }
         //}
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE, VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE, VERIFIQUE");
     }
 }
 // =======================================================================
