@@ -47,10 +47,10 @@
                             {{ form_errors(form.fechaAlta) }}
                             {{ form_widget(form.fechaAlta, {'attr': {'class': 'form-control'}}) }}
                         </div>
-                        <div class="form-group col-md-2">
+                        <div class="form-group col-md-2" >
                             {{ form_label(form.ramaIdRama, 'Rama') }}
                             {{ form_errors(form.ramaIdRama) }}
-                            {{ form_widget(form.ramaIdRama, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_widget(form.ramaIdRama, {'attr': {'class': 'form-control','disabled': 'disabled'}}) }}
                         </div>
                         <div class="form-group col-md-4">
                             {{ form_label(form.responsableIdResponsable,'Responsable del ingreso') }}
