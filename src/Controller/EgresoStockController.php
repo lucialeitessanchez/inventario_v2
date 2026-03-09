@@ -7,6 +7,7 @@ use App\Entity\Rama;
 use App\Entity\Stock;
 use App\Entity\User;
 use App\Form\EgresoStockType;
+use App\Service\AlertaService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,7 +30,7 @@ class EgresoStockController extends AbstractController
     }
 
     #[Route('/{idRam}/nuevoEgreso', name: 'app_egreso_stock_nuevo', methods: ['GET', 'POST'])]
-    public function nuevo(Request $request, EntityManagerInterface $entityManager, int $idRam): Response
+    public function nuevo(Request $request, EntityManagerInterface $entityManager, int $idRam, AlertaService $alertaService): Response
     {
         $egresoStock = new EgresoStock();
         $form = $this->createForm(EgresoStockType::class, $egresoStock);
@@ -76,6 +77,10 @@ class EgresoStockController extends AbstractController
                 // ALERTA si queda en mínimo o por debajo del mínimo
                 if ($nuevoStock <= $stock->getStockMinimo()) {
                     $this->addFlash('warning', 'El stock ha alcanzado o está por debajo del mínimo. Se recomienda reposición.');
+                    $alertaService->enviarAlertaStockBajo( //llama al servicio para enviar mail de alerta
+                        $rama->getRama(),
+                        $nuevoStock
+                    );
                 }
             
                 $stock->setStockAdministrativo($stock->getStockAdministrativo() - $cantidadEgreso);
