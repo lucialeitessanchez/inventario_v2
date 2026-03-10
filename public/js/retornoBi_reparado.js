@@ -132,7 +132,6 @@ function setDatosMovimiento(movimiento) {
         $('#nro_sari').val(movimiento.nrosari);
         $texto = movimiento.descripcion + " " + movimiento.detalle;
         $('#descripcion_observacion').val($texto);
-
         $('#movimiento').val(movimiento.tipo_mov + ' - ' + movimiento.movimiento);
         $('#fechaEnvio').val(movimiento.fechaRetiro);
         $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);

@@ -206,8 +206,34 @@
 
         });
 
+        //tipo de proveedor
+    function cargarProveedores(tipo){
+
+    let filtro = "todos";
+
+    if(tipo === "Donación" || tipo === "Heredado"){
+        filtro = "publico";
+    }
+
+    fetch('/proveedores/organismo/' + filtro)
+        .then(response => response.json())
+        .then(proveedores => {
+
+            let select = $('#bien_proveedorIdProveedor');
+            select.html('');
+
+            select.append('<option value="">Seleccione proveedor...</option>');
+
+            proveedores.forEach(function(prov){
+                select.append('<option value="'+prov.id+'">'+prov.nombre+'</option>');
+            });
+
+        });
+}
+
         function actualizarVista(tipo) {
             console.log(tipo.clasificacion);
+            cargarProveedores(tipo);
             //console.log(temas);
             if (tipo.clasificacion == "BU") { //si es bu tiene que ocultar lo de sari y serie
                 $('#div_nroImei').hide();
@@ -264,6 +290,7 @@
         });
 
 
+
         //tipo de adquisicion
         $('#bien_tipoAdquisicionIdtipoAdquisicion').change(function () {
 
@@ -286,7 +313,7 @@
 
         });
         function actualizarVistaTipoAdq(tipo) {
-
+            cargarProveedores(tipo); 
             switch (tipo) {
                 case "Compra por Licitación":
                     $('#div_licitacion').show();
@@ -304,7 +331,7 @@
                 case "Préstamo":
                     $('#div_licitacion').hide();
                     $('#div_gestionDirecta').hide();
-                     $('#facturasProv').hide();
+                    $('#facturasProv').hide();
                     break;
                 case "Heredado":
                     $('#div_licitacion').hide();
