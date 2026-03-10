@@ -10,7 +10,7 @@ $(document).ready(function () {
     //}
 
 $('#asignacion_idOficina').change(function(){
-    alert("SELECCIONO");
+  Swal.fire("SELECCIONO");
 });
 });
 

@@ -77,17 +77,14 @@ $('#prestamo_buscar').click(function () {
     console.log(arrcodigo[2]);
    
     if (arrcodigo.length < 3) {
-
-        alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+        Swal.fire("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
     } else {
-// var idBien=arrcodigo[2];   
+
 
         let idBien = arrcodigo[2];
        
         var url = 'buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-        
-       // var url = '/buscabien/' + idBien; //que llame a la url con el id que tiene guardado de la seleccion
-  //      alert(url);
+
 
         fetch(url, {
             method: 'GET',
@@ -132,7 +129,7 @@ var tiposNoValidos=[3,5,6,9,10,12];
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO SE ENCUENTRA DISPONIBLE PARA PRÉSTAMO. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN ó NO SE ENCUENTRA DISPONIBLE PARA PRÉSTAMO. VERIFIQUE");
     }
 }
 // =======================================================================

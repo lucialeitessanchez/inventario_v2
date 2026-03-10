@@ -62,8 +62,7 @@ $('#bi_baja_buscar').click(function () {
     console.log(arrcodigo[2]);
 
     if (arrcodigo.length < 3) {
-
-        alert("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
+        Swal.fire("DEBE INGRESAR CODIGO CON FORMATO: 00-00-000 \n\nEj. 01-01-141");
     } else {
 // var idBien=arrcodigo[2];   
 
@@ -115,7 +114,8 @@ function setDatosBien(bien) {
         $('#idoficina').val(bien.ult_mov.idoficina);
         $('#oficina').val(bien.ult_mov.oficina);
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+    
     }
 }
 // =======================================================================

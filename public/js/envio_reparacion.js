@@ -50,12 +50,9 @@ $('#envio_reparacion_buscar').click(function () {
 
    // alert(idBiDaniado);
     if (idBiDaniado.length === 0) {
-
-        alert("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
+        Swal.fire("DEBE INGRESAR NRO de COMPROBANTE DE BI Dañado");
     } else {
-// var idBien=arrcodigo[2];   
 
-        //  let idMovimiento = arrcodigo[2];
 
         var url = 'buscacomprobante/' + idBiDaniado; //que llame a la url con el id que tiene guardado de la seleccion
 
@@ -108,7 +105,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }
 }
 // =======================================================================
@@ -118,11 +115,11 @@ function setDatosMovimiento(movimiento) {
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 5) {
   
          if (movimiento.tipo_ult_mov == 6) {
-            alert("ESE NRO DE COMPROBANTE YA SE REGISTRO COMO ENVIADO A REPARAR - VERIFIQUE");
+            Swal.fire("ESE NRO DE COMPROBANTE YA SE REGISTRO COMO ENVIADO A REPARAR - VERIFIQUE");
             die();
         }
           if (movimiento.tipo_ult_mov != 5) {
-            alert("EL BI NO FUE REGISRADO COMO DAÑADO - CODIGO BI: "+movimiento.codigo);
+            Swal.fire("EL BI NO FUE REGISRADO COMO DAÑADO - CODIGO BI: "+movimiento.codigo);
             die();
         }
         $('#codigo').val(movimiento.codigo);
@@ -142,17 +139,14 @@ function setDatosMovimiento(movimiento) {
         $('#fechaEstimadaDevolucion').val(movimiento.fecha_devolucion);
         $('#responsableplanta').val(movimiento.responsableplanta);
         $('#responsablesuperior').val(movimiento.responsablefunc);
-         $('#idresponsableplanta').val(movimiento.idresponsableplanta);
+        $('#idresponsableplanta').val(movimiento.idresponsableplanta);
         $('#idresponsablesuperior').val(movimiento.idresponsablefunc);
         $('#oficina').val(movimiento.oficina);
         $('#idoficina').val(movimiento.idoficina);
         $('#daniodetectado').val(movimiento.daniodetectado);
         
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE BI DAÑADO\n\
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE BI DAÑADO\n\
 ó YA FUE ENVIADO A REPARAR -  VERIFIQUE");
     }
 }
-// =======================================================================
-
-// DOMContentLoaded  end
