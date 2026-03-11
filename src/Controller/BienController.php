@@ -476,38 +476,6 @@ class BienController extends AbstractController {
         return $this->json($tipo);
     }
 
-    //proveedor si es organismo publico o no 
-#[Route('/proveedores/organismo/{tipo}', name: 'proveedores_por_tipo')]
-public function proveedoresPorTipo($tipo, EntityManagerInterface $em): JsonResponse
-{
-
-    if ($tipo == 'publico') {
-
-        $proveedores = $em->getRepository(Proveedor::class)->findBy([
-            'organismoPublico' => 'Si'
-        ]);
-
-    } else {
-
-        $proveedores = $em->getRepository(Proveedor::class)->findBy([
-            'fechaBaja' => null
-        ]);
-
-    }
-
-    $data = [];
-
-    foreach ($proveedores as $prov) {
-
-        $data[] = [
-            'id' => $prov->getIdProveedor(),
-            'nombre' => $prov->getNombre()
-        ];
-
-    }
-
-    return new JsonResponse($data);
-}
 //----------------------------------------------------------------
     #[Route('/new', name: 'app_bien_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response {

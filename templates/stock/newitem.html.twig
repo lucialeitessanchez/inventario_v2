@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock - Nuevo Item{% endblock %}
+
+{% block body %}
+
+
+
+<div class="container mt-5">
+<h2>Nuevo Item</h2>
+{{ form_start(form) }}
+
+<div class="form-row">
+
+    <div class="form-group col-md-4">
+        {{ form_label(form.rama) }}
+        {{ form_errors(form.rama) }}
+        {{ form_widget(form.rama, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <div class="form-group col-md-4">
+        {{ form_label(form.unidadMedida) }}
+        {{ form_errors(form.unidadMedida) }}
+        {{ form_widget(form.unidadMedida, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <div class="form-group col-md-4">
+        {{ form_label(form.subClasificacion) }}
+        {{ form_errors(form.subClasificacion) }}
+        {{ form_widget(form.subClasificacion, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="form-group col-md-2">
+                {{ form_label(form.fechaActualizacion) }}
+                {{ form_errors(form.fechaActualizacion) }}
+                {{ form_widget(form.fechaActualizacion, {'attr': {'class': 'form-control'}}) }}
+            </div>
+</div>
+
+<h3 class="mt-4">Stock inicial</h3>
+
+<div class="form-row">
+
+    <div class="form-group col-md-3">
+        {{ form_label(form.stockAdministrativo) }}
+        {{ form_errors(form.stockAdministrativo) }}
+        {{ form_widget(form.stockAdministrativo, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <div class="form-group col-md-3">
+        {{ form_label(form.stockFisico) }}
+        {{ form_errors(form.stockFisico) }}
+        {{ form_widget(form.stockFisico, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <div class="form-group col-md-3">
+        {{ form_label(form.stockMinimo) }}
+        {{ form_errors(form.stockMinimo) }}
+        {{ form_widget(form.stockMinimo, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+    <div class="form-group col-md-3">
+        {{ form_label(form.responsable) }}
+        {{ form_errors(form.responsable) }}
+        {{ form_widget(form.responsable, {'attr': {'class': 'form-control'}}) }}
+    </div>
+
+</div>
+
+<div class="form-row mt-4">
+
+    <div class="btn-group btn-group-sm" role="group">
+        <input type="submit" class="btn btn-outline-primary" value="Guardar">
+        <a href="{{ path('app_index') }}" class="btn btn-outline-primary">
+            Volver al menú principal
+        </a>
+    </div>
+
+</div>
+
+{{ form_end(form) }}
+
+</div>
+
+{% endblock %}
