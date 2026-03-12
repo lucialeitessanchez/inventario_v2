@@ -25,13 +25,14 @@ class RamaStockType extends AbstractType
             ])
 
             ->add('subClasificacion', ChoiceType::class, [
+                'label' => 'Tipo de bien',
                 'choices' => [
                     'Consumible' => 'consumible',
                     'Insumo Informático' => 'insumo_informatico'
                 ]
             ])
             
-            ->add('fechaActualizacion', DateType::class, [
+            ->add('fechaStock', DateType::class, [
                 'widget' => 'single_text',
                 'attr' => [
                     'class' => 'datepicker', // Agrega la clase 'datepicker'

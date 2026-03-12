@@ -115,18 +115,19 @@ class RamaController extends AbstractController
 
             // Crear Stock
             $stock = new Stock();
-            $stock->setRamaIdRama($rama->getIdRama());
+            $stock->setFechaActualizacion(new \DateTime());
+            $stock->setRamaIdRama($rama);
             $stock->setStockAdministrativo($data['stockAdministrativo']);
             $stock->setStockFisico($data['stockFisico']);
             $stock->setStockMinimo($data['stockMinimo']);
-            $stock->setFechaActualizacion($data['fechaStock']);
+            $stock->setFechaStock($data['fechaStock']);
             $stock->setResponsableIdResponsable($responsable);
             $stock->setUser($user);
             $em->persist($stock);
 
             $em->flush();
 
-            return $this->redirectToRoute('rama_lista');
+            return $this->redirectToRoute('app_stock_index');
         }
 
         return $this->render('stock/newitem.html.twig', [
