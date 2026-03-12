@@ -596,23 +596,37 @@ class BienController extends AbstractController {
     }
 
 //-----------------------------------------------------------------------------------------------------
-    #[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
-    public function show(Request $request, $idBien, EntityManagerInterface $entityManager, ManagerRegistry $doctrine): Response {
-        $session = $request->getSession();
+#[Route('/{idBien}/show', name: 'app_bien_show', methods: ['GET'])]
+public function show(Request $request, $idBien, EntityManagerInterface $entityManager): Response
+{
+    $session = $request->getSession();
 
-        $bien = new Bien();
-        $form = $this->createForm(BienShowType::class, $bien);
-        $form->handleRequest($request);
+    $bien = new Bien();
+    $form = $this->createForm(BienShowType::class, $bien);
+    $form->handleRequest($request);
 
-        $datosBien = new ObtenerDatosBien($entityManager);
+    $datosBien = new ObtenerDatosBien($entityManager);
+    $arr_datos_bien = $datosBien->getDatosBien($idBien, 0);
 
-        $arr_datos_bien = $datosBien->getDatosBien($idBien, 0);
-        //$bien = $entityManager->getRepository(Bien::class)->find($idBien);
-        //die();
-        //return $this->render('bien/show.html.twig', ['bien' => $bien ]);
-        return $this->render('bien/show.html.twig', array('form' => $form->createView(), 'bien' => $arr_datos_bien));
-    }
+    $bienEntity = $entityManager->getRepository(Bien::class)->find($idBien);
 
+    // HISTORIAL DE MOVIMIENTOS CON UBICACION
+    $movimientos = $entityManager->getRepository(Movimiento::class)
+        ->createQueryBuilder('m')
+        ->leftJoin('App\Entity\Ubicacion', 'u', 'WITH', 'u.idUbicacion = m.ubicacionIdUbicacion')
+        ->addSelect('u')
+        ->where('m.bienIdBien = :bien')
+        ->setParameter('bien', $bienEntity)
+        ->orderBy('m.fechaMovimiento', 'DESC')
+        ->getQuery()
+        ->getResult();
+
+    return $this->render('bien/show.html.twig', [
+        'form' => $form->createView(),
+        'bien' => $arr_datos_bien,
+        'movimientos' => $movimientos
+    ]);
+}
 //------------------------------------------------------------------------------------------------------------
     #[Route('/sticker/{idBien}', name: 'app_sticker')]
     public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router, Request $request, $idBien, EntityManagerInterface $em): Response {
