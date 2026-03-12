@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\EgresoStock;
+use App\Entity\IngresoStock;
 use App\Entity\Rama;
 use App\Entity\Stock;
 use App\Form\StockType;
@@ -69,12 +71,22 @@ class StockController extends AbstractController
     }
 
     #[Route('/{idStock}', name: 'app_stock_show', methods: ['GET'])]
-    public function show(Stock $stock,EntityManagerInterface $entityManager): Response
+    public function show(Stock $stock,EntityManagerInterface $em): Response
     {
-        $stock->setStockIdStock($stock);
-        $entityManager->flush();
+        $rama = $stock->getRamaIdRama();
+
+        $ingresos = $em->getRepository(IngresoStock::class)->findBy([
+            'ramaIdRama' => $rama
+        ], ['fechaIngreso' => 'DESC']);
+    
+        $egresos = $em->getRepository(EgresoStock::class)->findBy([
+            'ramaIdRama' => $rama
+        ], ['fechaEgreso' => 'DESC']);
+    
         return $this->render('stock/show.html.twig', [
             'stock' => $stock,
+            'ingresos' => $ingresos,
+            'egresos' => $egresos
         ]);
     }
 
