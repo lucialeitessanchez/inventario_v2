@@ -46,15 +46,15 @@
                         </tbody>
                     </table>
 
+                    {% if bien.proveedor %}
                     <h5>Datos de la adquisición</h5>
-
                     <ul>
-                        <li>{{ bien.datos_compra1 }}</li>
-                        <li>{{ bien.datos_compra2 }}</li>
-                        <li>{{ bien.datos_compra3 }}</li>
-                        <li>{{ bien.datos_compra4 }}</li>
+                        <li>{{ bien.datosCompra1 }}</li>
+                        <li>{{ bien.datosCompra2 }}</li>
+                        <li>{{ bien.datosCompra3 }}</li>
+                        <li>{{ bien.datosCompra4 }}</li>
                     </ul>
-
+{% endif %}
                     {% else %}
 
                     <p>No se encontraron datos del bien.</p>
