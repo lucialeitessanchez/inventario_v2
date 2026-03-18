@@ -27,8 +27,8 @@ class RamaStockType extends AbstractType
             ->add('subClasificacion', ChoiceType::class, [
                 'label' => 'Tipo de bien',
                 'choices' => [
-                    'Consumible' => 'consumible',
-                    'Insumo Informático' => 'insumo_informatico'
+                    'Consumible' => 'Consumible',
+                    'Insumo Informático' => 'Insumo informatico'
                 ]
             ])
             
