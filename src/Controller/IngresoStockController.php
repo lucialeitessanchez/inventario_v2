@@ -46,7 +46,8 @@ class IngresoStockController extends AbstractController
             $user = $this->getUser();
             $userEntity = $entityManager->getRepository(\App\Entity\User::class)->find($user->getId());
             $ingresoStock->setUsuarioAlta($userEntity);
-
+            $rama = $entityManager->getRepository(Rama::class)->find($idRama);
+            $ingresoStock->setRamaIdRama($rama); //idRama se pasa por query
             $entityManager->persist($ingresoStock);
             $entityManager->flush();
 

@@ -624,6 +624,7 @@ public function show(Request $request, $idBien, EntityManagerInterface $entityMa
     return $this->render('bien/show.html.twig', [
         'form' => $form->createView(),
         'bien' => $arr_datos_bien,
+        'bienE' => $bienEntity,
         'movimientos' => $movimientos
     ]);
 }
@@ -631,6 +632,8 @@ public function show(Request $request, $idBien, EntityManagerInterface $entityMa
     #[Route('/sticker/{idBien}', name: 'app_sticker')]
     public function etiqueta(BuilderInterface $qrBuilder, UrlGeneratorInterface $router, Request $request, $idBien, EntityManagerInterface $em): Response {
         $bien = $em->getRepository(Bien::class)->find($idBien);
+        $rama = $bien->getRamaIdRama();
+        $tipo = $rama->getTipoIdTipo();
         //genero el QR
         $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
         $result = $qrBuilder
@@ -650,9 +653,11 @@ public function show(Request $request, $idBien, EntityManagerInterface $entityMa
         $table .= '<p>' . '</p>';
         $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
         if (NULL == $bien->getDescripcionObservacion()) {
-            $table .= '<p>Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . " " . $bien->getRamaIdRama() . '</p>';
+            $table .= '<p> Bien: '. $tipo->getNombreTipo() ." ". $rama->getRama()." ".
+            'Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . '</p>';
         } else {
-            $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+            $table .= '<p> Bien: '. $tipo->getNombreTipo() ." ". $rama->getRama().
+            'Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
         }
         $table .= '</td>';
         $table .= '</tr></table>';
@@ -687,6 +692,8 @@ public function show(Request $request, $idBien, EntityManagerInterface $entityMa
 
             foreach ($bienes as $bien) { // por cada bien debo crear un QR y descripcion
                 $idBien = $bien->getIdBien();
+                $rama = $bien->getRamaIdRama();
+                $tipo = $rama->getTipoIdTipo();
                 //genero el QR
                 $url = $router->generate('app_bien_show', ['idBien' => $idBien], UrlGeneratorInterface::ABSOLUTE_URL); //se arma la ruta con el id que recibe
                 $result = $qrBuilder
@@ -710,9 +717,11 @@ public function show(Request $request, $idBien, EntityManagerInterface $entityMa
                 $table .= '<p>' . '</p>';
                 $table .= '<p>Código: ' . $bien->getCodigo() . '</p>';
                 if (NULL == $bien->getDescripcionObservacion()) {
-                    $table .= '<p>Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . " " . $bien->getRamaIdRama() . '</p>';
+                    $table .= '<p> Bien: '. $tipo->getNombreTipo() . $rama->getRama().
+                    'Descripción: ' . $bien->getNroSerie() . " " . $bien->getNroSari() . '</p>';
                 } else {
-                    $table .= '<p>Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
+                    $table .= '<p> Bien: '. $tipo->getNombreTipo() . $rama->getRama().
+                    'Descripción: ' . $bien->getDescripcionObservacion() . '</p>';
                 }
                 $table .= '</td>';
                 $table .= '</tr></table>';
