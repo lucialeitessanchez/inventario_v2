@@ -2,6 +2,7 @@
 {% block title %}Movimiento index{% endblock %}
 {% block body %}
     <div class="container" style="max-width: 1676px;">   
+
         <br><br>
         <div class="container-fluid">
             <div class="row">
@@ -61,11 +62,16 @@
                                     <td>{{ movimiento.bienIdBien.estado }}</td>
                                     <td>{{ movimiento.bienIdBien.color }}</td>
                                     <td>
-                                        {% for oficina in oficinas %}
+{% for oficina in oficinas %}
+   {% if (movimiento.oficinaIdOficina == oficina.idOficina) %}
+    {{ oficina.nombreOficina }}
+   {% endif %}
+{% endfor %}
+                                        {#% for oficina in oficinas %}
                                             {% if (movimiento.oficinaIdOficina == oficina.idOficina) %}
-                                             {{ oficina.nombreOficina }}
+                                                {{ oficina.nombreOficina }}
                                             {% endif %}
-                                         {% endfor %}                                       
+                                        {% endfor %#}
                                     </td>
                                     <td>
                                         {% for ubicacion in ubicaciones %}

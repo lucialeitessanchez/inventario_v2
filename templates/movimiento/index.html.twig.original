@@ -1,0 +1,166 @@
+{% extends 'base.html.twig' %}
+{% block title %}Movimiento index{% endblock %}
+{% block body %}
+    <div class="container" style="max-width: 1676px;">   
+
+        <br><br>
+        <div class="container-fluid">
+            <div class="row">
+                <h1>Movimientos de Bienes</h1>
+                <div class="col-md-4">
+                    <input id="buscar" type="text" class="form-control form-control-sm mt-1 ml-2" placeholder="Escriba para filtrar referido a movimiento" />   
+                </div>
+                <div class="card-block" style="height:500px;width: 1630px;overflow-x: scroll;background-color: #F5F5F5; border-radius: 12px; padding: 0px; font-size:11px;">
+                    <table id="tabla" class="table table-striped " width="100%" style=" height:auto;
+                           overflow:scroll;" >
+                        <thead class="table-tr-bg" style="position: sticky;
+                               top: 0;
+                               z-index: 10;
+                               background-color: #ffffff;"  >
+                            <tr>
+                                <th>Codigo</th>
+                                <th>F.Movimiento</th>
+                                <th>Comprobante Movimiento</th>
+                                <!-- <th>Tipo Movimiento</th>-->
+
+                                <th>Descripcion</th>
+                                <th>Nro Serie</th>
+                                <th>Nro Sari</th>
+                                <th>Nro Imei</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Estado</th>
+                                <th>Color</th>
+                                <th>Oficina</th>
+                                <th>Ubicación</th>
+                                <th>Responsable</th>
+                                <th>Superior Responsable</th>
+                                <th>Descripción Observación</th>
+                                <th>Observación del Movimiento</th>
+                                <th>Usuario Alta</th>
+                                <th colspan="3">Acciones</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            {% for movimiento in movimientos %}
+
+                                <tr>
+                                    <td><b>{{ movimiento.bienIdBien.codigo }}</b></td>
+                                    <td>{{ movimiento.fechaMovimiento ? movimiento.fechaMovimiento|date('d-m-Y') : '' }}</td>
+                                    <td>{{ movimiento.idMovimiento }} - {{ movimiento.tipoMovimientoIdtipoMovimiento.movimiento }}</td>
+
+                                    <td>
+                                        {{ movimiento.bienIdBien.ramaIdRama.tipoIdTipo.nombreTipo }}-
+                                        {{ movimiento.bienIdBien.ramaIdRama }}
+                                    </td>
+                                    <td>{{ movimiento.bienIdBien.nroSerie }}</td>
+                                    <td>{{ movimiento.bienIdBien.nroSari }}</td>
+                                    <td>{{ movimiento.bienIdBien.nroImei }}</td>
+                                    <td>{{ movimiento.bienIdBien.marca }}</td>
+                                    <td>{{ movimiento.bienIdBien.modelo }}</td>
+                                    <td>{{ movimiento.bienIdBien.estado }}</td>
+                                    <td>{{ movimiento.bienIdBien.color }}</td>
+                                    <td>
+{% for oficina in oficinas %}
+   {% if (movimiento.oficinaIdOficina == oficina.idOficina) %}
+    {{ oficina.nombreOficina }}
+   {% endif %}
+{% endfor %}
+                                        {#% for oficina in oficinas %}
+                                            {% if (movimiento.oficinaIdOficina == oficina.idOficina) %}
+                                                {{ oficina.nombreOficina }}
+                                            {% endif %}
+                                        {% endfor %#}
+                                    </td>
+                                    <td>
+                                        {% for ubicacion in ubicaciones %}
+                                            {% if movimiento.ubicacionIdUbicacion == ubicacion.idUbicacion %}
+                                                {{ ubicacion.calle }} {{ ubicacion.nro }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </td>
+                                    <td>{{ movimiento.responsableIdResponsablePlanta }}</td>
+                                    <td>{{ movimiento.responsableIdResponsableFunc }}</td>
+                                    <td>{{ movimiento.bienIdBien.descripcionObservacion }}</td>
+                                    <td>{{ movimiento.observacion }}</td>
+                                    <td>{{ movimiento.usuarioAlta }}</td>
+                                    <td> 
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==1) %}
+                                            <a href="{{ path('app_pdfAdquisicion', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }} " target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2) %}
+                                            <a href="{{ path('app_pdfAsignacion_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Asignación</a>
+                                            <a href="{{ path('app_agregar_usuario', {'idAsignacion': movimiento.idMovimiento}) }}" target='_blank'>Agregar/Eliminar Usuario</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==3) %}
+                                            <a href="{{ path('app_pdfPrestamoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==4) %}
+                                            <a href="{{ path('app_pdfDevolucionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==5) %}
+                                            <a href="{{ path('app_pdfBiDaniado_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==6) %}
+                                            <a href="{{ path('app_pdfEnvioReparacionPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==7) %}
+                                            <a href="{{ path('app_pdfDevolucionReparadorPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==8) %}
+                                            <a href="{{ path('app_pdfRetorno_bi_reparadoPorDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==13) %}
+                                            <a href="{{ path('app_pdf_cese_porDupli', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento}) }}" target='_blank'>Reimprimir Comprobante</a>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {#
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsablePlanta) %}
+                                        <a href="{{ path('app_pdf_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
+                                        {% endif %}#}
+                                    </td>
+                                    <td>
+                                        {#
+                                        {% if (movimiento.tipoMovimientoIdtipoMovimiento.idtipoMovimiento==2 and movimiento.responsableIdResponsableFunc) %}
+                                        <a href="{{ path('app_pdfAsignacion_cese', {'idBien': movimiento.bienIdBien.idBien,'idMovimiento':movimiento.idMovimiento,'respCese':movimiento.responsableIdResponsableFunc.nombre}) }}" target='_blank'>Reimprimir Cese Resp.Planta</a>
+                                        {% endif %}#}
+                                    </td>    
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="23">no records found</td>
+                                </tr>
+
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <br><br>
+            </div>
+        </div>
+    </div>
+        <!--<a href="{{ path('app_bien_new') }}">Create new</a>-->
+    <script>
+        var busqueda = document.getElementById('buscar');
+        var table = document.getElementById("tabla").tBodies[0];
+
+        buscaTabla = function () {
+            texto = busqueda.value.toLowerCase();
+            var r = 0;
+            while (row = table.rows[r++])
+            {
+                if (row.innerText.toLowerCase().indexOf(texto) !== -1)
+                    row.style.display = null;
+                else
+                    row.style.display = 'none';
+            }
+        }
+
+        busqueda.addEventListener('keyup', buscaTabla);
+    </script>
+    {% block javascript %}
+        <script src="{{ asset('js/movimientos.js') }}"></script>
+    {% endblock %}             
+{% endblock %}
