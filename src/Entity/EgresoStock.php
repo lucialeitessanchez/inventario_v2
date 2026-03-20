@@ -32,7 +32,7 @@ class EgresoStock {
     /**
      * @var string
      *
-     * @ORM\Column(name="motivo", type="string", length=0, nullable=false)
+     * @ORM\Column(name="motivo", type="string", length=255, nullable=false)
      */
     private $motivo;
 
@@ -58,9 +58,12 @@ class EgresoStock {
     private $fechaAlta;
 
     /**
-     * @var \DateTime
+     * @var \User
      *
-     * @ORM\Column(name="usuario_alta", type="datetime", nullable=false)
+     * @ORM\ManyToOne(targetEntity="User")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="usuario_alta", referencedColumnName="id")
+     * })
      */
     private $usuarioAlta;
 
@@ -80,16 +83,6 @@ class EgresoStock {
      * })
      */
     private $ramaIdRama;
-
-    /**
-     * @var \Bien
-     *
-     * @ORM\ManyToOne(targetEntity="Bien")
-     * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="bien_id_bien", referencedColumnName="id_bien")
-     * })
-     */
-    private $bienIdBien;
 
     /**
      * @var \Responsable
@@ -155,11 +148,13 @@ class EgresoStock {
         return $this;
     }
 
-    public function getUsuarioAlta(): ?\DateTimeInterface {
+    public function getUsuarioAlta(): ?User
+    {
         return $this->usuarioAlta;
     }
 
-    public function setUsuarioAlta(\DateTimeInterface $usuarioAlta): self {
+    public function setUsuarioAlta(?User $usuarioAlta): self
+    {
         $this->usuarioAlta = $usuarioAlta;
 
         return $this;
@@ -181,16 +176,6 @@ class EgresoStock {
 
     public function setRamaIdRama(?Rama $ramaIdRama): self {
         $this->ramaIdRama = $ramaIdRama;
-
-        return $this;
-    }
-
-    public function getBienIdBien(): ?Bien {
-        return $this->bienIdBien;
-    }
-
-    public function setBienIdBien(?Bien $bienIdBien): self {
-        $this->bienIdBien = $bienIdBien;
 
         return $this;
     }

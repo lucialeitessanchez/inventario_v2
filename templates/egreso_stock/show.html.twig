@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}EgresoStock{% endblock %}
+
+{% block body %}
+    <h1>EgresoStock</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>IdEgresoStock</th>
+                <td>{{ egreso_stock.idEgresoStock }}</td>
+            </tr>
+            <tr>
+                <th>FechaEgreso</th>
+                <td>{{ egreso_stock.fechaEgreso ? egreso_stock.fechaEgreso|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Motivo</th>
+                <td>{{ egreso_stock.motivo }}</td>
+            </tr>
+            <tr>
+                <th>CantidadEgreso</th>
+                <td>{{ egreso_stock.cantidadEgreso }}</td>
+            </tr>
+            <tr>
+                <th>Observacion</th>
+                <td>{{ egreso_stock.observacion }}</td>
+            </tr>
+            <tr>
+                <th>FechaAlta</th>
+                <td>{{ egreso_stock.fechaAlta ? egreso_stock.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UsuarioAlta</th>
+                <td>{{ egreso_stock.usuarioAlta ? egreso_stock.usuarioAlta|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>FechaBaja</th>
+                <td>{{ egreso_stock.fechaBaja ? egreso_stock.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_egreso_stock_index') }}">back to list</a>
+
+    <a href="{{ path('app_egreso_stock_edit', {'idEgresoStock': egreso_stock.idEgresoStock}) }}">edit</a>
+
+    {{ include('egreso_stock/_delete_form.html.twig') }}
+{% endblock %}

@@ -3,6 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Rama;
+use App\Entity\Responsable;
+use App\Entity\Stock;
+use App\Entity\Tipo;
+use App\Entity\User;
+use App\Form\RamaStockType;
 use App\Form\RamaType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -80,5 +85,53 @@ class RamaController extends AbstractController
         }
 
         return $this->redirectToRoute('app_rama_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    //para stock
+    #[Route('/rama/nueva', name: 'rama_nueva')]
+    public function nueva(Request $request, EntityManagerInterface $em): Response
+    {
+        $usuario = $this->getUser(); // usuario de la sesión
+        $user = $em->getRepository(User::class)->find($usuario->getId());
+        $tipoC = $em->getRepository(Tipo::class)->findOneBy([
+            'nombreTipo' => 'Bienes consumibles'
+        ]);
+        $form = $this->createForm(RamaStockType::class); //el form que se creo para mezclar el alta rama con stock
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $data = $form->getData();
+            $responsable = $em->getRepository(Responsable::class)->find($data['responsable']);
+            
+            // Crear Rama
+            $rama = new Rama();
+            $rama->setRama($data['rama']);
+            $rama->setUnidadMedida($data['unidadMedida']);
+            $rama->setSubClasificacion($data['subClasificacion']);
+            $rama->setTipoIdTipo($tipoC);
+            $em->persist($rama);
+
+            // Crear Stock
+            $stock = new Stock();
+            $stock->setFechaActualizacion(new \DateTime());
+            $stock->setRamaIdRama($rama);
+            $stock->setStockAdministrativo($data['stockAdministrativo']);
+            $stock->setStockFisico($data['stockFisico']);
+            $stock->setStockMinimo($data['stockMinimo']);
+            $stock->setFechaStock($data['fechaStock']);
+            $stock->setResponsableIdResponsable($responsable);
+            $stock->setUser($user);
+            $em->persist($stock);
+
+            $em->flush();
+
+            return $this->redirectToRoute('app_stock_index');
+        }
+
+        return $this->render('stock/newitem.html.twig', [
+            'form' => $form->createView()
+        ]);
     }
 }

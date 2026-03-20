@@ -49,15 +49,10 @@ $('#devolucion_reparador_buscar').click(function () {
 
 
     if (idEnvioReparacion.length === 0) {
-
-        alert("DEBE INGRESAR NRO de COMPROBANTE DE Envio a REPARACIÓN");
+        Swal.fire("DEBE INGRESAR NRO de COMPROBANTE DE Envio a REPARACIÓN");
     } else {
-// var idBien=arrcodigo[2];   
-
-        //  let idMovimiento = arrcodigo[2];
 
         var url = 'buscacomprobante/' + idEnvioReparacion; //que llame a la url con el id que tiene guardado de la seleccion
-   //     alert(url);
         fetch(url, {
             method: 'GET',
             params: JSON.stringify(idEnvioReparacion), // data can be `string` or {object}!
@@ -106,7 +101,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }
 }
 // =======================================================================
@@ -117,7 +112,7 @@ function setDatosMovimiento(movimiento) {
     if (typeof movimiento !== "undefined" && movimiento.tipo_mov == 6) {
         
         if (movimiento.tipo_ult_mov == 7) {
-            alert("ESE NRO DE COMPROBANTE YA FUE REGISTRADO COMO DEVUELTO REPARADOR - VERIFIQUE");
+            Swal.fire("ESE NRO DE COMPROBANTE YA FUE REGISTRADO COMO DEVUELTO REPARADOR - VERIFIQUE");
             die();
         }
         $('#codigo').val(movimiento.codigo);
@@ -145,8 +140,9 @@ function setDatosMovimiento(movimiento) {
         $('#reparador').val(movimiento.reparador);
        
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE REPARACIÒN\n\
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE REPARACIÒN\n\
 - VERIFIQUE");
+    
     }
 }
 // =======================================================================

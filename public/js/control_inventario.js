@@ -2,11 +2,11 @@ $(document).ready(function () {
 
 
     $('#btnImprimir').click(function () {
-        
-     //   alert("imprimir");
+
+        Swal.fire("imprimir");
          var url = $(this).data('url');
-        //window.location.href = '{{ path("app_pdf_filtro_tabla") }}';
-       // alert (url);
+        Swal.fire(url);
+        origin/modulo_stock
         window.location.href = url;
     });
 // =======================================================================

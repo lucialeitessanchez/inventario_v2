@@ -137,9 +137,10 @@ class ObtenerDatosBien {
             $arr_bien['observacion'] = "";
             if ($respoPlanta)
                 $arr_bien['responsableplanta'] = $respoPlanta->getNombre();
+                $arr_bien['area'] = $respoPlanta->getAreaIdArea()->getArea();
             if ($respoFunc) {
                 $arr_bien['responsablefunc'] = $respoFunc->getNombre();
-                $arr_bien['area'] = $respoFunc->getAreaIdArea()->getArea();
+               
             }
             $rama = $this->entityManager->getRepository(Rama::class)->find($bien->getRamaIdRama());
             $arr_bien['codigo'] = $rama->getTipoIdTipo()->getIdTipo() . "-" . $rama->getIdRama() . "-" . $bien->getIdBien();

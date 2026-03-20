@@ -16,7 +16,6 @@ $(document).ready(function () {
         })
                 .then(response => response.json())
                 .catch(error => console.error('Error:', error))
-                // .then(response => console.log(response)); // esto me devuelve el cambio de tipo
                 .then(response => setUbicacion(response)); // esto setea la ubicacion
     });
 // =======================================================================
@@ -60,13 +59,8 @@ $('#devolucion_buscar').click(function () {
 
 
     if (idPrestamo.length === 0) {
-
-        alert("DEBE INGRESAR NRO de COMPROBANTE DE Préstamo");
+        Swal.fire("DEBE INGRESAR NRO de COMPROBANTE DE Préstamo");
     } else {
-// var idBien=arrcodigo[2];   
-
-        //  let idMovimiento = arrcodigo[2];
-
         var url = 'buscacomprobante/' + idPrestamo; //que llame a la url con el id que tiene guardado de la seleccion
 
         fetch(url, {
@@ -111,7 +105,7 @@ function setDatosBien(bien) {
             });
         }
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE CODIGO DE BIEN. VERIFIQUE");
     }
 }
 // =======================================================================
@@ -139,20 +133,9 @@ function setDatosMovimiento(movimiento) {
         $('#responsableplanta').val(movimiento.responsableplanta);
         $('#oficina').val(movimiento.oficina);
         $('#apenomQuienEntrego').val(movimiento.quienentrego);
-/*
-        $('#completar_prestamo_apenomReceptorFirmante').val(movimiento.quienrecibio);
-        //alert(movimiento.quienrecibio.length);
 
-        if (typeof movimiento.quienrecibio !== "undefined") {
-
-            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", true);
-
-        } else {
-            $('#completar_prestamo_apenomReceptorFirmante').attr("disabled", false)
-        }*/
-        //}
     } else {
-        alert("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE PRÉSTAMO. VERIFIQUE");
+        Swal.fire("NO SE ENCONTRARON DATOS CON ESE NRO DE COMPROBANTE DE PRÉSTAMO. VERIFIQUE");
     }
 }
 // =======================================================================

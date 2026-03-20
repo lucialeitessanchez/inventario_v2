@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-body">
+            <div align="left"> <h1>Nuevo Item</h1> </div>
+
+            <form method="post">
+                {{ form_start(form) }}
+                
+                <div class="form-row">
+                    <div class="form-group col-md-2">
+                        {{ form_label(form.fechaStock) }}
+                        {{ form_errors(form.fechaStock) }}
+                        {{ form_widget(form.fechaStock, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                    <div class="form-group col-md-2" style="display: none;">
+                        {{ form_label(form.stockAdministrativo) }}
+                        {{ form_errors(form.stockAdministrativo) }}
+                        {{ form_widget(form.stockAdministrativo, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                    <div class="form-group col-md-2" style="display: none;">
+                        {{ form_label(form.stockFisico) }}
+                        {{ form_errors(form.stockFisico) }}
+                        {{ form_widget(form.stockFisico, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                    <div class="form-group col-md-2">
+                        {{ form_label(form.stockMinimo) }}
+                        {{ form_errors(form.stockMinimo) }}
+                        {{ form_widget(form.stockMinimo, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group col-md-2" style="display: none;">
+                        {{ form_label(form.ramaIdRama, 'Rama') }}
+                        {{ form_errors(form.ramaIdRama) }}
+                        {{ form_widget(form.ramaIdRama, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+
+                    <div class="form-group col-md-2">
+                        {{ form_label(form.responsableIdResponsable, 'Responsable') }}
+                        {{ form_errors(form.responsableIdResponsable) }}
+                        {{ form_widget(form.responsableIdResponsable, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group col-md-2" style="display: none;">
+                        {{ form_label(form.stockIdStock) }}
+                        {{ form_errors(form.stockIdStock) }}
+                        {{ form_widget(form.stockIdStock, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar</button>
+
+                {{ form_end(form) }}
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

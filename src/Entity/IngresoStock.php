@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * IngresoStock
  *
- * @ORM\Table(name="ingreso_stock", indexes={@ORM\Index(name="fk_ingreso_stock_rama1_idx", columns={"rama_id_rama"}),@ORM\Index(name="fk_responsable_id_responsable", columns={"responsable_id_responsable"}),@ORM\Index(name="fk_bien_id_bien", columns={"bien_id_bien"})})
+ * @ORM\Table(name="ingreso_stock", indexes={@ORM\Index(name="fk_ingreso_stock_rama1_idx", columns={"rama_id_rama"}),@ORM\Index(name="fk_responsable_id_responsable", columns={"responsable_id_responsable"})})
  * @ORM\Entity
  */
 class IngresoStock {
@@ -51,9 +51,12 @@ class IngresoStock {
     private $fechaAlta;
 
     /**
-     * @var string
+     * @var \User
      *
-     * @ORM\Column(name="usuario_alta", type="string", length=100, nullable=false)
+     * @ORM\ManyToOne(targetEntity="User")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="usuario_alta", referencedColumnName="id")
+     * })
      */
     private $usuarioAlta;
 
@@ -73,16 +76,6 @@ class IngresoStock {
      * })
      */
     private $ramaIdRama;
-
-    /**
-     * @var \Bien
-     *
-     * @ORM\ManyToOne(targetEntity="Bien")
-     * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="bien_id_bien", referencedColumnName="id_bien")
-     * })
-     */
-    private $bienIdBien;
 
     /**
      * @var \Responsable
@@ -138,16 +131,6 @@ class IngresoStock {
         return $this;
     }
 
-    public function getUsuarioAlta(): ?string {
-        return $this->usuarioAlta;
-    }
-
-    public function setUsuarioAlta(string $usuarioAlta): self {
-        $this->usuarioAlta = $usuarioAlta;
-
-        return $this;
-    }
-
     public function getFechaBaja(): ?\DateTimeInterface {
         return $this->fechaBaja;
     }
@@ -158,15 +141,6 @@ class IngresoStock {
         return $this;
     }
 
-    public function getBienIdBien(): ?Bien {
-        return $this->bienIdBien;
-    }
-
-    public function setBienIdBien(?Bien $bienIdBien): self {
-        $this->bienIdBien = $bienIdBien;
-
-        return $this;
-    }
 
     public function getRamaIdRama(): ?Rama {
         return $this->ramaIdRama;
@@ -184,6 +158,18 @@ class IngresoStock {
 
     public function setResponsableIdResponsable(?Responsable $responsableIdResponsable): self {
         $this->responsableIdResponsable = $responsableIdResponsable;
+
+        return $this;
+    }
+
+    public function getUsuarioAlta(): ?User
+    {
+        return $this->usuarioAlta;
+    }
+
+    public function setUsuarioAlta(?User $usuarioAlta): self
+    {
+        $this->usuarioAlta = $usuarioAlta;
 
         return $this;
     }

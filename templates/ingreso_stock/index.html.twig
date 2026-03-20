@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}IngresoStock index{% endblock %}
+
+{% block body %}
+    <h1>IngresoStock index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>IdIngresoStock</th>
+                <th>FechaIngreso</th>
+                <th>CantidadIngreso</th>
+                <th>Observacion</th>
+                <th>FechaAlta</th>
+                <th>UsuarioAlta</th>
+                <th>FechaBaja</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for ingreso_stock in ingreso_stocks %}
+            <tr>
+                <td>{{ ingreso_stock.idIngresoStock }}</td>
+                <td>{{ ingreso_stock.fechaIngreso ? ingreso_stock.fechaIngreso|date('Y-m-d') : '' }}</td>
+                <td>{{ ingreso_stock.cantidadIngreso }}</td>
+                <td>{{ ingreso_stock.observacion }}</td>
+                <td>{{ ingreso_stock.fechaAlta ? ingreso_stock.fechaAlta|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ ingreso_stock.usuarioAlta }}</td>
+                <td>{{ ingreso_stock.fechaBaja ? ingreso_stock.fechaBaja|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_ingreso_stock_show', {'idIngresoStock': ingreso_stock.idIngresoStock}) }}">show</a>
+                    <a href="{{ path('app_ingreso_stock_edit', {'idIngresoStock': ingreso_stock.idIngresoStock}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_ingreso_stock_new') }}">Create new</a>
+{% endblock %}

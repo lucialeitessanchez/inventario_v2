@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Rama;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,7 +15,12 @@ class RamaType extends AbstractType
         $builder
             ->add('rama')
             ->add('unidadMedida')
-            ->add('subClasificacion')
+            ->add('subClasificacion',ChoiceType::class,[
+                'choices' =>[
+                    'Consumible' => 'consumible',
+                    'Insumo Informático' => 'insumo_informatico',
+                ],
+            ])
             ->add('tipoIdTipo')
         ;
     }

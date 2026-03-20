@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock index{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Stock </h1>
+
+{% for message in app.flashes('error') %}
+<script>
+Swal.fire({
+    icon: 'error',
+    title: 'Error',
+    text: '{{ message|e('js') }}'
+});
+</script>
+{% endfor %}
+
+{% for message in app.flashes('warning') %}
+<script>
+Swal.fire({
+    icon: 'warning',
+    title: 'Atención',
+    text: '{{ message|e('js') }}'
+});
+</script>
+{% endfor %}
+        <table class="table table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Stock</th>
+                    <th>Fecha Stock</th>
+                    <th>Stock Administrativo</th>
+                    <th>Stock Fisico</th>
+                    <th>Stock Minimo</th>
+                    <th>Fecha de ultm. actualizacion</th>
+                    <th>Detalles</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for stock in stocks %}
+                <tr>
+                    <td>{{ stock.RamaIdRama }}</td>
+                    <td>{{ stock.fechaStock ? stock.fechaStock|date('d-m-Y') : '' }}</td>
+                    <td>{{ stock.stockAdministrativo }}</td>
+                    <td>{{ stock.stockFisico }}</td>
+                    <td>{{ stock.stockMinimo }}</td>
+                    <td>{{ stock.fechaActualizacion ? stock.fechaActualizacion|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>
+                        <div class="btn-group">
+                            <a href="{{ path('app_stock_show', {'idStock': stock.idStock}) }}" class="btn btn-info btn-sm">Ver</a>
+                            <a href="{{ path('app_ingreso_stock_new', {'idRama': stock.RamaIdRama.idRama}) }}" class="btn btn-outline-success">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-square" viewBox="0 0 16 16">
+                                    <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"></path>
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"></path>
+                                </svg>
+                            </a>
+                            <a href="{{ path('app_egreso_stock_nuevo', {'idRam': stock.RamaIdRama.idRama}) }}" class="btn btn-outline-danger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-minus" viewBox="0 0 16 16">
+                                <path d="M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"></path>
+                                <path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm0 1h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1"></path>
+                            </svg>
+                            </a>
+                        </div>
+                        
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">No records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}
